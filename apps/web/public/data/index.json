@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T05:41:18+00:00",
- "git_commit": null,
+ "generated_at": "2026-12-17T12:59:54+00:00",
+ "git_commit": "8c53c68",
  "disclaimer": "QuantAI \u00b7 F7 \u00b7 Research and education only. Not financial advice. No live trading or mining.",
  "data_note": "Synthetic demo data. The public demo shows precomputed runs on synthetic panels; it is not a backtest on real market data.",
  "protocol": {
