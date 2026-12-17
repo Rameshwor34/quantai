@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-12-17T04:40:00+00:00'
+generated_at: '2026-12-17T07:33:51+00:00'
 datasets:
   synthetic_equities_v1:
     source: QuantAI synthetic generator (equities, 240 names, 2700 business days)
@@ -259,3 +259,36 @@ non_kaggle_register:
 notes: 'Admission gate: named source, usable licence, point-in-time timestamps, measured
   coverage, SHA-256. Synthetic entries are prototypes for offline demos and tests.
   Real Kaggle data requires scripts/download_data.py.'
+open_sources:
+- name: sp500_history_fja05680
+  url: https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv
+  file: open/sp500_history_fja05680.csv
+  ok: true
+  bytes: 5530907
+  sha256: 36326709d46d6cd25834de5df457b16f5f96fad3a06b9beac28f7b88aa0b0d54
+  seconds: 1.01
+  fetched_at: '2026-12-17T07:33:48.255281+00:00'
+- name: ken_french_factors_daily
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip
+  file: open/ken_french_factors_daily.zip
+  ok: true
+  bytes: 178487
+  sha256: 22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa
+  seconds: 2.12
+  fetched_at: '2026-12-17T07:33:50.378079+00:00'
+- name: mempool_difficulty
+  url: https://mempool.space/api/v1/mining/difficulty-adjustments
+  file: open/mempool_difficulty.json
+  ok: true
+  bytes: 21653
+  sha256: 87a66cf2e711a42f4f88d393b92675128f54153c8f7af5c0a251e2adfb72d95c
+  seconds: 0.51
+  fetched_at: '2026-12-17T07:33:50.889274+00:00'
+- name: mempool_hashrate
+  url: https://mempool.space/api/v1/mining/hashrate/3y
+  file: open/mempool_hashrate.json
+  ok: true
+  bytes: 74737
+  sha256: b6c844c9736453847361f5c7b4a237faa9cfec423d35d3af8f8602956ed21e83
+  seconds: 0.73
+  fetched_at: '2026-12-17T07:33:51.622617+00:00'
