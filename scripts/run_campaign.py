@@ -655,7 +655,6 @@ def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict],
             "rule": "H1 rejected if the 95% paired block-bootstrap CI of net Sharpe(LightGBM) - net Sharpe(ridge) excludes 0",
             "spa_pass": spa_dict["pass"],
         }
-        out["H1"]["rejected_any_market"] = bool(any(out["H1"][m]["rejected"] for m in prep_all))
         out["H1"]["rule"] = "H1 (LightGBM edge over ridge shrinks to insignificance after costs) is rejected if the net gap CI excludes 0"
 
         # --- H2: random K-fold minus purged walk-forward, same model/data/window ---
@@ -722,6 +721,9 @@ def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict],
         "passed": bool(all(out["verdict_gate"][m]["gate"]["passed"] for m in prep_all)),
         "by_market": {m: bool(out["verdict_gate"][m]["gate"]["passed"]) for m in prep_all},
     }
+    out["H1"]["rejected_any_market"] = bool(
+        any(out["H1"][m]["rejected"] for m in prep_all)
+    )
     out["H2"]["rejected_any_market_lightgbm"] = bool(
         any(out["H2"][m]["lightgbm"]["rejected"] for m in prep_all)
     )

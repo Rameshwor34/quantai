@@ -42,8 +42,10 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
 - [x] M5 Web product (static export built; API tests pass; previewed on 127.0.0.1:8080)
 - [ ] M6 Ship + report — report + figures built; `infra/template.yaml`, `ship.ps1`, `teardown.ps1`
       written; repo made **public** on 17 Dec 2026 after gitleaks found no leaks in the full
-      history. **AWS deploy is the only open item:** no AWS credentials are configured on this
-      desktop, and the deploy needs the owner's spend OK (US$5 budget)
+      history. Real-data path verified end to end on 17 Dec 2026 (288 runs, 432 trials,
+      trial log verified) using public data (Yahoo Finance, S&P 500 membership). **AWS
+      deploy is the only open item:** no AWS credentials are configured on this desktop,
+      and the deploy needs the owner's spend OK (US$5 budget)
 
 ## Current results (synthetic demo data)
 
