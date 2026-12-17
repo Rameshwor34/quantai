@@ -102,5 +102,5 @@ jobs:
       - name: Sync static site and public artifacts
         run: |
           aws s3 sync apps/web/out "s3://${{ vars.WEB_BUCKET }}" --delete
-          aws s3 sync artifacts/public "s3://${{ vars.ART_BUCKET }}/runs"
+          aws s3 sync artifacts/public/web "s3://${{ vars.ART_BUCKET }}/web"
           aws cloudfront create-invalidation --distribution-id "${{ vars.CF_ID }}" --paths "/*"

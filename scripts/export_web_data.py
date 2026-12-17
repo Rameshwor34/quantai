@@ -420,7 +420,11 @@ def main() -> None:
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": commit,
         "disclaimer": DISCLAIMER,
-        "data_note": "Synthetic demo data. The public demo shows precomputed runs on synthetic panels; it is not a backtest on real market data.",
+        "data_note": (
+            "Synthetic demo data. The public demo shows precomputed runs on synthetic panels; it is not a backtest on real market data."
+            if campaign.get("data", "synthetic") == "synthetic"
+            else "Precomputed runs on real-data panels (research and education only)."
+        ),
         "protocol": campaign.get("protocol", {}),
         "markets": campaign.get("markets", {}),
         "runs": run_rows,
