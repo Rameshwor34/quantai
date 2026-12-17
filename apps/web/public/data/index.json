@@ -1,0 +1,5305 @@
+{
+ "generated_at": "2026-12-17T05:41:18+00:00",
+ "git_commit": null,
+ "disclaimer": "QuantAI \u00b7 F7 \u00b7 Research and education only. Not financial advice. No live trading or mining.",
+ "data_note": "Synthetic demo data. The public demo shows precomputed runs on synthetic panels; it is not a backtest on real market data.",
+ "protocol": {
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "label_horizon_days": 5,
+  "embargo_frac": 0.01,
+  "n_folds": 4,
+  "min_train_frac": 0.5,
+  "holdout_months": 18,
+  "lab_cost_bps": [
+   0,
+   5,
+   10,
+   20
+  ],
+  "honest_cost_bps": 5,
+  "honest_cost_model": {
+   "fee_bps": 1.5,
+   "half_spread_bps": 3.5,
+   "impact_kappa": 0.1,
+   "capital": 1000000000.0
+  },
+  "models": [
+   "buy_and_hold",
+   "one_over_n",
+   "momentum",
+   "ridge",
+   "lightgbm",
+   "lstm"
+  ],
+  "trials_logged": 432,
+  "trial_log_verified": true
+ },
+ "markets": {
+  "equities": {
+   "title": "Equities \u2014 S&P 500-style point-in-time (synthetic)",
+   "short": "Equities (PIT)",
+   "periods_per_year": 252,
+   "n_assets": 240,
+   "n_survivors_only": 209,
+   "eval_start": "2021-02-08",
+   "eval_end": "2025-07-21",
+   "eval_days": 1161,
+   "holdout_start": "2025-07-22",
+   "holdout_end": "2026-12-31",
+   "holdout_days": 378,
+   "n_runs": 144
+  },
+  "crypto": {
+   "title": "Crypto top-50 pairs \u2014 point-in-time (synthetic)",
+   "short": "Crypto top-50",
+   "periods_per_year": 365,
+   "n_assets": 50,
+   "n_survivors_only": 40,
+   "eval_start": "2022-07-22",
+   "eval_end": "2025-07-01",
+   "eval_days": 1076,
+   "holdout_start": "2025-07-02",
+   "holdout_end": "2026-12-31",
+   "holdout_days": 548,
+   "n_runs": 144
+  }
+ },
+ "runs": [
+  {
+   "run_id": "cr-buy_and_hold-kfold-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.10421829996196337,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17259456814717866,
+   "max_drawdown": 0.8553157365983365,
+   "cvar_95": 0.08050465572430954,
+   "dsr": 4.059292178747082e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.10421829996196337,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17259456814717866,
+   "max_drawdown": 0.8553157365983365,
+   "cvar_95": 0.08050465572430954,
+   "dsr": 4.059292178747082e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.10421829996196337,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17259456814717866,
+   "max_drawdown": 0.8553157365983365,
+   "cvar_95": 0.08050465572430954,
+   "dsr": 4.059292178747082e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 0.10288133798361794,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17347047937208226,
+   "max_drawdown": 0.8553157365983366,
+   "cvar_95": 0.08055719312256378,
+   "dsr": 3.970431783131595e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 0.10288133798361794,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17347047937208226,
+   "max_drawdown": 0.8553157365983366,
+   "cvar_95": 0.08055719312256378,
+   "dsr": 3.970431783131595e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 0.10288133798361794,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17347047937208226,
+   "max_drawdown": 0.8553157365983366,
+   "cvar_95": 0.08055719312256378,
+   "dsr": 3.970431783131595e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.10264570173529941,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17362503864179857,
+   "max_drawdown": 0.8553157365983363,
+   "cvar_95": 0.08056645238182304,
+   "dsr": 3.954976669704145e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.10264570173529941,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17362503864179857,
+   "max_drawdown": 0.8553157365983363,
+   "cvar_95": 0.08056645238182304,
+   "dsr": 3.954976669704145e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.10264570173529941,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17362503864179857,
+   "max_drawdown": 0.8553157365983363,
+   "cvar_95": 0.08056645238182304,
+   "dsr": 3.954976669704145e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.10217442273324188,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17393432622605864,
+   "max_drawdown": 0.8553157365983357,
+   "cvar_95": 0.08058497090034156,
+   "dsr": 3.924249312068866e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.10217442273324188,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17393432622605864,
+   "max_drawdown": 0.8553157365983357,
+   "cvar_95": 0.08058497090034156,
+   "dsr": 3.924249312068866e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-kfold-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.10217442273324188,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17393432622605864,
+   "max_drawdown": 0.8553157365983357,
+   "cvar_95": 0.08058497090034156,
+   "dsr": 3.924249312068866e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.10421829996196337,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17259456814717866,
+   "max_drawdown": 0.8553157365983365,
+   "cvar_95": 0.08050465572430954,
+   "dsr": 4.059292178747082e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.10421829996196337,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17259456814717866,
+   "max_drawdown": 0.8553157365983365,
+   "cvar_95": 0.08050465572430954,
+   "dsr": 4.059292178747082e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.10421829996196337,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17259456814717866,
+   "max_drawdown": 0.8553157365983365,
+   "cvar_95": 0.08050465572430954,
+   "dsr": 4.059292178747082e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 0.10288133798361794,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17347047937208226,
+   "max_drawdown": 0.8553157365983366,
+   "cvar_95": 0.08055719312256378,
+   "dsr": 3.970431783131595e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 0.10288133798361794,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17347047937208226,
+   "max_drawdown": 0.8553157365983366,
+   "cvar_95": 0.08055719312256378,
+   "dsr": 3.970431783131595e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 0.10288133798361794,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17347047937208226,
+   "max_drawdown": 0.8553157365983366,
+   "cvar_95": 0.08055719312256378,
+   "dsr": 3.970431783131595e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.10264570173529941,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17362503864179857,
+   "max_drawdown": 0.8553157365983363,
+   "cvar_95": 0.08056645238182304,
+   "dsr": 3.954976669704145e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.10264570173529941,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17362503864179857,
+   "max_drawdown": 0.8553157365983363,
+   "cvar_95": 0.08056645238182304,
+   "dsr": 3.954976669704145e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.10264570173529941,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17362503864179857,
+   "max_drawdown": 0.8553157365983363,
+   "cvar_95": 0.08056645238182304,
+   "dsr": 3.954976669704145e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.10217442273324188,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17393432622605864,
+   "max_drawdown": 0.8553157365983357,
+   "cvar_95": 0.08058497090034156,
+   "dsr": 3.924249312068866e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.10217442273324188,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17393432622605864,
+   "max_drawdown": 0.8553157365983357,
+   "cvar_95": 0.08058497090034156,
+   "dsr": 3.924249312068866e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-buy_and_hold-pwf-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.10217442273324188,
+   "gross_sharpe": 0.10421829996196337,
+   "cagr": -0.17393432622605864,
+   "max_drawdown": 0.8553157365983357,
+   "cvar_95": 0.08058497090034156,
+   "dsr": 3.924249312068866e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 2.7768524443296894,
+   "gross_sharpe": 2.7768524443296894,
+   "cagr": 0.6586817519372938,
+   "max_drawdown": 0.11737194762735592,
+   "cvar_95": 0.019006778544013683,
+   "dsr": 8.446357849918553e-08,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 3.147341069823682,
+   "gross_sharpe": 3.147341069823682,
+   "cagr": 0.7443706131604093,
+   "max_drawdown": 0.1129319029748489,
+   "cvar_95": 0.017483261230605108,
+   "dsr": 1.8712001820824832e-06,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 2.820145004568168,
+   "gross_sharpe": 2.820145004568168,
+   "cagr": 0.6891487233118239,
+   "max_drawdown": 0.11716191455006797,
+   "cvar_95": 0.019810524692177926,
+   "dsr": 1.1821272611533166e-07,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.0819464571621338,
+   "gross_sharpe": 2.7768524443296894,
+   "cagr": 0.21130515227049695,
+   "max_drawdown": 0.1793560434935556,
+   "cvar_95": 0.02052653715654767,
+   "dsr": 1.9181002557638857e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.365401093775927,
+   "gross_sharpe": 3.147341069823682,
+   "cagr": 0.26915783489913414,
+   "max_drawdown": 0.1588934704855307,
+   "cvar_95": 0.019152115937062637,
+   "dsr": 7.699393868521078e-15,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.1552527114105873,
+   "gross_sharpe": 2.820145004568168,
+   "cagr": 0.23174454684953538,
+   "max_drawdown": 0.2368340706520502,
+   "cvar_95": 0.020807244257431506,
+   "dsr": 4.17442174757904e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.8947062399569291,
+   "gross_sharpe": 2.7768524443296894,
+   "cagr": 0.16892104095181915,
+   "max_drawdown": 0.19436634621930327,
+   "cvar_95": 0.020777732247294924,
+   "dsr": 1.2800693825758281e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 1.1656070304392403,
+   "gross_sharpe": 3.147341069823682,
+   "cagr": 0.22389660042568527,
+   "max_drawdown": 0.1673449938940358,
+   "cvar_95": 0.019398429840322744,
+   "dsr": 5.126543253398541e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.9693279800704985,
+   "gross_sharpe": 2.820145004568168,
+   "cagr": 0.18839100157604394,
+   "max_drawdown": 0.25347184955864854,
+   "cvar_95": 0.02102939522605283,
+   "dsr": 2.9823993186805334e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.5261503163278615,
+   "gross_sharpe": 2.7768524443296894,
+   "cagr": 0.08846866326005509,
+   "max_drawdown": 0.2235986117379326,
+   "cvar_95": 0.021332809148071022,
+   "dsr": 4.572534554280356e-20,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.7718979817252242,
+   "gross_sharpe": 3.147341069823682,
+   "cagr": 0.13807012263732243,
+   "max_drawdown": 0.19211745038628414,
+   "cvar_95": 0.01993883601405477,
+   "dsr": 1.775781559372661e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-kfold-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.6025606939018009,
+   "gross_sharpe": 2.820145004568168,
+   "cagr": 0.1061245238181554,
+   "max_drawdown": 0.28569961625656215,
+   "cvar_95": 0.02150824570159238,
+   "dsr": 1.2511217882685778e-19,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.4224470796635872,
+   "gross_sharpe": 0.4224470796635872,
+   "cagr": 0.0625838329945887,
+   "max_drawdown": 0.2146984750927836,
+   "cvar_95": 0.01999830353154843,
+   "dsr": 7.95912308068797e-21,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": -0.17883314037122056,
+   "gross_sharpe": -0.17883314037122056,
+   "cagr": -0.048064733823588224,
+   "max_drawdown": 0.3572275559014296,
+   "cvar_95": 0.019195694922564264,
+   "dsr": 3.177113469243719e-25,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": -0.2515195300022967,
+   "gross_sharpe": -0.2515195300022967,
+   "cagr": -0.062404569543215826,
+   "max_drawdown": 0.3135225176742258,
+   "cvar_95": 0.02019217242650148,
+   "dsr": 8.701776665231525e-26,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -1.12559497123299,
+   "gross_sharpe": 0.4224470796635872,
+   "cagr": -0.20547898423424205,
+   "max_drawdown": 0.5640187086614572,
+   "cvar_95": 0.021162879888844792,
+   "dsr": 5.453212739405996e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -1.7016976288617167,
+   "gross_sharpe": -0.17883314037122056,
+   "cagr": -0.2860901274433395,
+   "max_drawdown": 0.6674785454754029,
+   "cvar_95": 0.020544252675495873,
+   "dsr": 4.5123930572174227e-38,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -1.7646892433025076,
+   "gross_sharpe": -0.2515195300022967,
+   "cagr": -0.3010470625303544,
+   "max_drawdown": 0.6822426770535477,
+   "cvar_95": 0.021572996111870985,
+   "dsr": 1.1763035371995935e-38,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -1.295210977774236,
+   "gross_sharpe": 0.4224470796635872,
+   "cagr": -0.23171434721867334,
+   "max_drawdown": 0.5990367163436741,
+   "cvar_95": 0.021365612857079504,
+   "dsr": 1.721652341052175e-34,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -1.8669200829628765,
+   "gross_sharpe": -0.17883314037122056,
+   "cagr": -0.3094424590231619,
+   "max_drawdown": 0.6949698498222827,
+   "cvar_95": 0.020791941943219,
+   "dsr": 1.2243175490494457e-39,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -1.9290009069978784,
+   "gross_sharpe": -0.2515195300022967,
+   "cagr": -0.32441464080640803,
+   "max_drawdown": 0.7093356265436828,
+   "cvar_95": 0.021822686195136436,
+   "dsr": 3.2378905172079264e-40,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -1.6264419167870594,
+   "gross_sharpe": 0.4224470796635872,
+   "cagr": -0.2816627047554624,
+   "max_drawdown": 0.6626375890257337,
+   "cvar_95": 0.02179012785187821,
+   "dsr": 1.5607601832459087e-37,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -2.188641875059071,
+   "gross_sharpe": -0.17883314037122056,
+   "cagr": -0.3539225457879598,
+   "max_drawdown": 0.7434636979326646,
+   "cvar_95": 0.021348538864030334,
+   "dsr": 8.227063802598739e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lightgbm-pwf-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -2.2488734588565986,
+   "gross_sharpe": -0.2515195300022967,
+   "cagr": -0.3688751058552511,
+   "max_drawdown": 0.7584794246975468,
+   "cvar_95": 0.02235578040233685,
+   "dsr": 2.273237265201254e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.14130042522191802,
+   "gross_sharpe": 0.14130042522191802,
+   "cagr": 0.008439598892085343,
+   "max_drawdown": 0.45596504577316077,
+   "cvar_95": 0.021661450957396675,
+   "dsr": 8.028725906836047e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.08651958286397891,
+   "gross_sharpe": 0.08651958286397891,
+   "cagr": -0.0014953289116452773,
+   "max_drawdown": 0.30758229078244603,
+   "cvar_95": 0.020387985971737077,
+   "dsr": 3.0586878372983645e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": -0.39827673669509517,
+   "gross_sharpe": -0.39827673669509517,
+   "cagr": -0.08894150090287412,
+   "max_drawdown": 0.4478325067727842,
+   "cvar_95": 0.020354164669632926,
+   "dsr": 6.0091302879209556e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -1.5943963070850442,
+   "gross_sharpe": 0.14130042522191802,
+   "cagr": -0.2906486738959617,
+   "max_drawdown": 0.7030495994446633,
+   "cvar_95": 0.023148969496933545,
+   "dsr": 1.5479503055031612e-37,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -1.7536241494866558,
+   "gross_sharpe": 0.08651958286397891,
+   "cagr": -0.30363875713706445,
+   "max_drawdown": 0.6897631486680287,
+   "cvar_95": 0.022694529900878148,
+   "dsr": 6.786833799686016e-39,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -2.1803471269170975,
+   "gross_sharpe": -0.39827673669509517,
+   "cagr": -0.3588798534591684,
+   "max_drawdown": 0.7578477047555666,
+   "cvar_95": 0.022160456326256045,
+   "dsr": 7.801210190471427e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -1.7810480615548316,
+   "gross_sharpe": 0.14130042522191802,
+   "cagr": -0.31862396503619994,
+   "max_drawdown": 0.7231657824393263,
+   "cvar_95": 0.023435965480583087,
+   "dsr": 2.3732635118781762e-39,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -1.945712290801666,
+   "gross_sharpe": 0.08651958286397891,
+   "cagr": -0.3312539775392598,
+   "max_drawdown": 0.7199057125105286,
+   "cvar_95": 0.02305579443830916,
+   "dsr": 8.406321744608449e-41,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -2.3674294779594347,
+   "gross_sharpe": -0.39827673669509517,
+   "cagr": -0.3840012401209292,
+   "max_drawdown": 0.7841510636863812,
+   "cvar_95": 0.02251675310885504,
+   "dsr": 9.662595430651773e-45,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -2.1438846032918466,
+   "gross_sharpe": 0.14130042522191802,
+   "cagr": -0.3713683162280007,
+   "max_drawdown": 0.760854034397505,
+   "cvar_95": 0.02411209346632961,
+   "dsr": 4.920112836896799e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -2.3176428887023066,
+   "gross_sharpe": 0.08651958286397891,
+   "cagr": -0.383302148637903,
+   "max_drawdown": 0.77187966573323,
+   "cvar_95": 0.023793951260353753,
+   "dsr": 1.1046865752847827e-44,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-kfold-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -2.7288969813487727,
+   "gross_sharpe": -0.39827673669509517,
+   "cagr": -0.4313834500820688,
+   "max_drawdown": 0.8285435042130451,
+   "cvar_95": 0.02332247813218375,
+   "dsr": 1.3243882066315507e-48,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.7446613420767135,
+   "gross_sharpe": 0.7446613420767135,
+   "cagr": 0.1288343540200405,
+   "max_drawdown": 0.3448116370515125,
+   "cvar_95": 0.020859709724395683,
+   "dsr": 1.44416252513496e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": -0.8685889134072334,
+   "gross_sharpe": -0.8685889134072334,
+   "cagr": -0.1650788322860285,
+   "max_drawdown": 0.509631119952684,
+   "cvar_95": 0.020985297115429354,
+   "dsr": 9.385378844346086e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": -0.2876522340026749,
+   "gross_sharpe": -0.2876522340026749,
+   "cagr": -0.07080188561608991,
+   "max_drawdown": 0.41787579593199364,
+   "cvar_95": 0.020954380455644305,
+   "dsr": 3.9356629164446524e-26,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -0.9006138530155752,
+   "gross_sharpe": 0.7446613420767135,
+   "cagr": -0.1727697545028224,
+   "max_drawdown": 0.5131365348895116,
+   "cvar_95": 0.022342201819773845,
+   "dsr": 2.680999053410856e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -2.4117162477827256,
+   "gross_sharpe": -0.8685889134072334,
+   "cagr": -0.3841095528704557,
+   "max_drawdown": 0.7868513215754865,
+   "cvar_95": 0.022777092359708456,
+   "dsr": 4.016499131381972e-45,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -1.8294159473235763,
+   "gross_sharpe": -0.2876522340026749,
+   "cagr": -0.31390709161102415,
+   "max_drawdown": 0.6989843616386371,
+   "cvar_95": 0.022272247782327698,
+   "dsr": 6.67123434462303e-40,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -1.0808324574532693,
+   "gross_sharpe": 0.7446613420767135,
+   "cagr": -0.20176886476574285,
+   "max_drawdown": 0.5453457032163549,
+   "cvar_95": 0.02259251419160895,
+   "dsr": 6.427023933652283e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -2.577534973502918,
+   "gross_sharpe": -0.8685889134072334,
+   "cagr": -0.40540605294147114,
+   "max_drawdown": 0.807329049945154,
+   "cvar_95": 0.023075935871913197,
+   "dsr": 7.165032769065547e-47,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -2.0009089057670564,
+   "gross_sharpe": -0.2876522340026749,
+   "cagr": -0.3379282993800089,
+   "max_drawdown": 0.7263826288031929,
+   "cvar_95": 0.02251880114295499,
+   "dsr": 1.2641859237941947e-41,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -1.4330599085544977,
+   "gross_sharpe": 0.7446613420767135,
+   "cagr": -0.2568085846367121,
+   "max_drawdown": 0.611707008784973,
+   "cvar_95": 0.023120461843924585,
+   "dsr": 3.137202559725969e-36,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -2.899113153005318,
+   "gross_sharpe": -0.8685889134072334,
+   "cagr": -0.4458558598355836,
+   "max_drawdown": 0.8426045103000183,
+   "cvar_95": 0.023727130421613448,
+   "dsr": 2.052666189677627e-50,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-lstm-pwf-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -2.33532415083862,
+   "gross_sharpe": -0.2876522340026749,
+   "cagr": -0.3835234639598535,
+   "max_drawdown": 0.7758094264817764,
+   "cvar_95": 0.02302393954655881,
+   "dsr": 4.0946471219478653e-45,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": -0.4795338898380943,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.10259993550080715,
+   "max_drawdown": 0.3573468972392899,
+   "cvar_95": 0.02120398983239637,
+   "dsr": 1.142699843406352e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": -0.4795338898380943,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.10259993550080715,
+   "max_drawdown": 0.3573468972392899,
+   "cvar_95": 0.02120398983239637,
+   "dsr": 1.142699843406352e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": -0.4795338898380943,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.10259993550080715,
+   "max_drawdown": 0.3573468972392899,
+   "cvar_95": 0.02120398983239637,
+   "dsr": 1.142699843406352e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -0.8990562718324643,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.17109943353794044,
+   "max_drawdown": 0.4781140241167634,
+   "cvar_95": 0.021445337537880936,
+   "dsr": 3.3109186479952256e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -0.8990562718324643,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.17109943353794044,
+   "max_drawdown": 0.4781140241167634,
+   "cvar_95": 0.021445337537880936,
+   "dsr": 3.3109186479952256e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -0.8990562718324643,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.17109943353794044,
+   "max_drawdown": 0.4781140241167634,
+   "cvar_95": 0.021445337537880936,
+   "dsr": 3.3109186479952256e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -0.957489801090208,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.18027811216063905,
+   "max_drawdown": 0.4931753481618989,
+   "cvar_95": 0.021482426671446002,
+   "dsr": 1.0243166657072626e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -0.957489801090208,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.18027811216063905,
+   "max_drawdown": 0.4931753481618989,
+   "cvar_95": 0.021482426671446002,
+   "dsr": 1.0243166657072626e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -0.957489801090208,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.18027811216063905,
+   "max_drawdown": 0.4931753481618989,
+   "cvar_95": 0.021482426671446002,
+   "dsr": 1.0243166657072626e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -1.0739984426532496,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.19833803767844393,
+   "max_drawdown": 0.5220162516778102,
+   "cvar_95": 0.021570251243441415,
+   "dsr": 9.601531289481688e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -1.0739984426532496,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.19833803767844393,
+   "max_drawdown": 0.5220162516778102,
+   "cvar_95": 0.021570251243441415,
+   "dsr": 9.601531289481688e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-kfold-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -1.0739984426532496,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.19833803767844393,
+   "max_drawdown": 0.5220162516778102,
+   "cvar_95": 0.021570251243441415,
+   "dsr": 9.601531289481688e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": -0.4795338898380943,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.10259993550080715,
+   "max_drawdown": 0.3573468972392899,
+   "cvar_95": 0.02120398983239637,
+   "dsr": 1.142699843406352e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": -0.4795338898380943,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.10259993550080715,
+   "max_drawdown": 0.3573468972392899,
+   "cvar_95": 0.02120398983239637,
+   "dsr": 1.142699843406352e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": -0.4795338898380943,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.10259993550080715,
+   "max_drawdown": 0.3573468972392899,
+   "cvar_95": 0.02120398983239637,
+   "dsr": 1.142699843406352e-27,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -0.8990562718324643,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.17109943353794044,
+   "max_drawdown": 0.4781140241167634,
+   "cvar_95": 0.021445337537880936,
+   "dsr": 3.3109186479952256e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -0.8990562718324643,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.17109943353794044,
+   "max_drawdown": 0.4781140241167634,
+   "cvar_95": 0.021445337537880936,
+   "dsr": 3.3109186479952256e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -0.8990562718324643,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.17109943353794044,
+   "max_drawdown": 0.4781140241167634,
+   "cvar_95": 0.021445337537880936,
+   "dsr": 3.3109186479952256e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -0.957489801090208,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.18027811216063905,
+   "max_drawdown": 0.4931753481618989,
+   "cvar_95": 0.021482426671446002,
+   "dsr": 1.0243166657072626e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -0.957489801090208,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.18027811216063905,
+   "max_drawdown": 0.4931753481618989,
+   "cvar_95": 0.021482426671446002,
+   "dsr": 1.0243166657072626e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -0.957489801090208,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.18027811216063905,
+   "max_drawdown": 0.4931753481618989,
+   "cvar_95": 0.021482426671446002,
+   "dsr": 1.0243166657072626e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -1.0739984426532496,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.19833803767844393,
+   "max_drawdown": 0.5220162516778102,
+   "cvar_95": 0.021570251243441415,
+   "dsr": 9.601531289481688e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -1.0739984426532496,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.19833803767844393,
+   "max_drawdown": 0.5220162516778102,
+   "cvar_95": 0.021570251243441415,
+   "dsr": 9.601531289481688e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-momentum-pwf-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -1.0739984426532496,
+   "gross_sharpe": -0.4795338898380943,
+   "cagr": -0.19833803767844393,
+   "max_drawdown": 0.5220162516778102,
+   "cvar_95": 0.021570251243441415,
+   "dsr": 9.601531289481688e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.1795070342826853,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.14698709376929975,
+   "max_drawdown": 0.8640975923676658,
+   "cvar_95": 0.08543718456930227,
+   "dsr": 1.4477824251202091e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.1795070342826853,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.14698709376929975,
+   "max_drawdown": 0.8640975923676658,
+   "cvar_95": 0.08543718456930227,
+   "dsr": 1.4477824251202091e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.1795070342826853,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.14698709376929975,
+   "max_drawdown": 0.8640975923676658,
+   "cvar_95": 0.08543718456930227,
+   "dsr": 1.4477824251202091e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 0.17410515209578015,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15059782548449252,
+   "max_drawdown": 0.8644274504615528,
+   "cvar_95": 0.08550420456932895,
+   "dsr": 1.323898676878985e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 0.17410515209578015,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15059782548449252,
+   "max_drawdown": 0.8644274504615528,
+   "cvar_95": 0.08550420456932895,
+   "dsr": 1.323898676878985e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 0.17410515209578015,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15059782548449252,
+   "max_drawdown": 0.8644274504615528,
+   "cvar_95": 0.08550420456932895,
+   "dsr": 1.323898676878985e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.17260238689301802,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.1515930455224973,
+   "max_drawdown": 0.8645342879737621,
+   "cvar_95": 0.0855177345123337,
+   "dsr": 1.2912959475450794e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.17260238689301802,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.1515930455224973,
+   "max_drawdown": 0.8645342879737621,
+   "cvar_95": 0.0855177345123337,
+   "dsr": 1.2912959475450794e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.17260238689301802,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.1515930455224973,
+   "max_drawdown": 0.8645342879737621,
+   "cvar_95": 0.0855177345123337,
+   "dsr": 1.2912959475450794e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.16959689143623166,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15358046232596012,
+   "max_drawdown": 0.8647477389185328,
+   "cvar_95": 0.08554666961114173,
+   "dsr": 1.2284537613310304e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.16959689143623166,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15358046232596012,
+   "max_drawdown": 0.8647477389185328,
+   "cvar_95": 0.08554666961114173,
+   "dsr": 1.2284537613310304e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-kfold-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.16959689143623166,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15358046232596012,
+   "max_drawdown": 0.8647477389185328,
+   "cvar_95": 0.08554666961114173,
+   "dsr": 1.2284537613310304e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.1795070342826853,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.14698709376929975,
+   "max_drawdown": 0.8640975923676658,
+   "cvar_95": 0.08543718456930227,
+   "dsr": 1.4477824251202091e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.1795070342826853,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.14698709376929975,
+   "max_drawdown": 0.8640975923676658,
+   "cvar_95": 0.08543718456930227,
+   "dsr": 1.4477824251202091e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.1795070342826853,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.14698709376929975,
+   "max_drawdown": 0.8640975923676658,
+   "cvar_95": 0.08543718456930227,
+   "dsr": 1.4477824251202091e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 0.17410515209578015,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15059782548449252,
+   "max_drawdown": 0.8644274504615528,
+   "cvar_95": 0.08550420456932895,
+   "dsr": 1.323898676878985e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 0.17410515209578015,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15059782548449252,
+   "max_drawdown": 0.8644274504615528,
+   "cvar_95": 0.08550420456932895,
+   "dsr": 1.323898676878985e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 0.17410515209578015,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15059782548449252,
+   "max_drawdown": 0.8644274504615528,
+   "cvar_95": 0.08550420456932895,
+   "dsr": 1.323898676878985e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.17260238689301802,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.1515930455224973,
+   "max_drawdown": 0.8645342879737621,
+   "cvar_95": 0.0855177345123337,
+   "dsr": 1.2912959475450794e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.17260238689301802,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.1515930455224973,
+   "max_drawdown": 0.8645342879737621,
+   "cvar_95": 0.0855177345123337,
+   "dsr": 1.2912959475450794e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.17260238689301802,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.1515930455224973,
+   "max_drawdown": 0.8645342879737621,
+   "cvar_95": 0.0855177345123337,
+   "dsr": 1.2912959475450794e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.16959689143623166,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15358046232596012,
+   "max_drawdown": 0.8647477389185328,
+   "cvar_95": 0.08554666961114173,
+   "dsr": 1.2284537613310304e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.16959689143623166,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15358046232596012,
+   "max_drawdown": 0.8647477389185328,
+   "cvar_95": 0.08554666961114173,
+   "dsr": 1.2284537613310304e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-one_over_n-pwf-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.16959689143623166,
+   "gross_sharpe": 0.1795070342826853,
+   "cagr": -0.15358046232596012,
+   "max_drawdown": 0.8647477389185328,
+   "cvar_95": 0.08554666961114173,
+   "dsr": 1.2284537613310304e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.5918031385621353,
+   "gross_sharpe": 0.5918031385621353,
+   "cagr": 0.10506190938446935,
+   "max_drawdown": 0.35911665455556485,
+   "cvar_95": 0.022772777846701158,
+   "dsr": 1.4662977381594504e-19,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.6783693253369871,
+   "gross_sharpe": 0.6783693253369871,
+   "cagr": 0.12427606121364287,
+   "max_drawdown": 0.258574957742959,
+   "cvar_95": 0.02253966700009547,
+   "dsr": 5.682658779870146e-19,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.7485278929920075,
+   "gross_sharpe": 0.7485278929920075,
+   "cagr": 0.13772046912863978,
+   "max_drawdown": 0.22359781550369628,
+   "cvar_95": 0.02157597640148133,
+   "dsr": 1.5458945037903584e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -0.8130038756202792,
+   "gross_sharpe": 0.5918031385621353,
+   "cagr": -0.1752081592957846,
+   "max_drawdown": 0.5493243360895133,
+   "cvar_95": 0.023941032047156252,
+   "dsr": 1.5894483364794926e-30,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -0.8158125187074549,
+   "gross_sharpe": 0.6783693253369871,
+   "cagr": -0.17507457389666592,
+   "max_drawdown": 0.5991161950650035,
+   "cvar_95": 0.023881864257830853,
+   "dsr": 1.4231486021017068e-30,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -0.6739205354709763,
+   "gross_sharpe": 0.7485278929920075,
+   "cagr": -0.14645814996834106,
+   "max_drawdown": 0.4815122137415284,
+   "cvar_95": 0.022927313887094194,
+   "dsr": 2.6487101661392885e-29,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -0.9722344128637829,
+   "gross_sharpe": 0.5918031385621353,
+   "cagr": -0.20336089052432715,
+   "max_drawdown": 0.5815941760604106,
+   "cvar_95": 0.024118954638210073,
+   "dsr": 6.348706195832222e-32,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -0.9829460897821344,
+   "gross_sharpe": 0.6783693253369871,
+   "cagr": -0.20451930873816537,
+   "max_drawdown": 0.6269864967201779,
+   "cvar_95": 0.02416392682601991,
+   "dsr": 4.7028972585069136e-32,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -0.8375436265897598,
+   "gross_sharpe": 0.7485278929920075,
+   "cagr": -0.17542394733526112,
+   "max_drawdown": 0.5288852428488915,
+   "cvar_95": 0.023177139859723563,
+   "dsr": 1.0377853788954035e-30,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -1.284149613380535,
+   "gross_sharpe": 0.5918031385621353,
+   "cagr": -0.2568693853553602,
+   "max_drawdown": 0.6472354242011231,
+   "cvar_95": 0.024522515092036668,
+   "dsr": 9.179600997905196e-35,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -1.3099437699156733,
+   "gross_sharpe": 0.6783693253369871,
+   "cagr": -0.260351009260572,
+   "max_drawdown": 0.6770992029572859,
+   "cvar_95": 0.024827061576329346,
+   "dsr": 4.534646203127627e-35,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-kfold-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -1.1581804320332711,
+   "gross_sharpe": 0.7485278929920075,
+   "cagr": -0.2304942028964212,
+   "max_drawdown": 0.6111182624500939,
+   "cvar_95": 0.02373266024881526,
+   "dsr": 1.4056977836593408e-33,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c00-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.1175836675110069,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": 0.004113118065663279,
+   "max_drawdown": 0.3001170933077346,
+   "cvar_95": 0.021170772466833004,
+   "dsr": 5.301299394285625e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c00-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.1175836675110069,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": 0.004113118065663279,
+   "max_drawdown": 0.3001170933077346,
+   "cvar_95": 0.021170772466833004,
+   "dsr": 5.301299394285625e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c00-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.1175836675110069,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": 0.004113118065663279,
+   "max_drawdown": 0.3001170933077346,
+   "cvar_95": 0.021170772466833004,
+   "dsr": 5.301299394285625e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c05-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -1.6529560892681552,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.2970788994439525,
+   "max_drawdown": 0.6873537911641595,
+   "cvar_95": 0.0232538370541061,
+   "dsr": 4.347869964394367e-38,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c05-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -1.6529560892681552,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.2970788994439525,
+   "max_drawdown": 0.6873537911641595,
+   "cvar_95": 0.0232538370541061,
+   "dsr": 4.347869964394367e-38,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c05-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -1.6529560892681552,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.2970788994439525,
+   "max_drawdown": 0.6873537911641595,
+   "cvar_95": 0.0232538370541061,
+   "dsr": 4.347869964394367e-38,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c10-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -1.8397764348913666,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.32509701294448357,
+   "max_drawdown": 0.7208990264459105,
+   "cvar_95": 0.023600343387925198,
+   "dsr": 6.195361040549431e-40,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c10-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -1.8397764348913666,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.32509701294448357,
+   "max_drawdown": 0.7208990264459105,
+   "cvar_95": 0.023600343387925198,
+   "dsr": 6.195361040549431e-40,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c10-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -1.8397764348913666,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.32509701294448357,
+   "max_drawdown": 0.7208990264459105,
+   "cvar_95": 0.023600343387925198,
+   "dsr": 6.195361040549431e-40,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c20-s42",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -2.201279588415376,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.37788739633025203,
+   "max_drawdown": 0.7776376948279968,
+   "cvar_95": 0.024364402104769253,
+   "dsr": 1.1043970279204816e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c20-s43",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -2.201279588415376,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.37788739633025203,
+   "max_drawdown": 0.7776376948279968,
+   "cvar_95": 0.024364402104769253,
+   "dsr": 1.1043970279204816e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "cr-ridge-pwf-c20-s44",
+   "config": {
+    "universe": "crypto",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -2.201279588415376,
+   "gross_sharpe": 0.1175836675110069,
+   "cagr": -0.37788739633025203,
+   "max_drawdown": 0.7776376948279968,
+   "cvar_95": 0.024364402104769253,
+   "dsr": 1.1043970279204816e-43,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 1.0432216322325891,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15972380868027458,
+   "max_drawdown": 0.2302395082587415,
+   "cvar_95": 0.020754965945350135,
+   "dsr": 1.6060740218382934e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 1.0432216322325891,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15972380868027458,
+   "max_drawdown": 0.2302395082587415,
+   "cvar_95": 0.020754965945350135,
+   "dsr": 1.6060740218382934e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 1.0432216322325891,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15972380868027458,
+   "max_drawdown": 0.2302395082587415,
+   "cvar_95": 0.020754965945350135,
+   "dsr": 1.6060740218382934e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.0420275607472815,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15953143940262637,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.020767693041664734,
+   "dsr": 1.5739640070615568e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.0420275607472815,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15953143940262637,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.020767693041664734,
+   "dsr": 1.5739640070615568e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.0420275607472815,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15953143940262637,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.020767693041664734,
+   "dsr": 1.5739640070615568e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 1.041229636633958,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15940328282657967,
+   "max_drawdown": 0.2302395082587414,
+   "cvar_95": 0.02077616761793592,
+   "dsr": 1.5529745749226272e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 1.041229636633958,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15940328282657967,
+   "max_drawdown": 0.2302395082587414,
+   "cvar_95": 0.02077616761793592,
+   "dsr": 1.5529745749226272e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 1.041229636633958,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15940328282657967,
+   "max_drawdown": 0.2302395082587414,
+   "cvar_95": 0.02077616761793592,
+   "dsr": 1.5529745749226272e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 1.0396270335197713,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15914681627051186,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.02079311677047829,
+   "dsr": 1.5119247374919013e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 1.0396270335197713,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15914681627051186,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.02079311677047829,
+   "dsr": 1.5119247374919013e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-kfold-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 1.0396270335197713,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15914681627051186,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.02079311677047829,
+   "dsr": 1.5119247374919013e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 1.0432216322325891,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15972380868027458,
+   "max_drawdown": 0.2302395082587415,
+   "cvar_95": 0.020754965945350135,
+   "dsr": 1.6060740218382934e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 1.0432216322325891,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15972380868027458,
+   "max_drawdown": 0.2302395082587415,
+   "cvar_95": 0.020754965945350135,
+   "dsr": 1.6060740218382934e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 1.0432216322325891,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15972380868027458,
+   "max_drawdown": 0.2302395082587415,
+   "cvar_95": 0.020754965945350135,
+   "dsr": 1.6060740218382934e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.0420275607472815,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15953143940262637,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.020767693041664734,
+   "dsr": 1.5739640070615568e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.0420275607472815,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15953143940262637,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.020767693041664734,
+   "dsr": 1.5739640070615568e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.0420275607472815,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15953143940262637,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.020767693041664734,
+   "dsr": 1.5739640070615568e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 1.041229636633958,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15940328282657967,
+   "max_drawdown": 0.2302395082587414,
+   "cvar_95": 0.02077616761793592,
+   "dsr": 1.5529745749226272e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 1.041229636633958,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15940328282657967,
+   "max_drawdown": 0.2302395082587414,
+   "cvar_95": 0.02077616761793592,
+   "dsr": 1.5529745749226272e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 1.041229636633958,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15940328282657967,
+   "max_drawdown": 0.2302395082587414,
+   "cvar_95": 0.02077616761793592,
+   "dsr": 1.5529745749226272e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 1.0396270335197713,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15914681627051186,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.02079311677047829,
+   "dsr": 1.5119247374919013e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 1.0396270335197713,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15914681627051186,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.02079311677047829,
+   "dsr": 1.5119247374919013e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-buy_and_hold-pwf-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "buy_and_hold",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 1.0396270335197713,
+   "gross_sharpe": 1.0432216322325891,
+   "cagr": 0.15914681627051186,
+   "max_drawdown": 0.2302395082587413,
+   "cvar_95": 0.02079311677047829,
+   "dsr": 1.5119247374919013e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 2.921252360730256,
+   "gross_sharpe": 2.921252360730256,
+   "cagr": 0.07608859733441586,
+   "max_drawdown": 0.02261319742820045,
+   "cvar_95": 0.00304267535250995,
+   "dsr": 2.088353040420496e-05,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 3.201269123678824,
+   "gross_sharpe": 3.201269123678824,
+   "cagr": 0.08333948916797751,
+   "max_drawdown": 0.013072350955684708,
+   "cvar_95": 0.003154275340658736,
+   "dsr": 0.0002513870649250238,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 3.201985119105938,
+   "gross_sharpe": 3.201985119105938,
+   "cagr": 0.08445573049646016,
+   "max_drawdown": 0.017580019827819315,
+   "cvar_95": 0.002907531663908853,
+   "dsr": 0.00020316009609434784,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.2860818235554738,
+   "gross_sharpe": 2.921252360730256,
+   "cagr": 0.03331996488117572,
+   "max_drawdown": 0.027873012186674262,
+   "cvar_95": 0.003302095338913436,
+   "dsr": 1.1931681197364366e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.573192061430322,
+   "gross_sharpe": 3.201269123678824,
+   "cagr": 0.04074948302706982,
+   "max_drawdown": 0.0182368643872296,
+   "cvar_95": 0.0033708496251523327,
+   "dsr": 1.2687542997221506e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.5759059587634505,
+   "gross_sharpe": 3.201985119105938,
+   "cagr": 0.041411398075570816,
+   "max_drawdown": 0.02269070435024545,
+   "cvar_95": 0.003197786966929351,
+   "dsr": 9.802593197240045e-13,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.44445338265898043,
+   "gross_sharpe": 2.921252360730256,
+   "cagr": 0.01146108093135223,
+   "max_drawdown": 0.03051376049437471,
+   "cvar_95": 0.003519504653845205,
+   "dsr": 1.8701060144957356e-21,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.7285953465211902,
+   "gross_sharpe": 3.201269123678824,
+   "cagr": 0.01896050324090437,
+   "max_drawdown": 0.023776474032193184,
+   "cvar_95": 0.0035328203685558203,
+   "dsr": 5.454164644882509e-19,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.7365483286605052,
+   "gross_sharpe": 3.201985119105938,
+   "cagr": 0.019453929706612305,
+   "max_drawdown": 0.026838080981722467,
+   "cvar_95": 0.00341376660449546,
+   "dsr": 5.328193053653068e-19,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -1.086362837634999,
+   "gross_sharpe": 2.921252360730256,
+   "cagr": -0.03090595597426138,
+   "max_drawdown": 0.13807594648519306,
+   "cvar_95": 0.004077556843694644,
+   "dsr": 1.2526064605278704e-37,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -0.8186191984134585,
+   "gross_sharpe": 3.201269123678824,
+   "cagr": -0.023284846315155816,
+   "max_drawdown": 0.10934075987689307,
+   "cvar_95": 0.003964624662817037,
+   "dsr": 2.0008669234402223e-34,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-kfold-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -0.7996789851343047,
+   "gross_sharpe": 3.201985119105938,
+   "cagr": -0.023108630504963923,
+   "max_drawdown": 0.10594540660458152,
+   "cvar_95": 0.0039771422686895345,
+   "dsr": 4.116098664482761e-34,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.8229677504960792,
+   "gross_sharpe": 0.8229677504960792,
+   "cagr": 0.01914280529147172,
+   "max_drawdown": 0.04451734611984959,
+   "cvar_95": 0.0029026150136893334,
+   "dsr": 2.788198419057977e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.9445725078228603,
+   "gross_sharpe": 0.9445725078228603,
+   "cagr": 0.022246630446091542,
+   "max_drawdown": 0.032182932142728826,
+   "cvar_95": 0.00301480246862101,
+   "dsr": 2.852511106159139e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 1.292224231989667,
+   "gross_sharpe": 1.292224231989667,
+   "cagr": 0.029791155936278235,
+   "max_drawdown": 0.022140799428176372,
+   "cvar_95": 0.0028073157105486953,
+   "dsr": 1.0736957693970405e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -0.6812405295691399,
+   "gross_sharpe": 0.8229677504960792,
+   "cagr": -0.01646547990474545,
+   "max_drawdown": 0.09104957659903568,
+   "cvar_95": 0.0031136958338097874,
+   "dsr": 1.34906174750549e-32,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -0.569606939323856,
+   "gross_sharpe": 0.9445725078228603,
+   "cagr": -0.013928179401063945,
+   "max_drawdown": 0.0695724544016475,
+   "cvar_95": 0.0032018920215205336,
+   "dsr": 1.9633174729735763e-31,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -0.23899701182604102,
+   "gross_sharpe": 1.292224231989667,
+   "cagr": -0.005887270200320871,
+   "max_drawdown": 0.05405252129968685,
+   "cvar_95": 0.0030157806126533074,
+   "dsr": 5.753661345561446e-28,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -1.4257760092561644,
+   "gross_sharpe": 0.8229677504960792,
+   "cagr": -0.03474733833386223,
+   "max_drawdown": 0.15764142409113557,
+   "cvar_95": 0.003290039199137401,
+   "dsr": 3.50292888798266e-41,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -1.3189801044324063,
+   "gross_sharpe": 0.9445725078228603,
+   "cagr": -0.032394738704774606,
+   "max_drawdown": 0.14384510942057038,
+   "cvar_95": 0.0033681535118862686,
+   "dsr": 5.465060015283379e-40,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -1.0002455237005348,
+   "gross_sharpe": 1.292224231989667,
+   "cagr": -0.024216217835679843,
+   "max_drawdown": 0.11239681973095428,
+   "cvar_95": 0.0031925376917222342,
+   "dsr": 3.850604182204743e-36,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -2.739033093356132,
+   "gross_sharpe": 0.8229677504960792,
+   "cagr": -0.07031795396504226,
+   "max_drawdown": 0.2897579055510151,
+   "cvar_95": 0.0037940267018625076,
+   "dsr": 1.9020628286346557e-59,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -2.6465283541552513,
+   "gross_sharpe": 0.9445725078228603,
+   "cagr": -0.06831725578519321,
+   "max_drawdown": 0.2782127617579703,
+   "cvar_95": 0.0038245495359710956,
+   "dsr": 2.854978960899949e-58,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lightgbm-pwf-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lightgbm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -2.3477278430827426,
+   "gross_sharpe": 1.292224231989667,
+   "cagr": -0.05988642078028794,
+   "max_drawdown": 0.24995956700939315,
+   "cvar_95": 0.0037178448827254454,
+   "dsr": 9.463241143680842e-54,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.12485189313480988,
+   "gross_sharpe": 0.12485189313480988,
+   "cagr": 0.0027857916954430184,
+   "max_drawdown": 0.05534414926754205,
+   "cvar_95": 0.003245231300684185,
+   "dsr": 2.0656479011144542e-24,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.42546489466487813,
+   "gross_sharpe": 0.42546489466487813,
+   "cagr": 0.010149021309431516,
+   "max_drawdown": 0.05476108039366989,
+   "cvar_95": 0.003341372144898023,
+   "dsr": 1.589333370651527e-21,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.012463528206405585,
+   "gross_sharpe": 0.012463528206405585,
+   "cagr": 1.5192335457214767e-05,
+   "max_drawdown": 0.07058218893985735,
+   "cvar_95": 0.0031269220335242986,
+   "dsr": 1.694074131126109e-25,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -2.656460599281958,
+   "gross_sharpe": 0.12485189313480988,
+   "cagr": -0.06754714260908001,
+   "max_drawdown": 0.2809224403958379,
+   "cvar_95": 0.00372449014258473,
+   "dsr": 5.0563024202904275e-58,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -2.415606528980305,
+   "gross_sharpe": 0.42546489466487813,
+   "cagr": -0.06062030903053972,
+   "max_drawdown": 0.26537714209227115,
+   "cvar_95": 0.0038224034093009515,
+   "dsr": 8.483624858518227e-56,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -2.941834542270602,
+   "gross_sharpe": 0.012463528206405585,
+   "cagr": -0.07125926559256812,
+   "max_drawdown": 0.29642193706830344,
+   "cvar_95": 0.0035844202624140905,
+   "dsr": 8.78027239245972e-62,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -3.805553211351938,
+   "gross_sharpe": 0.12485189313480988,
+   "cagr": -0.10190589482915502,
+   "max_drawdown": 0.39322240575418554,
+   "cvar_95": 0.00421719927271303,
+   "dsr": 2.2870340968860423e-77,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -3.608137240994925,
+   "gross_sharpe": 0.42546489466487813,
+   "cagr": -0.09528093190939091,
+   "max_drawdown": 0.37668463741486113,
+   "cvar_95": 0.004299775483052841,
+   "dsr": 5.274725035143407e-76,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -4.137667686582287,
+   "gross_sharpe": 0.012463528206405585,
+   "cagr": -0.10601699399003195,
+   "max_drawdown": 0.4073132711608075,
+   "cvar_95": 0.004047862907645521,
+   "dsr": 1.966354018446066e-82,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -5.395602686731281,
+   "gross_sharpe": 0.12485189313480988,
+   "cagr": -0.16694274903327022,
+   "max_drawdown": 0.5699642886402012,
+   "cvar_95": 0.005552018089425197,
+   "dsr": 2.6571237515332417e-118,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -5.264280585083675,
+   "gross_sharpe": 0.42546489466487813,
+   "cagr": -0.16088432865422575,
+   "max_drawdown": 0.5543065027323859,
+   "cvar_95": 0.005628773125779309,
+   "dsr": 3.0821645992844254e-118,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-kfold-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -5.73203710122053,
+   "gross_sharpe": 0.012463528206405585,
+   "cagr": -0.1717514074236498,
+   "max_drawdown": 0.5815246268055907,
+   "cvar_95": 0.005473873145788098,
+   "dsr": 2.4490624568773065e-126,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.7050496509664218,
+   "gross_sharpe": 0.7050496509664218,
+   "cagr": 0.01688657573947272,
+   "max_drawdown": 0.03838152793159644,
+   "cvar_95": 0.003102748877381663,
+   "dsr": 3.536501719021829e-19,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.4540664986059204,
+   "gross_sharpe": 0.4540664986059204,
+   "cagr": 0.01040856009968194,
+   "max_drawdown": 0.04518430347548508,
+   "cvar_95": 0.002799333664946048,
+   "dsr": 1.6909907496423479e-21,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.23993334442157652,
+   "gross_sharpe": 0.23993334442157652,
+   "cagr": 0.0054712219731642975,
+   "max_drawdown": 0.030638034666019998,
+   "cvar_95": 0.0032050705931129402,
+   "dsr": 2.5751723789068112e-23,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": -1.732606229179988,
+   "gross_sharpe": 0.7050496509664218,
+   "cagr": -0.042635504144940994,
+   "max_drawdown": 0.1921063514874769,
+   "cvar_95": 0.0034627123044839794,
+   "dsr": 1.8907893122476805e-45,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": -2.088845123899802,
+   "gross_sharpe": 0.4540664986059204,
+   "cagr": -0.04991891892369604,
+   "max_drawdown": 0.24484425196469894,
+   "cvar_95": 0.003164852173954659,
+   "dsr": 1.497825173224739e-48,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": -2.304068435174637,
+   "gross_sharpe": 0.23993334442157652,
+   "cagr": -0.0561396847263097,
+   "max_drawdown": 0.235862713245915,
+   "cvar_95": 0.0035075658793120154,
+   "dsr": 6.128807052802146e-53,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": -2.84706237386363,
+   "gross_sharpe": 0.7050496509664218,
+   "cagr": -0.07238392673719929,
+   "max_drawdown": 0.2990042240092484,
+   "cvar_95": 0.003825663067495431,
+   "dsr": 1.3616069046476596e-61,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": -3.211390642847363,
+   "gross_sharpe": 0.4540664986059204,
+   "cagr": -0.0798859474310708,
+   "max_drawdown": 0.3382349631763071,
+   "cvar_95": 0.00356605631010861,
+   "dsr": 3.024266257329857e-64,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": -3.4168270828552276,
+   "gross_sharpe": 0.23993334442157652,
+   "cagr": -0.08669044882446564,
+   "max_drawdown": 0.3430179689840325,
+   "cvar_95": 0.00385248602432393,
+   "dsr": 3.84304906429406e-70,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": -4.546901907522581,
+   "gross_sharpe": 0.7050496509664218,
+   "cagr": -0.12918850580070096,
+   "max_drawdown": 0.4724242299388305,
+   "cvar_95": 0.004854694351689893,
+   "dsr": 8.779078069221049e-96,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": -4.869498410447391,
+   "gross_sharpe": 0.4540664986059204,
+   "cagr": -0.13706738909379534,
+   "max_drawdown": 0.4952143039035014,
+   "cvar_95": 0.004714613327081996,
+   "dsr": 6.937255955965573e-98,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-lstm-pwf-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "lstm",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": -5.045641544213589,
+   "gross_sharpe": 0.23993334442157652,
+   "cagr": -0.1449130574887495,
+   "max_drawdown": 0.5145016381082776,
+   "cvar_95": 0.004896773952372554,
+   "dsr": 2.8365021787625494e-106,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 2.0375720818802803,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.05197793437409226,
+   "max_drawdown": 0.02092382971880513,
+   "cvar_95": 0.002976684240599461,
+   "dsr": 7.568530723164096e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 2.0375720818802803,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.05197793437409226,
+   "max_drawdown": 0.02092382971880513,
+   "cvar_95": 0.002976684240599461,
+   "dsr": 7.568530723164096e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 2.0375720818802803,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.05197793437409226,
+   "max_drawdown": 0.02092382971880513,
+   "cvar_95": 0.002976684240599461,
+   "dsr": 7.568530723164096e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.5800470221564356,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.040013964088141396,
+   "max_drawdown": 0.02282113855957124,
+   "cvar_95": 0.0030117453078665293,
+   "dsr": 1.0166315787533948e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.5800470221564356,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.040013964088141396,
+   "max_drawdown": 0.02282113855957124,
+   "cvar_95": 0.0030117453078665293,
+   "dsr": 1.0166315787533948e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.5800470221564356,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.040013964088141396,
+   "max_drawdown": 0.02282113855957124,
+   "cvar_95": 0.0030117453078665293,
+   "dsr": 1.0166315787533948e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 1.3229757461547291,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.033401732829946074,
+   "max_drawdown": 0.02387614635819202,
+   "cvar_95": 0.0030349368283000685,
+   "dsr": 1.653797424186895e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 1.3229757461547291,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.033401732829946074,
+   "max_drawdown": 0.02387614635819202,
+   "cvar_95": 0.0030349368283000685,
+   "dsr": 1.653797424186895e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 1.3229757461547291,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.033401732829946074,
+   "max_drawdown": 0.02387614635819202,
+   "cvar_95": 0.0030349368283000685,
+   "dsr": 1.653797424186895e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.8087594505495534,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.02030045871167041,
+   "max_drawdown": 0.025983183532768073,
+   "cvar_95": 0.003092385494710208,
+   "dsr": 1.880278156888145e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.8087594505495534,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.02030045871167041,
+   "max_drawdown": 0.025983183532768073,
+   "cvar_95": 0.003092385494710208,
+   "dsr": 1.880278156888145e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-kfold-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.8087594505495534,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.02030045871167041,
+   "max_drawdown": 0.025983183532768073,
+   "cvar_95": 0.003092385494710208,
+   "dsr": 1.880278156888145e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 2.0375720818802803,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.05197793437409226,
+   "max_drawdown": 0.02092382971880513,
+   "cvar_95": 0.002976684240599461,
+   "dsr": 7.568530723164096e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 2.0375720818802803,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.05197793437409226,
+   "max_drawdown": 0.02092382971880513,
+   "cvar_95": 0.002976684240599461,
+   "dsr": 7.568530723164096e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 2.0375720818802803,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.05197793437409226,
+   "max_drawdown": 0.02092382971880513,
+   "cvar_95": 0.002976684240599461,
+   "dsr": 7.568530723164096e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.5800470221564356,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.040013964088141396,
+   "max_drawdown": 0.02282113855957124,
+   "cvar_95": 0.0030117453078665293,
+   "dsr": 1.0166315787533948e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.5800470221564356,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.040013964088141396,
+   "max_drawdown": 0.02282113855957124,
+   "cvar_95": 0.0030117453078665293,
+   "dsr": 1.0166315787533948e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.5800470221564356,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.040013964088141396,
+   "max_drawdown": 0.02282113855957124,
+   "cvar_95": 0.0030117453078665293,
+   "dsr": 1.0166315787533948e-12,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 1.3229757461547291,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.033401732829946074,
+   "max_drawdown": 0.02387614635819202,
+   "cvar_95": 0.0030349368283000685,
+   "dsr": 1.653797424186895e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 1.3229757461547291,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.033401732829946074,
+   "max_drawdown": 0.02387614635819202,
+   "cvar_95": 0.0030349368283000685,
+   "dsr": 1.653797424186895e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 1.3229757461547291,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.033401732829946074,
+   "max_drawdown": 0.02387614635819202,
+   "cvar_95": 0.0030349368283000685,
+   "dsr": 1.653797424186895e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.8087594505495534,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.02030045871167041,
+   "max_drawdown": 0.025983183532768073,
+   "cvar_95": 0.003092385494710208,
+   "dsr": 1.880278156888145e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.8087594505495534,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.02030045871167041,
+   "max_drawdown": 0.025983183532768073,
+   "cvar_95": 0.003092385494710208,
+   "dsr": 1.880278156888145e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-momentum-pwf-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "momentum",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.8087594505495534,
+   "gross_sharpe": 2.0375720818802803,
+   "cagr": 0.02030045871167041,
+   "max_drawdown": 0.025983183532768073,
+   "cvar_95": 0.003092385494710208,
+   "dsr": 1.880278156888145e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.9780709455017104,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14792371143565353,
+   "max_drawdown": 0.22986793774447212,
+   "cvar_95": 0.020771759914325123,
+   "dsr": 4.91815624830845e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.9780709455017104,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14792371143565353,
+   "max_drawdown": 0.22986793774447212,
+   "cvar_95": 0.020771759914325123,
+   "dsr": 4.91815624830845e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.9780709455017104,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14792371143565353,
+   "max_drawdown": 0.22986793774447212,
+   "cvar_95": 0.020771759914325123,
+   "dsr": 4.91815624830845e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 0.9746916511231307,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14735100180376248,
+   "max_drawdown": 0.22991852796301937,
+   "cvar_95": 0.020787378937886555,
+   "dsr": 4.630652176352742e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 0.9746916511231307,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14735100180376248,
+   "max_drawdown": 0.22991852796301937,
+   "cvar_95": 0.020787378937886555,
+   "dsr": 4.630652176352742e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 0.9746916511231307,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14735100180376248,
+   "max_drawdown": 0.22991852796301937,
+   "cvar_95": 0.020787378937886555,
+   "dsr": 4.630652176352742e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.9720296840341452,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14689848455112964,
+   "max_drawdown": 0.22995922637591637,
+   "cvar_95": 0.020798338928617002,
+   "dsr": 4.415646313258703e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.9720296840341452,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14689848455112964,
+   "max_drawdown": 0.22995922637591637,
+   "cvar_95": 0.020798338928617002,
+   "dsr": 4.415646313258703e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.9720296840341452,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14689848455112964,
+   "max_drawdown": 0.22995922637591637,
+   "cvar_95": 0.020798338928617002,
+   "dsr": 4.415646313258703e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.9666998918399686,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.1459937674321914,
+   "max_drawdown": 0.2300406200106001,
+   "cvar_95": 0.020820258910077896,
+   "dsr": 4.015044225328988e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.9666998918399686,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.1459937674321914,
+   "max_drawdown": 0.2300406200106001,
+   "cvar_95": 0.020820258910077896,
+   "dsr": 4.015044225328988e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-kfold-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.9666998918399686,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.1459937674321914,
+   "max_drawdown": 0.2300406200106001,
+   "cvar_95": 0.020820258910077896,
+   "dsr": 4.015044225328988e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 0.9780709455017104,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14792371143565353,
+   "max_drawdown": 0.22986793774447212,
+   "cvar_95": 0.020771759914325123,
+   "dsr": 4.91815624830845e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 0.9780709455017104,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14792371143565353,
+   "max_drawdown": 0.22986793774447212,
+   "cvar_95": 0.020771759914325123,
+   "dsr": 4.91815624830845e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 0.9780709455017104,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14792371143565353,
+   "max_drawdown": 0.22986793774447212,
+   "cvar_95": 0.020771759914325123,
+   "dsr": 4.91815624830845e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 0.9746916511231307,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14735100180376248,
+   "max_drawdown": 0.22991852796301937,
+   "cvar_95": 0.020787378937886555,
+   "dsr": 4.630652176352742e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 0.9746916511231307,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14735100180376248,
+   "max_drawdown": 0.22991852796301937,
+   "cvar_95": 0.020787378937886555,
+   "dsr": 4.630652176352742e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 0.9746916511231307,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14735100180376248,
+   "max_drawdown": 0.22991852796301937,
+   "cvar_95": 0.020787378937886555,
+   "dsr": 4.630652176352742e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.9720296840341452,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14689848455112964,
+   "max_drawdown": 0.22995922637591637,
+   "cvar_95": 0.020798338928617002,
+   "dsr": 4.415646313258703e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.9720296840341452,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14689848455112964,
+   "max_drawdown": 0.22995922637591637,
+   "cvar_95": 0.020798338928617002,
+   "dsr": 4.415646313258703e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.9720296840341452,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.14689848455112964,
+   "max_drawdown": 0.22995922637591637,
+   "cvar_95": 0.020798338928617002,
+   "dsr": 4.415646313258703e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.9666998918399686,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.1459937674321914,
+   "max_drawdown": 0.2300406200106001,
+   "cvar_95": 0.020820258910077896,
+   "dsr": 4.015044225328988e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.9666998918399686,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.1459937674321914,
+   "max_drawdown": 0.2300406200106001,
+   "cvar_95": 0.020820258910077896,
+   "dsr": 4.015044225328988e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-one_over_n-pwf-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "one_over_n",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.9666998918399686,
+   "gross_sharpe": 0.9780709455017104,
+   "cagr": 0.1459937674321914,
+   "max_drawdown": 0.2300406200106001,
+   "cvar_95": 0.020820258910077896,
+   "dsr": 4.015044225328988e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 2.193729790934934,
+   "gross_sharpe": 2.193729790934934,
+   "cagr": 0.06046202448455018,
+   "max_drawdown": 0.019424448758345036,
+   "cvar_95": 0.0034204227257152112,
+   "dsr": 8.926947806512593e-09,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 1.8936855335233858,
+   "gross_sharpe": 1.8936855335233858,
+   "cagr": 0.05215850668881483,
+   "max_drawdown": 0.020192212253557495,
+   "cvar_95": 0.0033591735958657816,
+   "dsr": 1.3740346791915894e-10,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 2.239648990305146,
+   "gross_sharpe": 2.239648990305146,
+   "cagr": 0.06246694159107946,
+   "max_drawdown": 0.023853522378019076,
+   "cvar_95": 0.0034148109655133692,
+   "dsr": 1.4972706975101662e-08,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.4859839950617415,
+   "gross_sharpe": 2.193729790934934,
+   "cagr": 0.04063409403422091,
+   "max_drawdown": 0.026876750320533938,
+   "cvar_95": 0.0035073029070614506,
+   "dsr": 3.863773927194817e-13,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.1778394074246283,
+   "gross_sharpe": 1.8936855335233858,
+   "cagr": 0.03208914543578811,
+   "max_drawdown": 0.027694527797388346,
+   "cvar_95": 0.0034263445993412927,
+   "dsr": 1.8883012762196437e-15,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.5127855771592442,
+   "gross_sharpe": 2.239648990305146,
+   "cagr": 0.041800203005058156,
+   "max_drawdown": 0.03417465599575664,
+   "cvar_95": 0.0034953097071935284,
+   "dsr": 5.391113966611085e-13,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 1.0955728045798054,
+   "gross_sharpe": 2.193729790934934,
+   "cagr": 0.029873457727338515,
+   "max_drawdown": 0.03216545070622956,
+   "cvar_95": 0.0035667165014684333,
+   "dsr": 5.552642550374614e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.782506515178621,
+   "gross_sharpe": 1.8936855335233858,
+   "cagr": 0.021190351375108607,
+   "max_drawdown": 0.03332973785159776,
+   "cvar_95": 0.0034789972223738647,
+   "dsr": 1.4481589030799284e-18,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 1.1112501292621286,
+   "gross_sharpe": 2.239648990305146,
+   "cagr": 0.030604623875368553,
+   "max_drawdown": 0.03990166826313968,
+   "cvar_95": 0.0035463338672570392,
+   "dsr": 6.641645090569925e-16,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.3256803323180247,
+   "gross_sharpe": 2.193729790934934,
+   "cagr": 0.008678122006348987,
+   "max_drawdown": 0.04266000536819203,
+   "cvar_95": 0.0037200854741633073,
+   "dsr": 1.702294880422645e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.004135308219317545,
+   "gross_sharpe": 1.8936855335233858,
+   "cagr": -0.0002702315919581588,
+   "max_drawdown": 0.04557577113886957,
+   "cvar_95": 0.0036334285983728614,
+   "dsr": 1.4065869276884278e-25,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-kfold-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "kfold",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.31878699827582,
+   "gross_sharpe": 2.239648990305146,
+   "cagr": 0.008565643211474683,
+   "max_drawdown": 0.05125781232880178,
+   "cvar_95": 0.0036913451436758823,
+   "dsr": 1.3979957212604084e-22,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c00-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 42
+   },
+   "net_sharpe": 2.15823631600201,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.05609417246421877,
+   "max_drawdown": 0.018679118001280304,
+   "cvar_95": 0.0031440785158751696,
+   "dsr": 5.045965444385974e-09,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c00-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 43
+   },
+   "net_sharpe": 2.15823631600201,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.05609417246421877,
+   "max_drawdown": 0.018679118001280304,
+   "cvar_95": 0.0031440785158751696,
+   "dsr": 5.045965444385974e-09,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c00-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 0,
+    "seed": 44
+   },
+   "net_sharpe": 2.15823631600201,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.05609417246421877,
+   "max_drawdown": 0.018679118001280304,
+   "cvar_95": 0.0031440785158751696,
+   "dsr": 5.045965444385974e-09,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c05-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 42
+   },
+   "net_sharpe": 1.3334746778680793,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.034374881631464405,
+   "max_drawdown": 0.023194698843281847,
+   "cvar_95": 0.0032310492162784463,
+   "dsr": 2.8452548925055655e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c05-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 43
+   },
+   "net_sharpe": 1.3334746778680793,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.034374881631464405,
+   "max_drawdown": 0.023194698843281847,
+   "cvar_95": 0.0032310492162784463,
+   "dsr": 2.8452548925055655e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c05-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 5,
+    "seed": 44
+   },
+   "net_sharpe": 1.3334746778680793,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.034374881631464405,
+   "max_drawdown": 0.023194698843281847,
+   "cvar_95": 0.0032310492162784463,
+   "dsr": 2.8452548925055655e-14,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c10-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 42
+   },
+   "net_sharpe": 0.8864698651476398,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.02278697934508478,
+   "max_drawdown": 0.02544920326428013,
+   "cvar_95": 0.0032991043439032875,
+   "dsr": 1.106521867307562e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c10-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 43
+   },
+   "net_sharpe": 0.8864698651476398,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.02278697934508478,
+   "max_drawdown": 0.02544920326428013,
+   "cvar_95": 0.0032991043439032875,
+   "dsr": 1.106521867307562e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c10-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 10,
+    "seed": 44
+   },
+   "net_sharpe": 0.8864698651476398,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": 0.02278697934508478,
+   "max_drawdown": 0.02544920326428013,
+   "cvar_95": 0.0032991043439032875,
+   "dsr": 1.106521867307562e-17,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c20-s42",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 42
+   },
+   "net_sharpe": 0.012870206617833776,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": -8.996484086587486e-06,
+   "max_drawdown": 0.04132085456338319,
+   "cvar_95": 0.003494003129832912,
+   "dsr": 1.7155008571563492e-25,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c20-s43",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 43
+   },
+   "net_sharpe": 0.012870206617833776,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": -8.996484086587486e-06,
+   "max_drawdown": 0.04132085456338319,
+   "cvar_95": 0.003494003129832912,
+   "dsr": 1.7155008571563492e-25,
+   "dsr_pass": false
+  },
+  {
+   "run_id": "eq-ridge-pwf-c20-s44",
+   "config": {
+    "universe": "equities",
+    "model": "ridge",
+    "splitter": "pwf",
+    "cost_bps": 20,
+    "seed": 44
+   },
+   "net_sharpe": 0.012870206617833776,
+   "gross_sharpe": 2.15823631600201,
+   "cagr": -8.996484086587486e-06,
+   "max_drawdown": 0.04132085456338319,
+   "cvar_95": 0.003494003129832912,
+   "dsr": 1.7155008571563492e-25,
+   "dsr_pass": false
+  }
+ ],
+ "n_runs": 288,
+ "risk": {
+  "sets": [
+   {
+    "id": "equity_sectors",
+    "title": "Equity sector indices (synthetic)",
+    "assets": [
+     "Technology",
+     "Health Care",
+     "Financials",
+     "Industrials",
+     "Consumer",
+     "Energy",
+     "Materials",
+     "Utilities"
+    ],
+    "start": "2023-02-21",
+    "end": "2026-12-31",
+    "n_obs": 1008,
+    "periods_per_year": 252,
+    "note": "Equal-weight returns of 8 synthetic sector groups (30 synthetic stocks each). Not real market data."
+   },
+   {
+    "id": "crypto_majors",
+    "title": "Crypto majors \u2014 10 synthetic pairs",
+    "assets": [
+     "CRY00",
+     "CRY01",
+     "CRY02",
+     "CRY03",
+     "CRY04",
+     "CRY05",
+     "CRY06",
+     "CRY07",
+     "CRY08",
+     "CRY09"
+    ],
+    "start": "2024-03-29",
+    "end": "2026-12-31",
+    "n_obs": 1008,
+    "periods_per_year": 365,
+    "note": "Daily returns of 10 synthetic crypto pairs (365-day year). Not real market data."
+   },
+   {
+    "id": "multi_asset",
+    "title": "Multi-asset \u2014 6 sectors + 4 crypto pairs (synthetic)",
+    "assets": [
+     "Technology",
+     "Health Care",
+     "Financials",
+     "Industrials",
+     "Consumer",
+     "Energy",
+     "CRY00",
+     "CRY01",
+     "CRY02",
+     "CRY03"
+    ],
+    "start": "2023-02-21",
+    "end": "2026-12-31",
+    "n_obs": 1008,
+    "periods_per_year": 252,
+    "note": "Six synthetic equity sector indices plus four synthetic crypto pairs. Not real market data."
+   }
+  ],
+  "methods": [
+   "hrp",
+   "mean_variance",
+   "equal_weight",
+   "min_cvar"
+  ],
+  "alphas": [
+   0.9,
+   0.95
+  ],
+  "bounds": [
+   0.0,
+   1.0
+  ]
+ },
+ "leakage_tests": [
+  {
+   "id": "truncation",
+   "name": "Truncation",
+   "description": "Features at time t are identical when all later rows are deleted.",
+   "status": "pass",
+   "detail": "3/3 tests passed"
+  },
+  {
+   "id": "canary",
+   "name": "Canary",
+   "description": "A planted future column must be caught.",
+   "status": "pass",
+   "detail": "3/3 tests passed"
+  },
+  {
+   "id": "shuffled_labels",
+   "name": "Shuffled labels",
+   "description": "Skill is about zero when labels are shuffled.",
+   "status": "pass",
+   "detail": "3/3 tests passed"
+  },
+  {
+   "id": "one_bar_delay",
+   "name": "One-bar delay",
+   "description": "A signal trades no earlier than the next bar.",
+   "status": "pass",
+   "detail": "4/4 tests passed"
+  },
+  {
+   "id": "cost_monotonicity",
+   "name": "Cost monotonicity",
+   "description": "Higher fees never raise net return.",
+   "status": "pass",
+   "detail": "3/3 tests passed"
+  },
+  {
+   "id": "universe",
+   "name": "Universe",
+   "description": "No ticker trades outside its membership dates.",
+   "status": "pass",
+   "detail": "5/5 tests passed"
+  }
+ ],
+ "hypotheses_summary": {
+  "H1": {
+   "rejected_any_market": true,
+   "equities": {
+    "gap": -2.014715207437219,
+    "ci_low": -2.889607841584152,
+    "ci_high": -1.1647262904068039,
+    "rejected": true,
+    "direction": "lightgbm_lower"
+   },
+   "crypto": {
+    "gap": 0.5273611180351652,
+    "ci_low": -0.8280305771712748,
+    "ci_high": 1.8465703753495595,
+    "rejected": false,
+    "direction": "lightgbm_higher"
+   }
+  },
+  "H2": {
+   "equities": {
+    "main_model_lightgbm_inflation": 1.9750081081560946,
+    "main_model_lightgbm_ci": [
+     1.5674031592085969,
+     2.3826130571035926
+    ]
+   },
+   "crypto": {
+    "main_model_lightgbm_inflation": 2.731527368581954,
+    "main_model_lightgbm_ci": [
+     1.5895405206664588,
+     3.8735142164974494
+    ]
+   },
+   "rejected_any_market_lightgbm": true
+  },
+  "H3": {
+   "rejected": true,
+   "gap_mean": 0.028674583419080486,
+   "ci_low": 0.022630238603726868,
+   "ci_high": 0.03471892823443411
+  },
+  "H4": {
+   "rejected": false,
+   "dm_statistic": -1.752058436289079,
+   "p_value": 0.9601181198843955
+  },
+  "verdict_gate": {
+   "equities": {
+    "best_honest_model": "momentum",
+    "honest_net_sharpe_mean": 1.5800470221564356,
+    "honest_net_sharpe_by_model_mean": {
+     "buy_and_hold": 1.0420275607472815,
+     "one_over_n": 0.9746916511231308,
+     "momentum": 1.5800470221564356,
+     "ridge": 1.3334746778680795,
+     "lightgbm": -0.49661482690634556,
+     "lstm": -2.0418399294181424
+    },
+    "dsr": {
+     "dsr": 1.0166315787533948e-12,
+     "psr": 1.0166315787533948e-12,
+     "sharpe": 0.09953360667652598,
+     "sharpe_annualized": 1.5800470221564356,
+     "sr_star": 0.3052612517236268,
+     "sr_std": 0.10147276432007417,
+     "n_trials": 432,
+     "n_obs": 1161,
+     "skew": 0.13232792234745788,
+     "kurtosis": 3.4119318923994872,
+     "periods_per_year": 252.0
+    },
+    "dsr_pass": false,
+    "spa_pass": false,
+    "spa_p_consistent": 1.0,
+    "n_trials": 432,
+    "gate": {
+     "passed": false,
+     "dsr_pass": false,
+     "spa_pass": false,
+     "verdict": "FAIL: edge is not significant after deflation and SPA"
+    }
+   },
+   "crypto": {
+    "best_honest_model": "one_over_n",
+    "honest_net_sharpe_mean": 0.17410515209578015,
+    "honest_net_sharpe_by_model_mean": {
+     "buy_and_hold": 0.10288133798361794,
+     "one_over_n": 0.17410515209578015,
+     "momentum": -0.8990562718324643,
+     "ridge": -1.6529560892681552,
+     "lightgbm": -1.530660614465738,
+     "lstm": -1.713915349373959
+    },
+    "dsr": {
+     "dsr": 1.323898676878985e-22,
+     "psr": 1.323898676878985e-22,
+     "sharpe": 0.009113080165313902,
+     "sharpe_annualized": 0.17410515209578015,
+     "sr_star": 0.3052612517236268,
+     "sr_std": 0.10147276432007417,
+     "n_trials": 432,
+     "n_obs": 1076,
+     "skew": 0.0837245780349408,
+     "kurtosis": 4.290029180446491,
+     "periods_per_year": 365.0
+    },
+    "dsr_pass": false,
+    "spa_pass": false,
+    "spa_p_consistent": 1.0,
+    "n_trials": 432,
+    "gate": {
+     "passed": false,
+     "dsr_pass": false,
+     "spa_pass": false,
+     "verdict": "FAIL: edge is not significant after deflation and SPA"
+    }
+   },
+   "overall": {
+    "passed": false,
+    "by_market": {
+     "equities": false,
+     "crypto": false
+    }
+   }
+  }
+ },
+ "btcx_summary": {
+  "leaderboard": [
+   {
+    "rank": 1,
+    "model": "graphsage",
+    "family": "gnn",
+    "f1_illicit": 0.486101926598296,
+    "pr_auc_illicit": 0.460688353105325,
+    "recall_at_top_k": 0.4427142857142857,
+    "f1_post_drift": 0.0
+   },
+   {
+    "rank": 2,
+    "model": "gcn",
+    "family": "gnn",
+    "f1_illicit": 0.4718600263999869,
+    "pr_auc_illicit": 0.4378725865956926,
+    "recall_at_top_k": 0.4354285714285714,
+    "f1_post_drift": 0.003310124956120939
+   },
+   {
+    "rank": 3,
+    "model": "lightgbm",
+    "family": "tree",
+    "f1_illicit": 0.45263885290734757,
+    "pr_auc_illicit": 0.4187243298086824,
+    "recall_at_top_k": 0.425,
+    "f1_post_drift": 0.0
+   },
+   {
+    "rank": 4,
+    "model": "random_forest",
+    "family": "tree",
+    "f1_illicit": 0.4478274798876779,
+    "pr_auc_illicit": 0.4102672880125203,
+    "recall_at_top_k": 0.4185714285714286,
+    "f1_post_drift": 0.0
+   },
+   {
+    "rank": 5,
+    "model": "logistic",
+    "family": "linear",
+    "f1_illicit": 0.41923209961950886,
+    "pr_auc_illicit": 0.4275216983495428,
+    "recall_at_top_k": 0.42857142857142855,
+    "f1_post_drift": 0.0
+   },
+   {
+    "rank": 6,
+    "model": "evolvegcn",
+    "family": "gnn",
+    "f1_illicit": 0.2642446837409286,
+    "pr_auc_illicit": 0.20827964247014202,
+    "recall_at_top_k": 0.2692857142857143,
+    "f1_post_drift": 0.08271362530112053
+   }
+  ],
+  "h3": {
+   "rejected": true,
+   "gap_mean": 0.028674583419080486,
+   "ci_low": 0.022630238603726868,
+   "ci_high": 0.03471892823443411
+  },
+  "graph": {
+   "name": "synthetic_elliptic_v1",
+   "n_nodes": 203769,
+   "n_edges": 234355,
+   "n_steps": 49,
+   "n_features": 23,
+   "n_illicit": 4203,
+   "n_licit": 42019,
+   "n_unknown": 157547,
+   "unknown_share": 0.7731647110208127,
+   "drift_step": 43,
+   "train_steps": [
+    1,
+    34
+   ],
+   "test_steps": [
+    35,
+    49
+   ]
+  }
+ },
+ "has_btcx": true,
+ "has_readings": true
+}

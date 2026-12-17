@@ -1,0 +1,46 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data and artifacts (never committed)
+data/*
+!data/manifest.yaml
+!data/README.md
+artifacts/
+*.csv
+*.parquet
+*.feather
+*.pkl
+*.npz
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Next
+node_modules/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# SAM build
+.aws-sam/

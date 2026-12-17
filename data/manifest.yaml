@@ -1,0 +1,261 @@
+version: 1
+generated_at: '2026-12-17T04:40:00+00:00'
+datasets:
+  synthetic_equities_v1:
+    source: QuantAI synthetic generator (equities, 240 names, 2700 business days)
+    licence: CC0-1.0
+    path: raw/synthetic/equities_panel.parquet
+    sha256: aa30d3273ba3599a765ff3a8802e11096184531fa0982843575c03605e04a6ca
+    bytes: 9078300
+    rows: 602133
+    timestamps: true
+    coverage:
+      start: '2016-08-26'
+      end: '2026-12-31'
+      n_days: 2700
+      n_assets: 240
+      survivors: 192
+      delisted: 31
+      late_listed: 17
+      sample_series_coverage_pct: 100.0
+    synthetic: true
+    notes: NOT real market data. Surviving, delisted and late-listed names are simulated.
+    registered_at: '2026-12-17T04:39:59+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_equities_membership_v1:
+    source: QuantAI synthetic generator (equity listing intervals)
+    licence: CC0-1.0
+    path: raw/synthetic/equities_membership.parquet
+    sha256: 0c502642014003d722c5c76077893719f08a58878ba641933a7a888a381049e9
+    bytes: 2089
+    rows: 240
+    timestamps: true
+    coverage:
+      start: '2016-08-26'
+      end: '2026-12-31'
+      n_assets: 240
+    synthetic: true
+    notes: Point-in-time listing intervals (start, end; end empty = still listed).
+    registered_at: '2026-12-17T04:39:59+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_crypto_v1:
+    source: QuantAI synthetic generator (crypto, 50 pairs, 2700 calendar days)
+    licence: CC0-1.0
+    path: raw/synthetic/crypto_panel.parquet
+    sha256: ed25775ff945b62c6d4bfaa96c962826a99692cacc424dc03eac9ac291db7845
+    bytes: 1759006
+    rows: 115081
+    timestamps: true
+    coverage:
+      start: '2019-08-11'
+      end: '2026-12-31'
+      n_days: 2700
+      n_pairs: 50
+      current: 34
+      dead: 10
+      late_listed: 6
+    synthetic: true
+    notes: NOT real market data. Includes dead coins and late listings.
+    registered_at: '2026-12-17T04:39:59+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_crypto_membership_v1:
+    source: QuantAI synthetic generator (crypto listing intervals)
+    licence: CC0-1.0
+    path: raw/synthetic/crypto_membership.parquet
+    sha256: 88fdca21581fa03e4d48fbbd17574bdeb9b7eb3196857db12a1eaf4d6a2bdad0
+    bytes: 1922
+    rows: 50
+    timestamps: true
+    coverage:
+      start: '2019-08-11'
+      end: '2026-12-31'
+      n_pairs: 50
+    synthetic: true
+    notes: Point-in-time listing intervals (start, end; end empty = still listed).
+    registered_at: '2026-12-17T04:39:59+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_elliptic_v1:
+    source: 'QuantAI synthetic generator (Elliptic-like graph: 203,769 nodes, 234,355
+      edges, 49 steps, 23 features)'
+    licence: CC0-1.0
+    path: processed/elliptic_synthetic/elliptic_nodes.parquet
+    sha256: 818bdafdd4a85322706f12aa4aaf4874d000675d39f34a853317001e9f824bf5
+    bytes: 17771904
+    rows: 203769
+    timestamps: true
+    coverage:
+      n_nodes: 203769
+      n_edges: 234355
+      n_steps: 49
+      n_features: 23
+      n_illicit: 4203
+      n_licit: 42019
+      n_unknown: 157547
+      unknown_share: 0.7732
+      drift_step: 43
+    synthetic: true
+    notes: Licence-safe synthetic graph using Elliptic's public counts and schema
+      only. Contains no Elliptic rows.
+    registered_at: '2026-12-17T04:40:00+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_elliptic_edges_v1:
+    source: QuantAI synthetic generator (Elliptic-like temporal edges)
+    licence: CC0-1.0
+    path: processed/elliptic_synthetic/elliptic_edges.parquet
+    sha256: d8ce3f665f9e66247b9a8ce85532e800dd1edfc1f3195424294ebe493fa90c40
+    bytes: 1332114
+    rows: 234355
+    timestamps: true
+    coverage:
+      n_edges: 234355
+      n_steps: 49
+    synthetic: true
+    notes: Edge list for synthetic_elliptic_v1. Contains no Elliptic rows.
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_btc_monthly_v1:
+    source: QuantAI synthetic generator (BTC monthly price and difficulty)
+    licence: CC0-1.0
+    path: raw/synthetic/btc_monthly.parquet
+    sha256: 4827e418d7fa610d7dbcd61cc716b86d9f6777fd27899cfba4572720a8cd302f
+    bytes: 4992
+    rows: 120
+    timestamps: true
+    coverage:
+      start: '2016-01-01'
+      end: '2025-12-01'
+      months: 120
+    synthetic: true
+    notes: Simulated with the guide's difficulty model. NOT real data.
+    registered_at: '2026-12-17T04:40:00+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  synthetic_example_graph_v1:
+    source: QuantAI synthetic generator (small example graph for the web screen)
+    licence: CC0-1.0
+    path: processed/example_graph.json
+    sha256: cd5970c7ca0599453e3e873da2c4aaee0d6b241ff00c5f6bad9085ade60401d3
+    bytes: 53422
+    rows: 320
+    timestamps: true
+    coverage:
+      n_nodes: 320
+      n_edges: 613
+      synthetic: true
+    synthetic: true
+    notes: Licence-safe synthetic example graph. Contains no Elliptic rows.
+    registered_at: '2026-12-17T04:40:00+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+register:
+- slug: ellipticco/elliptic-data-set
+  name: Elliptic Bitcoin transaction graph
+  job: 'BTC-X core: 203,769 tx, 234,355 edges, 49 steps; about 690 MB'
+  terms: CC BY-NC-ND 4.0
+  catch: Non-commercial. Do not republish raw or modified data.
+- slug: devaangbarthwal/s-and-p-500-holdings-and-weights-spy-2000-2024
+  name: S&P 500 holdings and weights (SPY, 2000-2024)
+  job: Point-in-time S&P 500 membership
+  terms: CC0
+  catch: Annual snapshots. Patch intra-year changes with GitHub fja05680/sp500.
+- slug: borismarjanovic/price-volume-data-for-all-us-stocks-etfs
+  name: US stocks and ETFs daily price/volume
+  job: Long equity price history to 2017
+  terms: check page
+  catch: Measure how many past members are missing.
+- slug: rodas86/arandkei-historical-delisted-assets-archive
+  name: Historical delisted assets archive
+  job: Fill prices of delisted names
+  terms: CC BY 4.0
+  catch: Partial archive; report coverage per year.
+- slug: andrewmvd/sp-500-stocks
+  name: S&P 500 stocks (recent)
+  job: Recent out-of-time check (slug from guide; confirm before use)
+  terms: check page
+  catch: Never use today's members as a past universe.
+- slug: camnugent/sandp500
+  name: S&P 500 stocks 2013-2018 (biased by design)
+  job: 'Negative control: quantify survivorship bias, 2013-2018'
+  terms: check page
+  catch: Biased by design here; never a headline result.
+- slug: mczielinski/bitcoin-historical-data
+  name: Bitcoin historical 1-minute data
+  job: 'BTC 1-minute bars: regimes, costs, mining revenue'
+  terms: check page
+  catch: One venue; audit gaps and zero-volume bars.
+- slug: jorijnsmit/binance-full-history
+  name: Binance full history
+  job: Cross-section of crypto; take 50 pairs or fewer
+  terms: check page
+  catch: Full set is about 12 GB. Listing and delisting bias.
+non_kaggle_register:
+- name: Elliptic++ wallet graph
+  source: GitHub git-disl/EllipticPlusPlus
+  job: 'Wallet-level graph: 822,942 addresses [15]'
+  terms: check repo
+  catch: Large; load only needed files.
+- name: fja05680/sp500
+  source: GitHub fja05680/sp500
+  job: Intra-year S&P 500 membership changes
+  terms: check repo
+  catch: Patch annual snapshots.
+- name: Ken French factor library
+  source: Dartmouth Ken French data library
+  job: Risk factors / benchmarks
+  terms: research use, check page
+  catch: Monthly and daily files differ; document frequency.
+- name: mempool.space / blockchain.com
+  source: Public Bitcoin APIs
+  job: Difficulty, hashrate, fees
+  terms: check page
+  catch: Record fetch date; snapshot raw responses.
+- name: EIA / local tariff tables
+  source: EIA or local utility tariff table
+  job: Power price for mining simulation
+  terms: check page
+  catch: Tariffs vary by region and contract; vary as an assumption.
+- name: G-Research Crypto Forecasting
+  source: Kaggle competition
+  job: Optional external validation of crypto signals
+  terms: competition rules
+  catch: Local only. Read rules before any use.
+notes: 'Admission gate: named source, usable licence, point-in-time timestamps, measured
+  coverage, SHA-256. Synthetic entries are prototypes for offline demos and tests.
+  Real Kaggle data requires scripts/download_data.py.'

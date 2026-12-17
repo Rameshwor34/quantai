@@ -1,0 +1,173 @@
+# QuantAI — an evidence-first quant research platform
+
+**Roadmap project F7 · Rameshwor Poudel**
+
+> QuantAI · F7 · Research and education only. Not financial advice. No live trading or mining.
+
+QuantAI measures how much of a machine-learning trading edge survives point-in-time data, purged
+validation, trading costs and multiple-testing correction, and whether the answer differs between
+equities and crypto. The product is the instrument that answers it. A negative result is a valid outcome.
+
+The public demo runs on **synthetic demo data** that follows the guide's schema and public counts.
+It is not a backtest on real market data. No raw data is uploaded. No Elliptic rows are published.
+
+## Screens
+
+| Screen | What a reviewer can do | API |
+|---|---|---|
+| **Backtest Lab** (`/`) | Pick universe, model, splitter, costs and seed; see equity curve, drawdown and the **Alpha Survival Ladder** (2×2×2 factorial, Shapley attribution, verdict gate) | `POST /runs`, `GET /runs/{id}` |
+| **Risk Studio** (`/risk`) | HRP vs mean–variance vs 1/N vs min-CVaR: weights, efficient frontier, rolling VaR/CVaR, stress windows, weight heat-map | `POST /portfolio/optimise` |
+| **BTC-X Chain Graph** (`/btcx`) | Leaderboard (illicit F1, PR-AUC, recall@top-k), per-step curve with the drift marker at t = 43, H3 test, interactive synthetic example graph | `GET /btcx/metrics` |
+| **MineAI Desk** (`/mine`) | Sliders for BTC price, difficulty, tariff and rig; margin/day, break-even tariff, loss probability, halving scenario, readings A–D | `POST /mine/simulate` |
+| **Method & data** (`/method`) | Research question, H1–H4 verdicts, maths, leakage tests, dataset register, holdout, threats, references, legal line | — |
+
+## Headline results (synthetic demo data)
+
+| ID | Hypothesis | Decision | Evidence |
+|---|---|---|---|
+| H1 | LightGBM's edge over ridge shrinks to insignificance after costs | rejected in equities; not rejected in crypto | equities gap −2.01 [−2.89, −1.16]; crypto gap +0.53 [−0.83, +1.85] |
+| H2 | Random K-fold overstates performance against purged walk-forward | rejected (LightGBM, both markets) | inflation +1.98 equities, +2.73 crypto (net Sharpe, K-fold − PWF) |
+| H3 | Graph models do not beat tree models on BTC-X after the regime shift | rejected | post-drift GNN − tree illicit F1 gap +0.029 [0.023, 0.035], 5 seeds |
+| H4 | Price-driven entry forecasts difficulty better than a naive trend | not rejected | Diebold–Mariano −1.75, one-sided p 0.96 |
+| Gate | Fully honest cell must pass DSR and SPA | **FAIL** in both markets | DSR ≈ 0, SPA consistent p = 1.0 with every trial counted |
+
+_Negative results are reported, not hidden._ See `reports/paper.md` (built by `scripts/build_report.py`).
+
+## Architecture
+
+Heavy work stays on the desktop; AWS only serves.
+
+```
+Desktop\quantai\
+├─ apps\api          FastAPI + Pydantic + Mangum (serves precomputed runs, small optimisations)
+├─ apps\web          Next.js 14 static export + TypeScript + Tailwind + ECharts + Sigma.js
+├─ src\quantai\
+│  ├─ data           loaders, point-in-time universe, manifest (SHA-256 admission gate), synthetic generators
+│  ├─ backtest       engine, cost model, baselines + ML models, alpha survival ladder
+│  ├─ validate       purged splitters, DSR, SPA/reality check, bootstrap, DM test, trial log
+│  ├─ portfolio      HRP, mean-variance (Ledoit–Wolf), 1/N, CVaR LP, VaR/CVaR, stress
+│  ├─ btcx           BTC-X graph data, node/graph models, per-step protocol
+│  └─ mine           miner margin, break-even tariff, Monte Carlo simulator
+├─ tests\            unit tests + tests\leakage (6 mandatory look-ahead checks)
+├─ scripts\          build_demo_data, download_data, run_campaign, run_btcx, run_mine, export_web_data, build_report, size_check
+├─ infra\            template.yaml (SAM), samconfig.toml, teardown.ps1
+├─ reports\          preregistration.md, paper.md, figures/
+├─ ship.ps1          tests → commit/push → web build → image → ECR → sam deploy → sync → invalidate
+└─ .github\workflows\ci.yml   ruff, tests, leakage suite, web build, OIDC deploy
+```
+
+## Quick start
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python scripts\build_demo_data.py   # synthetic panels + manifest
+.\.venv\Scripts\python scripts\run_campaign.py      # 432 trials, 288 Lab runs, ladder, H1/H2, holdout (~11 min)
+.\.venv\Scripts\python scripts\run_btcx.py          # BTC-X leaderboard + H3 (~7 min)
+.\.venv\Scripts\python scripts\run_mine.py          # MineAI readings A–D + H4 (~1 min)
+.\.venv\Scripts\python scripts\export_web_data.py   # public web JSON + leakage status
+.\.venv\Scripts\python scripts\build_report.py      # reports\paper.md + figures
+```
+
+Web (static export):
+
+```powershell
+npm --prefix apps/web install
+npm --prefix apps/web run build          # -> apps\web\out
+npm --prefix apps/web run dev            # http://127.0.0.1:3000
+```
+
+Serve the static export locally: `python -m http.server 8080 --directory apps/web/out`.
+
+API (optional, live mode):
+
+```powershell
+.\.venv\Scripts\python -m uvicorn quantai_api.main:app --app-dir apps/api --host 127.0.0.1 --port 8000
+# then build the web app with NEXT_PUBLIC_API_BASE=http://127.0.0.1:8000
+```
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python -m pytest -q                 # all tests
+.\.venv\Scripts\python -m pytest -q tests\leakage   # six look-ahead checks (CI fails if any fail)
+.\.venv\Scripts\python -m ruff check src scripts apps/api tests
+```
+
+Leakage suite: **truncation** (features unchanged when later rows are deleted), **canary** (a planted future
+column is caught), **shuffled labels** (skill ≈ 0), **one-bar delay** (a signal trades no earlier than the
+next bar), **cost monotonicity** (higher fees never raise net return), **universe** (no ticker trades outside
+its membership dates).
+
+## Data
+
+- **Synthetic demo (default):** `scripts/build_demo_data.py` writes deterministic panels to `data/raw/synthetic/`
+  and `data/processed/elliptic_synthetic/`, and records SHA-256 hashes in `data/manifest.yaml`. Public counts:
+  equities 240 names × 2,700 days; crypto 50 pairs × 2,700 days; Elliptic-like graph 203,769 nodes / 234,355 edges
+  / 49 steps / 23 features; 120 BTC months.
+- **Real sources (optional):** put `KAGGLE_USERNAME` and `KAGGLE_KEY` in `.env`, then run
+  `scripts/download_data.py`. The dataset register (licences, coverage, catches) is on the Method & data page
+  and in `data/manifest.yaml`.
+- **Admission gate:** named source, usable licence, timestamps that allow point-in-time joins, measured coverage,
+  SHA-256 in `data/manifest.yaml`.
+- **Never:** upload raw data, commit `*.csv`/`*.parquet`/`artifacts/`/`.env`, or publish Elliptic rows
+  (CC BY-NC-ND 4.0).
+
+## API
+
+Mounted at `/` and `/api`. Public demo serves **precomputed** runs only; it never trains a model in the
+request path.
+
+| Endpoint | Request → response |
+|---|---|
+| `GET /health` | `{status, runs, trials, data, disclaimer}` |
+| `POST /runs` | `{universe, model, splitter, cost_bps, seed} → {run_id}` (404 if not precomputed) |
+| `GET /runs/{id}` | metrics, DSR, equity series, ladder, data note, git commit |
+| `POST /portfolio/optimise` | `{returns_set, method, alpha, bounds} → {weights, VaR, CVaR, frontier, comparison, …}` |
+| `POST /mine/simulate` | `{price, difficulty, tariff, rig, …} → {margin, breakeven, loss_probability, quantiles, halving}` |
+| `GET /btcx/metrics` | leaderboard, per-step curves, H3 test |
+| `GET /hypotheses` | H1–H4 verdicts |
+| `GET /readings` | MineAI readings A–D |
+
+## Deploy (requires the owner's explicit OK)
+
+**Nothing is deployed automatically.** Before any AWS resource is created, the owner must approve the
+resource list and monthly cost. AWS footprint: two private S3 buckets (Block Public Access + CloudFront OAC),
+CloudFront (static site + `/api/*` → Lambda Function URL, never caches POST), Lambda container (ECR, 5 reserved
+concurrencies, 30 s timeout), IAM OIDC role restricted to `Rameshwor34/quantai` branch `main`, CloudWatch
+alarms (7-day logs), Budgets alert (US$5), region `ap-south-1`, tag `project=quantai`. No EC2, NAT, RDS or
+SageMaker.
+
+```powershell
+# 1) one-time: deploy the stack with your alert email (shows the change set first)
+sam build -t infra/template.yaml
+sam deploy --config-file infra/samconfig.toml --parameter-overrides "AlertEmail=you@example.com"
+# 2) after approval: one command from the desktop
+.\ship.ps1 -msg "milestone M6"
+# 3) tear everything down (keeps all local files)
+.\infra\teardown.ps1
+```
+
+The GitHub repo stays **private** until the owner approves the secret scan (gitleaks runs in pre-commit and CI).
+Make it public only on the owner's explicit instruction.
+
+## Guardrails
+
+1. Never upload raw data. Never publish Elliptic rows.
+2. No exchange keys, orders, wallets, or mining code — BTC-X and MineAI are analysis and simulation only.
+3. Ask before AWS spending or publishing; repo stays private until approved.
+4. Folder + Docker use under 10 GB (`python scripts/size_check.py`).
+5. Secrets stay out of commits and chat (`.env` is git-ignored; gitleaks in pre-commit and CI).
+6. Only S3 (×2), CloudFront, Lambda, ECR, CloudWatch, Budgets, IAM OIDC. Tag `project=quantai`.
+7. Honest reporting: label synthetic/simulated numbers; report negative results.
+
+## Legal — Nepal
+
+Nepal Rastra Bank prohibits cryptocurrency trading and mining. BTC-X and MineAI are analysis and simulation
+only: no exchange account, wallet, order routing or rig. This site is not marketed as trading or investment
+advice.
+
+## Licence
+
+MIT (code). Third-party datasets keep their own licences (see the dataset register). Research and education
+only. Not financial advice. No live trading or mining.
