@@ -1,0 +1,140 @@
+{
+ "methods": [
+  "hrp",
+  "mean_variance",
+  "equal_weight",
+  "min_cvar"
+ ],
+ "alphas": [
+  0.9,
+  0.95
+ ],
+ "bounds": [
+  0.0,
+  1.0
+ ],
+ "sets": [
+  {
+   "id": "equity_sectors",
+   "title": "Equity sector indices (synthetic)",
+   "assets": [
+    "Technology",
+    "Health Care",
+    "Financials",
+    "Industrials",
+    "Consumer",
+    "Energy",
+    "Materials",
+    "Utilities"
+   ],
+   "start": "2023-02-21",
+   "end": "2026-12-31",
+   "n_obs": 1008,
+   "periods_per_year": 252,
+   "note": "Equal-weight returns of 8 synthetic sector groups (30 synthetic stocks each). Not real market data."
+  },
+  {
+   "id": "crypto_majors",
+   "title": "Crypto majors \u2014 10 synthetic pairs",
+   "assets": [
+    "CRY00",
+    "CRY01",
+    "CRY02",
+    "CRY03",
+    "CRY04",
+    "CRY05",
+    "CRY06",
+    "CRY07",
+    "CRY08",
+    "CRY09"
+   ],
+   "start": "2024-03-29",
+   "end": "2026-12-31",
+   "n_obs": 1008,
+   "periods_per_year": 365,
+   "note": "Daily returns of 10 synthetic crypto pairs (365-day year). Not real market data."
+  },
+  {
+   "id": "multi_asset",
+   "title": "Multi-asset \u2014 6 sectors + 4 crypto pairs (synthetic)",
+   "assets": [
+    "Technology",
+    "Health Care",
+    "Financials",
+    "Industrials",
+    "Consumer",
+    "Energy",
+    "CRY00",
+    "CRY01",
+    "CRY02",
+    "CRY03"
+   ],
+   "start": "2023-02-21",
+   "end": "2026-12-31",
+   "n_obs": 1008,
+   "periods_per_year": 252,
+   "note": "Six synthetic equity sector indices plus four synthetic crypto pairs. Not real market data."
+  }
+ ],
+ "files": {
+  "equity_sectors": {
+   "hrp": {
+    "0.9": "risk/equity_sectors__hrp__90.json",
+    "0.95": "risk/equity_sectors__hrp__95.json"
+   },
+   "mean_variance": {
+    "0.9": "risk/equity_sectors__mean_variance__90.json",
+    "0.95": "risk/equity_sectors__mean_variance__95.json"
+   },
+   "equal_weight": {
+    "0.9": "risk/equity_sectors__equal_weight__90.json",
+    "0.95": "risk/equity_sectors__equal_weight__95.json"
+   },
+   "min_cvar": {
+    "0.9": "risk/equity_sectors__min_cvar__90.json",
+    "0.95": "risk/equity_sectors__min_cvar__95.json"
+   }
+  },
+  "crypto_majors": {
+   "hrp": {
+    "0.9": "risk/crypto_majors__hrp__90.json",
+    "0.95": "risk/crypto_majors__hrp__95.json"
+   },
+   "mean_variance": {
+    "0.9": "risk/crypto_majors__mean_variance__90.json",
+    "0.95": "risk/crypto_majors__mean_variance__95.json"
+   },
+   "equal_weight": {
+    "0.9": "risk/crypto_majors__equal_weight__90.json",
+    "0.95": "risk/crypto_majors__equal_weight__95.json"
+   },
+   "min_cvar": {
+    "0.9": "risk/crypto_majors__min_cvar__90.json",
+    "0.95": "risk/crypto_majors__min_cvar__95.json"
+   }
+  },
+  "multi_asset": {
+   "hrp": {
+    "0.9": "risk/multi_asset__hrp__90.json",
+    "0.95": "risk/multi_asset__hrp__95.json"
+   },
+   "mean_variance": {
+    "0.9": "risk/multi_asset__mean_variance__90.json",
+    "0.95": "risk/multi_asset__mean_variance__95.json"
+   },
+   "equal_weight": {
+    "0.9": "risk/multi_asset__equal_weight__90.json",
+    "0.95": "risk/multi_asset__equal_weight__95.json"
+   },
+   "min_cvar": {
+    "0.9": "risk/multi_asset__min_cvar__90.json",
+    "0.95": "risk/multi_asset__min_cvar__95.json"
+   }
+  }
+ },
+ "returns_files": {
+  "equity_sectors": "returns/equity_sectors.json",
+  "crypto_majors": "returns/crypto_majors.json",
+  "multi_asset": "returns/multi_asset.json"
+ }
+}

@@ -1,0 +1,10 @@
+fastapi>=0.110
+pydantic>=2.6
+mangum>=0.17
+uvicorn>=0.29
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.4
+cvxpy>=1.5
+pyyaml>=6.0

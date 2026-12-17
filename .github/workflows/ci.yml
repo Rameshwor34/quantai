@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Python package
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Ruff
+        run: ruff check .
+      - name: Unit tests
+        run: pytest -q --ignore=tests/leakage
+      - name: Leakage suite (mandatory)
+        run: pytest -q tests/leakage
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Build static site
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-out
+          path: apps/web/out
+
+  deploy:
+    # OIDC only: no long-lived AWS keys. Deploys only on main and only when the role is configured.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+    needs: [lint-and-test, secret-scan, web-build]
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+      - name: Build web
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+      - name: Build API image and push to ECR
+        run: |
+          ECR_REGISTRY="${{ vars.ECR_REGISTRY }}"
+          ECR_REPO="${{ vars.ECR_REPO }}"
+          aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+          docker build -t "$ECR_REGISTRY/$ECR_REPO:latest" -f apps/api/Dockerfile .
+          docker push "$ECR_REGISTRY/$ECR_REPO:latest"
+      - name: Deploy SAM stack
+        # The stack and the ECR repository must exist already (first deploy is manual: .\ship.ps1).
+        run: |
+          pip install aws-sam-cli
+          sam deploy --template-file infra/template.yaml --stack-name quantai --region ap-south-1 \
+            --no-confirm-changeset --no-fail-on-empty-changeset --resolve-s3 \
+            --parameter-overrides "ApiImageUri=${{ vars.ECR_REGISTRY }}/${{ vars.ECR_REPO }}:latest GithubRepo=Rameshwor34/quantai" \
+            --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND
+      - name: Sync static site and public artifacts
+        run: |
+          aws s3 sync apps/web/out "s3://${{ vars.WEB_BUCKET }}" --delete
+          aws s3 sync artifacts/public "s3://${{ vars.ART_BUCKET }}/runs"
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CF_ID }}" --paths "/*"

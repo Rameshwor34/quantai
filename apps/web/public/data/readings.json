@@ -1,0 +1,2044 @@
+{
+ "generated_at": "2026-12-17T05:11:50+00:00",
+ "data_note": "Simulated / synthetic. Scenario analysis, not forecasts or backtest results.",
+ "disclaimer": "Research and education only. Not financial advice. No live trading or mining.",
+ "readings_ab": {
+  "base": {
+   "price": 47400.0,
+   "difficulty": 134680000000000.0,
+   "tariff": 0.06
+  },
+  "revenue_per_ths_day": 0.02214448002477118,
+  "breakeven": {
+   "s19j_pro": 0.03127751415928133,
+   "s21_pro": 0.06151244451325328,
+   "s21_xp": 0.06834716057028141
+  },
+  "margins_at_base": {
+   "s19j_pro": {
+    "rig": {
+     "id": "s19j_pro",
+     "name": "Antminer S19j Pro",
+     "hashrate_ths": 104.0,
+     "power_w": 3068.0,
+     "efficiency_j_th": 29.5,
+     "price_usd": 1800.0
+    },
+    "price": 47400.0,
+    "difficulty": 134680000000000.0,
+    "tariff": 0.06,
+    "subsidy": 3.125,
+    "revenue_per_ths_day": 0.02214448002477118,
+    "revenue_usd_day": 2.303025922576203,
+    "kwh_day": 73.63199999999999,
+    "kwh_per_ths_day": 0.708,
+    "power_cost_usd_day": 4.41792,
+    "margin_usd_day": -2.1148940774237968,
+    "margin_per_ths_day": -0.020335519975228814,
+    "breakeven_tariff": 0.03127751415928133,
+    "margin_at_breakeven_ratio": 1.918311017123959,
+    "profitable": false
+   },
+   "s21_pro": {
+    "rig": {
+     "id": "s21_pro",
+     "name": "Antminer S21 Pro",
+     "hashrate_ths": 234.0,
+     "power_w": 3510.0,
+     "efficiency_j_th": 15.0,
+     "price_usd": 4200.0
+    },
+    "price": 47400.0,
+    "difficulty": 134680000000000.0,
+    "tariff": 0.06,
+    "subsidy": 3.125,
+    "revenue_per_ths_day": 0.02214448002477118,
+    "revenue_usd_day": 5.181808325796456,
+    "kwh_day": 84.24,
+    "kwh_per_ths_day": 0.36,
+    "power_cost_usd_day": 5.054399999999999,
+    "margin_usd_day": 0.12740832579645645,
+    "margin_per_ths_day": 0.0005444800247711814,
+    "breakeven_tariff": 0.06151244451325328,
+    "margin_at_breakeven_ratio": 0.9754123815884538,
+    "profitable": true
+   },
+   "s21_xp": {
+    "rig": {
+     "id": "s21_xp",
+     "name": "Antminer S21 XP",
+     "hashrate_ths": 270.0,
+     "power_w": 3645.0,
+     "efficiency_j_th": 13.5,
+     "price_usd": 5700.0
+    },
+    "price": 47400.0,
+    "difficulty": 134680000000000.0,
+    "tariff": 0.06,
+    "subsidy": 3.125,
+    "revenue_per_ths_day": 0.02214448002477118,
+    "revenue_usd_day": 5.979009606688218,
+    "kwh_day": 87.48,
+    "kwh_per_ths_day": 0.324,
+    "power_cost_usd_day": 5.2488,
+    "margin_usd_day": 0.7302096066882182,
+    "margin_per_ths_day": 0.0027044800247711786,
+    "breakeven_tariff": 0.06834716057028141,
+    "margin_at_breakeven_ratio": 0.8778711434296086,
+    "profitable": true
+   }
+  },
+  "simulation_base": {
+   "s19j_pro": {
+    "assumptions": {
+     "price": 47400.0,
+     "difficulty": 134680000000000.0,
+     "tariff": 0.06,
+     "rig": "s19j_pro",
+     "subsidy": 3.125,
+     "fee_share": 0.011,
+     "pool_fee": 0.01,
+     "volatility": 0.55,
+     "drift": 0.0,
+     "horizon_months": 24,
+     "n_paths": 2000,
+     "halving_month": 16,
+     "halving_diff_drop": -0.1,
+     "diff_trend": 0.01,
+     "diff_price_beta": 0.35,
+     "diff_shock_vol": 0.03,
+     "seed": 42
+    },
+    "margin": {
+     "rig": {
+      "id": "s19j_pro",
+      "name": "Antminer S19j Pro",
+      "hashrate_ths": 104.0,
+      "power_w": 3068.0,
+      "efficiency_j_th": 29.5,
+      "price_usd": 1800.0
+     },
+     "price": 47400.0,
+     "difficulty": 134680000000000.0,
+     "tariff": 0.06,
+     "subsidy": 3.125,
+     "revenue_per_ths_day": 0.02214448002477118,
+     "revenue_usd_day": 2.303025922576203,
+     "kwh_day": 73.63199999999999,
+     "kwh_per_ths_day": 0.708,
+     "power_cost_usd_day": 4.41792,
+     "margin_usd_day": -2.1148940774237968,
+     "margin_per_ths_day": -0.020335519975228814,
+     "breakeven_tariff": 0.03127751415928133,
+     "margin_at_breakeven_ratio": 1.918311017123959,
+     "profitable": false
+    },
+    "breakeven": 0.03127751415928133,
+    "loss_probability": 0.9959166666666667,
+    "prob_loss_first_month": 1.0,
+    "prob_loss_final_month": 0.999,
+    "halving": {
+     "before": {
+      "rig": {
+       "id": "s19j_pro",
+       "name": "Antminer S19j Pro",
+       "hashrate_ths": 104.0,
+       "power_w": 3068.0,
+       "efficiency_j_th": 29.5,
+       "price_usd": 1800.0
+      },
+      "price": 47400.0,
+      "difficulty": 134680000000000.0,
+      "tariff": 0.06,
+      "subsidy": 3.125,
+      "revenue_per_ths_day": 0.02214448002477118,
+      "revenue_usd_day": 2.303025922576203,
+      "kwh_day": 73.63199999999999,
+      "kwh_per_ths_day": 0.708,
+      "power_cost_usd_day": 4.41792,
+      "margin_usd_day": -2.1148940774237968,
+      "margin_per_ths_day": -0.020335519975228814,
+      "breakeven_tariff": 0.03127751415928133,
+      "margin_at_breakeven_ratio": 1.918311017123959,
+      "profitable": false
+     },
+     "after": {
+      "rig": {
+       "id": "s19j_pro",
+       "name": "Antminer S19j Pro",
+       "hashrate_ths": 104.0,
+       "power_w": 3068.0,
+       "efficiency_j_th": 29.5,
+       "price_usd": 1800.0
+      },
+      "price": 47400.0,
+      "difficulty": 121212000000000.0,
+      "tariff": 0.06,
+      "subsidy": 1.5625,
+      "revenue_per_ths_day": 0.012302488902650656,
+      "revenue_usd_day": 1.2794588458756682,
+      "kwh_day": 73.63199999999999,
+      "kwh_per_ths_day": 0.708,
+      "power_cost_usd_day": 4.41792,
+      "margin_usd_day": -3.1384611541243315,
+      "margin_per_ths_day": -0.03017751109734934,
+      "breakeven_tariff": 0.017376396755156294,
+      "margin_at_breakeven_ratio": 3.452959830823126,
+      "profitable": false
+     },
+     "margin_change": -1.0235670767005347,
+     "breakeven_before": 0.03127751415928133,
+     "breakeven_after": 0.017376396755156294
+    },
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "quantiles": {
+     "p10": [
+      -2.4539247421664947,
+      -2.5847879964300837,
+      -2.709950512610762,
+      -2.816711938955642,
+      -2.879006831920338,
+      -2.952256499578567,
+      -3.014466816317457,
+      -3.0893005466421246,
+      -3.1093981698084607,
+      -3.1648759065971475,
+      -3.2166851458864354,
+      -3.2344448841063107,
+      -3.290041149488041,
+      -3.322411587784178,
+      -3.373171908092302,
+      -3.856276916373704,
+      -3.8729970875578954,
+      -3.8847918444429137,
+      -3.911182136376785,
+      -3.923801546812425,
+      -3.944720173323422,
+      -3.9635314313109085,
+      -3.978302922645296,
+      -3.9936630371538233
+     ],
+     "p50": [
+      -2.1589557282071548,
+      -2.217977432299686,
+      -2.244644958026716,
+      -2.2739931233421746,
+      -2.319031415295088,
+      -2.3666822279742226,
+      -2.40785353004644,
+      -2.451241926226002,
+      -2.47007444823486,
+      -2.4902952966021825,
+      -2.5259975662876313,
+      -2.5716203369011508,
+      -2.5876392227388374,
+      -2.6040158486809117,
+      -2.6434376002953366,
+      -3.4557529141978565,
+      -3.4770897234221536,
+      -3.484941183104622,
+      -3.492703683594412,
+      -3.5195447910805604,
+      -3.5418518390205898,
+      -3.564348651751867,
+      -3.5860679228397867,
+      -3.6042599792864567
+     ],
+     "p90": [
+      -1.8303819153738787,
+      -1.715471633092011,
+      -1.6426070982384677,
+      -1.578582225535245,
+      -1.5818417903194124,
+      -1.5543866541768905,
+      -1.5017607141665836,
+      -1.5183064668657624,
+      -1.4421281050681414,
+      -1.4564643487973743,
+      -1.3900084415691325,
+      -1.3677743145175796,
+      -1.3820955356676534,
+      -1.3644965995926857,
+      -1.3979093847232884,
+      -2.7469442772053423,
+      -2.76631381777944,
+      -2.7538968230335037,
+      -2.756719143116253,
+      -2.763548882879031,
+      -2.7891474050192633,
+      -2.766568500875444,
+      -2.777457864479175,
+      -2.7826907211567726
+     ]
+    },
+    "breakeven_by_rig": {
+     "s19j_pro": 0.03127751415928133,
+     "s21_pro": 0.06151244451325328,
+     "s21_xp": 0.06834716057028141
+    },
+    "note": "Simulation only. Not a forecast. Not financial advice. No live mining."
+   },
+   "s21_pro": {
+    "assumptions": {
+     "price": 47400.0,
+     "difficulty": 134680000000000.0,
+     "tariff": 0.06,
+     "rig": "s21_pro",
+     "subsidy": 3.125,
+     "fee_share": 0.011,
+     "pool_fee": 0.01,
+     "volatility": 0.55,
+     "drift": 0.0,
+     "horizon_months": 24,
+     "n_paths": 2000,
+     "halving_month": 16,
+     "halving_diff_drop": -0.1,
+     "diff_trend": 0.01,
+     "diff_price_beta": 0.35,
+     "diff_shock_vol": 0.03,
+     "seed": 42
+    },
+    "margin": {
+     "rig": {
+      "id": "s21_pro",
+      "name": "Antminer S21 Pro",
+      "hashrate_ths": 234.0,
+      "power_w": 3510.0,
+      "efficiency_j_th": 15.0,
+      "price_usd": 4200.0
+     },
+     "price": 47400.0,
+     "difficulty": 134680000000000.0,
+     "tariff": 0.06,
+     "subsidy": 3.125,
+     "revenue_per_ths_day": 0.02214448002477118,
+     "revenue_usd_day": 5.181808325796456,
+     "kwh_day": 84.24,
+     "kwh_per_ths_day": 0.36,
+     "power_cost_usd_day": 5.054399999999999,
+     "margin_usd_day": 0.12740832579645645,
+     "margin_per_ths_day": 0.0005444800247711814,
+     "breakeven_tariff": 0.06151244451325328,
+     "margin_at_breakeven_ratio": 0.9754123815884538,
+     "profitable": true
+    },
+    "breakeven": 0.06151244451325328,
+    "loss_probability": 0.764,
+    "prob_loss_first_month": 0.475,
+    "prob_loss_final_month": 0.9715,
+    "halving": {
+     "before": {
+      "rig": {
+       "id": "s21_pro",
+       "name": "Antminer S21 Pro",
+       "hashrate_ths": 234.0,
+       "power_w": 3510.0,
+       "efficiency_j_th": 15.0,
+       "price_usd": 4200.0
+      },
+      "price": 47400.0,
+      "difficulty": 134680000000000.0,
+      "tariff": 0.06,
+      "subsidy": 3.125,
+      "revenue_per_ths_day": 0.02214448002477118,
+      "revenue_usd_day": 5.181808325796456,
+      "kwh_day": 84.24,
+      "kwh_per_ths_day": 0.36,
+      "power_cost_usd_day": 5.054399999999999,
+      "margin_usd_day": 0.12740832579645645,
+      "margin_per_ths_day": 0.0005444800247711814,
+      "breakeven_tariff": 0.06151244451325328,
+      "margin_at_breakeven_ratio": 0.9754123815884538,
+      "profitable": true
+     },
+     "after": {
+      "rig": {
+       "id": "s21_pro",
+       "name": "Antminer S21 Pro",
+       "hashrate_ths": 234.0,
+       "power_w": 3510.0,
+       "efficiency_j_th": 15.0,
+       "price_usd": 4200.0
+      },
+      "price": 47400.0,
+      "difficulty": 121212000000000.0,
+      "tariff": 0.06,
+      "subsidy": 1.5625,
+      "revenue_per_ths_day": 0.012302488902650656,
+      "revenue_usd_day": 2.8787824032202534,
+      "kwh_day": 84.24,
+      "kwh_per_ths_day": 0.36,
+      "power_cost_usd_day": 5.054399999999999,
+      "margin_usd_day": -2.175617596779746,
+      "margin_per_ths_day": -0.009297511097349342,
+      "breakeven_tariff": 0.03417358028514071,
+      "margin_at_breakeven_ratio": 1.7557422868592167,
+      "profitable": false
+     },
+     "margin_change": -2.3030259225762024,
+     "breakeven_before": 0.06151244451325328,
+     "breakeven_after": 0.03417358028514071
+    },
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "quantiles": {
+     "p10": [
+      -0.6354106698746131,
+      -0.9298529919676879,
+      -1.2114686533742147,
+      -1.4516818626501953,
+      -1.5918453718207604,
+      -1.7566571240517763,
+      -1.8966303367142776,
+      -2.065006229944781,
+      -2.1102258820690367,
+      -2.235050789843582,
+      -2.351621578244479,
+      -2.3915809892391997,
+      -2.516672586348092,
+      -2.5895060725144012,
+      -2.7037167932076787,
+      -3.7907030618408344,
+      -3.828323447005265,
+      -3.854861649996556,
+      -3.914239806847767,
+      -3.942633480327957,
+      -3.9897003899776995,
+      -4.0320257204495435,
+      -4.065261575951916,
+      -4.099821833596102
+     ],
+     "p50": [
+      0.028269611533901173,
+      -0.10452922267429354,
+      -0.16453115556011122,
+      -0.23056452751989331,
+      -0.33190068441394827,
+      -0.4391150129420014,
+      -0.5317504426044901,
+      -0.6293743340085056,
+      -0.6717475085284361,
+      -0.7172444173549106,
+      -0.7975745241471701,
+      -0.900225758027589,
+      -0.9362682511623848,
+      -0.9731156595320511,
+      -1.0618146006645068,
+      -2.889524056945177,
+      -2.937531877699847,
+      -2.9551976619854,
+      -2.9726632880874266,
+      -3.033055779931261,
+      -3.083246637796327,
+      -3.1338644664417004,
+      -3.18273282638952,
+      -3.223664953394528
+     ],
+     "p90": [
+      0.767560690408772,
+      1.026108825542975,
+      1.1900540289634474,
+      1.3341099925456992,
+      1.3267759717813215,
+      1.3885500281019965,
+      1.5069583931251873,
+      1.4697304495520342,
+      1.6411317635966818,
+      1.6088752152059078,
+      1.7584010064694517,
+      1.8084277923354455,
+      1.7762050447477802,
+      1.8158026509164567,
+      1.7406238843726014,
+      -1.2947046237120203,
+      -1.3382860900037397,
+      -1.310347851825383,
+      -1.316698072011569,
+      -1.3320649864778193,
+      -1.3896616612933426,
+      -1.3388591269697492,
+      -1.3633601950781435,
+      -1.3751341226027385
+     ]
+    },
+    "breakeven_by_rig": {
+     "s19j_pro": 0.03127751415928133,
+     "s21_pro": 0.06151244451325328,
+     "s21_xp": 0.06834716057028141
+    },
+    "note": "Simulation only. Not a forecast. Not financial advice. No live mining."
+   },
+   "s21_xp": {
+    "assumptions": {
+     "price": 47400.0,
+     "difficulty": 134680000000000.0,
+     "tariff": 0.06,
+     "rig": "s21_xp",
+     "subsidy": 3.125,
+     "fee_share": 0.011,
+     "pool_fee": 0.01,
+     "volatility": 0.55,
+     "drift": 0.0,
+     "horizon_months": 24,
+     "n_paths": 2000,
+     "halving_month": 16,
+     "halving_diff_drop": -0.1,
+     "diff_trend": 0.01,
+     "diff_price_beta": 0.35,
+     "diff_shock_vol": 0.03,
+     "seed": 42
+    },
+    "margin": {
+     "rig": {
+      "id": "s21_xp",
+      "name": "Antminer S21 XP",
+      "hashrate_ths": 270.0,
+      "power_w": 3645.0,
+      "efficiency_j_th": 13.5,
+      "price_usd": 5700.0
+     },
+     "price": 47400.0,
+     "difficulty": 134680000000000.0,
+     "tariff": 0.06,
+     "subsidy": 3.125,
+     "revenue_per_ths_day": 0.02214448002477118,
+     "revenue_usd_day": 5.979009606688218,
+     "kwh_day": 87.48,
+     "kwh_per_ths_day": 0.324,
+     "power_cost_usd_day": 5.2488,
+     "margin_usd_day": 0.7302096066882182,
+     "margin_per_ths_day": 0.0027044800247711786,
+     "breakeven_tariff": 0.06834716057028141,
+     "margin_at_breakeven_ratio": 0.8778711434296086,
+     "profitable": true
+    },
+    "breakeven": 0.06834716057028141,
+    "loss_probability": 0.6581041666666667,
+    "prob_loss_first_month": 0.152,
+    "prob_loss_final_month": 0.9545,
+    "halving": {
+     "before": {
+      "rig": {
+       "id": "s21_xp",
+       "name": "Antminer S21 XP",
+       "hashrate_ths": 270.0,
+       "power_w": 3645.0,
+       "efficiency_j_th": 13.5,
+       "price_usd": 5700.0
+      },
+      "price": 47400.0,
+      "difficulty": 134680000000000.0,
+      "tariff": 0.06,
+      "subsidy": 3.125,
+      "revenue_per_ths_day": 0.02214448002477118,
+      "revenue_usd_day": 5.979009606688218,
+      "kwh_day": 87.48,
+      "kwh_per_ths_day": 0.324,
+      "power_cost_usd_day": 5.2488,
+      "margin_usd_day": 0.7302096066882182,
+      "margin_per_ths_day": 0.0027044800247711786,
+      "breakeven_tariff": 0.06834716057028141,
+      "margin_at_breakeven_ratio": 0.8778711434296086,
+      "profitable": true
+     },
+     "after": {
+      "rig": {
+       "id": "s21_xp",
+       "name": "Antminer S21 XP",
+       "hashrate_ths": 270.0,
+       "power_w": 3645.0,
+       "efficiency_j_th": 13.5,
+       "price_usd": 5700.0
+      },
+      "price": 47400.0,
+      "difficulty": 121212000000000.0,
+      "tariff": 0.06,
+      "subsidy": 1.5625,
+      "revenue_per_ths_day": 0.012302488902650656,
+      "revenue_usd_day": 3.321672003715677,
+      "kwh_day": 87.48,
+      "kwh_per_ths_day": 0.324,
+      "power_cost_usd_day": 5.2488,
+      "margin_usd_day": -1.927127996284323,
+      "margin_per_ths_day": -0.007137511097349345,
+      "breakeven_tariff": 0.03797064476126746,
+      "margin_at_breakeven_ratio": 1.580168058173295,
+      "profitable": false
+     },
+     "margin_change": -2.6573376029725413,
+     "breakeven_before": 0.06834716057028141,
+     "breakeven_after": 0.03797064476126746
+    },
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "quantiles": {
+     "p10": [
+      -0.14996615754763176,
+      -0.48970729842425653,
+      -0.8146484462010181,
+      -1.091817533827149,
+      -1.2535446597931856,
+      -1.443712066213589,
+      -1.6052196192857062,
+      -1.799499496090133,
+      -1.8516760177719664,
+      -1.9957047575118263,
+      -2.1302095133590155,
+      -2.1763165260452313,
+      -2.3206529842477996,
+      -2.4046916221320025,
+      -2.5364732229319373,
+      -3.7906881482778867,
+      -3.8340962850060762,
+      -3.8647172884575656,
+      -3.933230546362809,
+      -3.965992477301489,
+      -4.020300449974269,
+      -4.069137369749474,
+      -4.107486433790673,
+      -4.14736365414935
+     ],
+     "p50": [
+      0.6158187825391157,
+      0.4625893584527372,
+      0.3933563589691018,
+      0.3171640067078143,
+      0.20023767183005825,
+      0.07652883122076704,
+      -0.030358203005182105,
+      -0.1430011546251997,
+      -0.19189327907127307,
+      -0.24438971233259021,
+      -0.33707829709288983,
+      -0.4555220284933732,
+      -0.4971095205719833,
+      -0.539625760998522,
+      -0.6419706930744322,
+      -2.7508662195521287,
+      -2.8062598588844394,
+      -2.826643456137001,
+      -2.8467961016393395,
+      -2.916479746074533,
+      -2.974392274380378,
+      -3.032797461278886,
+      -3.089184030449447,
+      -3.1364134077629178
+     ],
+     "p90": [
+      1.4688469504716593,
+      1.7671717217803555,
+      1.9563392641885926,
+      2.1225576837065745,
+      2.11409535205537,
+      2.1853731093484563,
+      2.321998145913676,
+      2.2790428264061924,
+      2.476813573380786,
+      2.4395944790837394,
+      2.6121242382339824,
+      2.6698474526947438,
+      2.6326673593243606,
+      2.6783569049036036,
+      2.591612174276077,
+      -0.9106899504369476,
+      -0.9609762576966236,
+      -0.9287398290292886,
+      -0.9360670061671962,
+      -0.9537980613205612,
+      -1.0202557630307807,
+      -0.9616374541958651,
+      -0.9899079173978585,
+      -1.0034932183877758
+     ]
+    },
+    "breakeven_by_rig": {
+     "s19j_pro": 0.03127751415928133,
+     "s21_pro": 0.06151244451325328,
+     "s21_xp": 0.06834716057028141
+    },
+    "note": "Simulation only. Not a forecast. Not financial advice. No live mining."
+   }
+  },
+  "tariff_grid": {
+   "tariffs": [
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14
+   ],
+   "by_rig": {
+    "s19j_pro": [
+     {
+      "tariff": 0.02,
+      "loss_probability": 0.424375,
+      "p10_end": -1.031810661479308,
+      "p50_end": -0.6439413255052505,
+      "p90_end": 0.15400407175395567
+     },
+     {
+      "tariff": 0.03,
+      "loss_probability": 0.7618333333333334,
+      "p10_end": -1.7681306614793075,
+      "p50_end": -1.3802613255052503,
+      "p90_end": -0.5823159282460442
+     },
+     {
+      "tariff": 0.04,
+      "loss_probability": 0.95325,
+      "p10_end": -2.5044506614793076,
+      "p50_end": -2.1165813255052504,
+      "p90_end": -1.3186359282460443
+     },
+     {
+      "tariff": 0.05,
+      "loss_probability": 0.9864583333333333,
+      "p10_end": -3.2407706614793073,
+      "p50_end": -2.85290132550525,
+      "p90_end": -2.054955928246044
+     },
+     {
+      "tariff": 0.06,
+      "loss_probability": 0.9965,
+      "p10_end": -3.9770906614793073,
+      "p50_end": -3.58922132550525,
+      "p90_end": -2.791275928246044
+     },
+     {
+      "tariff": 0.07,
+      "loss_probability": 0.999375,
+      "p10_end": -4.713410661479307,
+      "p50_end": -4.325541325505251,
+      "p90_end": -3.5275959282460443
+     },
+     {
+      "tariff": 0.08,
+      "loss_probability": 0.9997916666666666,
+      "p10_end": -5.4497306614793075,
+      "p50_end": -5.06186132550525,
+      "p90_end": -4.263915928246044
+     },
+     {
+      "tariff": 0.09,
+      "loss_probability": 0.9999583333333333,
+      "p10_end": -6.186050661479307,
+      "p50_end": -5.798181325505249,
+      "p90_end": -5.000235928246044
+     },
+     {
+      "tariff": 0.1,
+      "loss_probability": 1.0,
+      "p10_end": -6.922370661479307,
+      "p50_end": -6.53450132550525,
+      "p90_end": -5.736555928246044
+     },
+     {
+      "tariff": 0.11,
+      "loss_probability": 1.0,
+      "p10_end": -7.658690661479306,
+      "p50_end": -7.270821325505249,
+      "p90_end": -6.472875928246043
+     },
+     {
+      "tariff": 0.12,
+      "loss_probability": 1.0,
+      "p10_end": -8.395010661479306,
+      "p50_end": -8.00714132550525,
+      "p90_end": -7.209195928246044
+     },
+     {
+      "tariff": 0.13,
+      "loss_probability": 1.0,
+      "p10_end": -9.131330661479305,
+      "p50_end": -8.74346132550525,
+      "p90_end": -7.945515928246043
+     },
+     {
+      "tariff": 0.14,
+      "loss_probability": 1.0,
+      "p10_end": -9.867650661479306,
+      "p50_end": -9.47978132550525,
+      "p90_end": -8.681835928246043
+     }
+    ],
+    "s21_pro": [
+     {
+      "tariff": 0.02,
+      "loss_probability": 0.1355,
+      "p10_end": -0.6929339883284424,
+      "p50_end": 0.17977201761318629,
+      "p90_end": 1.9751491614464003
+     },
+     {
+      "tariff": 0.03,
+      "loss_probability": 0.28983333333333333,
+      "p10_end": -1.5353339883284423,
+      "p50_end": -0.6626279823868135,
+      "p90_end": 1.1327491614464005
+     },
+     {
+      "tariff": 0.04,
+      "loss_probability": 0.43495833333333334,
+      "p10_end": -2.377733988328442,
+      "p50_end": -1.5050279823868136,
+      "p90_end": 0.2903491614464004
+     },
+     {
+      "tariff": 0.05,
+      "loss_probability": 0.5995833333333334,
+      "p10_end": -3.2201339883284423,
+      "p50_end": -2.3474279823868134,
+      "p90_end": -0.5520508385535996
+     },
+     {
+      "tariff": 0.06,
+      "loss_probability": 0.7784583333333334,
+      "p10_end": -4.062533988328442,
+      "p50_end": -3.189827982386813,
+      "p90_end": -1.3944508385535992
+     },
+     {
+      "tariff": 0.07,
+      "loss_probability": 0.9050416666666666,
+      "p10_end": -4.904933988328443,
+      "p50_end": -4.0322279823868135,
+      "p90_end": -2.2368508385536
+     },
+     {
+      "tariff": 0.08,
+      "loss_probability": 0.9574583333333333,
+      "p10_end": -5.7473339883284424,
+      "p50_end": -4.874627982386813,
+      "p90_end": -3.0792508385535995
+     },
+     {
+      "tariff": 0.09,
+      "loss_probability": 0.9779583333333334,
+      "p10_end": -6.589733988328442,
+      "p50_end": -5.717027982386813,
+      "p90_end": -3.921650838553599
+     },
+     {
+      "tariff": 0.1,
+      "loss_probability": 0.9875833333333334,
+      "p10_end": -7.4321339883284425,
+      "p50_end": -6.559427982386813,
+      "p90_end": -4.764050838553599
+     },
+     {
+      "tariff": 0.11,
+      "loss_probability": 0.993625,
+      "p10_end": -8.274533988328441,
+      "p50_end": -7.401827982386813,
+      "p90_end": -5.606450838553599
+     },
+     {
+      "tariff": 0.12,
+      "loss_probability": 0.997125,
+      "p10_end": -9.11693398832844,
+      "p50_end": -8.244227982386812,
+      "p90_end": -6.448850838553598
+     },
+     {
+      "tariff": 0.13,
+      "loss_probability": 0.9987916666666666,
+      "p10_end": -9.959333988328442,
+      "p50_end": -9.086627982386814,
+      "p90_end": -7.2912508385536
+     },
+     {
+      "tariff": 0.14,
+      "loss_probability": 0.9994583333333333,
+      "p10_end": -10.801733988328442,
+      "p50_end": -9.929027982386813,
+      "p90_end": -8.1336508385536
+     }
+    ],
+    "s21_xp": [
+     {
+      "tariff": 0.02,
+      "loss_probability": 0.10533333333333333,
+      "p10_end": -0.6051392173020492,
+      "p50_end": 0.40182925109213774,
+      "p90_end": 2.473418263207385
+     },
+     {
+      "tariff": 0.03,
+      "loss_probability": 0.244875,
+      "p10_end": -1.4799392173020494,
+      "p50_end": -0.4729707489078623,
+      "p90_end": 1.598618263207385
+     },
+     {
+      "tariff": 0.04,
+      "loss_probability": 0.37604166666666666,
+      "p10_end": -2.3547392173020496,
+      "p50_end": -1.3477707489078623,
+      "p90_end": 0.723818263207385
+     },
+     {
+      "tariff": 0.05,
+      "loss_probability": 0.512875,
+      "p10_end": -3.22953921730205,
+      "p50_end": -2.222570748907863,
+      "p90_end": -0.15098173679261545
+     },
+     {
+      "tariff": 0.06,
+      "loss_probability": 0.6717083333333334,
+      "p10_end": -4.10433921730205,
+      "p50_end": -3.0973707489078626,
+      "p90_end": -1.025781736792615
+     },
+     {
+      "tariff": 0.07,
+      "loss_probability": 0.8271666666666667,
+      "p10_end": -4.97913921730205,
+      "p50_end": -3.972170748907863,
+      "p90_end": -1.9005817367926154
+     },
+     {
+      "tariff": 0.08,
+      "loss_probability": 0.9183333333333333,
+      "p10_end": -5.85393921730205,
+      "p50_end": -4.846970748907863,
+      "p90_end": -2.7753817367926152
+     },
+     {
+      "tariff": 0.09,
+      "loss_probability": 0.9604583333333333,
+      "p10_end": -6.728739217302049,
+      "p50_end": -5.721770748907862,
+      "p90_end": -3.650181736792615
+     },
+     {
+      "tariff": 0.1,
+      "loss_probability": 0.9779583333333334,
+      "p10_end": -7.603539217302051,
+      "p50_end": -6.5965707489078635,
+      "p90_end": -4.524981736792616
+     },
+     {
+      "tariff": 0.11,
+      "loss_probability": 0.987,
+      "p10_end": -8.478339217302048,
+      "p50_end": -7.471370748907862,
+      "p90_end": -5.399781736792614
+     },
+     {
+      "tariff": 0.12,
+      "loss_probability": 0.9927083333333333,
+      "p10_end": -9.353139217302049,
+      "p50_end": -8.346170748907863,
+      "p90_end": -6.274581736792615
+     },
+     {
+      "tariff": 0.13,
+      "loss_probability": 0.9962083333333334,
+      "p10_end": -10.22793921730205,
+      "p50_end": -9.220970748907863,
+      "p90_end": -7.149381736792615
+     },
+     {
+      "tariff": 0.14,
+      "loss_probability": 0.998125,
+      "p10_end": -11.10273921730205,
+      "p50_end": -10.095770748907864,
+      "p90_end": -8.024181736792615
+     }
+    ]
+   }
+  },
+  "rigs": [
+   {
+    "id": "s19j_pro",
+    "name": "Antminer S19j Pro",
+    "hashrate_ths": 104.0,
+    "efficiency_j_th": 29.5
+   },
+   {
+    "id": "s21_pro",
+    "name": "Antminer S21 Pro",
+    "hashrate_ths": 234.0,
+    "efficiency_j_th": 15.0
+   },
+   {
+    "id": "s21_xp",
+    "name": "Antminer S21 XP",
+    "hashrate_ths": 270.0,
+    "efficiency_j_th": 13.5
+   }
+  ],
+  "reading_text": "At $47.4k and 134.68 T, revenue is about $0.022 per TH/s per day. Break-even tariffs: $0.031 (S19j Pro), $0.062 (S21 Pro), $0.068 (S21 XP) per kWh, before hardware, cooling and labour."
+ },
+ "reading_c": {
+  "n_strategies": 100,
+  "T_days": 1161,
+  "n_replications": 500,
+  "seed": 42,
+  "analytical_expected_max_sharpe": 1.1789846771208443,
+  "mc_mean_max_sharpe": 1.1735021173966516,
+  "mc_median_max_sharpe": 1.1619126859462652,
+  "mc_p05": 0.8869774204658298,
+  "mc_p95": 1.543749487229575,
+  "share_reps_max_above_1": 0.804,
+  "share_reps_max_above_analytical": 0.456,
+  "note": "Zero-skill strategies: daily returns are iid normal with zero mean; the best annualised Sharpe of 100 tries is large by luck alone. This is why DSR deflates by the number of trials."
+ },
+ "reading_d": {
+  "design": {
+   "model": "random forest (200 trees, max depth 8)",
+   "data": "random walk (pure noise), 8 seeds, 1500 days",
+   "features": "8 lagged-return / volatility features, causal",
+   "label": "sign of the next 20-day return (overlapping 20-step labels)",
+   "metric": "out-of-fold ROC AUC (0.5 = no skill)",
+   "splits": "shuffled 5-fold vs chronological expanding blocks vs same blocks with purge + 1% embargo"
+  },
+  "per_seed": [
+   {
+    "seed": 0,
+    "shuffled_kfold_auc": 0.64662436054506,
+    "chronological_auc": 0.5063787848580127,
+    "purged_auc": 0.5098046957881777
+   },
+   {
+    "seed": 1,
+    "shuffled_kfold_auc": 0.6139912880992113,
+    "chronological_auc": 0.4758000890703351,
+    "purged_auc": 0.4677128793139726
+   },
+   {
+    "seed": 2,
+    "shuffled_kfold_auc": 0.6294600664552208,
+    "chronological_auc": 0.4787592142704103,
+    "purged_auc": 0.48828821814898077
+   },
+   {
+    "seed": 3,
+    "shuffled_kfold_auc": 0.6727230945211055,
+    "chronological_auc": 0.5712849628530916,
+    "purged_auc": 0.5801226752565029
+   },
+   {
+    "seed": 4,
+    "shuffled_kfold_auc": 0.6234095048848862,
+    "chronological_auc": 0.5016437532482697,
+    "purged_auc": 0.5007759277090225
+   },
+   {
+    "seed": 5,
+    "shuffled_kfold_auc": 0.6677139171343909,
+    "chronological_auc": 0.561892098328447,
+    "purged_auc": 0.5656886413073232
+   },
+   {
+    "seed": 6,
+    "shuffled_kfold_auc": 0.6532278636226557,
+    "chronological_auc": 0.5524055783687638,
+    "purged_auc": 0.5549212452438621
+   },
+   {
+    "seed": 7,
+    "shuffled_kfold_auc": 0.6973743978445602,
+    "chronological_auc": 0.5771689458094669,
+    "purged_auc": 0.5806398757635269
+   }
+  ],
+  "summary": {
+   "shuffled_kfold_auc": {
+    "mean": 0.6505655616383863,
+    "ci_low": 0.6270903568954649,
+    "ci_high": 0.6740407663813077
+   },
+   "chronological_auc": {
+    "mean": 0.5281666783508496,
+    "ci_low": 0.49305540355981864,
+    "ci_high": 0.5632779531418807
+   },
+   "purged_auc": {
+    "mean": 0.5309942698164212,
+    "ci_low": 0.49381385852605764,
+    "ci_high": 0.5681746811067847
+   }
+  },
+  "purged_minus_chronological": {
+   "mean": 0.00282759146557144,
+   "ci_low": -0.001812432342654332,
+   "ci_high": 0.007467615273797212
+  },
+  "n_seeds": 8,
+  "reading_text": "Shuffled K-fold reports strong skill in pure noise (mean AUC 0.651); chronological splits do not (0.528). Purging added no visible gain (0.531 vs 0.528).",
+  "note": "Synthetic random-walk experiment. No market data are used."
+ },
+ "h4": {
+  "hypothesis": "H4: Price-driven entry forecasts difficulty better than a naive trend",
+  "data": "synthetic BTC monthly series (120 months; difficulty change = 1% + 0.35 x previous-month price return + N(0, 3%))",
+  "data_note": "SYNTHETIC. Replace with mempool.space / blockchain.com data for a real test.",
+  "design": {
+   "forecast_target": "monthly change in log difficulty",
+   "candidate": "expanding-window OLS on the previous-month price return",
+   "benchmark": "naive trend = driftless random walk (zero expected log change)",
+   "test": "Diebold-Mariano, squared-error loss, one-sided (candidate better)",
+   "oos_start": "2018-01-01",
+   "n_forecasts": 96
+  },
+  "dm_statistic": -1.752058436289079,
+  "p_value": 0.9601181198843955,
+  "p_two_sided": 0.0797637602312089,
+  "mean_loss_diff": -0.00030948714112913263,
+  "mse_price": 0.004562958099324685,
+  "mse_naive": 0.004253470958195553,
+  "oos_r2_vs_naive": -0.07276108010866156,
+  "better": "benchmark",
+  "rejected": false,
+  "verdict": "H4 not rejected: no significant error reduction over the naive trend",
+  "last_beta_price": 0.026794682928078996,
+  "series": [
+   {
+    "month": "2018-01-01",
+    "actual": 0.0696337427724032,
+    "forecast_price": 0.03640166566117642,
+    "forecast_naive": 0.0,
+    "beta_price": 0.024398117141625507,
+    "err_price": 0.03323207711122678,
+    "err_naive": 0.0696337427724032
+   },
+   {
+    "month": "2018-02-01",
+    "actual": -0.012065260925147925,
+    "forecast_price": 0.034555683379241815,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04046589429857397,
+    "err_price": -0.04662094430438974,
+    "err_naive": -0.012065260925147925
+   },
+   {
+    "month": "2018-03-01",
+    "actual": -0.0031036228456500226,
+    "forecast_price": 0.026673639048367934,
+    "forecast_naive": 0.0,
+    "beta_price": 0.03610974783521389,
+    "err_price": -0.029777261894017956,
+    "err_naive": -0.0031036228456500226
+   },
+   {
+    "month": "2018-04-01",
+    "actual": 0.03510126915221079,
+    "forecast_price": 0.02391017975790424,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04435923936732137,
+    "err_price": 0.01119108939430655,
+    "err_naive": 0.03510126915221079
+   },
+   {
+    "month": "2018-05-01",
+    "actual": 0.007355610438970928,
+    "forecast_price": 0.031942574337967516,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0411387930057659,
+    "err_price": -0.02458696389899659,
+    "err_naive": 0.007355610438970928
+   },
+   {
+    "month": "2018-06-01",
+    "actual": -0.08104650865795904,
+    "forecast_price": 0.02884916945886084,
+    "forecast_naive": 0.0,
+    "beta_price": 0.03864460532454276,
+    "err_price": -0.10989567811681988,
+    "err_naive": -0.08104650865795904
+   },
+   {
+    "month": "2018-07-01",
+    "actual": -0.07987095445210102,
+    "forecast_price": 0.0194265374160678,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04078503537194882,
+    "err_price": -0.09929749186816882,
+    "err_naive": -0.07987095445210102
+   },
+   {
+    "month": "2018-08-01",
+    "actual": 0.057210153320806256,
+    "forecast_price": 0.0045292690523168755,
+    "forecast_naive": 0.0,
+    "beta_price": 0.07080273515810788,
+    "err_price": 0.05268088426848938,
+    "err_naive": 0.057210153320806256
+   },
+   {
+    "month": "2018-09-01",
+    "actual": 0.023279999786577577,
+    "forecast_price": 0.021442524624396646,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04705090499720633,
+    "err_price": 0.00183747516218093,
+    "err_naive": 0.023279999786577577
+   },
+   {
+    "month": "2018-10-01",
+    "actual": -0.017123260943229468,
+    "forecast_price": 0.022702419686564525,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04693723437602677,
+    "err_price": -0.039825680629794,
+    "err_naive": -0.017123260943229468
+   },
+   {
+    "month": "2018-11-01",
+    "actual": -0.01776639999646079,
+    "forecast_price": 0.02208619656917842,
+    "forecast_naive": 0.0,
+    "beta_price": 0.047455814836805624,
+    "err_price": -0.039852596565639206,
+    "err_naive": -0.01776639999646079
+   },
+   {
+    "month": "2018-12-01",
+    "actual": 0.034795943538441065,
+    "forecast_price": 0.01867472680811184,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04704117016252767,
+    "err_price": 0.016121216730329225,
+    "err_naive": 0.034795943538441065
+   },
+   {
+    "month": "2019-01-01",
+    "actual": 0.1375615492469784,
+    "forecast_price": 0.014662858531097066,
+    "forecast_naive": 0.0,
+    "beta_price": 0.045796064391063276,
+    "err_price": 0.12289869071588132,
+    "err_naive": 0.1375615492469784
+   },
+   {
+    "month": "2019-02-01",
+    "actual": 0.05087140347474772,
+    "forecast_price": 0.02811158014137753,
+    "forecast_naive": 0.0,
+    "beta_price": 0.015354017492236742,
+    "err_price": 0.022759823333370195,
+    "err_naive": 0.05087140347474772
+   },
+   {
+    "month": "2019-03-01",
+    "actual": -0.08570660443056255,
+    "forecast_price": 0.02586221936419826,
+    "forecast_naive": 0.0,
+    "beta_price": 0.024406663795817723,
+    "err_price": -0.11156882379476081,
+    "err_naive": -0.08570660443056255
+   },
+   {
+    "month": "2019-04-01",
+    "actual": 0.010773118762291034,
+    "forecast_price": 0.01835805809033768,
+    "forecast_naive": 0.0,
+    "beta_price": 0.018198731402169106,
+    "err_price": -0.007584939328046644,
+    "err_naive": 0.010773118762291034
+   },
+   {
+    "month": "2019-05-01",
+    "actual": -0.039983417647317054,
+    "forecast_price": 0.021933638326904557,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02053362979140645,
+    "err_price": -0.06191705597422161,
+    "err_naive": -0.039983417647317054
+   },
+   {
+    "month": "2019-06-01",
+    "actual": 0.007237914492428388,
+    "forecast_price": 0.016858902609419014,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0199667811180823,
+    "err_price": -0.009620988116990626,
+    "err_naive": 0.007237914492428388
+   },
+   {
+    "month": "2019-07-01",
+    "actual": -0.034991748119377775,
+    "forecast_price": 0.01872826447591357,
+    "forecast_naive": 0.0,
+    "beta_price": 0.022323941135590053,
+    "err_price": -0.05372001259529134,
+    "err_naive": -0.034991748119377775
+   },
+   {
+    "month": "2019-08-01",
+    "actual": -0.026474765784644916,
+    "forecast_price": 0.014417120214385798,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02651809602177879,
+    "err_price": -0.040891885999030715,
+    "err_naive": -0.026474765784644916
+   },
+   {
+    "month": "2019-09-01",
+    "actual": 0.05687866519671303,
+    "forecast_price": 0.009249945093830198,
+    "forecast_naive": 0.0,
+    "beta_price": 0.035514323007554194,
+    "err_price": 0.047628720102882834,
+    "err_naive": 0.05687866519671303
+   },
+   {
+    "month": "2019-10-01",
+    "actual": 0.02270476085138995,
+    "forecast_price": 0.02289022827695865,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02114360501677111,
+    "err_price": -0.0001854674255687,
+    "err_naive": 0.02270476085138995
+   },
+   {
+    "month": "2019-11-01",
+    "actual": 0.013793277016812766,
+    "forecast_price": 0.01921917562470606,
+    "forecast_naive": 0.0,
+    "beta_price": 0.021096515697071258,
+    "err_price": -0.005425898607893293,
+    "err_naive": 0.013793277016812766
+   },
+   {
+    "month": "2019-12-01",
+    "actual": 0.08848655943879535,
+    "forecast_price": 0.018054855313298094,
+    "forecast_naive": 0.0,
+    "beta_price": 0.020895019440728513,
+    "err_price": 0.07043170412549726,
+    "err_naive": 0.08848655943879535
+   },
+   {
+    "month": "2020-01-01",
+    "actual": -0.0402694929457148,
+    "forecast_price": 0.022874790347798022,
+    "forecast_naive": 0.0,
+    "beta_price": 0.019186478033227417,
+    "err_price": -0.06314428329351282,
+    "err_naive": -0.0402694929457148
+   },
+   {
+    "month": "2020-02-01",
+    "actual": -0.01933428507062729,
+    "forecast_price": 0.017307415702622553,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0078312859749671,
+    "err_price": -0.03664170077324984,
+    "err_naive": -0.01933428507062729
+   },
+   {
+    "month": "2020-03-01",
+    "actual": 0.016259923138406407,
+    "forecast_price": 0.017319784470230082,
+    "forecast_naive": 0.0,
+    "beta_price": 0.015302710197885781,
+    "err_price": -0.001059861331823675,
+    "err_naive": 0.016259923138406407
+   },
+   {
+    "month": "2020-04-01",
+    "actual": 0.0754871766595464,
+    "forecast_price": 0.01783753909825939,
+    "forecast_naive": 0.0,
+    "beta_price": 0.015350882924152069,
+    "err_price": 0.05764963756128702,
+    "err_naive": 0.0754871766595464
+   },
+   {
+    "month": "2020-05-01",
+    "actual": -0.13734160888651914,
+    "forecast_price": 0.021737443252621932,
+    "forecast_naive": 0.0,
+    "beta_price": 0.015098196706283882,
+    "err_price": -0.15907905213914109,
+    "err_naive": -0.13734160888651914
+   },
+   {
+    "month": "2020-06-01",
+    "actual": -0.07781930888187105,
+    "forecast_price": 0.015522789526126663,
+    "forecast_naive": 0.0,
+    "beta_price": -0.01633889525640298,
+    "err_price": -0.09334209840799772,
+    "err_naive": -0.07781930888187105
+   },
+   {
+    "month": "2020-07-01",
+    "actual": 0.04002436975218515,
+    "forecast_price": 0.020212723408099414,
+    "forecast_naive": 0.0,
+    "beta_price": -0.01945419824909284,
+    "err_price": 0.019811646344085738,
+    "err_naive": 0.04002436975218515
+   },
+   {
+    "month": "2020-08-01",
+    "actual": -0.0669861145374071,
+    "forecast_price": 0.015084456533361816,
+    "forecast_naive": 0.0,
+    "beta_price": -0.0255096136674532,
+    "err_price": -0.08207057107076893,
+    "err_naive": -0.0669861145374071
+   },
+   {
+    "month": "2020-09-01",
+    "actual": -0.15801069999801243,
+    "forecast_price": 0.01853160383930539,
+    "forecast_naive": 0.0,
+    "beta_price": -0.02435819954785328,
+    "err_price": -0.1765423038373178,
+    "err_naive": -0.15801069999801243
+   },
+   {
+    "month": "2020-10-01",
+    "actual": -0.021398996036996465,
+    "forecast_price": 0.004993342910769596,
+    "forecast_naive": 0.0,
+    "beta_price": 0.01217539418608274,
+    "err_price": -0.02639233894776606,
+    "err_naive": -0.021398996036996465
+   },
+   {
+    "month": "2020-11-01",
+    "actual": 0.0033824540690829963,
+    "forecast_price": 0.007672442411994697,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02131124752290508,
+    "err_price": -0.0042899883429117006,
+    "err_naive": 0.0033824540690829963
+   },
+   {
+    "month": "2020-12-01",
+    "actual": -0.11335945459288865,
+    "forecast_price": 0.007152785967108638,
+    "forecast_naive": 0.0,
+    "beta_price": 0.021628899844944125,
+    "err_price": -0.12051224055999729,
+    "err_naive": -0.11335945459288865
+   },
+   {
+    "month": "2021-01-01",
+    "actual": 0.019797230132571286,
+    "forecast_price": -0.0005865078473958792,
+    "forecast_naive": 0.0,
+    "beta_price": 0.03217487062665664,
+    "err_price": 0.020383737979967165,
+    "err_naive": 0.019797230132571286
+   },
+   {
+    "month": "2021-02-01",
+    "actual": 0.10053430868941504,
+    "forecast_price": 0.009277416912366223,
+    "forecast_naive": 0.0,
+    "beta_price": 0.028301997570018483,
+    "err_price": 0.09125689177704882,
+    "err_naive": 0.10053430868941504
+   },
+   {
+    "month": "2021-03-01",
+    "actual": -0.027347866499500384,
+    "forecast_price": 0.015495267240844799,
+    "forecast_naive": 0.0,
+    "beta_price": 0.03230710308905961,
+    "err_price": -0.04284313374034518,
+    "err_naive": -0.027347866499500384
+   },
+   {
+    "month": "2021-04-01",
+    "actual": -0.02069244087017097,
+    "forecast_price": 0.00944803676435059,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0261062654673126,
+    "err_price": -0.03014047763452156,
+    "err_naive": -0.02069244087017097
+   },
+   {
+    "month": "2021-05-01",
+    "actual": -0.02172557151052601,
+    "forecast_price": 0.005118431932432728,
+    "forecast_naive": 0.0,
+    "beta_price": 0.025363920036066776,
+    "err_price": -0.026844003442958737,
+    "err_naive": -0.02172557151052601
+   },
+   {
+    "month": "2021-06-01",
+    "actual": -0.0027174232441424806,
+    "forecast_price": 0.004314488979298853,
+    "forecast_naive": 0.0,
+    "beta_price": 0.027680548202994225,
+    "err_price": -0.0070319122234413335,
+    "err_naive": -0.0027174232441424806
+   },
+   {
+    "month": "2021-07-01",
+    "actual": -0.02727585596291604,
+    "forecast_price": 0.008370398656851366,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02829299303869391,
+    "err_price": -0.035646254619767406,
+    "err_naive": -0.02727585596291604
+   },
+   {
+    "month": "2021-08-01",
+    "actual": 0.00992351157829674,
+    "forecast_price": 0.001638737459782335,
+    "forecast_naive": 0.0,
+    "beta_price": 0.027488031742584584,
+    "err_price": 0.008284774118514405,
+    "err_naive": 0.00992351157829674
+   },
+   {
+    "month": "2021-09-01",
+    "actual": 0.11101178117870703,
+    "forecast_price": 0.006840924893251213,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02635843215523319,
+    "err_price": 0.10417085628545582,
+    "err_naive": 0.11101178117870703
+   },
+   {
+    "month": "2021-10-01",
+    "actual": -0.10688907722242647,
+    "forecast_price": 0.012130952479021882,
+    "forecast_naive": 0.0,
+    "beta_price": 0.025903074134959785,
+    "err_price": -0.11902002970144834,
+    "err_naive": -0.10688907722242647
+   },
+   {
+    "month": "2021-11-01",
+    "actual": 0.05218283122169254,
+    "forecast_price": 0.00020403303297106875,
+    "forecast_naive": 0.0,
+    "beta_price": 0.014414342882021272,
+    "err_price": 0.05197879818872147,
+    "err_naive": 0.05218283122169254
+   },
+   {
+    "month": "2021-12-01",
+    "actual": 0.06863669662391558,
+    "forecast_price": 0.0074905974566253294,
+    "forecast_naive": 0.0,
+    "beta_price": -0.0001210147241872212,
+    "err_price": 0.06114609916729025,
+    "err_naive": 0.06863669662391558
+   },
+   {
+    "month": "2022-01-01",
+    "actual": 0.12851940162258302,
+    "forecast_price": 0.009308209378397077,
+    "forecast_naive": 0.0,
+    "beta_price": 0.005333185820503526,
+    "err_price": 0.11921119224418594,
+    "err_naive": 0.12851940162258302
+   },
+   {
+    "month": "2022-02-01",
+    "actual": 0.009833312452474985,
+    "forecast_price": 0.014269960473308406,
+    "forecast_naive": 0.0,
+    "beta_price": 0.017644299839106106,
+    "err_price": -0.004436648020833421,
+    "err_naive": 0.009833312452474985
+   },
+   {
+    "month": "2022-03-01",
+    "actual": -0.015821447542883504,
+    "forecast_price": 0.010861212802664383,
+    "forecast_naive": 0.0,
+    "beta_price": 0.01704019684277487,
+    "err_price": -0.026682660345547886,
+    "err_naive": -0.015821447542883504
+   },
+   {
+    "month": "2022-04-01",
+    "actual": -0.0280273714825654,
+    "forecast_price": 0.00962391005164899,
+    "forecast_naive": 0.0,
+    "beta_price": 0.016307013991246098,
+    "err_price": -0.03765128153421439,
+    "err_naive": -0.0280273714825654
+   },
+   {
+    "month": "2022-05-01",
+    "actual": -0.02154717479426793,
+    "forecast_price": 0.007067638514677054,
+    "forecast_naive": 0.0,
+    "beta_price": 0.016388509788508865,
+    "err_price": -0.028614813308944984,
+    "err_naive": -0.02154717479426793
+   },
+   {
+    "month": "2022-06-01",
+    "actual": 0.08063000394320241,
+    "forecast_price": 0.008109095257106633,
+    "forecast_naive": 0.0,
+    "beta_price": 0.018464483621414646,
+    "err_price": 0.07252090868609577,
+    "err_naive": 0.08063000394320241
+   },
+   {
+    "month": "2022-07-01",
+    "actual": 0.0038989656439483156,
+    "forecast_price": 0.013896931620170918,
+    "forecast_naive": 0.0,
+    "beta_price": 0.016986795390801356,
+    "err_price": -0.009997965976222602,
+    "err_naive": 0.0038989656439483156
+   },
+   {
+    "month": "2022-08-01",
+    "actual": -0.037654224705296,
+    "forecast_price": 0.00927390633739083,
+    "forecast_naive": 0.0,
+    "beta_price": 0.015648742084742217,
+    "err_price": -0.04692813104268683,
+    "err_naive": -0.037654224705296
+   },
+   {
+    "month": "2022-09-01",
+    "actual": -0.0042710276733402,
+    "forecast_price": 0.0030923609044044816,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0162410723300844,
+    "err_price": -0.007363388577744681,
+    "err_naive": -0.0042710276733402
+   },
+   {
+    "month": "2022-10-01",
+    "actual": -0.11894641864639866,
+    "forecast_price": 0.007020119667251874,
+    "forecast_naive": 0.0,
+    "beta_price": 0.01760629676965586,
+    "err_price": -0.12596653831365054,
+    "err_naive": -0.11894641864639866
+   },
+   {
+    "month": "2022-11-01",
+    "actual": -0.10071125675621317,
+    "forecast_price": -0.0012983067848999913,
+    "forecast_naive": 0.0,
+    "beta_price": 0.024281166697389476,
+    "err_price": -0.09941294997131318,
+    "err_naive": -0.10071125675621317
+   },
+   {
+    "month": "2022-12-01",
+    "actual": 0.09934731967486599,
+    "forecast_price": -0.005011329445720229,
+    "forecast_naive": 0.0,
+    "beta_price": 0.04095072728607802,
+    "err_price": 0.10435864912058622,
+    "err_naive": 0.09934731967486599
+   },
+   {
+    "month": "2023-01-01",
+    "actual": 0.055061579498357105,
+    "forecast_price": 0.01261393671767096,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0281179620659781,
+    "err_price": 0.04244764278068615,
+    "err_naive": 0.055061579498357105
+   },
+   {
+    "month": "2023-02-01",
+    "actual": -0.1261290487017348,
+    "forecast_price": 0.010579085478443178,
+    "forecast_naive": 0.0,
+    "beta_price": 0.03186541613211164,
+    "err_price": -0.136708134180178,
+    "err_naive": -0.1261290487017348
+   },
+   {
+    "month": "2023-03-01",
+    "actual": 0.0767158977046769,
+    "forecast_price": -0.0014400145619971657,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02627082097025487,
+    "err_price": 0.07815591226667407,
+    "err_naive": 0.0767158977046769
+   },
+   {
+    "month": "2023-04-01",
+    "actual": 0.04792488536480022,
+    "forecast_price": 0.008273632080546642,
+    "forecast_naive": 0.0,
+    "beta_price": 0.016562766043155232,
+    "err_price": 0.039651253284253576,
+    "err_naive": 0.04792488536480022
+   },
+   {
+    "month": "2023-05-01",
+    "actual": 0.05683666674582355,
+    "forecast_price": 0.008581771716378465,
+    "forecast_naive": 0.0,
+    "beta_price": 0.017961295952217526,
+    "err_price": 0.048254895029445084,
+    "err_naive": 0.05683666674582355
+   },
+   {
+    "month": "2023-06-01",
+    "actual": -0.0008473543232589975,
+    "forecast_price": 0.009498250309419773,
+    "forecast_naive": 0.0,
+    "beta_price": 0.01933909950308791,
+    "err_price": -0.01034560463267877,
+    "err_naive": -0.0008473543232589975
+   },
+   {
+    "month": "2023-07-01",
+    "actual": 0.03259323265139358,
+    "forecast_price": 0.009160397978250159,
+    "forecast_naive": 0.0,
+    "beta_price": 0.01898394325034195,
+    "err_price": 0.02343283467314342,
+    "err_naive": 0.03259323265139358
+   },
+   {
+    "month": "2023-08-01",
+    "actual": -0.07218492686667943,
+    "forecast_price": 0.0110044362063156,
+    "forecast_naive": 0.0,
+    "beta_price": 0.019675338577366516,
+    "err_price": -0.08318936307299503,
+    "err_naive": -0.07218492686667943
+   },
+   {
+    "month": "2023-09-01",
+    "actual": -0.10099046870810824,
+    "forecast_price": 0.0037187375511056747,
+    "forecast_naive": 0.0,
+    "beta_price": 0.014507891936385756,
+    "err_price": -0.10470920625921391,
+    "err_naive": -0.10099046870810824
+   },
+   {
+    "month": "2023-10-01",
+    "actual": -0.013429303475529508,
+    "forecast_price": 0.0005780393544283944,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02506837775552651,
+    "err_price": -0.014007342829957904,
+    "err_naive": -0.013429303475529508
+   },
+   {
+    "month": "2023-11-01",
+    "actual": -0.030170806615664958,
+    "forecast_price": 0.00615595706951038,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02631643711730525,
+    "err_price": -0.03632676368517534,
+    "err_naive": -0.030170806615664958
+   },
+   {
+    "month": "2023-12-01",
+    "actual": 0.08922559469426261,
+    "forecast_price": 0.00165141409804348,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02615067311690612,
+    "err_price": 0.08757418059621913,
+    "err_naive": 0.08922559469426261
+   },
+   {
+    "month": "2024-01-01",
+    "actual": 0.011012145522151684,
+    "forecast_price": 0.009984605322028182,
+    "forecast_naive": 0.0,
+    "beta_price": 0.020984181048764153,
+    "err_price": 0.0010275402001235015,
+    "err_naive": 0.011012145522151684
+   },
+   {
+    "month": "2024-02-01",
+    "actual": 0.04154389690146587,
+    "forecast_price": 0.009298427305720313,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02105492792815723,
+    "err_price": 0.032245469595745556,
+    "err_naive": 0.04154389690146587
+   },
+   {
+    "month": "2024-03-01",
+    "actual": -0.04329839469879815,
+    "forecast_price": 0.008984449225223661,
+    "forecast_naive": 0.0,
+    "beta_price": 0.0228062842620848,
+    "err_price": -0.05228284392402181,
+    "err_naive": -0.04329839469879815
+   },
+   {
+    "month": "2024-04-01",
+    "actual": -0.14714011375306413,
+    "forecast_price": 0.0037301306574536544,
+    "forecast_naive": 0.0,
+    "beta_price": 0.020805139861573403,
+    "err_price": -0.15087024441051777,
+    "err_naive": -0.14714011375306413
+   },
+   {
+    "month": "2024-05-01",
+    "actual": -0.09165044413168744,
+    "forecast_price": 0.0028272672727123146,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02799096176852162,
+    "err_price": -0.09447771140439976,
+    "err_naive": -0.09165044413168744
+   },
+   {
+    "month": "2024-06-01",
+    "actual": 0.05969960476733149,
+    "forecast_price": -0.005866519275986739,
+    "forecast_naive": 0.0,
+    "beta_price": 0.030476189022078742,
+    "err_price": 0.06556612404331823,
+    "err_naive": 0.05969960476733149
+   },
+   {
+    "month": "2024-07-01",
+    "actual": 0.07445832244559014,
+    "forecast_price": 0.005160277475299354,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02268797426027054,
+    "err_price": 0.06929804497029078,
+    "err_naive": 0.07445832244559014
+   },
+   {
+    "month": "2024-08-01",
+    "actual": 0.09903923214374899,
+    "forecast_price": 0.009198453114099324,
+    "forecast_naive": 0.0,
+    "beta_price": 0.023677527769027863,
+    "err_price": 0.08984077902964967,
+    "err_naive": 0.09903923214374899
+   },
+   {
+    "month": "2024-09-01",
+    "actual": -0.04089422035445267,
+    "forecast_price": 0.009760608812309935,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02962214132832226,
+    "err_price": -0.0506548291667626,
+    "err_naive": -0.04089422035445267
+   },
+   {
+    "month": "2024-10-01",
+    "actual": -0.02016445693251967,
+    "forecast_price": 0.0022876885195886798,
+    "forecast_naive": 0.0,
+    "beta_price": 0.027181511916981007,
+    "err_price": -0.02245214545210835,
+    "err_naive": -0.02016445693251967
+   },
+   {
+    "month": "2024-11-01",
+    "actual": -0.0348172393923285,
+    "forecast_price": 0.006273248697952779,
+    "forecast_naive": 0.0,
+    "beta_price": 0.028142818472884867,
+    "err_price": -0.041090488090281284,
+    "err_naive": -0.0348172393923285
+   },
+   {
+    "month": "2024-12-01",
+    "actual": -0.004759476614722757,
+    "forecast_price": -6.250698234325659e-05,
+    "forecast_naive": 0.0,
+    "beta_price": 0.027570099364276922,
+    "err_price": -0.004696969632379501,
+    "err_naive": -0.004759476614722757
+   },
+   {
+    "month": "2025-01-01",
+    "actual": 0.03624295030138569,
+    "forecast_price": 0.002731132073208467,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02787311427451805,
+    "err_price": 0.033511818228177226,
+    "err_naive": 0.03624295030138569
+   },
+   {
+    "month": "2025-02-01",
+    "actual": 0.024839017462387147,
+    "forecast_price": 0.004459610255471408,
+    "forecast_naive": 0.0,
+    "beta_price": 0.026996702677061314,
+    "err_price": 0.02037940720691574,
+    "err_naive": 0.024839017462387147
+   },
+   {
+    "month": "2025-03-01",
+    "actual": -0.040533052315588236,
+    "forecast_price": 0.006308079789528245,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02684010321077221,
+    "err_price": -0.04684113210511648,
+    "err_naive": -0.040533052315588236
+   },
+   {
+    "month": "2025-04-01",
+    "actual": -0.0004005368169757162,
+    "forecast_price": 0.0035648525912878796,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02614682900934879,
+    "err_price": -0.003965389408263596,
+    "err_naive": -0.0004005368169757162
+   },
+   {
+    "month": "2025-05-01",
+    "actual": 0.053997486856378174,
+    "forecast_price": -0.0017632758782316757,
+    "forecast_naive": 0.0,
+    "beta_price": 0.026214566293751677,
+    "err_price": 0.05576076273460985,
+    "err_naive": 0.053997486856378174
+   },
+   {
+    "month": "2025-06-01",
+    "actual": -0.02944216155909274,
+    "forecast_price": 0.0062449620192476804,
+    "forecast_naive": 0.0,
+    "beta_price": 0.021302087954298735,
+    "err_price": -0.03568712357834042,
+    "err_naive": -0.02944216155909274
+   },
+   {
+    "month": "2025-07-01",
+    "actual": 0.0008841999400530653,
+    "forecast_price": 0.0019612974508969832,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02067589901258512,
+    "err_price": -0.001077097510843918,
+    "err_naive": 0.0008841999400530653
+   },
+   {
+    "month": "2025-08-01",
+    "actual": 0.162503021831089,
+    "forecast_price": 0.006111186340761397,
+    "forecast_naive": 0.0,
+    "beta_price": 0.020729456897076844,
+    "err_price": 0.1563918354903276,
+    "err_naive": 0.162503021831089
+   },
+   {
+    "month": "2025-09-01",
+    "actual": 0.030193164173446974,
+    "forecast_price": 0.013928125317337559,
+    "forecast_naive": 0.0,
+    "beta_price": 0.024077227093343673,
+    "err_price": 0.016265038856109415,
+    "err_naive": 0.030193164173446974
+   },
+   {
+    "month": "2025-10-01",
+    "actual": 0.08924282727368293,
+    "forecast_price": 0.005689785248435013,
+    "forecast_naive": 0.0,
+    "beta_price": 0.02584364917475348,
+    "err_price": 0.08355304202524792,
+    "err_naive": 0.08924282727368293
+   },
+   {
+    "month": "2025-11-01",
+    "actual": 0.04003859837711943,
+    "forecast_price": 0.011780456052673301,
+    "forecast_naive": 0.0,
+    "beta_price": 0.025036483333706734,
+    "err_price": 0.028258142324446126,
+    "err_naive": 0.04003859837711943
+   },
+   {
+    "month": "2025-12-01",
+    "actual": -0.03683688175724242,
+    "forecast_price": 0.00959904209229444,
+    "forecast_naive": 0.0,
+    "beta_price": 0.026794682928078996,
+    "err_price": -0.04643592384953686,
+    "err_naive": -0.03683688175724242
+   }
+  ]
+ }
+}

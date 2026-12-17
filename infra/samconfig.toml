@@ -1,0 +1,18 @@
+# SAM CLI configuration for QuantAI (roadmap F7)
+# Region: ap-south-1 (Mumbai). Tags: project=quantai.
+# First-time:  sam build -t infra/template.yaml  then  sam deploy --config-file infra/samconfig.toml
+# Or run .\ship.ps1 from the repository root (tests -> build -> deploy -> sync -> invalidate).
+version = 0.1
+
+[default.global.parameters]
+stack_name = "quantai"
+region = "ap-south-1"
+
+[default.deploy.parameters]
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+confirm_changeset = false
+resolve_s3 = true
+s3_prefix = "quantai"
+tags = ["project=quantai"]
+# Uncomment to receive the US$5 budget alert and the API error alarm:
+# parameter_overrides = "AlertEmail=you@example.com GithubRepo=Rameshwor34/quantai"
