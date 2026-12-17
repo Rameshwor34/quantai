@@ -8,8 +8,8 @@
 #   .\ship.ps1 -msg "update" -AlertEmail you@example.com
 #
 # Guardrails: only S3 (two private buckets), CloudFront, Lambda, ECR, CloudWatch, Budgets and the OIDC
-# role are used. Never uploads raw data (only apps\web\out and artifacts\public). The repo stays
-# PRIVATE until the owner approves a secret scan and asks for the public release.
+# role are used. Never uploads raw data (only apps\web\out and artifacts\public). The repo is
+# public (released 17 Dec 2026 after the secret scan); gitleaks runs in pre-commit and CI.
 
 param(
     [string]$msg = "update",
@@ -47,7 +47,7 @@ if (-not $SkipTests) {
     & $python -m ruff check src scripts apps/api tests
 }
 
-Step "2/9 Commit and push (private repository)"
+Step "2/9 Commit and push (public repository)"
 if (-not $SkipGit) {
     git add -A
     git diff --cached --quiet

@@ -110,6 +110,9 @@ its membership dates).
   and in `data/manifest.yaml`.
 - **Admission gate:** named source, usable licence, timestamps that allow point-in-time joins, measured coverage,
   SHA-256 in `data/manifest.yaml`.
+- **Campaign data switch:** `scripts/run_campaign.py --data real` reads panels from `data/raw/real/` with the
+  same schema as the synthetic panels (long `date,ticker,close,volume` parquet and membership intervals
+  `ticker,start,end`). The default is `--data synthetic`.
 - **Never:** upload raw data, commit `*.csv`/`*.parquet`/`artifacts/`/`.env`, or publish Elliptic rows
   (CC BY-NC-ND 4.0).
 
@@ -148,8 +151,9 @@ sam deploy --config-file infra/samconfig.toml --parameter-overrides "AlertEmail=
 .\infra\teardown.ps1
 ```
 
-The GitHub repo stays **private** until the owner approves the secret scan (gitleaks runs in pre-commit and CI).
-Make it public only on the owner's explicit instruction.
+The GitHub repo is **public** (released 17 December 2026). The secret scan passed before the release:
+gitleaks ran over the full git history with no leaks, and the check runs in pre-commit and CI. No raw data,
+no secrets and no Elliptic rows are tracked.
 
 ## Guardrails
 

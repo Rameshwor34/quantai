@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Run the QuantAI research campaign (roadmap F7).
 
-Usage:  python scripts/run_campaign.py
+Usage:  python scripts/run_campaign.py                  # synthetic panels in data/raw/synthetic
+        python scripts/run_campaign.py --data real      # real panels in data/raw/real (same schema)
 
 What it does, per market (synthetic equities panel, synthetic crypto panel):
 - Freezes the last 18 months as a holdout (sealed here, opened once at the end).
@@ -18,6 +19,7 @@ education only. Not financial advice. No live trading or mining.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import shutil
@@ -168,10 +170,25 @@ def cost_models() -> dict[int, CostModel]:
 # Per-market data preparation
 # ---------------------------------------------------------------------------
 
-def prepare_market(market: str) -> dict:
+def check_panels(data_source: str) -> None:
+    """Fail early (before any file is touched) when a panel directory is incomplete."""
+    raw = DATA_DIR / "raw" / data_source
+    for market, cfg in MARKETS.items():
+        missing = [name for name in (cfg["panel"], cfg["membership"]) if not (raw / name).exists()]
+        if missing:
+            raise SystemExit(
+                f"[campaign] missing {data_source} panel files in {raw} ({market}): {', '.join(missing)}. "
+                "Synthetic: run scripts/build_demo_data.py. Real: build panels with the schema in README (Data)."
+            )
+
+
+def prepare_market(market: str, data_source: str = "synthetic") -> dict:
     cfg = MARKETS[market]
     ppy = int(cfg["periods_per_year"])
-    raw = DATA_DIR / "raw" / "synthetic"
+    check_panels(data_source)
+    raw = DATA_DIR / "raw" / data_source
+    if data_source != "synthetic":
+        cfg = {**cfg, "title": cfg["title"].replace(" (synthetic)", " (real data)")}
     panel = load_price_panel(raw / cfg["panel"])
     mem = load_membership(raw / cfg["membership"])
     close_all, volume_all = panel["close"], panel["volume"]
@@ -221,6 +238,7 @@ def prepare_market(market: str) -> dict:
     return {
         "market": market,
         "cfg": cfg,
+        "data_source": data_source,
         "ppy": ppy,
         "T": T,
         "n_dev": n_dev,
@@ -480,9 +498,13 @@ def build_run_record(
         },
         "meta": {
             "universe_title": cfg["title"],
-            "data": "synthetic",
-            "synthetic": True,
-            "data_note": "Synthetic demo data. Not real market data. Not a backtest on real history.",
+            "data": prep.get("data_source", "synthetic"),
+            "synthetic": prep.get("data_source", "synthetic") == "synthetic",
+            "data_note": (
+                "Synthetic demo data. Not real market data. Not a backtest on real history."
+                if prep.get("data_source", "synthetic") == "synthetic"
+                else "Real market data panels (data/raw/real). Research and education only."
+            ),
             "label_horizon_days": LABEL_HORIZON,
             "embargo_frac": EMBARGO_FRAC,
             "n_folds": 4,
@@ -540,10 +562,16 @@ def _key_for(split: str, cost: int) -> str:
 def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict], log: TrialLog) -> dict:
     trial_srs = log.trial_srs()
     n_trials = log.count()
+    synthetic = all(p.get("data_source", "synthetic") == "synthetic" for p in prep_all.values())
     out: dict = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "trial_count": int(n_trials),
-        "data_note": "All tests below use SYNTHETIC demo data.",
+        "data": "synthetic" if synthetic else "real",
+        "data_note": (
+            "All tests below use SYNTHETIC demo data."
+            if synthetic
+            else "Tests use real-data panels (data/raw/real)."
+        ),
         "H1": {},
         "H2": {},
         "spa": {},
@@ -754,7 +782,11 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
             "seed": SEEDS[0],
             "label_horizon_days": LABEL_HORIZON,
             "opened_once": True,
-            "data_note": "SYNTHETIC demo data. The 18-month holdout is sealed during model development and opened once here.",
+            "data_note": (
+                "SYNTHETIC demo data. The 18-month holdout is sealed during model development and opened once here."
+                if prep.get("data_source", "synthetic") == "synthetic"
+                else "Real-data panels. The 18-month holdout is sealed during model development and opened once here."
+            ),
             "equity": {"dates": dates, "net": net, "model": best_model},
             "git_commit": commit,
         }
@@ -767,6 +799,15 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
 # ---------------------------------------------------------------------------
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Run the QuantAI research campaign.")
+    ap.add_argument(
+        "--data",
+        choices=("synthetic", "real"),
+        default="synthetic",
+        help="panel source under data/raw/ (default: synthetic; real = data/raw/real with the same schema)",
+    )
+    data_source = ap.parse_args().data
+    check_panels(data_source)
     t0 = time.time()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
@@ -785,7 +826,7 @@ def main() -> None:
     results_all: dict[str, dict] = {}
     for market in MARKETS:
         print(f"[campaign] preparing {market} ...", flush=True)
-        prep = prepare_market(market)
+        prep = prepare_market(market, data_source=data_source)
         prep_all[market] = prep
         print(
             f"[campaign] {market}: T={prep['T']} dev_eval={prep['eval_idx'][0].date()}..{prep['eval_idx'][-1].date()} "
@@ -862,8 +903,12 @@ def main() -> None:
     summary = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": commit,
-        "data": "synthetic",
-        "data_note": "All campaign results use SYNTHETIC demo data. Not real market data.",
+        "data": data_source,
+        "data_note": (
+            "All campaign results use SYNTHETIC demo data. Not real market data."
+            if data_source == "synthetic"
+            else "All campaign results use real-data panels in data/raw/real."
+        ),
         "disclaimer": DISCLAIMER,
         "protocol": {
             "seeds": SEEDS,
