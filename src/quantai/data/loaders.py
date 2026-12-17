@@ -210,7 +210,7 @@ def load_elliptic_parquet(path_dir: str | Path) -> dict[str, Any]:
 OPEN_SOURCES: list[dict[str, str]] = [
     {
         "name": "sp500_history_fja05680",
-        "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes(January%2C%202000-%20December%2C%202022).csv",
+        "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv",
         "file": "open/sp500_history_fja05680.csv",
         "job": "Intra-year S&P 500 membership changes (patch annual snapshots)",
         "licence": "check repository",
@@ -271,7 +271,6 @@ def download_open_sources(dest: str | Path | None = None, *, timeout: int = 60) 
 
 def parse_ken_french_daily(zip_path: str | Path) -> pd.DataFrame:
     """Parse the Ken French daily factors CSV inside the downloaded zip."""
-    import io
     import zipfile
 
     with zipfile.ZipFile(zip_path) as zf:
