@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-12-17T07:33:51+00:00'
+generated_at: '2026-12-17T12:57:54+00:00'
 datasets:
   synthetic_equities_v1:
     source: QuantAI synthetic generator (equities, 240 names, 2700 business days)
@@ -178,6 +178,92 @@ datasets:
     synthetic: true
     notes: Licence-safe synthetic example graph. Contains no Elliptic rows.
     registered_at: '2026-12-17T04:40:00+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_equities_panel_v1:
+    source: Yahoo Finance chart API (daily OHLCV), point-in-time S&P 500 membership
+      from fja05680
+    licence: Yahoo Finance unofficial public API (research/education use)
+    path: raw/real/equities_panel.parquet
+    sha256: bf83b63bcd68448deffadef4de273914d592ea8b4e22ddd372d2390aa0b4e6e5
+    bytes: 4018231
+    rows: 525435
+    timestamps: true
+    coverage:
+      start: '2016-01-04'
+      end: '2026-12-16'
+      n_days: 2755
+      n_assets: 197
+    synthetic: false
+    notes: Real S&P 500 constituents, point-in-time membership, Yahoo daily prices.
+    registered_at: '2026-12-17T12:57:54+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_equities_membership_v1:
+    source: fja05680 S&P 500 historical membership (Kaggle) — point-in-time intervals
+    licence: Kaggle dataset fja05680 (public); research/education use
+    path: raw/real/equities_membership.parquet
+    sha256: 268203a59b6b55317b0373d87bb2e4419c4dde8591d2cb54d4a67c6d1c9238c8
+    bytes: 2813
+    rows: 215
+    timestamps: true
+    coverage:
+      n_assets: 200
+      start: '1996-01-02'
+      end: '2026-12-31'
+    synthetic: false
+    notes: Point-in-time S&P 500 listing intervals (start, end; end null = still listed).
+    registered_at: '2026-12-17T12:57:54+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_crypto_panel_v1:
+    source: Yahoo Finance chart API (daily OHLCV), point-in-time S&P 500 membership
+      from fja05680
+    licence: Yahoo Finance unofficial public API (research/education use)
+    path: raw/real/crypto_panel.parquet
+    sha256: bb01e6eb70ea5fc66961cd50110e5963a578bc292a2645790c2fcd1046407151
+    bytes: 634441
+    rows: 70096
+    timestamps: true
+    coverage:
+      start: '2019-01-01'
+      end: '2026-12-17'
+      n_days: 2908
+      n_assets: 26
+    synthetic: false
+    notes: Real crypto pairs, Yahoo daily prices.
+    registered_at: '2026-12-17T12:57:54+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_crypto_membership_v1:
+    source: QuantAI (static list of major pairs, all listed for whole window)
+    licence: QuantAI (original)
+    path: raw/real/crypto_membership.parquet
+    sha256: 5930928a044143b897b434d9898fa0b8736ae55fa927b75ac543eb8335f41966
+    bytes: 1441
+    rows: 26
+    timestamps: true
+    coverage:
+      n_assets: 26
+    synthetic: false
+    notes: All crypto pairs treated as listed for the whole window.
+    registered_at: '2026-12-17T12:57:54+00:00'
     admission:
       named_source: true
       usable_licence: true
