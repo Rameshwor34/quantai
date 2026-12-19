@@ -1,0 +1,332 @@
+# Locked Python dependencies for QuantAI (roadmap F7): exact versions the test suite last passed on.
+# Resolved for Python 3.12 on every platform (Windows, macOS, Linux).
+# Regenerate: uv pip compile pyproject.toml --extra dev --universal --python-version 3.12 --no-header -o requirements.lock
+# Install:    pip install -r requirements.lock && pip install --no-deps -e .   (CPU-only torch: install torch first from
+#             https://download.pytorch.org/whl/cpu, as CI does)
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via torch-geometric
+aiosignal==1.4.0
+    # via aiohttp
+annotated-doc==0.0.7
+    # via fastapi
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   httpx
+    #   starlette
+attrs==26.1.0
+    # via aiohttp
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+cffi==2.1.1
+    # via clarabel
+cfgv==3.5.0
+    # via pre-commit
+charset-normalizer==3.5.3
+    # via requests
+clarabel==0.11.1
+    # via cvxpy
+click==8.5.1
+    # via uvicorn
+cloudpickle==3.1.3
+    # via joblib
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   pytest
+    #   tqdm
+contourpy==1.4.0
+    # via matplotlib
+coverage==7.18.0
+    # via pytest-cov
+cuda-bindings==13.5.1 ; python_full_version < '3.15' and sys_platform == 'linux'
+    # via torch
+cuda-pathfinder==1.10.1 ; python_full_version < '3.15' and sys_platform == 'linux'
+    # via cuda-bindings
+cuda-toolkit==13.2.2 ; sys_platform == 'linux'
+    # via torch
+cvxpy==1.9.4
+    # via quantai (pyproject.toml)
+cycler==0.12.1
+    # via matplotlib
+distlib==0.4.5
+    # via virtualenv
+duckdb==2.0.1
+    # via quantai (pyproject.toml)
+fastapi==0.168.3
+    # via quantai (pyproject.toml)
+filelock==4.7.0
+    # via
+    #   python-discovery
+    #   torch
+    #   virtualenv
+fonttools==4.69.1
+    # via matplotlib
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via
+    #   torch
+    #   torch-geometric
+h11==0.16.0
+    # via
+    #   httpcore
+    #   uvicorn
+highspy==1.16.1
+    # via cvxpy
+httpcore==1.0.9
+    # via httpx
+httpx==0.29.0
+    # via quantai (pyproject.toml)
+hypothesis==6.177.1
+    # via quantai (pyproject.toml)
+identify==2.6.20
+    # via pre-commit
+idna==3.22
+    # via
+    #   anyio
+    #   httpx
+    #   requests
+    #   yarl
+iniconfig==2.3.1
+    # via pytest
+jinja2==3.1.6
+    # via
+    #   osqp
+    #   torch
+    #   torch-geometric
+joblib==1.6.0
+    # via
+    #   osqp
+    #   scikit-learn
+kiwisolver==1.5.1
+    # via matplotlib
+lightgbm==4.7.0
+    # via quantai (pyproject.toml)
+mangum==0.22.0
+    # via quantai (pyproject.toml)
+markupsafe==3.0.4
+    # via jinja2
+matplotlib==3.11.2
+    # via quantai (pyproject.toml)
+mpmath==1.3.0
+    # via sympy
+multidict==7.3.0
+    # via
+    #   aiohttp
+    #   yarl
+narwhals==2.31.0
+    # via
+    #   lightgbm
+    #   scikit-learn
+networkx==3.7
+    # via
+    #   quantai (pyproject.toml)
+    #   torch
+nodeenv==1.12.0
+    # via pre-commit
+numpy==2.5.5
+    # via
+    #   quantai (pyproject.toml)
+    #   clarabel
+    #   contourpy
+    #   cvxpy
+    #   highspy
+    #   lightgbm
+    #   matplotlib
+    #   osqp
+    #   pandas
+    #   qdldl
+    #   scikit-learn
+    #   scipy
+    #   scs
+    #   sparsediffpy
+    #   torch-geometric
+nvidia-cublas==13.4.3.11 ; sys_platform == 'linux'
+    # via
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+    #   torch
+nvidia-cuda-cccl==13.3.5.0.6 ; sys_platform == 'linux'
+    # via nvidia-nvshmem-cu13
+nvidia-cuda-cupti==13.2.86 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.2.86 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.2.86 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+    # via cuda-toolkit
+nvidia-cudnn-cu13==9.28.1.4 ; sys_platform == 'linux'
+    # via torch
+nvidia-cufft==12.2.0.57 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+    # via cuda-toolkit
+nvidia-cufile==1.17.1.22 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+    # via cuda-toolkit
+nvidia-cusolver==12.2.0.11 ; sys_platform == 'linux'
+    # via torch
+nvidia-cusparse==12.7.10.12 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1.post1 ; sys_platform == 'linux'
+    # via torch
+nvidia-nccl-cu13==2.32.3 ; sys_platform == 'linux'
+    # via torch
+nvidia-nvjitlink==13.5.79 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.8.0 ; sys_platform == 'linux'
+    # via torch
+nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+    # via cuda-toolkit
+opentelemetry-api==1.46.2
+    # via fastapi
+osqp==1.1.3
+    # via cvxpy
+packaging==26.4
+    # via
+    #   matplotlib
+    #   pytest
+    #   virtualenv
+pandas==3.1.2
+    # via quantai (pyproject.toml)
+pillow==13.0.0
+    # via matplotlib
+platformdirs==4.16.0
+    # via virtualenv
+pluggy==1.7.0
+    # via
+    #   pytest
+    #   pytest-cov
+polars==2.2.0
+    # via quantai (pyproject.toml)
+polars-runtime-32==2.2.0
+    # via polars
+pre-commit==4.7.0
+    # via quantai (pyproject.toml)
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+psutil==7.2.2
+    # via torch-geometric
+pyarrow==26.0.1
+    # via quantai (pyproject.toml)
+pycparser==3.12 ; implementation_name != 'PyPy'
+    # via cffi
+pydantic==2.14.4
+    # via
+    #   quantai (pyproject.toml)
+    #   fastapi
+pydantic-core==2.50.5
+    # via pydantic
+pygments==2.21.0
+    # via pytest
+pyparsing==3.3.4
+    # via
+    #   matplotlib
+    #   torch-geometric
+pytest==9.2.0
+    # via
+    #   quantai (pyproject.toml)
+    #   pytest-cov
+pytest-cov==7.1.0
+    # via quantai (pyproject.toml)
+python-dateutil==4.0.0
+    # via
+    #   matplotlib
+    #   pandas
+python-discovery==1.9.15
+    # via virtualenv
+pyyaml==6.0.5
+    # via
+    #   quantai (pyproject.toml)
+    #   pre-commit
+qdldl==0.1.9.post1
+    # via cvxpy
+requests==2.34.2
+    # via
+    #   quantai (pyproject.toml)
+    #   torch-geometric
+ruff==0.17.8
+    # via quantai (pyproject.toml)
+scikit-learn==1.10.0
+    # via quantai (pyproject.toml)
+scipy==1.18.1
+    # via
+    #   quantai (pyproject.toml)
+    #   clarabel
+    #   cvxpy
+    #   lightgbm
+    #   osqp
+    #   qdldl
+    #   scikit-learn
+    #   scs
+    #   sparsediffpy
+scs==3.4.0
+    # via cvxpy
+setuptools==84.2.1
+    # via
+    #   osqp
+    #   torch
+sortedcontainers==2.4.0
+    # via hypothesis
+sparsediffpy==0.10.0
+    # via cvxpy
+starlette==1.11.2
+    # via fastapi
+sympy==1.14.0
+    # via torch
+threadpoolctl==3.8.0
+    # via scikit-learn
+torch==2.16.0
+    # via quantai (pyproject.toml)
+torch-geometric==2.8.1
+    # via quantai (pyproject.toml)
+tqdm==4.70.2
+    # via torch-geometric
+triton==3.9.0 ; python_full_version < '3.16' and sys_platform == 'linux'
+    # via torch
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   fastapi
+    #   mangum
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   starlette
+    #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+urllib3==2.8.1
+    # via requests
+uvicorn==0.58.0
+    # via quantai (pyproject.toml)
+virtualenv==21.19.0
+    # via pre-commit
+xxhash==4.1.0
+    # via torch-geometric
+yarl==1.25.1
+    # via aiohttp
