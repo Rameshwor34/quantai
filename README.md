@@ -49,7 +49,7 @@ Desktop\quantai\
 │  ├─ btcx           BTC-X graph data, node/graph models, per-step protocol
 │  └─ mine           miner margin, break-even tariff, Monte Carlo simulator
 ├─ tests\            unit tests + tests\leakage (6 mandatory look-ahead checks)
-├─ scripts\          build_demo_data, download_data, run_campaign, run_btcx, run_mine, export_web_data, build_report, size_check
+├─ scripts\          build_demo_data, audit_data, download_data, run_campaign, run_btcx, run_mine, export_web_data, run_regimes, build_report, size_check
 ├─ infra\            template.yaml (SAM), samconfig.toml, teardown.ps1
 ├─ reports\          preregistration.md, paper.md, figures/
 ├─ ship.ps1          tests → commit/push → web build → image → ECR → sam deploy → sync → invalidate
@@ -62,10 +62,12 @@ Desktop\quantai\
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -e ".[dev]"
 .\.venv\Scripts\python scripts\build_demo_data.py   # synthetic panels + manifest
+.\.venv\Scripts\python scripts\audit_data.py       # schema checks, split / bad-tick scan (vendor-error control)
 .\.venv\Scripts\python scripts\run_campaign.py      # 432 trials, 288 Lab runs, ladder, H1/H2, holdout (~11 min)
 .\.venv\Scripts\python scripts\run_btcx.py          # BTC-X leaderboard + H3 (~7 min)
 .\.venv\Scripts\python scripts\run_mine.py          # MineAI readings A–D + H4 (~1 min)
 .\.venv\Scripts\python scripts\export_web_data.py   # public web JSON + leakage status
+.\.venv\Scripts\python scripts\run_regimes.py      # yearly + high/low volatility breakdown (regime control)
 .\.venv\Scripts\python scripts\build_report.py      # reports\paper.md + figures
 ```
 
@@ -86,6 +88,18 @@ API (optional, live mode):
 # then build the web app with NEXT_PUBLIC_API_BASE=http://127.0.0.1:8000
 ```
 
+## Threats-to-validity controls
+
+The guide's threats table is answered with code, not prose:
+
+| Threat | Control | Where |
+|---|---|---|
+| Regime dependence | Yearly breakdown and high/low volatility regimes of the honest cell; a bar's regime uses only earlier bars | `quantai.validate.regime`, `scripts/run_regimes.py`, paper §4.6 |
+| Vendor error | Schema and membership checks on every local panel; split / bad-tick / jump scan; cross-source sample audit (`--compare A B`) | `quantai.data.audit`, `scripts/audit_data.py`, paper §4.7 |
+
+The cross-source audit needs two vendors for the same tickers and dates, so it does not run on the synthetic
+demo (one source per market). With real data: `python scripts/audit_data.py --compare vendor_a.parquet vendor_b.parquet`.
+
 ## Tests
 
 ```powershell
@@ -98,6 +112,16 @@ Leakage suite: **truncation** (features unchanged when later rows are deleted), 
 column is caught), **shuffled labels** (skill ≈ 0), **one-bar delay** (a signal trades no earlier than the
 next bar), **cost monotonicity** (higher fees never raise net return), **universe** (no ticker trades outside
 its membership dates).
+
+Beyond the leakage suite: **property-based tests** (Hypothesis, `tests/test_properties.py`) check the core maths
+on generated inputs (costs non-negative and monotone in fees, purged walk-forward never trains on a label that
+reaches the test block, DSR never rises with more trials, HRP weights valid and scale-invariant, CVaR ≥ VaR,
+miner margin monotone with an exact break-even), and **infra guardrail tests** (`tests/test_infra.py`) read
+`infra/template.yaml` and fail CI if it adds a service outside the allowed list, drops the `project=quantai`
+tag, opens a bucket, caches POST, raises the Lambda timeout or concurrency, or widens the OIDC role beyond
+`Rameshwor34/quantai` on `main`.
+
+Locked Python dependencies: `requirements.lock` (all platforms, Python 3.12; `make lock` re-resolves it).
 
 ## Data
 
