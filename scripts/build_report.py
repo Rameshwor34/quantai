@@ -69,9 +69,9 @@ THREATS = [
     ("Survivorship", "Failed firms and delisted coins vanish", "Point-in-time membership; coverage %; negative control (survivors-only cell)."),
     ("Look-ahead", "Revised or same-bar data enters features", "Truncation test; one-bar delay; z-scores/label winsorisation fit on training rows only."),
     ("Selection bias", "Many runs, best one reported", "Append-only hash-chained trial log; DSR and SPA count every configuration tried."),
-    ("Regime dependence", "One bull market explains the result", "Yearly breakdown; high and low volatility periods."),
+    ("Regime dependence", "One bull market explains the result", "Yearly breakdown; high and low volatility periods (§4.6, `scripts/run_regimes.py`)."),
     ("Label uncertainty", "Elliptic labels are partial, features anonymised", "Report unknown share; no claims about individuals."),
-    ("Vendor error", "Splits, gaps, bad ticks", "Schema checks; cross-source sample audit."),
+    ("Vendor error", "Splits, gaps, bad ticks", "Schema checks; split / bad-tick scan; cross-source sample audit when two vendors overlap (§4.7, `scripts/audit_data.py`)."),
 ]
 
 
@@ -219,6 +219,35 @@ def fig_mine(out: Path) -> None:
     plt.close(fig)
 
 
+def fig_regimes(regimes: dict, out: Path) -> None:
+    markets = [m for m in MARKETS if m in regimes.get("markets", {})]
+    if not markets:
+        return
+    fig, axes = plt.subplots(1, len(markets), figsize=(12, 3.8), squeeze=False)
+    for ax, m in zip(axes[0], markets, strict=False):
+        models = regimes["markets"][m]["models"]
+        names = [k for k in MODELS if k in models]
+        years = sorted({y["year"] for k in names for y in models[k]["years"]})
+        grid = np.full((len(names), len(years)), np.nan)
+        for i, k in enumerate(names):
+            for y in models[k]["years"]:
+                if y["sharpe_mean"] is not None:
+                    grid[i, years.index(y["year"])] = y["sharpe_mean"]
+        lim = float(np.nanmax(np.abs(grid))) if np.isfinite(grid).any() else 1.0
+        ax.imshow(grid, cmap="RdYlGn", vmin=-lim, vmax=lim, aspect="auto")
+        for i in range(len(names)):
+            for j in range(len(years)):
+                if np.isfinite(grid[i, j]):
+                    ax.text(j, i, f"{grid[i, j]:+.1f}", ha="center", va="center", fontsize=7)
+        ax.set_xticks(range(len(years)), [str(y) for y in years], fontsize=8)
+        ax.set_yticks(range(len(names)), [MODEL_LABEL[k] for k in names], fontsize=8)
+        ax.set_title(f"{m}: net Sharpe by year (honest cell, 3 seeds)", fontsize=9)
+    fig.suptitle("Yearly breakdown on SYNTHETIC demo data", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out, dpi=130)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------
@@ -235,6 +264,8 @@ def main() -> None:
     btcx = load_json("btcx_metrics.json", {}) or {}
     readings = load_json("readings.json", {}) or {}
     leakage = load_json("leakage_status.json", {}) or {}
+    regimes = load_json("regimes.json", {}) or {}
+    audit = load_json("data_audit.json", {}) or {}
     manifest = {}
     mp = DATA_DIR / "manifest.yaml"
     if mp.exists():
@@ -246,6 +277,7 @@ def main() -> None:
         ("fig_holdout.png", fig_holdout, (holdout, FIGURES / "fig_holdout.png")),
         ("fig_btcx.png", fig_btcx, (btcx, FIGURES / "fig_btcx.png")),
         ("fig_mine.png", fig_mine, (FIGURES / "fig_mine.png",)),
+        ("fig_regimes.png", fig_regimes, (regimes, FIGURES / "fig_regimes.png")),
     ]:
         try:
             fn(*args)
@@ -473,6 +505,82 @@ def main() -> None:
         add("![Miner margin vs tariff](figures/fig_mine.png)")
         add("")
 
+    # 4.6 Regime dependence
+    add("### 4.6 Regime dependence (yearly and volatility breakdown)")
+    add("")
+    if regimes.get("markets"):
+        add(f"Honest Backtest Lab cell (purged walk-forward, {regimes['cell']['cost_bps']} bps + impact, point-in-time")
+        add(f"universe), mean over seeds 42–44. Basis: {regimes['basis']}. A bar is *high-volatility* when the")
+        add("benchmark's trailing volatility (window ending the bar before) is above the median of its own past values,")
+        add("so the split uses no future data (`tests/test_regime.py` checks this on generated inputs).")
+        add("")
+        for m in MARKETS:
+            mr = regimes["markets"].get(m)
+            if not mr:
+                continue
+            add(f"**{m.capitalize()}** ({mr.get('eval_start')} to {mr.get('eval_end')}):")
+            add("")
+            add("| Model | Net Sharpe | High-vol | Low-vol | High − low | Years with Sharpe > 0 | Worst year |")
+            add("|---|---|---|---|---|---|---|")
+            for k in MODELS:
+                r = mr["models"].get(k)
+                if not r:
+                    continue
+                yrs = [y for y in r["years"] if y["sharpe_mean"] is not None]
+                worst = min(yrs, key=lambda y: y["sharpe_mean"]) if yrs else None
+                pos = sum(1 for y in yrs if y["sharpe_mean"] > 0)
+                sign = "" if r["sharpe_gap_same_sign_all_seeds"] else " (sign varies by seed)"
+                add(
+                    f"| {MODEL_LABEL[k]} | {f2(r['overall_sharpe_mean'])} | {f2(r['volatility']['high']['sharpe_mean'])} | "
+                    f"{f2(r['volatility']['low']['sharpe_mean'])} | {f2(r['sharpe_gap_high_minus_low_mean'])}{sign} | "
+                    f"{pos} of {len(yrs)} | {worst['year'] if worst else '—'} ({f2(worst['sharpe_mean']) if worst else '—'}) |"
+                )
+            add("")
+        add("Partial first and last years are included and marked in `artifacts/regimes.json`. Regime Sharpes")
+        add("are point estimates over short sub-samples, without intervals; read them as a robustness check, not a result.")
+        add("")
+        if figs.get("fig_regimes.png"):
+            add("![Net Sharpe by year](figures/fig_regimes.png)")
+            add("")
+    else:
+        add("_Not run: `python scripts/run_regimes.py` writes `artifacts/regimes.json`._")
+        add("")
+
+    # 4.7 Vendor checks
+    add("### 4.7 Vendor checks (schema, splits and bad ticks, cross-source)")
+    add("")
+    if audit.get("panels"):
+        add("| Dataset | Rows | Tickers | Schema | Membership | Large moves (split-like / bad tick / other) |")
+        add("|---|---|---|---|---|---|")
+        for pnl in audit["panels"]:
+            sc = pnl["schema"]
+            mem = pnl.get("membership")
+            jk = (pnl.get("jumps") or {}).get("by_kind", {})
+            add(
+                f"| `{pnl['dataset']}` | {sc['rows']:,} | {sc['tickers']} | {'pass' if sc['passed'] else 'FAIL: ' + '; '.join(sc['issues'])} | "
+                f"{'—' if not mem else ('pass' if mem['passed'] else 'FAIL: ' + '; '.join(mem['issues']))} | "
+                f"{jk.get('split_like', 0)} / {jk.get('bad_tick', 0)} / {jk.get('jump', 0)} |"
+            )
+        add("")
+        add("Large moves are bar-to-bar price changes above 40%; the scan flags them for a human and never edits data.")
+        if any(p.get("synthetic") for p in audit["panels"]):
+            add("In the synthetic panels the generator crashes delisted names on their last day, so those moves are by design.")
+        add("")
+        if audit.get("cross_source"):
+            for cs in audit["cross_source"]:
+                rate = cs.get("mismatch_rate")
+                add(
+                    f"- Cross-source `{cs['source_a']}` vs `{cs['source_b']}`: {'pass' if cs['passed'] else 'FAIL'}, "
+                    f"{cs['tickers_compared']} tickers, {cs['compared_returns']:,} returns, mismatch rate "
+                    f"{'—' if rate is None else pct(rate, 2)} (tolerance {pct(cs['tolerance'], 1)})."
+                )
+        else:
+            add(f"- Cross-source audit: {audit.get('cross_source_note')}")
+        add("")
+    else:
+        add("_Not run: `python scripts/audit_data.py` writes `artifacts/data_audit.json`._")
+        add("")
+
     # 5. Limits
     add("## 5. Limits")
     add("")
@@ -491,11 +599,11 @@ def main() -> None:
     add("")
     add("1. Question + prior work: pre-registered H1–H4 committed before runs (`reports/preregistration.md`).")
     add("2. Data: manifest with SHA-256 (`data/manifest.yaml`); `scripts/build_demo_data.py` / `scripts/download_data.py`.")
-    add("3. Method: fixed seeds; locked dependencies (`pyproject.toml`, `apps/web/package-lock.json`).")
+    add("3. Method: fixed seeds; locked dependencies (`requirements.lock` for Python, `apps/web/package-lock.json` for the web app).")
     add("4. Results: one command rebuilds every figure: `python scripts/build_report.py`.")
     add("5. Limits: threats table above; tagged release matching this report.")
     add("")
-    add("Commands: `build_demo_data.py` → `run_campaign.py` → `run_btcx.py` → `run_mine.py` → `export_web_data.py` → `build_report.py`.")
+    add("Commands: `build_demo_data.py` → `audit_data.py` → `run_campaign.py` → `run_btcx.py` → `run_mine.py` → `export_web_data.py` → `run_regimes.py` → `build_report.py`.")
     add("")
 
     add("## References")

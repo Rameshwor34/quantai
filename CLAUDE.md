@@ -77,11 +77,13 @@ Desktop\quantai\
 # setup
 python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -e ".[dev]"
 python scripts\build_demo_data.py        # deterministic synthetic demo datasets + manifest
+python scripts\audit_data.py             # schema checks + split/bad-tick scan (vendor-error control)
 python scripts\run_campaign.py           # factorial ladder + trials log + artifacts/public
 python scripts\run_btcx.py               # BTC-X leaderboard (5 seeds)
 python scripts\run_mine.py               # MineAI readings A-D
 python scripts\build_report.py           # reports\paper.md + figures
 python scripts\export_web_data.py        # public JSON for the static web app
+python scripts\run_regimes.py            # yearly + volatility-regime breakdown (regime control)
 pytest -q                                # all tests (includes tests\leakage)
 ruff check .                             # lint
 npm --prefix apps/web run build          # static export to apps/web/out

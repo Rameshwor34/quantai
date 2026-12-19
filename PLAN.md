@@ -46,6 +46,17 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
       trial log verified) using public data (Yahoo Finance, S&P 500 membership). **AWS
       deploy is the only open item:** no AWS credentials are configured on this desktop,
       and the deploy needs the owner's spend OK (US$5 budget)
+- [x] M6 threats-to-validity controls (19 Dec 2026): regime breakdown (`scripts/run_regimes.py`,
+      paper §4.6), vendor checks (`scripts/audit_data.py`, paper §4.7), Hypothesis property tests,
+      infra guardrail tests, `requirements.lock`. Clean-clone demo build fixed (it failed on the
+      local-only real-data manifest entries).
+- [ ] Clean-copy rebuild (19 Dec 2026, Linux, locked deps): the equities/crypto campaign, H1, H2, the
+      ladder and the verdict gate reproduce to float precision; BTC-X GNN numbers shift slightly
+      (EvolveGCN most; H3 still rejected, gap +0.022 [+0.009, +0.036]). **H4 does not reproduce:**
+      the committed code gives *rejected* (DM +4.58, OOS R² 0.69) where the published result says
+      *not rejected* (DM −1.75). On synthetic data H4 is fixed by the generator, which builds
+      difficulty from 0.35 × last month's price return. The published `reports/paper.md` and
+      `apps/web/public/data` have not been regenerated yet; that waits for the owner's decision.
 
 ## Current results (synthetic demo data)
 
