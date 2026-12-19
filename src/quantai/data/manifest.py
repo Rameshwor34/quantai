@@ -7,6 +7,7 @@ point-in-time joins, measured coverage, and a SHA-256 recorded in data/manifest.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -127,15 +128,21 @@ def register_dataset(
 def verify_manifest(
     manifest: dict[str, Any] | None = None,
     base_dir: str | Path | None = None,
+    *,
+    names: Iterable[str] | None = None,
 ) -> list[str]:
-    """Verify every recorded dataset: file exists, hash matches, gate passes.
+    """Verify recorded datasets: file exists, hash matches, gate passes.
 
-    Returns a list of problem strings (empty means all good).
+    ``names`` limits the check to those dataset keys (default: every dataset). Returns a list of
+    problem strings (empty means all good).
     """
     m = manifest if manifest is not None else load_manifest()
     base = Path(base_dir) if base_dir is not None else DATA_DIR
+    wanted = set(names) if names is not None else None
     problems: list[str] = []
     for name, entry in (m.get("datasets") or {}).items():
+        if wanted is not None and name not in wanted:
+            continue
         checks = admission_gate(entry)
         for k in REQUIRED_GATE_FIELDS:
             if not checks.get(k, False):

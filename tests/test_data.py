@@ -114,3 +114,20 @@ def test_manifest_records_synthetic_datasets():
         assert e.get("sha256"), f"{name} has no sha256"
         assert e.get("source"), f"{name} has no source"
         assert "synthetic" in e
+
+
+def test_verify_manifest_can_limit_to_named_datasets(tmp_path):
+    """A clean clone has no local-only real data: verifying only the synthetic entries must pass."""
+    from quantai.data.manifest import register_dataset, verify_manifest
+
+    f = tmp_path / "raw" / "synthetic" / "x.parquet"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(b"synthetic bytes")
+    m: dict = {"datasets": {}}
+    register_dataset(m, "synth_v1", source="generator", licence="CC0-1.0", path="raw/synthetic/x.parquet",
+                     timestamps=True, rows=1, synthetic=True, coverage={"rows": 1}, base_dir=tmp_path)
+    m["datasets"]["real_v1"] = {**m["datasets"]["synth_v1"], "path": "raw/real/missing.parquet", "synthetic": False}
+    assert any("real_v1: file missing" in p for p in verify_manifest(m, tmp_path))
+    assert verify_manifest(m, tmp_path, names=["synth_v1"]) == []
+    f.write_bytes(b"tampered")
+    assert verify_manifest(m, tmp_path, names=["synth_v1"]) == ["synth_v1: SHA-256 mismatch"]

@@ -240,7 +240,16 @@ def main() -> None:
         "Synthetic entries are prototypes for offline demos and tests. Real Kaggle data requires scripts/download_data.py."
     )
     save_manifest(manifest, MANIFEST_PATH)
-    problems = verify_manifest(manifest, DATA_DIR)
+    # Verify what this script wrote. Real datasets are local-only (never in git), so on a clean clone
+    # their manifest entries have no file: report them, do not fail the synthetic build.
+    datasets = manifest.get("datasets") or {}
+    synthetic = [n for n, e in datasets.items() if e.get("synthetic")]
+    local_only = [n for n, e in datasets.items()
+                  if not e.get("synthetic") and not (DATA_DIR / str(e.get("path", ""))).exists()]
+    if local_only:
+        print(f"[demo] note: {len(local_only)} non-synthetic dataset(s) registered but not on this machine "
+              f"(local-only data, verified by scripts/download_data.py): {', '.join(local_only)}")
+    problems = verify_manifest(manifest, DATA_DIR, names=synthetic)
     if problems:
         print("[demo] MANIFEST PROBLEMS:")
         for pr in problems:
