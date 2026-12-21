@@ -1,5 +1,7 @@
 # QuantAI — an evidence-first quant research platform
 
+[**Open website**](https://rameshwor34.github.io/quantai/)
+
 **Roadmap project F7 · Rameshwor Poudel**
 
 > QuantAI · F7 · Research and education only. Not financial advice. No live trading or mining.
