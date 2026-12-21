@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T12:57:54+00:00",
+ "generated_at": "2026-12-21T09:59:47+00:00",
  "notes": "Admission gate: named source, usable licence, point-in-time timestamps, measured coverage, SHA-256. Synthetic entries are prototypes for offline demos and tests. Real Kaggle data requires scripts/download_data.py.",
  "datasets": [
   {
@@ -7,10 +7,10 @@
    "source": "QuantAI synthetic generator (equities, 240 names, 2700 business days)",
    "licence": "CC0-1.0",
    "rows": 602133,
-   "bytes": 9078300,
+   "bytes": 9077934,
    "synthetic": true,
-   "sha256": "aa30d3273ba3599a\u2026",
-   "sha256_full": "aa30d3273ba3599a765ff3a8802e11096184531fa0982843575c03605e04a6ca",
+   "sha256": "dc1019da97a93bf6\u2026",
+   "sha256_full": "dc1019da97a93bf6ade42024e8fa7085b2852261c83cfbe26af232ce7c4aa5b6",
    "coverage": {
     "start": "2016-08-26",
     "end": "2026-12-31",
@@ -58,10 +58,10 @@
    "source": "QuantAI synthetic generator (crypto, 50 pairs, 2700 calendar days)",
    "licence": "CC0-1.0",
    "rows": 115081,
-   "bytes": 1759006,
+   "bytes": 1759053,
    "synthetic": true,
-   "sha256": "ed25775ff945b62c\u2026",
-   "sha256_full": "ed25775ff945b62c6d4bfaa96c962826a99692cacc424dc03eac9ac291db7845",
+   "sha256": "aaf0eb3a16b4f216\u2026",
+   "sha256_full": "aaf0eb3a16b4f216188b82db58f81cc0fa3bc11d6078a27fe29c801875e60e37",
    "coverage": {
     "start": "2019-08-11",
     "end": "2026-12-31",
@@ -159,10 +159,10 @@
    "source": "QuantAI synthetic generator (BTC monthly price and difficulty)",
    "licence": "CC0-1.0",
    "rows": 120,
-   "bytes": 4992,
+   "bytes": 5013,
    "synthetic": true,
-   "sha256": "4827e418d7fa610d\u2026",
-   "sha256_full": "4827e418d7fa610d7dbcd61cc716b86d9f6777fd27899cfba4572720a8cd302f",
+   "sha256": "c43e1e81cc2b1490\u2026",
+   "sha256_full": "c43e1e81cc2b1490c0eb8c5a34de467ce4ea7264f9503bc930fb9eb43cafdfa2",
    "coverage": {
     "start": "2016-01-01",
     "end": "2025-12-01",
@@ -291,6 +291,98 @@
     "sha256": true
    },
    "notes": "All crypto pairs treated as listed for the whole window."
+  },
+  {
+   "name": "coinmetrics_btc_daily",
+   "source": "Coin Metrics community data archive, github.com/coinmetrics/data (csv/<asset>.csv) (btc.csv)",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 5789,
+   "bytes": 2482497,
+   "synthetic": false,
+   "sha256": "06495ff8e643432e\u2026",
+   "sha256_full": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+   "coverage": {
+    "start": "2010-07-18",
+    "end": "2026-05-23"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. Difficulty recovered as HashRate*1e12*86400/(BlkCnt*2^32). Non-commercial: do not republish rows."
+  },
+  {
+   "name": "real_cm_btc_monthly",
+   "source": "QuantAI monthly aggregate of coinmetrics_btc_daily",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 190,
+   "bytes": 10391,
+   "synthetic": false,
+   "sha256": "9583a039e9ca2bf2\u2026",
+   "sha256_full": "9583a039e9ca2bf2b3ed8cb8899aa8e0df95c8d76c82f3ada268a035a1404522",
+   "coverage": {
+    "start": "2010-07-01",
+    "end": "2026-04-01"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Month-end price, block-weighted mean difficulty, monthly price return. Complete months only."
+  },
+  {
+   "name": "real_cm_crypto_panel",
+   "source": "Coin Metrics community data archive, github.com/coinmetrics/data (csv/<asset>.csv)",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 215245,
+   "bytes": 4025046,
+   "synthetic": false,
+   "sha256": "9f74b7b90c56ab04\u2026",
+   "sha256_full": "9f74b7b90c56ab0488806f03866e0603cc4a1620d4da48f2f1bbdfb286ef8dc1",
+   "coverage": {
+    "start": "2017-01-01",
+    "end": "2026-05-23",
+    "n_assets_ever_member": 79,
+    "n_members_last_date": 40,
+    "ended_before_last_date": 9
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. monthly top-N by trailing 30-day reported spot volume, ranked at the end of the previous month; top 40. Stablecoins and wrapped copies removed by rule. Volume = reported spot USD volume / price (units)."
+  },
+  {
+   "name": "real_cm_crypto_membership",
+   "source": "QuantAI point-in-time membership from real_cm_crypto_panel volume ranks",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 382,
+   "bytes": 4581,
+   "synthetic": false,
+   "sha256": "31adb882b24b770b\u2026",
+   "sha256_full": "31adb882b24b770b7f712e1a7b854d414fc74d8eaf6f29fc7d8dbe8d89df80cd",
+   "coverage": {
+    "start": "2017-01-01",
+    "end": "2026-05-23",
+    "n_assets": 79
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Intervals per asset; an asset leaves when it drops out of the top-N or its data ends."
   }
  ],
  "register": [

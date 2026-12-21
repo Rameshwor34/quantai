@@ -28,23 +28,23 @@
   },
   "cost_label": "20 bps linear + square-root impact",
   "holdout_sealed": "2025-07-22 to 2026-12-31",
-  "git_commit": null,
+  "git_commit": "01e95b2",
   "disclaimer": "QuantAI \u00b7 F7 \u00b7 Research and education only. Not financial advice. No live trading or mining."
  },
  "metrics": {
-  "net_sharpe": -4.869498410447391,
-  "gross_sharpe": 0.4540664986059204,
-  "cagr": -0.13706738909379534,
-  "annual_volatility": 0.030171570665836114,
-  "max_drawdown": 0.4952143039035014,
-  "var_95": 0.003983370111995736,
-  "cvar_95": 0.004714613327081996,
+  "net_sharpe": -4.8694984104473935,
+  "gross_sharpe": 0.4540664986059184,
+  "cagr": -0.13706738909379568,
+  "annual_volatility": 0.030171570665836107,
+  "max_drawdown": 0.4952143039035022,
+  "var_95": 0.003983370111995765,
+  "cvar_95": 0.0047146133270819955,
   "avg_turnover": 0.2540062574746421,
   "total_cost": 0.7258509589619346,
-  "benchmark_sharpe": 0.9900754500188657,
+  "benchmark_sharpe": 0.9900754500188653,
   "hit_rate": 0.40223944875107664,
-  "total_return": -0.4929668582500669,
-  "sharpe_per_period": -0.30674956675400294,
+  "total_return": -0.4929668582500677,
+  "sharpe_per_period": -0.3067495667540031,
   "n_obs": 1161
  },
  "equity": {
@@ -1472,13 +1472,13 @@
     "costs_on": false,
     "honest": false,
     "naive": true,
-    "sharpe": 0.6196438863986022,
+    "sharpe": 0.6196438863986026,
     "key": "",
     "metrics": {
-     "gross_sharpe": 0.6196438863986022,
-     "cagr": 0.014929280012572654,
-     "max_drawdown": 0.03537037345858263,
-     "cvar_95": 0.0031801808361037764,
+     "gross_sharpe": 0.6196438863986026,
+     "cagr": 0.014929280012573098,
+     "max_drawdown": 0.03537037345858274,
+     "cvar_95": 0.0031801808361037786,
      "total_cost": 0.0,
      "avg_turnover": 0.297951846815446
     }
@@ -1492,13 +1492,13 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": -2.2863122578268245,
+    "sharpe": -2.286312257826824,
     "key": "costs",
     "metrics": {
-     "gross_sharpe": 0.6196438863986022,
-     "cagr": -0.05744814519707597,
-     "max_drawdown": 0.2520593985546974,
-     "cvar_95": 0.0036422988053041593,
+     "gross_sharpe": 0.6196438863986026,
+     "cagr": -0.05744814519707564,
+     "max_drawdown": 0.2520593985546963,
+     "cvar_95": 0.00364229880530416,
      "total_cost": 0.34066714399914255,
      "avg_turnover": 0.297951846815446
     }
@@ -1512,13 +1512,13 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 0.42546489466487813,
+    "sharpe": 0.425464894664879,
     "key": "universe",
     "metrics": {
-     "gross_sharpe": 0.42546489466487813,
+     "gross_sharpe": 0.425464894664879,
      "cagr": 0.010149021309431516,
-     "max_drawdown": 0.05476108039366989,
-     "cvar_95": 0.003341372144898023,
+     "max_drawdown": 0.05476108039366956,
+     "cvar_95": 0.0033413721448980194,
      "total_cost": 0.0,
      "avg_turnover": 0.29787742282830787
     }
@@ -1535,10 +1535,10 @@
     "sharpe": -2.415606528980305,
     "key": "costs|universe",
     "metrics": {
-     "gross_sharpe": 0.42546489466487813,
-     "cagr": -0.06062030903053972,
-     "max_drawdown": 0.26537714209227115,
-     "cvar_95": 0.0038224034093009515,
+     "gross_sharpe": 0.425464894664879,
+     "cagr": -0.06062030903053939,
+     "max_drawdown": 0.2653771420922689,
+     "cvar_95": 0.0038224034093009506,
      "total_cost": 0.33444550271127327,
      "avg_turnover": 0.29787742282830787
     }
@@ -1552,15 +1552,15 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 0.5489384109127351,
+    "sharpe": 0.5489384109127347,
     "key": "split",
     "metrics": {
-     "gross_sharpe": 0.5489384109127351,
-     "cagr": 0.012886208378803277,
-     "max_drawdown": 0.04140823527088622,
-     "cvar_95": 0.0030296041523915937,
+     "gross_sharpe": 0.5489384109127347,
+     "cagr": 0.012886208378803943,
+     "max_drawdown": 0.041408235270883664,
+     "cvar_95": 0.0030296041523915945,
      "total_cost": 0.0,
-     "avg_turnover": 0.25461384466993914
+     "avg_turnover": 0.2546138446699391
     }
    },
    {
@@ -1572,15 +1572,15 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": -2.0028720942270444,
+    "sharpe": -2.0028720942270453,
     "key": "costs|split",
     "metrics": {
-     "gross_sharpe": 0.5489384109127351,
-     "cagr": -0.04875381084863273,
-     "max_drawdown": 0.22976009130783925,
-     "cvar_95": 0.0033639232843491497,
+     "gross_sharpe": 0.5489384109127347,
+     "cagr": -0.048753810848632395,
+     "max_drawdown": 0.22976009130783825,
+     "cvar_95": 0.0033639232843491475,
      "total_cost": 0.28913652214825236,
-     "avg_turnover": 0.25461384466993914
+     "avg_turnover": 0.2546138446699391
     }
    },
    {
@@ -1592,13 +1592,13 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 0.4540664986059204,
+    "sharpe": 0.4540664986059184,
     "key": "split|universe",
     "metrics": {
-     "gross_sharpe": 0.4540664986059204,
-     "cagr": 0.01040856009968194,
-     "max_drawdown": 0.04518430347548508,
-     "cvar_95": 0.002799333664946048,
+     "gross_sharpe": 0.4540664986059184,
+     "cagr": 0.010408560099681496,
+     "max_drawdown": 0.04518430347548674,
+     "cvar_95": 0.002799333664946049,
      "total_cost": 0.0,
      "avg_turnover": 0.2540062574746421
     }
@@ -1612,40 +1612,40 @@
     "costs_on": true,
     "honest": true,
     "naive": false,
-    "sharpe": -2.088845123899802,
+    "sharpe": -2.0888451238998056,
     "key": "costs|split|universe",
     "metrics": {
-     "gross_sharpe": 0.4540664986059204,
+     "gross_sharpe": 0.4540664986059184,
      "cagr": -0.04991891892369604,
-     "max_drawdown": 0.24484425196469894,
-     "cvar_95": 0.003164852173954659,
+     "max_drawdown": 0.24484425196469928,
+     "cvar_95": 0.0031648521739546572,
      "total_cost": 0.2834990615698453,
      "avg_turnover": 0.2540062574746421
     }
    }
   ],
   "decomposition": {
-   "naive_sharpe": 0.6196438863986022,
-   "honest_sharpe": -2.088845123899802,
-   "total_loss": 2.708489010298404,
+   "naive_sharpe": 0.6196438863986026,
+   "honest_sharpe": -2.0888451238998056,
+   "total_loss": 2.708489010298408,
    "shapley": {
-    "split": -0.13735893778834893,
-    "universe": 0.13074503771220974,
-    "costs": 2.715102910374543
+    "split": -0.1373589377883468,
+    "universe": 0.1307450377122108,
+    "costs": 2.715102910374544
    },
-   "shapley_sum": 2.708489010298404,
+   "shapley_sum": 2.708489010298408,
    "shapley_check": 0.0,
    "shares": {
-    "split": -0.05071423116950938,
-    "universe": 0.048272316119829885,
-    "costs": 1.0024419150496795
+    "split": -0.05071423116950852,
+    "universe": 0.048272316119830204,
+    "costs": 1.0024419150496784
    }
   },
   "path": [
    {
     "key": "naive",
     "label": "Naive (random K-fold, survivors, zero cost)",
-    "sharpe": 0.6196438863986022,
+    "sharpe": 0.6196438863986026,
     "split_on": false,
     "universe_on": false,
     "costs_on": false
@@ -1653,7 +1653,7 @@
    {
     "key": "split",
     "label": "+ purge (purged walk-forward)",
-    "sharpe": 0.5489384109127351,
+    "sharpe": 0.5489384109127347,
     "split_on": true,
     "universe_on": false,
     "costs_on": false
@@ -1661,7 +1661,7 @@
    {
     "key": "split|universe",
     "label": "+ point-in-time universe",
-    "sharpe": 0.4540664986059204,
+    "sharpe": 0.4540664986059184,
     "split_on": true,
     "universe_on": true,
     "costs_on": false
@@ -1669,7 +1669,7 @@
    {
     "key": "costs|split|universe",
     "label": "+ costs (fee + spread + impact)",
-    "sharpe": -2.088845123899802,
+    "sharpe": -2.0888451238998056,
     "split_on": true,
     "universe_on": true,
     "costs_on": true
@@ -1691,16 +1691,16 @@
   }
  },
  "dsr": {
-  "dsr": 6.937255955965573e-98,
-  "psr": 6.937255955965573e-98,
-  "sharpe": -0.30674956675400294,
-  "sharpe_annualized": -4.869498410447391,
-  "sr_star": 0.3052612517236268,
-  "sr_std": 0.10147276432007417,
+  "dsr": 6.93725595596498e-98,
+  "psr": 6.93725595596498e-98,
+  "sharpe": -0.3067495667540031,
+  "sharpe_annualized": -4.8694984104473935,
+  "sr_star": 0.3052612517236269,
+  "sr_std": 0.1014727643200742,
   "n_trials": 432,
   "n_obs": 1161,
-  "skew": -0.19824708796587975,
-  "kurtosis": 3.099738145188846,
+  "skew": -0.19824708796587842,
+  "kurtosis": 3.099738145188847,
   "periods_per_year": 252.0,
   "pass": false
  }

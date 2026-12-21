@@ -28,22 +28,22 @@
   },
   "cost_label": "10 bps linear + square-root impact",
   "holdout_sealed": "2025-07-02 to 2026-12-31",
-  "git_commit": null,
+  "git_commit": "01e95b2",
   "disclaimer": "QuantAI \u00b7 F7 \u00b7 Research and education only. Not financial advice. No live trading or mining."
  },
  "metrics": {
   "net_sharpe": -1.8397764348913666,
-  "gross_sharpe": 0.1175836675110069,
-  "cagr": -0.32509701294448357,
+  "gross_sharpe": 0.11758366751100727,
+  "cagr": -0.32509701294448423,
   "annual_volatility": 0.2024516247392499,
-  "max_drawdown": 0.7208990264459105,
-  "var_95": 0.018273225886769443,
+  "max_drawdown": 0.720899026445911,
+  "var_95": 0.01827322588676945,
   "cvar_95": 0.023600343387925198,
   "avg_turnover": 0.22095670619351157,
   "total_cost": 1.164802838621156,
-  "benchmark_sharpe": 0.11264616116304639,
+  "benchmark_sharpe": 0.11264616116304667,
   "hit_rate": 0.46933085501858735,
-  "total_return": -0.686228959927887,
+  "total_return": -0.6862289599278879,
   "sharpe_per_period": -0.0962982998239878,
   "n_obs": 1076
  },
@@ -1370,13 +1370,13 @@
     "costs_on": false,
     "honest": false,
     "naive": true,
-    "sharpe": 0.7426033769999573,
+    "sharpe": 0.7426033769999578,
     "key": "",
     "metrics": {
-     "gross_sharpe": 0.7426033769999573,
-     "cagr": 0.14277381225932428,
-     "max_drawdown": 0.21199051931335533,
-     "cvar_95": 0.02266426945924038,
+     "gross_sharpe": 0.7426033769999578,
+     "cagr": 0.14277381225932473,
+     "max_drawdown": 0.21199051931335466,
+     "cvar_95": 0.02266426945924039,
      "total_cost": 0.0,
      "avg_turnover": 0.19338342136607767
     }
@@ -1390,13 +1390,13 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": -0.7146323603809908,
+    "sharpe": -0.71463236038099,
     "key": "costs",
     "metrics": {
-     "gross_sharpe": 0.7426033769999573,
-     "cagr": -0.16252555588388762,
-     "max_drawdown": 0.5748789700623866,
-     "cvar_95": 0.024556495225046323,
+     "gross_sharpe": 0.7426033769999578,
+     "cagr": -0.1625255558838864,
+     "max_drawdown": 0.574878970062386,
+     "cvar_95": 0.02455649522504633,
      "total_cost": 0.9121477767321582,
      "avg_turnover": 0.19338342136607767
     }
@@ -1410,13 +1410,13 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 0.6783693253369871,
+    "sharpe": 0.6783693253369882,
     "key": "universe",
     "metrics": {
-     "gross_sharpe": 0.6783693253369871,
-     "cagr": 0.12427606121364287,
-     "max_drawdown": 0.258574957742959,
-     "cvar_95": 0.02253966700009547,
+     "gross_sharpe": 0.6783693253369882,
+     "cagr": 0.12427606121364243,
+     "max_drawdown": 0.25857495774296113,
+     "cvar_95": 0.022539667000095468,
      "total_cost": 0.0,
      "avg_turnover": 0.19769446367702356
     }
@@ -1430,12 +1430,12 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": -0.8158125187074549,
+    "sharpe": -0.8158125187074533,
     "key": "costs|universe",
     "metrics": {
-     "gross_sharpe": 0.6783693253369871,
-     "cagr": -0.17507457389666592,
-     "max_drawdown": 0.5991161950650035,
+     "gross_sharpe": 0.6783693253369882,
+     "cagr": -0.1750745738966657,
+     "max_drawdown": 0.5991161950650039,
      "cvar_95": 0.023881864257830853,
      "total_cost": 0.908926565678966,
      "avg_turnover": 0.19769446367702356
@@ -1450,15 +1450,15 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": -0.05586968187030697,
+    "sharpe": -0.05586968187030739,
     "key": "split",
     "metrics": {
-     "gross_sharpe": -0.05586968187030697,
-     "cagr": -0.03157290882890029,
-     "max_drawdown": 0.4249950933426574,
-     "cvar_95": 0.022488580110093737,
+     "gross_sharpe": -0.05586968187030739,
+     "cagr": -0.03157290882890096,
+     "max_drawdown": 0.4249950933426587,
+     "cvar_95": 0.022488580110093734,
      "total_cost": 0.0,
-     "avg_turnover": 0.21198199823253655
+     "avg_turnover": 0.21198199823253658
     }
    },
    {
@@ -1470,15 +1470,15 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": -1.6968576559984532,
+    "sharpe": -1.6968576559984536,
     "key": "costs|split",
     "metrics": {
-     "gross_sharpe": -0.05586968187030697,
-     "cagr": -0.3155989867554413,
-     "max_drawdown": 0.6950706484763096,
-     "cvar_95": 0.024768883660224204,
-     "total_cost": 1.01852281219701,
-     "avg_turnover": 0.21198199823253655
+     "gross_sharpe": -0.05586968187030739,
+     "cagr": -0.31559898675544185,
+     "max_drawdown": 0.6950706484763103,
+     "cvar_95": 0.024768883660224197,
+     "total_cost": 1.0185228121970098,
+     "avg_turnover": 0.21198199823253658
     }
    },
    {
@@ -1490,12 +1490,12 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 0.1175836675110069,
+    "sharpe": 0.11758366751100727,
     "key": "split|universe",
     "metrics": {
-     "gross_sharpe": 0.1175836675110069,
-     "cagr": 0.004113118065663279,
-     "max_drawdown": 0.3001170933077346,
+     "gross_sharpe": 0.11758366751100727,
+     "cagr": 0.004113118065661725,
+     "max_drawdown": 0.30011709330773595,
      "cvar_95": 0.021170772466833004,
      "total_cost": 0.0,
      "avg_turnover": 0.22095670619351157
@@ -1510,12 +1510,12 @@
     "costs_on": true,
     "honest": true,
     "naive": false,
-    "sharpe": -1.6529560892681552,
+    "sharpe": -1.6529560892681543,
     "key": "costs|split|universe",
     "metrics": {
-     "gross_sharpe": 0.1175836675110069,
-     "cagr": -0.2970788994439525,
-     "max_drawdown": 0.6873537911641595,
+     "gross_sharpe": 0.11758366751100727,
+     "cagr": -0.2970788994439527,
+     "max_drawdown": 0.6873537911641598,
      "cvar_95": 0.0232538370541061,
      "total_cost": 1.0459281306890467,
      "avg_turnover": 0.22095670619351157
@@ -1523,19 +1523,19 @@
    }
   ],
   "decomposition": {
-   "naive_sharpe": 0.7426033769999573,
-   "honest_sharpe": -1.6529560892681552,
-   "total_loss": 2.3955594662681126,
+   "naive_sharpe": 0.7426033769999578,
+   "honest_sharpe": -1.6529560892681543,
+   "total_loss": 2.395559466268112,
    "shapley": {
-    "split": 0.8023740353842286,
-    "universe": -0.005268036864917582,
-    "costs": 1.5984534677488011
+    "split": 0.8023740353842295,
+    "universe": -0.005268036864918467,
+    "costs": 1.598453467748801
    },
    "shapley_sum": 2.395559466268112,
-   "shapley_check": 4.440892098500626e-16,
+   "shapley_check": 0.0,
    "shares": {
-    "split": 0.33494223236052467,
-    "universe": -0.0021990841551198545,
+    "split": 0.33494223236052506,
+    "universe": -0.0021990841551202244,
     "costs": 0.667256851794595
    }
   },
@@ -1543,7 +1543,7 @@
    {
     "key": "naive",
     "label": "Naive (random K-fold, survivors, zero cost)",
-    "sharpe": 0.7426033769999573,
+    "sharpe": 0.7426033769999578,
     "split_on": false,
     "universe_on": false,
     "costs_on": false
@@ -1551,7 +1551,7 @@
    {
     "key": "split",
     "label": "+ purge (purged walk-forward)",
-    "sharpe": -0.05586968187030697,
+    "sharpe": -0.05586968187030739,
     "split_on": true,
     "universe_on": false,
     "costs_on": false
@@ -1559,7 +1559,7 @@
    {
     "key": "split|universe",
     "label": "+ point-in-time universe",
-    "sharpe": 0.1175836675110069,
+    "sharpe": 0.11758366751100727,
     "split_on": true,
     "universe_on": true,
     "costs_on": false
@@ -1567,7 +1567,7 @@
    {
     "key": "costs|split|universe",
     "label": "+ costs (fee + spread + impact)",
-    "sharpe": -1.6529560892681552,
+    "sharpe": -1.6529560892681543,
     "split_on": true,
     "universe_on": true,
     "costs_on": true
@@ -1589,16 +1589,16 @@
   }
  },
  "dsr": {
-  "dsr": 6.195361040549431e-40,
-  "psr": 6.195361040549431e-40,
+  "dsr": 6.195361040549164e-40,
+  "psr": 6.195361040549164e-40,
   "sharpe": -0.0962982998239878,
   "sharpe_annualized": -1.8397764348913666,
-  "sr_star": 0.3052612517236268,
-  "sr_std": 0.10147276432007417,
+  "sr_star": 0.3052612517236269,
+  "sr_std": 0.1014727643200742,
   "n_trials": 432,
   "n_obs": 1076,
-  "skew": -0.07124732112917745,
-  "kurtosis": 3.438382486348509,
+  "skew": -0.0712473211291778,
+  "kurtosis": 3.438382486348508,
   "periods_per_year": 365.0,
   "pass": false
  }

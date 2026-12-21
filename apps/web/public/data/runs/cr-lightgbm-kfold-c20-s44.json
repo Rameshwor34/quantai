@@ -28,23 +28,23 @@
   },
   "cost_label": "20 bps linear + square-root impact",
   "holdout_sealed": "2025-07-02 to 2026-12-31",
-  "git_commit": null,
+  "git_commit": "01e95b2",
   "disclaimer": "QuantAI \u00b7 F7 \u00b7 Research and education only. Not financial advice. No live trading or mining."
  },
  "metrics": {
-  "net_sharpe": 0.6025606939018009,
-  "gross_sharpe": 2.820145004568168,
-  "cagr": 0.1061245238181554,
-  "annual_volatility": 0.20080907179366247,
-  "max_drawdown": 0.28569961625656215,
-  "var_95": 0.01673195728274868,
-  "cvar_95": 0.02150824570159238,
+  "net_sharpe": 0.6025606939018013,
+  "gross_sharpe": 2.820145004568169,
+  "cagr": 0.10612452381815496,
+  "annual_volatility": 0.2008090717936625,
+  "max_drawdown": 0.28569961625656237,
+  "var_95": 0.016731957282748712,
+  "cvar_95": 0.021508245701592384,
   "avg_turnover": 0.19526088853204643,
   "total_cost": 1.2442956657575477,
-  "benchmark_sharpe": 0.11264616116304639,
+  "benchmark_sharpe": 0.11264616116304667,
   "hit_rate": 0.5130111524163569,
-  "total_return": 0.3462690264859023,
-  "sharpe_per_period": 0.03153946820007617,
+  "total_return": 0.34626902648590097,
+  "sharpe_per_period": 0.03153946820007619,
   "n_obs": 1076
  },
  "equity": {
@@ -1370,13 +1370,13 @@
     "costs_on": false,
     "honest": false,
     "naive": true,
-    "sharpe": 3.5053826945401085,
+    "sharpe": 3.5053826945401094,
     "key": "",
     "metrics": {
-     "gross_sharpe": 3.5053826945401085,
-     "cagr": 0.9529592076098989,
-     "max_drawdown": 0.1091437932427044,
-     "cvar_95": 0.019358273126295213,
+     "gross_sharpe": 3.5053826945401094,
+     "cagr": 0.9529592076099003,
+     "max_drawdown": 0.10914379324270462,
+     "cvar_95": 0.019358273126295202,
      "total_cost": 0.0,
      "avg_turnover": 0.19197933638700576
     }
@@ -1390,13 +1390,13 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": 1.833288141759196,
+    "sharpe": 1.8332881417591964,
     "key": "costs",
     "metrics": {
-     "gross_sharpe": 3.5053826945401085,
-     "cagr": 0.4221324656713348,
+     "gross_sharpe": 3.5053826945401094,
+     "cagr": 0.42213246567133633,
      "max_drawdown": 0.20363347884712224,
-     "cvar_95": 0.021550814299140356,
+     "cvar_95": 0.021550814299140346,
      "total_cost": 0.9322705566509254,
      "avg_turnover": 0.19197933638700576
     }
@@ -1410,12 +1410,12 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 2.820145004568168,
+    "sharpe": 2.820145004568169,
     "key": "universe",
     "metrics": {
-     "gross_sharpe": 2.820145004568168,
-     "cagr": 0.6891487233118239,
-     "max_drawdown": 0.11716191455006797,
+     "gross_sharpe": 2.820145004568169,
+     "cagr": 0.6891487233118248,
+     "max_drawdown": 0.1171619145500683,
      "cvar_95": 0.019810524692177926,
      "total_cost": 0.0,
      "avg_turnover": 0.19526088853204643
@@ -1430,10 +1430,10 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": 1.1552527114105873,
+    "sharpe": 1.1552527114105882,
     "key": "costs|universe",
     "metrics": {
-     "gross_sharpe": 2.820145004568168,
+     "gross_sharpe": 2.820145004568169,
      "cagr": 0.23174454684953538,
      "max_drawdown": 0.2368340706520502,
      "cvar_95": 0.020807244257431506,
@@ -1450,13 +1450,13 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": 0.6015165871588914,
+    "sharpe": 0.6015165871588931,
     "key": "split",
     "metrics": {
-     "gross_sharpe": 0.6015165871588914,
-     "cagr": 0.1048320784284893,
-     "max_drawdown": 0.21451149087009258,
-     "cvar_95": 0.02078295370078487,
+     "gross_sharpe": 0.6015165871588931,
+     "cagr": 0.10483207842848996,
+     "max_drawdown": 0.21451149087009347,
+     "cvar_95": 0.020782953700784874,
      "total_cost": 0.0,
      "avg_turnover": 0.17969766277949334
     }
@@ -1470,12 +1470,12 @@
     "costs_on": true,
     "honest": false,
     "naive": false,
-    "sharpe": -0.8505010012258672,
+    "sharpe": -0.8505010012258655,
     "key": "costs|split",
     "metrics": {
-     "gross_sharpe": 0.6015165871588914,
-     "cagr": -0.1765461514387926,
-     "max_drawdown": 0.5195201933613302,
+     "gross_sharpe": 0.6015165871588931,
+     "cagr": -0.17654615143879238,
+     "max_drawdown": 0.5195201933613305,
      "cvar_95": 0.022465327363632222,
      "total_cost": 0.8631129778430497,
      "avg_turnover": 0.17969766277949334
@@ -1490,12 +1490,12 @@
     "costs_on": false,
     "honest": false,
     "naive": false,
-    "sharpe": -0.2515195300022967,
+    "sharpe": -0.251519530002296,
     "key": "split|universe",
     "metrics": {
-     "gross_sharpe": -0.2515195300022967,
-     "cagr": -0.062404569543215826,
-     "max_drawdown": 0.3135225176742258,
+     "gross_sharpe": -0.251519530002296,
+     "cagr": -0.06240456954321649,
+     "max_drawdown": 0.3135225176742278,
      "cvar_95": 0.02019217242650148,
      "total_cost": 0.0,
      "avg_turnover": 0.18494478957175547
@@ -1510,40 +1510,40 @@
     "costs_on": true,
     "honest": true,
     "naive": false,
-    "sharpe": -1.7646892433025076,
+    "sharpe": -1.764689243302506,
     "key": "costs|split|universe",
     "metrics": {
-     "gross_sharpe": -0.2515195300022967,
-     "cagr": -0.3010470625303544,
-     "max_drawdown": 0.6822426770535477,
-     "cvar_95": 0.021572996111870985,
-     "total_cost": 0.8622824606494858,
+     "gross_sharpe": -0.251519530002296,
+     "cagr": -0.3010470625303543,
+     "max_drawdown": 0.6822426770535479,
+     "cvar_95": 0.021572996111870992,
+     "total_cost": 0.8622824606494857,
      "avg_turnover": 0.18494478957175547
     }
    }
   ],
   "decomposition": {
-   "naive_sharpe": 3.5053826945401085,
-   "honest_sharpe": -1.7646892433025076,
+   "naive_sharpe": 3.5053826945401094,
+   "honest_sharpe": -1.764689243302506,
    "total_loss": 5.270071937842616,
    "shapley": {
-    "split": 2.900511633624025,
-    "universe": 0.7883205686011596,
-    "costs": 1.581239735617431
+    "split": 2.900511633624024,
+    "universe": 0.7883205686011598,
+    "costs": 1.5812397356174308
    },
-   "shapley_sum": 5.270071937842616,
-   "shapley_check": 0.0,
+   "shapley_sum": 5.270071937842615,
+   "shapley_check": 8.881784197001252e-16,
    "shares": {
-    "split": 0.5503742013076569,
-    "universe": 0.14958440376126453,
-    "costs": 0.3000413949310786
+    "split": 0.5503742013076567,
+    "universe": 0.14958440376126458,
+    "costs": 0.30004139493107856
    }
   },
   "path": [
    {
     "key": "naive",
     "label": "Naive (random K-fold, survivors, zero cost)",
-    "sharpe": 3.5053826945401085,
+    "sharpe": 3.5053826945401094,
     "split_on": false,
     "universe_on": false,
     "costs_on": false
@@ -1551,7 +1551,7 @@
    {
     "key": "split",
     "label": "+ purge (purged walk-forward)",
-    "sharpe": 0.6015165871588914,
+    "sharpe": 0.6015165871588931,
     "split_on": true,
     "universe_on": false,
     "costs_on": false
@@ -1559,7 +1559,7 @@
    {
     "key": "split|universe",
     "label": "+ point-in-time universe",
-    "sharpe": -0.2515195300022967,
+    "sharpe": -0.251519530002296,
     "split_on": true,
     "universe_on": true,
     "costs_on": false
@@ -1567,7 +1567,7 @@
    {
     "key": "costs|split|universe",
     "label": "+ costs (fee + spread + impact)",
-    "sharpe": -1.7646892433025076,
+    "sharpe": -1.764689243302506,
     "split_on": true,
     "universe_on": true,
     "costs_on": true
@@ -1589,16 +1589,16 @@
   }
  },
  "dsr": {
-  "dsr": 1.2511217882685778e-19,
-  "psr": 1.2511217882685778e-19,
-  "sharpe": 0.03153946820007617,
-  "sharpe_annualized": 0.6025606939018009,
-  "sr_star": 0.3052612517236268,
-  "sr_std": 0.10147276432007417,
+  "dsr": 1.2511217882685511e-19,
+  "psr": 1.2511217882685511e-19,
+  "sharpe": 0.03153946820007619,
+  "sharpe_annualized": 0.6025606939018013,
+  "sr_star": 0.3052612517236269,
+  "sr_std": 0.1014727643200742,
   "n_trials": 432,
   "n_obs": 1076,
-  "skew": 0.1219085582752207,
-  "kurtosis": 3.848229840571844,
+  "skew": 0.12190855827522121,
+  "kurtosis": 3.8482298405718414,
   "periods_per_year": 365.0,
   "pass": false
  }

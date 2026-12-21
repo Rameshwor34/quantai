@@ -50,21 +50,33 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
       paper §4.6), vendor checks (`scripts/audit_data.py`, paper §4.7), Hypothesis property tests,
       infra guardrail tests, `requirements.lock`. Clean-clone demo build fixed (it failed on the
       local-only real-data manifest entries).
-- [ ] Clean-copy rebuild (19 Dec 2026, Linux, locked deps): the equities/crypto campaign, H1, H2, the
-      ladder and the verdict gate reproduce to float precision; BTC-X GNN numbers shift slightly
-      (EvolveGCN most; H3 still rejected, gap +0.022 [+0.009, +0.036]). **H4 does not reproduce:**
-      the committed code gives *rejected* (DM +4.58, OOS R² 0.69) where the published result says
-      *not rejected* (DM −1.75). On synthetic data H4 is fixed by the generator, which builds
-      difficulty from 0.35 × last month's price return. The published `reports/paper.md` and
-      `apps/web/public/data` have not been regenerated yet; that waits for the owner's decision.
+- [x] Clean-copy rebuild and fixes (21 Dec 2026, Linux cloud build, locked deps): every synthetic
+      artifact, `reports/paper.md` and `apps/web/public/data` regenerated from the committed code.
+      Fixed two reporting bugs (erratum in paper §4.2): the equities holdout was computed on the
+      crypto panel, and H2/H4 labels were inverted against the pre-registered table.
+- [x] Real data without Kaggle (21 Dec 2026): Coin Metrics point-in-time crypto panel (79 assets
+      ever in a monthly top-40, 9 that stopped trading), real H1/H2/ladder/holdout on crypto, real
+      H4 on BTC difficulty 2012–2026, S&P 500 survivorship measured from fja05680. Paper §4.8,
+      Method page "Real data results", `DATASETS.md`.
+- [ ] Real equities and real Elliptic (desktop: needs Yahoo/Kaggle hosts): `scripts/build_real_panels.py`
+      now downloads all 771 historical members; `scripts/run_btcx.py --data elliptic` is ready.
+- [ ] AWS deploy: waits for the owner's AWS account and spend OK (US$5 budget).
 
-## Current results (synthetic demo data)
+## Current results
 
-- Campaign: 432 trials (hash-chained, verified), 288 Lab runs; gate FAIL in both markets
-  (DSR ≈ 0, SPA consistent p = 1.0).
-- H1: rejected in equities (LightGBM − ridge net Sharpe gap −2.01 [−2.89, −1.16]); not rejected
-  in crypto (+0.53 [−0.83, +1.85]).
-- H2: rejected in both markets for LightGBM (inflation +1.98 equities, +2.73 crypto).
-- H3: rejected (post-drift GNN − tree illicit F1 gap +0.029 [0.023, 0.035], 5 seeds).
-- H4: not rejected (Diebold–Mariano −1.75, one-sided p 0.96).
-- Holdout opened once; see `artifacts/holdout.json` and `reports/paper.md`.
+Synthetic demo data (§4.1–4.7):
+
+- Campaign: 432 trials (hash-chained, verified), 288 Lab runs; gate FAIL in both markets.
+- H1: rejected in equities (gap −2.01 [−2.89, −1.16]); not rejected in crypto (+0.53 [−0.83, +1.85]).
+- H2: not rejected (K-fold overstates LightGBM: +1.98 equities, +2.73 crypto).
+- H3: rejected (post-drift GNN − tree illicit F1 gap +0.022 [+0.009, +0.036], 5 seeds).
+- H4: not rejected on synthetic data (DM +4.58), which the generator decides by construction.
+
+Real data (§4.8):
+
+- Crypto (Coin Metrics, PIT top-40, 216 trials): LightGBM net Sharpe +2.19 naive → −0.20 honest
+  (purge −1.70, costs −1.31 Shapley); H1 not rejected (gap −0.26 [−1.36, +0.93]); H2 not rejected
+  (LightGBM inflation +1.38 [+0.65, +2.11]); gate FAIL (best honest = buy-and-hold); every ML model
+  negative net Sharpe in the 2024-11 → 2026-05 holdout.
+- H4 (BTC 2012–2026, 166 forecasts): rejected — no significant error reduction (DM +0.35, p 0.36).
+- S&P 500: today's 503 members cover only 62.5% of the 2016 index; 268 of 771 members since 2016 left.

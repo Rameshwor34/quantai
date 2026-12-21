@@ -311,6 +311,20 @@ def real_section(add, f2, fnum, pct) -> None:
                 f"| {model} | {f2(p[0])} | {f2(p[1])} | {f2(p[2])} | {f2(p[3])} | {f2(dec.get('total_loss'))} | "
                 f"{f2(sh.get('split'))} | {f2(sh.get('universe'))} | {f2(sh.get('costs'))} |"
             )
+        lg = (lc.get("lightgbm") or {}).get("42") or {}
+        sh = (lg.get("decomposition") or {}).get("shapley") or {}
+        tot = (lg.get("decomposition") or {}).get("total_loss")
+        univ_ml = [((lc.get(mm) or {}).get("42") or {}).get("decomposition", {}).get("shapley", {}).get("universe")
+                   for mm in ("ridge", "lightgbm", "lstm")]
+        univ_1n = (((lc.get("one_over_n") or {}).get("42") or {}).get("decomposition") or {}).get("shapley", {}).get("universe")
+        if sh and tot is not None:
+            add(
+                f"Reading: of LightGBM's {f2(tot)} Sharpe loss from the naive to the honest cell, purged splitting "
+                f"accounts for {f2(sh.get('split'))} and costs for {f2(sh.get('costs'))}. The point-in-time universe "
+                f"works the other way for the long-short ML books (Shapley {', '.join(f2(u) for u in univ_ml)} for ridge, "
+                f"LightGBM, LSTM; consistent with, but not a test of, coins that later stop trading being easy shorts) but removes {f2(univ_1n)} "
+                "from the long-only 1/N book, which is the classic survivorship direction."
+            )
         add("")
     if hyp:
         h1 = (hyp.get("H1") or {}).get("crypto") or {}
@@ -566,7 +580,10 @@ def main() -> None:
     add("no inflation and H4 is rejected if there is no error reduction. The evidence was unchanged; only the")
     add("labels were inverted. The same version also opened the equities holdout on the crypto panel (a loop")
     add("variable reused across loops), so its equities holdout rows were crypto numbers. Both are fixed and")
-    add("covered by tests (`tests/test_campaign.py`, `tests/test_h4.py`).")
+    add("covered by tests (`tests/test_campaign.py`, `tests/test_h4.py`). Regenerating every artifact from the")
+    add("committed code on Linux with the locked dependencies also moved the synthetic H4 statistic from the")
+    add("published DM −1.75 to DM +4.58: the earlier artifact was not produced by the committed generator. On")
+    add("synthetic data this is expected, since the generator itself links difficulty to the lagged price return.")
     add("")
     gate = hyp.get("verdict_gate", {})
     for m in MARKETS:
@@ -736,7 +753,8 @@ def main() -> None:
     for t, w, c in THREATS:
         add(f"| {t} | {w} | {c} |")
     add("")
-    add("What the data cannot show: these are synthetic panels; the Kaggle equity sets are prototype grade;")
+    add("What the data cannot show: §4.1–4.7 are synthetic panels; §4.8 covers real crypto and BTC data only")
+    add("(Coin Metrics reported volumes, on-chain-covered assets, data to May 2026); the Kaggle equity sets are prototype grade;")
     add("Elliptic labels are partial and its features anonymised; no claim is made about individuals. The")
     add("factorial audit shows how much Sharpe each safeguard removes — it does not prove that no edge exists.")
     add("")
