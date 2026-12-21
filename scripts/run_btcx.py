@@ -1,16 +1,21 @@
 #!/usr/bin/env python
-"""Run the BTC-X graph benchmark on the synthetic Elliptic-like graph.
+"""Run the BTC-X graph benchmark (synthetic demo graph, or the real Elliptic data set).
 
-Usage:  python scripts/run_btcx.py
+Usage:  python scripts/run_btcx.py                         # synthetic, licence-safe demo
+        QUANTAI_ARTIFACTS_DIR=artifacts/real python scripts/run_btcx.py --data elliptic
+                                                           # real Elliptic (Kaggle, CC BY-NC-ND 4.0)
 
 Protocol: train steps 1-34, test steps 35-49, drift marker at t = 43, five seeds.
 Models: logistic, random forest, LightGBM, GCN, GraphSAGE, EvolveGCN.
 Outputs artifacts/btcx_metrics.json and adds the H3 verdict to artifacts/hypotheses.json.
-The graph is SYNTHETIC (Elliptic's public counts and schema only; no Elliptic rows).
+The demo graph is SYNTHETIC (Elliptic's public counts and schema only; no Elliptic rows). With
+--data elliptic the outputs hold aggregate metrics only (F1, PR-AUC, recall, per-step curves);
+no node, edge or feature row is written. Keep real-data outputs in a separate artifacts directory.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import sys
@@ -47,9 +52,12 @@ def native(obj):
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="BTC-X graph benchmark")
+    ap.add_argument("--data", choices=("synthetic", "elliptic"), default="synthetic")
+    args = ap.parse_args()
     t0 = time.time()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-    graph = load_btcx("synthetic")
+    graph = load_btcx(args.data)
     print(f"[btcx] graph: {graph.summary()}", flush=True)
     seeds = [0, 1, 2, 3, 4]
     result = run_btcx_benchmark(
@@ -60,11 +68,19 @@ def main() -> None:
         progress=True,
     )
     result["generated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
-    result["data_note"] = (
-        "SYNTHETIC Elliptic-like graph (203,769 nodes / 234,355 edges / 49 steps / 23 features). "
-        "Uses Elliptic's public counts and schema only. Contains no Elliptic rows. "
-        "Licence-safe for the public demo."
-    )
+    if args.data == "synthetic":
+        result["data_note"] = (
+            "SYNTHETIC Elliptic-like graph (203,769 nodes / 234,355 edges / 49 steps / 23 features). "
+            "Uses Elliptic's public counts and schema only. Contains no Elliptic rows. "
+            "Licence-safe for the public demo."
+        )
+    else:
+        result["data_note"] = (
+            "REAL Elliptic data set (Weber et al. 2019; Kaggle ellipticco/elliptic-data-set, CC BY-NC-ND 4.0). "
+            "Aggregate metrics only: no node, edge or feature rows. Labels are partial (most nodes unknown) and "
+            "features are anonymised: no claims about individuals."
+        )
+    result["data"] = args.data
     result["protocol"] = PROTOCOL
     out = ARTIFACTS_DIR / "btcx_metrics.json"
     out.parent.mkdir(parents=True, exist_ok=True)

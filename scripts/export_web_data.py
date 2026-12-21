@@ -316,6 +316,62 @@ def build_manifest_summary() -> dict:
     }
 
 
+def real_data_summary() -> dict | None:
+    """Aggregates from artifacts/real_cm (Coin Metrics, CC BY-NC 4.0; fja05680). No data rows."""
+    base = ARTIFACTS_DIR / "real_cm"
+
+    def rd(name: str) -> dict:
+        p = base / name
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+    summ, hyp, hold, lad, h4, surv, rep = (
+        rd("campaign_summary.json"), rd("hypotheses.json"), rd("holdout.json"), rd("ladder.json"),
+        rd("h4_real.json"), rd("sp500_survivorship.json"), rd("data_report.json"),
+    )
+    if not any((summ, h4, surv)):
+        return None
+    ladder_rows = []
+    for model, by_seed in ((lad.get("markets") or {}).get("crypto") or {}).items():
+        cell = by_seed.get("42") or {}
+        path = cell.get("path") or []
+        ladder_rows.append(
+            {
+                "model": model,
+                "naive": path[0]["sharpe"] if len(path) > 0 else None,
+                "honest": path[3]["sharpe"] if len(path) > 3 else None,
+                "shapley": (cell.get("decomposition") or {}).get("shapley"),
+            }
+        )
+    h1 = (hyp.get("H1") or {}).get("crypto") or {}
+    h2 = ((hyp.get("H2") or {}).get("crypto") or {}).get("lightgbm") or {}
+    gate = (hyp.get("verdict_gate") or {}).get("crypto") or {}
+    hc = (hold.get("markets") or {}).get("crypto") or {}
+    return {
+        "attribution": "Crypto and BTC data: Coin Metrics, Inc. community data, CC BY-NC 4.0. S&P 500 membership: fja05680/sp500.",
+        "crypto": {
+            "market": (summ.get("markets") or {}).get("crypto"),
+            "universe": {k: (rep.get("crypto_panel") or {}).get(k) for k in ("top_n", "n_ever_members", "n_members_last_date", "ended_before_last_date", "selection")},
+            "trials": (summ.get("protocol") or {}).get("trials_logged"),
+            "ladder_seed42": ladder_rows,
+            "H1": {k: h1.get(k) for k in ("gap", "ci_low", "ci_high", "rejected", "lightgbm_net_sharpe", "ridge_net_sharpe")},
+            "H2_lightgbm": {k: h2.get(k) for k in ("mean_inflation", "ci_low", "ci_high", "rejected", "inflation_significant")},
+            "gate": {
+                "passed": (gate.get("gate") or {}).get("passed"),
+                "best_honest_model": gate.get("best_honest_model"),
+                "honest_net_sharpe_mean": gate.get("honest_net_sharpe_mean"),
+                "dsr": (gate.get("dsr") or {}).get("dsr"),
+                "spa_p_consistent": gate.get("spa_p_consistent"),
+            } if gate else None,
+            "holdout": {
+                "start": hc.get("start"), "end": hc.get("end"), "best_model": hc.get("best_model"),
+                "models": {m: {k: v.get(k) for k in ("net_sharpe", "gross_sharpe", "cagr", "max_drawdown")} for m, v in (hc.get("models") or {}).items()},
+            } if hc else None,
+        },
+        "H4": {k: h4.get(k) for k in ("data", "design", "dm_statistic", "p_value", "oos_r2_vs_naive", "rejected", "error_reduction_significant", "verdict", "robustness_drift_trend", "robustness_oos_from_2016")} if h4 else None,
+        "sp500_survivorship": surv or None,
+    }
+
+
 def main() -> None:
     t0 = time.time()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -401,6 +457,7 @@ def main() -> None:
             "equities": (h2.get("equities", {}) or {}).get("summary"),
             "crypto": (h2.get("crypto", {}) or {}).get("summary"),
             "rejected_any_market_lightgbm": h2.get("rejected_any_market_lightgbm"),
+            "inflation_all_markets_lightgbm": h2.get("inflation_all_markets_lightgbm"),
         },
         "H3": {
             "rejected": h3.get("rejected"),
@@ -410,6 +467,7 @@ def main() -> None:
         },
         "H4": {
             "rejected": h4.get("rejected"),
+            "error_reduction_significant": h4.get("error_reduction_significant"),
             "dm_statistic": h4.get("dm_statistic"),
             "p_value": h4.get("p_value"),
         },
@@ -417,6 +475,7 @@ def main() -> None:
     }
 
     index = {
+        "real_data": real_data_summary(),
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": commit,
         "disclaimer": DISCLAIMER,

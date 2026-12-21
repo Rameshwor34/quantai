@@ -253,6 +253,131 @@ def fig_regimes(regimes: dict, out: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
+def load_real(name: str) -> dict:
+    p = ARTIFACTS_DIR / "real_cm" / name
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def real_section(add, f2, fnum, pct) -> None:
+    """§4.8: results on real public data (Coin Metrics crypto + BTC, S&P 500 membership history)."""
+    add("### 4.8 Real data: crypto cross-section, BTC difficulty and S&P 500 survivorship")
+    add("")
+    summ = load_real("campaign_summary.json")
+    hyp = load_real("hypotheses.json")
+    hold = load_real("holdout.json")
+    lad = load_real("ladder.json")
+    h4 = load_real("h4_real.json")
+    surv = load_real("sp500_survivorship.json")
+    data_rep = load_real("data_report.json")
+    if not any((summ, h4, surv)):
+        add("_Not run: `scripts/build_coinmetrics_panels.py` then `scripts/run_real_study.py` and the real campaign._")
+        add("")
+        return
+    add("Real public data only, run with the same code, protocol and decision rules as the demo. Sources: Coin")
+    add("Metrics community archive (CC BY-NC 4.0, attribution: Coin Metrics, Inc.) and the fja05680/sp500 membership")
+    add("history. Rows are never committed; only aggregates are reported.")
+    add("")
+    cp = (data_rep or {}).get("crypto_panel") or {}
+    m = (summ.get("markets") or {}).get("crypto") or {}
+    if m:
+        add(
+            f"**Crypto universe.** Each month the top {cp.get('top_n', '—')} assets by trailing 30-day reported spot volume, "
+            f"ranked at the end of the previous month ({cp.get('n_ever_members', '—')} assets were members at some point, "
+            f"{cp.get('n_members_last_date', '—')} at the end, {len(cp.get('ended_before_last_date') or [])} stopped trading "
+            f"before the end: {', '.join(cp.get('ended_before_last_date') or [])}). Stablecoins "
+            f"({len(cp.get('stablecoins_dropped') or [])}) and wrapped or bridged copies "
+            f"({len(cp.get('duplicates_dropped') or [])}) are removed by rule. Development window "
+            f"{m.get('eval_start')} → {m.get('eval_end')} ({m.get('eval_days')} days), holdout "
+            f"{m.get('holdout_start')} → {m.get('holdout_end')}; survivors-only universe = {m.get('n_survivors_only')} of "
+            f"{m.get('n_assets')} assets. Trials logged: {(summ.get('protocol') or {}).get('trials_logged', '—')}."
+        )
+        add("")
+    lc = (lad.get("markets") or {}).get("crypto") or {}
+    if lc:
+        add("| Model | naive | + purge | + PIT | + costs (honest) | Loss | Shapley split | Shapley universe | Shapley costs |")
+        add("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for model, by_seed in lc.items():
+            cell = by_seed.get("42") or next(iter(by_seed.values()), {})
+            path = cell.get("path") or []
+            dec = cell.get("decomposition") or {}
+            sh = dec.get("shapley", {})
+            p = [path[i]["sharpe"] if i < len(path) else None for i in range(4)]
+            add(
+                f"| {model} | {f2(p[0])} | {f2(p[1])} | {f2(p[2])} | {f2(p[3])} | {f2(dec.get('total_loss'))} | "
+                f"{f2(sh.get('split'))} | {f2(sh.get('universe'))} | {f2(sh.get('costs'))} |"
+            )
+        add("")
+    if hyp:
+        h1 = (hyp.get("H1") or {}).get("crypto") or {}
+        h2 = ((hyp.get("H2") or {}).get("crypto") or {}).get("lightgbm") or {}
+        g = (hyp.get("verdict_gate") or {}).get("crypto") or {}
+        add("| ID | Decision (pre-registered rule) | Evidence (real crypto, honest cell) |")
+        add("|---|---|---|")
+        add(
+            f"| H1 | {'rejected' if h1.get('rejected') else 'not rejected'} | net Sharpe LightGBM {f2(h1.get('lightgbm_net_sharpe'))} vs ridge "
+            f"{f2(h1.get('ridge_net_sharpe'))}; gap {f2(h1.get('gap'))} [{f2(h1.get('ci_low'))}, {f2(h1.get('ci_high'))}] |"
+        )
+        add(
+            f"| H2 | {'rejected (no significant inflation)' if h2.get('rejected') else 'not rejected (K-fold overstates)'} | "
+            f"LightGBM inflation {f2(h2.get('mean_inflation'))} [{f2(h2.get('ci_low'))}, {f2(h2.get('ci_high'))}] over 3 seeds |"
+        )
+        if g:
+            add(
+                f"| Gate | {'PASS' if (g.get('gate') or {}).get('passed') else 'FAIL'} | best honest model `{g.get('best_honest_model')}`, "
+                f"mean net Sharpe {f2(g.get('honest_net_sharpe_mean'))}, DSR {fnum((g.get('dsr') or {}).get('dsr'), 3)}, "
+                f"SPA consistent p {fnum(g.get('spa_p_consistent'), 3)}, N = {g.get('n_trials')} |"
+            )
+        add("")
+    hc = (hold.get("markets") or {}).get("crypto") or {}
+    if hc:
+        add(f"**Real crypto holdout** ({hc.get('start')} → {hc.get('end')}, opened once, honest costs):")
+        add("")
+        add("| Model | Net Sharpe | Gross Sharpe | CAGR | Max DD | Cost drag |")
+        add("|---|---:|---:|---:|---:|---:|")
+        for model, mm in (hc.get("models") or {}).items():
+            add(
+                f"| {model}{' (best)' if hc.get('best_model') == model else ''} | {f2(mm.get('net_sharpe'))} | "
+                f"{f2(mm.get('gross_sharpe'))} | {pct(mm.get('cagr'))} | {pct(-(mm.get('max_drawdown') or 0.0))} | "
+                f"{pct(mm.get('total_cost'))} |"
+            )
+        add("")
+    if h4:
+        d = h4.get("design") or {}
+        rb = h4.get("robustness_drift_trend") or {}
+        r16 = h4.get("robustness_oos_from_2016") or {}
+        add(
+            f"**H4 on real BTC data.** {d.get('n_forecasts')} monthly out-of-sample forecasts, {d.get('oos_start')} → "
+            f"{d.get('oos_end')}. Pre-registered test: DM {f2(h4.get('dm_statistic'))}, one-sided p "
+            f"{fnum(h4.get('p_value'), 3)}, OOS R² vs driftless naive {fnum(h4.get('oos_r2_vs_naive'), 3)} → "
+            f"**{h4.get('verdict')}**. Robustness (not pre-registered): against a drift-only trend DM "
+            f"{f2(rb.get('dm_statistic'))}, p {fnum(rb.get('p_value'), 3)}, R² {fnum(rb.get('oos_r2'), 3)}; forecasts from "
+            f"2016 only: DM {f2(r16.get('dm_statistic'))}, p {fnum(r16.get('p_value'), 3)}. Latest price coefficient "
+            f"{f2(h4.get('last_beta_price'), 3)}: the lagged price return moves difficulty in the expected direction, "
+            "but not enough to beat a naive forecast out of sample at the monthly horizon."
+        )
+        add("")
+    if surv:
+        cov = surv.get("todays_members_cover_each_year") or []
+        add(
+            f"**S&P 500 survivorship (real membership history).** {surv.get('reading')} Share of each year's "
+            "members that a today's-members universe contains: "
+            + ", ".join(f"{c['year']} {c['coverage_pct']}%" for c in cov)
+            + ". This is why the equity panel must start from every historical member; the earlier real-data"
+            " equity panel (built from 200 of today's members) could not measure the point-in-time factor."
+        )
+        add("")
+    add("**Not run here (blocked hosts in the cloud build).** Real S&P 500 prices (Yahoo / Kaggle), the real Elliptic")
+    add("graph (Kaggle) and the Ken French factors need hosts this build environment cannot reach. The code paths")
+    add("exist and are tested on made-up fixtures: `scripts/build_real_panels.py` (all historical members + per-year")
+    add("coverage), `scripts/run_btcx.py --data elliptic`. Run them on the desktop to complete H1–H3 on real data.")
+    add("")
+
+
 def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)
@@ -296,9 +421,10 @@ def main() -> None:
     add("")
     add(f"> {DISCLAIMER}")
     add(">")
-    add("> **Data note:** every number in this report comes from **SYNTHETIC demo data** built to follow the")
-    add("> guide's schema and public counts (not real market data, and no Elliptic rows). Numbers are regenerated")
-    add("> by `scripts/build_report.py` from `artifacts/`. Legal: Nepal Rastra Bank prohibits cryptocurrency")
+    add("> **Data note:** §4.1–4.7 use **SYNTHETIC demo data** built to follow the guide's schema and public")
+    add("> counts (not real market data, and no Elliptic rows). §4.8 uses **real public data** (Coin Metrics crypto")
+    add("> and BTC, S&P 500 membership history). Numbers are regenerated by `scripts/build_report.py` from")
+    add("> `artifacts/` and `artifacts/real_cm/`. Legal: Nepal Rastra Bank prohibits cryptocurrency")
     add("> trading and mining; BTC-X and MineAI are analysis and simulation only.")
     add("")
 
@@ -402,7 +528,13 @@ def main() -> None:
         for m in MARKETS
     )
     add(f"| H1 | LightGBM's edge over ridge shrinks to insignificance after costs | {h1_dec} | {h1_ev} |")
-    h2_dec = "rejected (LightGBM overstates)" if h2.get("rejected_any_market_lightgbm") else "not rejected"
+    h2_infl = {m: bool(h2.get(m, {}).get("lightgbm", {}).get("inflation_significant",
+                                                              h2.get(m, {}).get("lightgbm", {}).get("rejected")))
+               for m in MARKETS if h2.get(m)}
+    h2_dec = (
+        "not rejected (K-fold overstates LightGBM in every market)" if h2_infl and all(h2_infl.values())
+        else "rejected in ≥1 market (no significant inflation)"
+    )
     h2_ev = "; ".join(
         f"{m}: LightGBM inflation {f2(h2.get(m, {}).get('lightgbm', {}).get('mean_inflation'))} "
         f"[{f2(h2.get(m, {}).get('lightgbm', {}).get('ci_low'))}, {f2(h2.get(m, {}).get('lightgbm', {}).get('ci_high'))}]"
@@ -416,12 +548,25 @@ def main() -> None:
         f"{h3.get('post_drift', {}).get('n_seeds', '—')} seeds"
     )
     add(f"| H3 | Graph models do not beat tree models on BTC-X after the regime shift | {h3_dec} | {h3_ev} |")
-    h4_dec = "rejected" if h4.get("rejected") else "not rejected"
+    h4_red = h4.get("error_reduction_significant")
+    h4_dec = "not rejected (significant error reduction)" if h4_red else "rejected (no significant error reduction)"
     h4_ev = (
         f"DM statistic {f2(h4.get('dm_statistic'))}, one-sided p {fnum(h4.get('p_value'), 4)}, "
         f"OOS R² vs naive {fnum(h4.get('oos_r2_vs_naive'), 3)}"
     )
     add(f"| H4 | Price-driven entry forecasts difficulty better than a naive trend | {h4_dec} | {h4_ev} |")
+    add("")
+    add("Decision rule for every row: the pre-registered table's \"Rejected if\" column. On synthetic data H4 is")
+    add("decided by the generator (difficulty is built from the lagged price return), so it checks the test")
+    add("machinery only; §4.8 runs H4 on real BTC data.")
+    add("")
+    add("**Erratum (21 Dec 2026).** The first version of this report (commit 01e95b2 and earlier) labelled H2 and")
+    add("H4 the opposite way to the pre-registered table: it called H2 \"rejected\" when K-fold *did* inflate Sharpe")
+    add("and H4 \"rejected\" when the price forecast *did* reduce error. The table says H2 is rejected if there is")
+    add("no inflation and H4 is rejected if there is no error reduction. The evidence was unchanged; only the")
+    add("labels were inverted. The same version also opened the equities holdout on the crypto panel (a loop")
+    add("variable reused across loops), so its equities holdout rows were crypto numbers. Both are fixed and")
+    add("covered by tests (`tests/test_campaign.py`, `tests/test_h4.py`).")
     add("")
     gate = hyp.get("verdict_gate", {})
     for m in MARKETS:
@@ -580,6 +725,8 @@ def main() -> None:
     else:
         add("_Not run: `python scripts/audit_data.py` writes `artifacts/data_audit.json`._")
         add("")
+
+    real_section(add, f2, fnum, pct)
 
     # 5. Limits
     add("## 5. Limits")

@@ -1,12 +1,12 @@
 version: 1
-generated_at: '2026-12-17T12:57:54+00:00'
+generated_at: '2026-12-21T09:59:47+00:00'
 datasets:
   synthetic_equities_v1:
     source: QuantAI synthetic generator (equities, 240 names, 2700 business days)
     licence: CC0-1.0
     path: raw/synthetic/equities_panel.parquet
-    sha256: aa30d3273ba3599a765ff3a8802e11096184531fa0982843575c03605e04a6ca
-    bytes: 9078300
+    sha256: dc1019da97a93bf6ade42024e8fa7085b2852261c83cfbe26af232ce7c4aa5b6
+    bytes: 9077934
     rows: 602133
     timestamps: true
     coverage:
@@ -20,7 +20,7 @@ datasets:
       sample_series_coverage_pct: 100.0
     synthetic: true
     notes: NOT real market data. Surviving, delisted and late-listed names are simulated.
-    registered_at: '2026-12-17T04:39:59+00:00'
+    registered_at: '2026-12-21T09:53:52+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -41,7 +41,7 @@ datasets:
       n_assets: 240
     synthetic: true
     notes: Point-in-time listing intervals (start, end; end empty = still listed).
-    registered_at: '2026-12-17T04:39:59+00:00'
+    registered_at: '2026-12-21T09:53:52+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -52,8 +52,8 @@ datasets:
     source: QuantAI synthetic generator (crypto, 50 pairs, 2700 calendar days)
     licence: CC0-1.0
     path: raw/synthetic/crypto_panel.parquet
-    sha256: ed25775ff945b62c6d4bfaa96c962826a99692cacc424dc03eac9ac291db7845
-    bytes: 1759006
+    sha256: aaf0eb3a16b4f216188b82db58f81cc0fa3bc11d6078a27fe29c801875e60e37
+    bytes: 1759053
     rows: 115081
     timestamps: true
     coverage:
@@ -66,7 +66,7 @@ datasets:
       late_listed: 6
     synthetic: true
     notes: NOT real market data. Includes dead coins and late listings.
-    registered_at: '2026-12-17T04:39:59+00:00'
+    registered_at: '2026-12-21T09:53:52+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -87,7 +87,7 @@ datasets:
       n_pairs: 50
     synthetic: true
     notes: Point-in-time listing intervals (start, end; end empty = still listed).
-    registered_at: '2026-12-17T04:39:59+00:00'
+    registered_at: '2026-12-21T09:53:52+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -116,7 +116,7 @@ datasets:
     synthetic: true
     notes: Licence-safe synthetic graph using Elliptic's public counts and schema
       only. Contains no Elliptic rows.
-    registered_at: '2026-12-17T04:40:00+00:00'
+    registered_at: '2026-12-21T09:53:53+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -146,8 +146,8 @@ datasets:
     source: QuantAI synthetic generator (BTC monthly price and difficulty)
     licence: CC0-1.0
     path: raw/synthetic/btc_monthly.parquet
-    sha256: 4827e418d7fa610d7dbcd61cc716b86d9f6777fd27899cfba4572720a8cd302f
-    bytes: 4992
+    sha256: c43e1e81cc2b1490c0eb8c5a34de467ce4ea7264f9503bc930fb9eb43cafdfa2
+    bytes: 5013
     rows: 120
     timestamps: true
     coverage:
@@ -156,7 +156,7 @@ datasets:
       months: 120
     synthetic: true
     notes: Simulated with the guide's difficulty model. NOT real data.
-    registered_at: '2026-12-17T04:40:00+00:00'
+    registered_at: '2026-12-21T09:53:53+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -177,7 +177,7 @@ datasets:
       synthetic: true
     synthetic: true
     notes: Licence-safe synthetic example graph. Contains no Elliptic rows.
-    registered_at: '2026-12-17T04:40:00+00:00'
+    registered_at: '2026-12-21T09:53:53+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -264,6 +264,96 @@ datasets:
     synthetic: false
     notes: All crypto pairs treated as listed for the whole window.
     registered_at: '2026-12-17T12:57:54+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  coinmetrics_btc_daily:
+    source: Coin Metrics community data archive, github.com/coinmetrics/data (csv/<asset>.csv)
+      (btc.csv)
+    licence: CC-BY-NC-4.0
+    path: raw/coinmetrics/btc.csv
+    sha256: 06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3
+    bytes: 2482497
+    rows: 5789
+    timestamps: true
+    coverage:
+      start: '2010-07-18'
+      end: '2026-05-23'
+    synthetic: false
+    notes: 'Real data. Difficulty recovered as HashRate*1e12*86400/(BlkCnt*2^32).
+      Non-commercial: do not republish rows.'
+    registered_at: '2026-12-21T09:59:41+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_cm_btc_monthly:
+    source: QuantAI monthly aggregate of coinmetrics_btc_daily
+    licence: CC-BY-NC-4.0
+    path: raw/real_cm/btc_monthly.parquet
+    sha256: 9583a039e9ca2bf2b3ed8cb8899aa8e0df95c8d76c82f3ada268a035a1404522
+    bytes: 10391
+    rows: 190
+    timestamps: true
+    coverage:
+      start: '2010-07-01'
+      end: '2026-04-01'
+    synthetic: false
+    notes: Month-end price, block-weighted mean difficulty, monthly price return.
+      Complete months only.
+    registered_at: '2026-12-21T09:59:41+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_cm_crypto_panel:
+    source: Coin Metrics community data archive, github.com/coinmetrics/data (csv/<asset>.csv)
+    licence: CC-BY-NC-4.0
+    path: raw/real_cm/crypto_panel.parquet
+    sha256: 9f74b7b90c56ab0488806f03866e0603cc4a1620d4da48f2f1bbdfb286ef8dc1
+    bytes: 4025046
+    rows: 215245
+    timestamps: true
+    coverage:
+      start: '2017-01-01'
+      end: '2026-05-23'
+      n_assets_ever_member: 79
+      n_members_last_date: 40
+      ended_before_last_date: 9
+    synthetic: false
+    notes: Real data. monthly top-N by trailing 30-day reported spot volume, ranked
+      at the end of the previous month; top 40. Stablecoins and wrapped copies removed
+      by rule. Volume = reported spot USD volume / price (units).
+    registered_at: '2026-12-21T09:59:47+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_cm_crypto_membership:
+    source: QuantAI point-in-time membership from real_cm_crypto_panel volume ranks
+    licence: CC-BY-NC-4.0
+    path: raw/real_cm/crypto_membership.parquet
+    sha256: 31adb882b24b770b7f712e1a7b854d414fc74d8eaf6f29fc7d8dbe8d89df80cd
+    bytes: 4581
+    rows: 382
+    timestamps: true
+    coverage:
+      start: '2017-01-01'
+      end: '2026-05-23'
+      n_assets: 79
+    synthetic: false
+    notes: Intervals per asset; an asset leaves when it drops out of the top-N or
+      its data ends.
+    registered_at: '2026-12-21T09:59:47+00:00'
     admission:
       named_source: true
       usable_licence: true

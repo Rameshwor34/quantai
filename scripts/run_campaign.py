@@ -170,10 +170,24 @@ def cost_models() -> dict[int, CostModel]:
 # Per-market data preparation
 # ---------------------------------------------------------------------------
 
-def check_panels(data_source: str) -> None:
+# Market titles per real-data source (panels live in data/raw/<source>/ with the synthetic schema).
+SOURCE_TITLES: dict[str, dict[str, str]] = {
+    "real": {
+        "equities": "Equities — S&P 500 point-in-time (real data)",
+        "crypto": "Crypto — liquid pairs (real data)",
+    },
+    "real_cm": {
+        "crypto": "Crypto — monthly top-40 by volume, point-in-time (Coin Metrics, real data)",
+    },
+}
+
+
+def check_panels(data_source: str, markets: list[str] | None = None) -> None:
     """Fail early (before any file is touched) when a panel directory is incomplete."""
     raw = DATA_DIR / "raw" / data_source
     for market, cfg in MARKETS.items():
+        if markets is not None and market not in markets:
+            continue
         missing = [name for name in (cfg["panel"], cfg["membership"]) if not (raw / name).exists()]
         if missing:
             raise SystemExit(
@@ -185,10 +199,11 @@ def check_panels(data_source: str) -> None:
 def prepare_market(market: str, data_source: str = "synthetic") -> dict:
     cfg = MARKETS[market]
     ppy = int(cfg["periods_per_year"])
-    check_panels(data_source)
+    check_panels(data_source, [market])
     raw = DATA_DIR / "raw" / data_source
     if data_source != "synthetic":
-        cfg = {**cfg, "title": cfg["title"].replace(" (synthetic)", " (real data)")}
+        title = SOURCE_TITLES.get(data_source, {}).get(market) or cfg["title"].replace(" (synthetic)", " (real data)")
+        cfg = {**cfg, "title": title, "short": cfg["short"].replace("top-50", "real")}
     panel = load_price_panel(raw / cfg["panel"])
     mem = load_membership(raw / cfg["membership"])
     close_all, volume_all = panel["close"], panel["volume"]
@@ -570,7 +585,7 @@ def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict],
         "data_note": (
             "All tests below use SYNTHETIC demo data."
             if synthetic
-            else "Tests use real-data panels (data/raw/real)."
+            else f"Tests use real-data panels (data/raw/{sorted({p.get('data_source') for p in prep_all.values()})[0]})."
         ),
         "H1": {},
         "H2": {},
@@ -678,13 +693,16 @@ def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict],
                     "gross_inflation": float(gk - gp),
                 }
             ci = mean_ci(diffs)
-            rejected = bool(np.isfinite(ci["ci_low"]) and ci["mean"] > 0 and ci["ci_low"] > 0)
+            inflation = bool(np.isfinite(ci["ci_low"]) and ci["mean"] > 0 and ci["ci_low"] > 0)
+            # Pre-registered table: H2 (random K-fold overstates) is *rejected if there is no inflation
+            # across seeds*. Significant inflation therefore supports H2 (not rejected).
             h2_market[model] = {
                 "mean_inflation": ci["mean"],
                 "ci_low": ci["ci_low"],
                 "ci_high": ci["ci_high"],
                 "n_seeds": ci["n"],
-                "rejected": rejected,
+                "inflation_significant": inflation,
+                "rejected": not inflation,
                 "per_seed": per_seed,
             }
         out["H2"][market] = h2_market
@@ -727,9 +745,13 @@ def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict],
     out["H2"]["rejected_any_market_lightgbm"] = bool(
         any(out["H2"][m]["lightgbm"]["rejected"] for m in prep_all)
     )
+    out["H2"]["inflation_all_markets_lightgbm"] = bool(
+        all(out["H2"][m]["lightgbm"]["inflation_significant"] for m in prep_all)
+    )
     out["H2"]["rule"] = (
         "Inflation = net Sharpe(random K-fold) - net Sharpe(purged walk-forward), same model, data and evaluation window. "
-        "H2 is rejected (random K-fold overstates) if the mean inflation is > 0 and its 95% t-CI lower bound is > 0."
+        "Significant inflation = mean > 0 and 95% t-CI lower bound > 0. Per the pre-registered table, H2 (random "
+        "K-fold overstates performance) is rejected if there is no significant inflation across seeds."
     )
     return out
 
@@ -796,6 +818,22 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
     return out
 
 
+def open_holdouts(prep_all: dict[str, dict], cmodel: dict[int, CostModel], commit: str | None, opener=None) -> dict:
+    """Open each market's frozen holdout once, each with its own prepared market.
+
+    (An earlier version reused the loop variable of a previous loop, so every market's holdout
+    was computed on the last market's data; tests/test_campaign.py guards against that.)
+    """
+    opener = opener or run_holdout
+    out: dict[str, dict] = {}
+    for market, prep in prep_all.items():
+        print(f"[campaign] opening holdout once for {market} ...", flush=True)
+        out[market] = opener(prep, cmodel, commit)
+        for u in prep.get("universes", {}).values():
+            u["long"] = None
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -804,12 +842,25 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Run the QuantAI research campaign.")
     ap.add_argument(
         "--data",
-        choices=("synthetic", "real"),
         default="synthetic",
-        help="panel source under data/raw/ (default: synthetic; real = data/raw/real with the same schema)",
+        help="panel source directory under data/raw/ (default: synthetic; real = data/raw/real; "
+        "real_cm = Coin Metrics crypto panel from scripts/build_coinmetrics_panels.py). Same schema in all.",
     )
-    data_source = ap.parse_args().data
-    check_panels(data_source)
+    ap.add_argument(
+        "--markets",
+        default=",".join(MARKETS),
+        help="comma-separated markets to run (default: equities,crypto). Set QUANTAI_ARTIFACTS_DIR to keep a "
+        "real-data campaign apart from the synthetic demo artifacts.",
+    )
+    args = ap.parse_args()
+    data_source = args.data
+    if not data_source.replace("_", "").isalnum():
+        raise SystemExit("--data must be a plain directory name under data/raw/")
+    markets = [m.strip() for m in args.markets.split(",") if m.strip()]
+    unknown = [m for m in markets if m not in MARKETS]
+    if unknown or not markets:
+        raise SystemExit(f"--markets: unknown {unknown}; choose from {list(MARKETS)}")
+    check_panels(data_source, markets)
     t0 = time.time()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
@@ -826,7 +877,7 @@ def main() -> None:
     cmodel = cost_models()
     prep_all: dict[str, dict] = {}
     results_all: dict[str, dict] = {}
-    for market in MARKETS:
+    for market in markets:
         print(f"[campaign] preparing {market} ...", flush=True)
         prep = prepare_market(market, data_source=data_source)
         prep_all[market] = prep
@@ -891,12 +942,7 @@ def main() -> None:
                         n_runs += 1
 
     # Holdout (opened once, after everything else is fixed).
-    holdout_all: dict[str, dict] = {}
-    for market in prep_all:
-        print(f"[campaign] opening holdout once for {market} ...", flush=True)
-        holdout_all[market] = run_holdout(prep, cmodel, commit)
-        for u in prep["universes"].values():
-            u["long"] = None
+    holdout_all = open_holdouts(prep_all, cmodel, commit)
 
     write_json(ARTIFACTS_DIR / "ladder.json", {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"), "markets": ladders_all})
     write_json(ARTIFACTS_DIR / "hypotheses.json", hypotheses)
@@ -909,7 +955,7 @@ def main() -> None:
         "data_note": (
             "All campaign results use SYNTHETIC demo data. Not real market data."
             if data_source == "synthetic"
-            else "All campaign results use real-data panels in data/raw/real."
+            else f"All campaign results use real-data panels in data/raw/{data_source}."
         ),
         "disclaimer": DISCLAIMER,
         "protocol": {

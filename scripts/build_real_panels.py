@@ -1,8 +1,13 @@
 """Build real-data panels for the campaign's --data real path.
 
 Equities: point-in-time S&P 500 membership from data/open/sp500_history_fja05680.csv
-          plus daily prices from Yahoo Finance.
-Crypto:   daily prices for a set of liquid crypto pairs from Yahoo Finance.
+          plus daily prices from Yahoo Finance. Candidates are EVERY ticker that was a member at any
+          time in the window (not today's members), so names that later left the index stay in.
+          Yahoo has no prices for many delisted tickers; the per-year coverage of the members that do
+          have prices is written to artifacts/real/equities_coverage.json and must be reported.
+Crypto:   daily prices for a fixed list of today's liquid pairs from Yahoo Finance. This list is
+          survivors-only by construction; prefer the Coin Metrics point-in-time panel
+          (scripts/build_coinmetrics_panels.py, data/raw/real_cm).
 
 Output (data/raw/real/):
   equities_panel.parquet        long: date,ticker,close,volume
@@ -10,12 +15,13 @@ Output (data/raw/real/):
   crypto_panel.parquet
   crypto_membership.parquet
 
-Usage:  python scripts/build_real_panels.py [--max-equities 200] [--start 2016-01-01]
+Usage:  python scripts/build_real_panels.py [--max-equities N] [--start 2016-01-01]   (default: all candidates)
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import sys
 import time
 from pathlib import Path
@@ -32,6 +38,15 @@ OPEN = DATA_DIR / "open"
 FJA = OPEN / "sp500_history_fja05680.csv"
 
 sys.path.insert(0, str(ROOT / "src"))
+
+from quantai.data.sp500 import (  # noqa: E402
+    choose_candidates,
+    coverage_by_year,
+    historical_members,
+    members_on,
+    membership_intervals,
+    read_history,
+)
 
 CRYPTO_TICKERS = [
     "BTC-USD", "ETH-USD", "BNB-USD", "SOL-USD", "XRP-USD", "ADA-USD", "DOGE-USD",
@@ -77,42 +92,9 @@ def yahoo_daily(ticker: str, start: dt.date, end: dt.date, retries: int = 3) -> 
     return None
 
 
-def build_membership_fja(selected: set[str]) -> pd.DataFrame:
-    df = pd.read_csv(FJA)
-    df["date"] = pd.to_datetime(df["date"])
-    df = df.sort_values("date").reset_index(drop=True)
-    dates = df["date"].tolist()
-    # membership per ticker
-    present: dict[str, set[int]] = {t: set() for t in selected}
-    for idx, row in df.iterrows():
-        tickers = [t.strip() for t in str(row["tickers"]).split(",") if t.strip()]
-        for t in tickers:
-            if t in present:
-                present[t].add(idx)
-    rows = []
-    for t, idxs in present.items():
-        if not idxs:
-            continue
-        idxs_sorted = sorted(idxs)
-        # build runs where consecutive indices
-        runs = []
-        start = prev = idxs_sorted[0]
-        for i in idxs_sorted[1:]:
-            if i == prev + 1:
-                prev = i
-            else:
-                runs.append((start, prev))
-                start = prev = i
-        runs.append((start, prev))
-        for s, e in runs:
-            end_val = None if e == len(dates) - 1 else dates[e].date().isoformat()
-            rows.append({"ticker": t, "start": dates[s].date().isoformat(), "end": end_val})
-    return pd.DataFrame(rows, columns=["ticker", "start", "end"])
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-equities", type=int, default=200)
+    ap.add_argument("--max-equities", type=int, default=None, help="seeded random subset (default: all candidates)")
     ap.add_argument("--start", default="2016-01-01")
     ap.add_argument("--end", default="2026-12-31")
     args = ap.parse_args()
@@ -123,17 +105,21 @@ def main() -> int:
 
     # ---- Equities ----
     print("[real] reading S&P 500 history ...", flush=True)
-    fja = pd.read_csv(FJA)
-    fja["date"] = pd.to_datetime(fja["date"])
-    latest = fja.sort_values("date").iloc[-1]
-    latest_tickers = [t.strip() for t in str(latest["tickers"]).split(",") if t.strip()]
-    selected = sorted(set(latest_tickers))[: args.max_equities]
-    print(f"[real] selected {len(selected)} equities (of {len(latest_tickers)} current)", flush=True)
+    history = read_history(FJA)
+    candidates = historical_members(history, start, end)
+    current = set(members_on(history, end))
+    selected = choose_candidates(candidates, args.max_equities)
+    print(
+        f"[real] {len(candidates)} tickers were S&P 500 members between {start} and {end} "
+        f"({len(candidates - current)} have since left); downloading {len(selected)}",
+        flush=True,
+    )
 
     eq_frames = []
     for i, t in enumerate(selected, 1):
-        df = yahoo_daily(t, start, end)
+        df = yahoo_daily(t.replace(".", "-"), start, end)
         if df is not None and len(df) > 50:
+            df["ticker"] = t
             eq_frames.append(df)
         if i % 25 == 0 or i == len(selected):
             print(f"[real] equities {i}/{len(selected)} ok={len(eq_frames)}", flush=True)
@@ -143,13 +129,27 @@ def main() -> int:
     eq_panel = pd.concat(eq_frames, ignore_index=True)
     eq_panel = eq_panel.sort_values(["date", "ticker"]).reset_index(drop=True)
     pl.from_pandas(eq_panel).write_parquet(OUT / "equities_panel.parquet")
-    print(f"[real] equities panel: {len(eq_panel)} rows, {eq_panel['ticker'].nunique()} tickers", flush=True)
+    priced = set(eq_panel["ticker"].unique())
+    print(f"[real] equities panel: {len(eq_panel)} rows, {len(priced)} tickers", flush=True)
 
-    eq_mem = build_membership_fja(set(selected))
-    # only keep selected tickers
-    eq_mem = eq_mem[eq_mem["ticker"].isin(selected)].reset_index(drop=True)
+    eq_mem = membership_intervals(history, tickers=priced)
     pl.from_pandas(eq_mem).write_parquet(OUT / "equities_membership.parquet")
-    print(f"[real] equities membership: {len(eq_mem)} intervals", flush=True)
+    cov = coverage_by_year(history, priced, range(start.year, end.year + 1))
+    report = {
+        "candidates": len(candidates),
+        "left_index_since_start": len(candidates - current),
+        "downloaded": len(selected),
+        "priced": len(priced),
+        "priced_that_left_index": len(priced - current),
+        "coverage_by_year": cov,
+        "note": "Members on 2 January of each year with price data. Missing names are mostly delisted tickers "
+        "the price source no longer serves: the remaining survivorship bias of this panel.",
+    }
+    rep_dir = ROOT / "artifacts" / "real"
+    rep_dir.mkdir(parents=True, exist_ok=True)
+    (rep_dir / "equities_coverage.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print(f"[real] equities membership: {len(eq_mem)} intervals; coverage by year: "
+          + ", ".join(f"{c['year']}: {c['coverage_pct']}%" for c in cov), flush=True)
 
     # ---- Crypto ----
     cr_frames = []

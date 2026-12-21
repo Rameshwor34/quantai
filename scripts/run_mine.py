@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantai.config import ARTIFACTS_DIR, DATA_DIR  # noqa: E402
+from quantai.mine.h4 import h4_test  # noqa: E402
 from quantai.mine.rigs import get_rig  # noqa: E402
 from quantai.mine.simulator import (  # noqa: E402
     breakeven_tariff,
@@ -41,7 +42,6 @@ from quantai.mine.simulator import (  # noqa: E402
     simulate_miner,
 )
 from quantai.validate.bootstrap import mean_ci  # noqa: E402
-from quantai.validate.dm import diebold_mariano  # noqa: E402
 from quantai.validate.dsr import expected_max_sharpe  # noqa: E402
 from quantai.validate.purge import PurgedWalkForward  # noqa: E402
 
@@ -306,76 +306,16 @@ def reading_d(seeds: list[int] | None = None, T: int = 1500, horizon: int = 20, 
 # ---------------------------------------------------------------------------
 
 def h4_difficulty_forecast() -> dict:
+    """H4 on the synthetic monthly series (the demo; the real-data test is scripts/run_real_study.py)."""
     path = DATA_DIR / "raw" / "synthetic" / "btc_monthly.parquet"
     df = pd.read_parquet(path).sort_values("month").reset_index(drop=True)
     df["month"] = pd.to_datetime(df["month"])
-    dlog_d = np.diff(np.log(df["difficulty"].to_numpy(dtype=float)), prepend=np.nan)
-    ret = df["ret_price"].to_numpy(dtype=float)
-    # Lagged price return: the last return observed before the difficulty adjustment.
-    r_lag = np.concatenate([[np.nan], ret[:-1]])
-    n = len(df)
-    start = 24  # need history to estimate the rolling regression
-    rows = []
-    for t in range(start, n):
-        hist = slice(1, t)  # difficulty changes 1..t-1 with lagged returns
-        x = r_lag[hist]
-        y = dlog_d[hist]
-        ok = np.isfinite(x) & np.isfinite(y)
-        if ok.sum() < 12:
-            continue
-        X = np.column_stack([np.ones(ok.sum()), x[ok]])
-        beta, *_ = np.linalg.lstsq(X, y[ok], rcond=None)
-        pred_price = float(beta[0] + beta[1] * r_lag[t])
-        pred_naive = 0.0  # driftless random walk on log difficulty: no expected change
-        actual = float(dlog_d[t])
-        rows.append(
-            {
-                "month": df["month"].iloc[t].date().isoformat(),
-                "actual": actual,
-                "forecast_price": pred_price,
-                "forecast_naive": pred_naive,
-                "beta_price": float(beta[1]),
-                "err_price": actual - pred_price,
-                "err_naive": actual - pred_naive,
-            }
-        )
-    out_df = pd.DataFrame(rows)
-    e_c = out_df["err_price"].to_numpy(dtype=float)
-    e_b = out_df["err_naive"].to_numpy(dtype=float)
-    dm = diebold_mariano(e_c, e_b, h=1, two_sided=False)
-    mse_c = float(np.mean(e_c**2))
-    mse_b = float(np.mean(e_b**2))
-    r2_oos = 1.0 - mse_c / mse_b if mse_b > 0 else float("nan")
-    rejected = bool(dm.p_value < 0.05 and dm.mean_loss_diff > 0)
-    return {
-        "hypothesis": "H4: Price-driven entry forecasts difficulty better than a naive trend",
-        "data": "synthetic BTC monthly series (120 months; difficulty change = 1% + 0.35 x previous-month price return + N(0, 3%))",
-        "data_note": "SYNTHETIC. Replace with mempool.space / blockchain.com data for a real test.",
-        "design": {
-            "forecast_target": "monthly change in log difficulty",
-            "candidate": "expanding-window OLS on the previous-month price return",
-            "benchmark": "naive trend = driftless random walk (zero expected log change)",
-            "test": "Diebold-Mariano, squared-error loss, one-sided (candidate better)",
-            "oos_start": rows[0]["month"] if rows else None,
-            "n_forecasts": int(len(out_df)),
-        },
-        "dm_statistic": dm.statistic,
-        "p_value": dm.p_value,
-        "p_two_sided": dm.p_two_sided,
-        "mean_loss_diff": dm.mean_loss_diff,
-        "mse_price": mse_c,
-        "mse_naive": mse_b,
-        "oos_r2_vs_naive": r2_oos,
-        "better": dm.better,
-        "rejected": rejected,
-        "verdict": (
-            "H4 rejected: the price-driven forecast significantly reduces difficulty forecast error"
-            if rejected
-            else "H4 not rejected: no significant error reduction over the naive trend"
-        ),
-        "last_beta_price": float(out_df["beta_price"].iloc[-1]) if len(out_df) else float("nan"),
-        "series": rows,
-    }
+    return h4_test(
+        df,
+        data="synthetic BTC monthly series (120 months; difficulty change = 1% + 0.35 x previous-month price return + N(0, 3%))",
+        data_note="SYNTHETIC. The generator builds difficulty from the lagged price return, so this run checks the "
+        "test machinery, not the hypothesis. The real-data test uses Coin Metrics BTC data (scripts/run_real_study.py).",
+    )
 
 
 def main() -> None:

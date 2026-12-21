@@ -98,6 +98,29 @@ def load_btcx_from_frames(nodes: pd.DataFrame, edges: pd.DataFrame, *, name: str
     )
 
 
+def ensure_elliptic_parquet(data_dir: str | Path | None = None) -> Path:
+    """Return data/raw/elliptic/parquet, converting the Kaggle CSVs found anywhere under data/raw.
+
+    Both downloaders work: ``download_data.py`` (token) unzips to data/raw/elliptic and
+    ``download_kaggle_anon.py`` (no token) unzips to data/raw/kaggle/elliptic. The parquet copy is
+    local and git-ignored like the CSVs; Elliptic rows are never published.
+    """
+    from quantai.data.loaders import load_elliptic
+
+    base = Path(data_dir) if data_dir is not None else DATA_DIR
+    out = base / "raw" / "elliptic" / "parquet"
+    if (out / "elliptic_nodes.parquet").exists() and (out / "elliptic_edges.parquet").exists():
+        return out
+    found = sorted((base / "raw").rglob("elliptic_txs_features.csv"))
+    if not found:
+        raise FileNotFoundError(
+            "Elliptic CSVs not found under data/raw. Run: python scripts/download_kaggle_anon.py --only elliptic "
+            "(or scripts/download_data.py --dataset elliptic with a Kaggle token)"
+        )
+    load_elliptic(found[0].parent, out_dir=out)
+    return out
+
+
 def load_btcx(dataset: str = "synthetic", data_dir: str | Path | None = None) -> BtcxGraph:
     """Load BTC-X graph. ``synthetic`` reads data/processed/elliptic_synthetic; ``elliptic`` reads data/raw/elliptic."""
     base = Path(data_dir) if data_dir is not None else DATA_DIR
@@ -105,7 +128,7 @@ def load_btcx(dataset: str = "synthetic", data_dir: str | Path | None = None) ->
         d = base / "processed" / "elliptic_synthetic"
         name = "synthetic_elliptic_v1"
     elif dataset in {"elliptic", "real"}:
-        d = base / "raw" / "elliptic" / "parquet"
+        d = ensure_elliptic_parquet(base)
         name = "elliptic"
     else:
         raise ValueError(f"unknown BTC-X dataset: {dataset}")

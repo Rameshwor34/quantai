@@ -87,6 +87,7 @@ export interface IndexData {
   btcx_summary?: Record<string, unknown>;
   has_btcx?: boolean;
   has_readings?: boolean;
+  real_data?: Record<string, unknown> | null;
 }
 
 export interface MarketInfo {
