@@ -99,6 +99,8 @@ npm --prefix apps/web run build          # -> apps\web\out
 npm --prefix apps/web run dev            # http://127.0.0.1:3000
 ```
 
+To host it under a sub-path, set `NEXT_PUBLIC_BASE_PATH` (for example `quantai/app`) before the build.
+
 Serve the static export locally: `python -m http.server 8080 --directory apps/web/out`.
 
 API (optional, live mode):
