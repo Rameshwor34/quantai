@@ -1,0 +1,837 @@
+{
+ "generated_at": "2026-12-24T15:15:21+00:00",
+ "trial_count": 432,
+ "prior_trials_counted": 0,
+ "data": "synthetic",
+ "data_note": "All tests below use SYNTHETIC demo data.",
+ "H1": {
+  "equities": {
+   "seed": 42,
+   "gap": -2.036437749418314,
+   "ci_low": -2.965118215934381,
+   "ci_high": -1.1553892549813467,
+   "p_value": 1.0,
+   "lightgbm_net_sharpe": -0.6373849575141396,
+   "ridge_net_sharpe": 1.3990527919041742,
+   "lightgbm_gross_sharpe": 0.9139247383326563,
+   "ridge_gross_sharpe": 2.1717502886864395,
+   "rejected": true,
+   "direction": "lightgbm_lower",
+   "per_seed": {
+    "42": {
+     "gap": -2.036437749418314,
+     "ci_low": -2.965118215934381,
+     "ci_high": -1.1553892549813467,
+     "p_value": 1.0,
+     "prob_positive": 0.0,
+     "n_boot": 2000,
+     "block_len": 11,
+     "seed": 42,
+     "pairs": 1161,
+     "lightgbm_net_sharpe": -0.6373849575141396,
+     "ridge_net_sharpe": 1.3990527919041742,
+     "lightgbm_gross_sharpe": 0.9139247383326563,
+     "ridge_gross_sharpe": 2.1717502886864395,
+     "rejected": true,
+     "direction": "lightgbm_lower"
+    },
+    "43": {
+     "gap": -2.2365585562054093,
+     "ci_low": -3.106032995190249,
+     "ci_high": -1.3877605931867114,
+     "p_value": 1.0,
+     "prob_positive": 0.0,
+     "n_boot": 2000,
+     "block_len": 11,
+     "seed": 42,
+     "pairs": 1161,
+     "lightgbm_net_sharpe": -0.8375057643012352,
+     "ridge_net_sharpe": 1.3990527919041742,
+     "lightgbm_gross_sharpe": 0.6565371034011082,
+     "ridge_gross_sharpe": 2.1717502886864395,
+     "rejected": true,
+     "direction": "lightgbm_lower"
+    },
+    "44": {
+     "gap": -2.039236673014895,
+     "ci_low": -2.8502770151992682,
+     "ci_high": -1.1982573640048308,
+     "p_value": 1.0,
+     "prob_positive": 0.0,
+     "n_boot": 2000,
+     "block_len": 11,
+     "seed": 42,
+     "pairs": 1161,
+     "lightgbm_net_sharpe": -0.6401838811107211,
+     "ridge_net_sharpe": 1.3990527919041742,
+     "lightgbm_gross_sharpe": 0.9155191296569369,
+     "ridge_gross_sharpe": 2.1717502886864395,
+     "rejected": true,
+     "direction": "lightgbm_lower"
+    }
+   },
+   "rule": "H1 rejected if the 95% paired block-bootstrap CI of net Sharpe(LightGBM) - net Sharpe(ridge) excludes 0",
+   "spa_pass": false
+  },
+  "rule": "H1 (LightGBM edge over ridge shrinks to insignificance after costs) is rejected if the net gap CI excludes 0",
+  "crypto": {
+   "seed": 42,
+   "gap": 0.16400638474238538,
+   "ci_low": -1.2251287996690285,
+   "ci_high": 1.5080964222203395,
+   "p_value": 0.412,
+   "lightgbm_net_sharpe": -1.3968662414736135,
+   "ridge_net_sharpe": -1.5608726262159989,
+   "lightgbm_gross_sharpe": 0.16624362663057995,
+   "ridge_gross_sharpe": 0.23640330362787326,
+   "rejected": false,
+   "direction": "lightgbm_higher",
+   "per_seed": {
+    "42": {
+     "gap": 0.16400638474238538,
+     "ci_low": -1.2251287996690285,
+     "ci_high": 1.5080964222203395,
+     "p_value": 0.412,
+     "prob_positive": 0.588,
+     "n_boot": 2000,
+     "block_len": 10,
+     "seed": 42,
+     "pairs": 1076,
+     "lightgbm_net_sharpe": -1.3968662414736135,
+     "ridge_net_sharpe": -1.5608726262159989,
+     "lightgbm_gross_sharpe": 0.16624362663057995,
+     "ridge_gross_sharpe": 0.23640330362787326,
+     "rejected": false,
+     "direction": "lightgbm_higher"
+    },
+    "43": {
+     "gap": -0.694363071455153,
+     "ci_low": -2.108939812517701,
+     "ci_high": 0.7140936056926229,
+     "p_value": 0.835,
+     "prob_positive": 0.165,
+     "n_boot": 2000,
+     "block_len": 10,
+     "seed": 42,
+     "pairs": 1076,
+     "lightgbm_net_sharpe": -2.255235697671152,
+     "ridge_net_sharpe": -1.5608726262159989,
+     "lightgbm_gross_sharpe": -0.7184650256575013,
+     "ridge_gross_sharpe": 0.23640330362787326,
+     "rejected": false,
+     "direction": "lightgbm_lower"
+    },
+    "44": {
+     "gap": -0.4136349304683338,
+     "ci_low": -1.759484553118692,
+     "ci_high": 0.9063711558358181,
+     "p_value": 0.742,
+     "prob_positive": 0.258,
+     "n_boot": 2000,
+     "block_len": 10,
+     "seed": 42,
+     "pairs": 1076,
+     "lightgbm_net_sharpe": -1.9745075566843326,
+     "ridge_net_sharpe": -1.5608726262159989,
+     "lightgbm_gross_sharpe": -0.4447564735571215,
+     "ridge_gross_sharpe": 0.23640330362787326,
+     "rejected": false,
+     "direction": "lightgbm_lower"
+    }
+   },
+   "rule": "H1 rejected if the 95% paired block-bootstrap CI of net Sharpe(LightGBM) - net Sharpe(ridge) excludes 0",
+   "spa_pass": false
+  },
+  "rejected_any_market": true
+ },
+ "H2": {
+  "equities": {
+   "ridge": {
+    "mean_inflation": -0.003640110359630633,
+    "ci_low": -0.12854597772370446,
+    "ci_high": 0.12126575700444321,
+    "n_seeds": 3,
+    "inflation_significant": false,
+    "rejected": true,
+    "per_seed": {
+     "42": {
+      "kfold_net_sharpe": 1.362169697442339,
+      "pwf_net_sharpe": 1.3990527919041742,
+      "inflation": -0.03688309446183524,
+      "kfold_gross_sharpe": 2.0150287785653984,
+      "pwf_gross_sharpe": 2.1717502886864395,
+      "gross_inflation": -0.15672151012104107
+     },
+     "43": {
+      "kfold_net_sharpe": 1.3708104549057858,
+      "pwf_net_sharpe": 1.3990527919041742,
+      "inflation": -0.028242336998388406,
+      "kfold_gross_sharpe": 2.0486428928168006,
+      "pwf_gross_sharpe": 2.1717502886864395,
+      "gross_inflation": -0.12310739586963892
+     },
+     "44": {
+      "kfold_net_sharpe": 1.453257892285506,
+      "pwf_net_sharpe": 1.3990527919041742,
+      "inflation": 0.05420510038133175,
+      "kfold_gross_sharpe": 2.1324483124537,
+      "pwf_gross_sharpe": 2.1717502886864395,
+      "gross_inflation": -0.039301976232739566
+     }
+    }
+   },
+   "lightgbm": {
+    "mean_inflation": 2.0924462497658447,
+    "ci_low": 1.5247257370349594,
+    "ci_high": 2.66016676249673,
+    "n_seeds": 3,
+    "inflation_significant": true,
+    "rejected": false,
+    "per_seed": {
+     "42": {
+      "kfold_net_sharpe": 1.242012683908808,
+      "pwf_net_sharpe": -0.6373849575141396,
+      "inflation": 1.8793976414229476,
+      "kfold_gross_sharpe": 2.786123481733617,
+      "pwf_gross_sharpe": 0.9139247383326563,
+      "gross_inflation": 1.8721987434009606
+     },
+     "43": {
+      "kfold_net_sharpe": 1.4963256609212914,
+      "pwf_net_sharpe": -0.8375057643012352,
+      "inflation": 2.3338314252225265,
+      "kfold_gross_sharpe": 3.0559002950796215,
+      "pwf_gross_sharpe": 0.6565371034011082,
+      "gross_inflation": 2.399363191678513
+     },
+     "44": {
+      "kfold_net_sharpe": 1.4239258015413383,
+      "pwf_net_sharpe": -0.6401838811107211,
+      "inflation": 2.0641096826520595,
+      "kfold_gross_sharpe": 2.96293227901035,
+      "pwf_gross_sharpe": 0.9155191296569369,
+      "gross_inflation": 2.047413149353413
+     }
+    }
+   },
+   "lstm": {
+    "mean_inflation": -0.4444371062681424,
+    "ci_low": -1.551973069064681,
+    "ci_high": 0.663098856528396,
+    "n_seeds": 3,
+    "inflation_significant": false,
+    "rejected": true,
+    "per_seed": {
+     "42": {
+      "kfold_net_sharpe": -2.737712901230364,
+      "pwf_net_sharpe": -1.7785053384962446,
+      "inflation": -0.9592075627341192,
+      "kfold_gross_sharpe": 0.10562759202855776,
+      "pwf_gross_sharpe": 0.6465095313667776,
+      "gross_inflation": -0.5408819393382198
+     },
+     "43": {
+      "kfold_net_sharpe": -2.3012991949996553,
+      "pwf_net_sharpe": -2.108355627611523,
+      "inflation": -0.19294356738813212,
+      "kfold_gross_sharpe": 0.5807841242411723,
+      "pwf_gross_sharpe": 0.3977593587268393,
+      "gross_inflation": 0.183024765514333
+     },
+     "44": {
+      "kfold_net_sharpe": -2.7669671293643723,
+      "pwf_net_sharpe": -2.5858069406821964,
+      "inflation": -0.18116018868217587,
+      "kfold_gross_sharpe": 0.2050247459923564,
+      "pwf_gross_sharpe": -0.07890809077346558,
+      "gross_inflation": 0.283932836765822
+     }
+    }
+   },
+   "summary": {
+    "main_model_lightgbm_inflation": 2.0924462497658447,
+    "main_model_lightgbm_ci": [
+     1.5247257370349594,
+     2.66016676249673
+    ]
+   }
+  },
+  "crypto": {
+   "ridge": {
+    "mean_inflation": 0.6966381203268802,
+    "ci_low": 0.16205779851757474,
+    "ci_high": 1.2312184421361856,
+    "n_seeds": 3,
+    "inflation_significant": true,
+    "rejected": false,
+    "per_seed": {
+     "42": {
+      "kfold_net_sharpe": -1.0262793192291177,
+      "pwf_net_sharpe": -1.5608726262159989,
+      "inflation": 0.5345933069868811,
+      "kfold_gross_sharpe": 0.413921079969268,
+      "pwf_gross_sharpe": 0.23640330362787326,
+      "gross_inflation": 0.17751777634139476
+     },
+     "43": {
+      "kfold_net_sharpe": -0.6200677165622319,
+      "pwf_net_sharpe": -1.5608726262159989,
+      "inflation": 0.940804909653767,
+      "kfold_gross_sharpe": 0.8593988315291302,
+      "pwf_gross_sharpe": 0.23640330362787326,
+      "gross_inflation": 0.6229955279012569
+     },
+     "44": {
+      "kfold_net_sharpe": -0.9463564818760061,
+      "pwf_net_sharpe": -1.5608726262159989,
+      "inflation": 0.6145161443399928,
+      "kfold_gross_sharpe": 0.4813809509676981,
+      "pwf_gross_sharpe": 0.23640330362787326,
+      "gross_inflation": 0.24497764733982486
+     }
+    }
+   },
+   "lightgbm": {
+    "mean_inflation": 3.0811173894122432,
+    "ci_low": 2.377636073915946,
+    "ci_high": 3.7845987049085403,
+    "n_seeds": 3,
+    "inflation_significant": true,
+    "rejected": false,
+    "per_seed": {
+     "42": {
+      "kfold_net_sharpe": 1.4665150683726935,
+      "pwf_net_sharpe": -1.3968662414736135,
+      "inflation": 2.8633813098463072,
+      "kfold_gross_sharpe": 3.1314543786507527,
+      "pwf_gross_sharpe": 0.16624362663057995,
+      "gross_inflation": 2.9652107520201727
+     },
+     "43": {
+      "kfold_net_sharpe": 1.146030235164674,
+      "pwf_net_sharpe": -2.255235697671152,
+      "inflation": 3.401265932835826,
+      "kfold_gross_sharpe": 2.9147218950664184,
+      "pwf_gross_sharpe": -0.7184650256575013,
+      "gross_inflation": 3.6331869207239196
+     },
+     "44": {
+      "kfold_net_sharpe": 1.0041973688702623,
+      "pwf_net_sharpe": -1.9745075566843326,
+      "inflation": 2.978704925554595,
+      "kfold_gross_sharpe": 2.6967226864720737,
+      "pwf_gross_sharpe": -0.4447564735571215,
+      "gross_inflation": 3.141479160029195
+     }
+    }
+   },
+   "lstm": {
+    "mean_inflation": -0.023704536791005,
+    "ci_low": -1.7334672834403675,
+    "ci_high": 1.6860582098583576,
+    "n_seeds": 3,
+    "inflation_significant": false,
+    "rejected": true,
+    "per_seed": {
+     "42": {
+      "kfold_net_sharpe": -1.58262176946656,
+      "pwf_net_sharpe": -0.9946654121117575,
+      "inflation": -0.5879563573548026,
+      "kfold_gross_sharpe": 0.13819581014308552,
+      "pwf_gross_sharpe": 0.6975881380152088,
+      "gross_inflation": -0.5593923278721233
+     },
+     "43": {
+      "kfold_net_sharpe": -1.7274108004554243,
+      "pwf_net_sharpe": -2.4705314962690883,
+      "inflation": 0.743120695813664,
+      "kfold_gross_sharpe": 0.10700456969013897,
+      "pwf_gross_sharpe": -0.8932068555752302,
+      "gross_inflation": 1.000211425265369
+     },
+     "44": {
+      "kfold_net_sharpe": -2.135284097997443,
+      "pwf_net_sharpe": -1.9090061491655665,
+      "inflation": -0.22627794883187646,
+      "kfold_gross_sharpe": -0.3465170057620638,
+      "pwf_gross_sharpe": -0.3509576744133568,
+      "gross_inflation": 0.0044406686512930005
+     }
+    }
+   },
+   "summary": {
+    "main_model_lightgbm_inflation": 3.0811173894122432,
+    "main_model_lightgbm_ci": [
+     2.377636073915946,
+     3.7845987049085403
+    ]
+   }
+  },
+  "rejected_any_market_lightgbm": false,
+  "inflation_all_markets_lightgbm": true,
+  "rule": "Inflation = net Sharpe(random K-fold) - net Sharpe(purged walk-forward), same model, data and evaluation window. Significant inflation = mean > 0 and 95% t-CI lower bound > 0. Per the pre-registered table, H2 (random K-fold overstates performance) is rejected if there is no significant inflation across seeds."
+ },
+ "spa": {
+  "equities": {
+   "benchmark": "1/N honest net (monthly rebalance, purged walk-forward universe, honest costs)",
+   "strategies": [
+    "momentum",
+    "ridge",
+    "lightgbm",
+    "lstm"
+   ],
+   "p_lower": 1.0,
+   "p_consistent": 1.0,
+   "p_upper": 1.0,
+   "statistic": 0.0,
+   "best": "momentum",
+   "t_stats": {
+    "momentum": -1.522195615326559,
+    "ridge": -1.6136806175988148,
+    "lightgbm": -2.319045574251664,
+    "lstm": -2.6014769200330248
+   },
+   "means_excess": {
+    "momentum": -0.00043571802969428146,
+    "ridge": -0.0004431707572022551,
+    "lightgbm": -0.0006532165553844156,
+    "lstm": -0.0007664418115801957
+   },
+   "n_boot": 2000,
+   "block_len": 11,
+   "seed_mean_returns": {
+    "p_lower": 1.0,
+    "p_consistent": 1.0,
+    "p_upper": 1.0,
+    "statistic": 0.0,
+    "best": "momentum"
+   },
+   "pass": false,
+   "rule": "SPA passes if Hansen's consistent p-value < 0.05 and the best strategy has positive mean excess return"
+  },
+  "crypto": {
+   "benchmark": "1/N honest net (monthly rebalance, purged walk-forward universe, honest costs)",
+   "strategies": [
+    "momentum",
+    "ridge",
+    "lightgbm",
+    "lstm"
+   ],
+   "p_lower": 1.0,
+   "p_consistent": 1.0,
+   "p_upper": 1.0,
+   "statistic": 0.0,
+   "best": "momentum",
+   "t_stats": {
+    "momentum": -0.5943799849691964,
+    "ridge": -0.8737867224131862,
+    "lightgbm": -0.803888934409297,
+    "lstm": -0.6450602216654653
+   },
+   "means_excess": {
+    "momentum": -0.0008544743624175517,
+    "ridge": -0.0012232772497685848,
+    "lightgbm": -0.0011039839517907849,
+    "lstm": -0.0008774791480524874
+   },
+   "n_boot": 2000,
+   "block_len": 10,
+   "seed_mean_returns": {
+    "p_lower": 1.0,
+    "p_consistent": 1.0,
+    "p_upper": 1.0,
+    "statistic": 0.0,
+    "best": "momentum"
+   },
+   "pass": false,
+   "rule": "SPA passes if Hansen's consistent p-value < 0.05 and the best strategy has positive mean excess return"
+  }
+ },
+ "verdict_gate": {
+  "equities": {
+   "best_honest_model": "momentum",
+   "honest_net_sharpe_mean": 1.5715690065255334,
+   "honest_net_sharpe_by_model_mean": {
+    "buy_and_hold": 1.0420275607472815,
+    "one_over_n": 0.9746916511231308,
+    "momentum": 1.5715690065255334,
+    "ridge": 1.3990527919041742,
+    "lightgbm": -0.705024867642032,
+    "lstm": -2.1575559689299877
+   },
+   "dsr": {
+    "dsr": 6.384780583264944e-13,
+    "psr": 6.384780583264944e-13,
+    "sharpe": 0.09899954189150968,
+    "sharpe_annualized": 1.5715690065255337,
+    "sr_star": 0.3065539482755728,
+    "sr_std": 0.1019024732720369,
+    "n_trials": 432,
+    "n_obs": 1161,
+    "skew": 0.1377602525019752,
+    "kurtosis": 3.3825339130643757,
+    "periods_per_year": 252.0
+   },
+   "dsr_pass": false,
+   "spa_pass": false,
+   "spa_p_consistent": 1.0,
+   "n_trials": 432,
+   "gate": {
+    "passed": false,
+    "dsr_pass": false,
+    "spa_pass": false,
+    "verdict": "FAIL: edge is not significant after deflation and SPA"
+   }
+  },
+  "crypto": {
+   "best_honest_model": "one_over_n",
+   "honest_net_sharpe_mean": 0.17410515209578015,
+   "honest_net_sharpe_by_model_mean": {
+    "buy_and_hold": 0.10288133798361794,
+    "one_over_n": 0.17410515209578015,
+    "momentum": -0.9362363507387771,
+    "ridge": -1.5608726262159989,
+    "lightgbm": -1.8755364986096994,
+    "lstm": -1.7914010191821375
+   },
+   "dsr": {
+    "dsr": 8.72481311908616e-23,
+    "psr": 8.72481311908616e-23,
+    "sharpe": 0.009113080165313902,
+    "sharpe_annualized": 0.17410515209578015,
+    "sr_star": 0.3065539482755728,
+    "sr_std": 0.1019024732720369,
+    "n_trials": 432,
+    "n_obs": 1076,
+    "skew": 0.0837245780349408,
+    "kurtosis": 4.290029180446491,
+    "periods_per_year": 365.0
+   },
+   "dsr_pass": false,
+   "spa_pass": false,
+   "spa_p_consistent": 1.0,
+   "n_trials": 432,
+   "gate": {
+    "passed": false,
+    "dsr_pass": false,
+    "spa_pass": false,
+    "verdict": "FAIL: edge is not significant after deflation and SPA"
+   }
+  },
+  "overall": {
+   "passed": false,
+   "by_market": {
+    "equities": false,
+    "crypto": false
+   }
+  }
+ },
+ "H3": {
+  "post_drift": {
+   "gap_mean": 0.028674583419080486,
+   "ci_low": 0.022630238603726868,
+   "ci_high": 0.03471892823443411,
+   "n_seeds": 5,
+   "rejected_h3": true,
+   "per_seed": [
+    {
+     "seed": 0,
+     "gnn_mean_f1": 0.03214361959634896,
+     "tree_mean_f1": 0.0,
+     "gap": 0.03214361959634896
+    },
+    {
+     "seed": 1,
+     "gnn_mean_f1": 0.024519890260630995,
+     "tree_mean_f1": 0.0,
+     "gap": 0.024519890260630995
+    },
+    {
+     "seed": 2,
+     "gnn_mean_f1": 0.034100131863306384,
+     "tree_mean_f1": 0.0,
+     "gap": 0.034100131863306384
+    },
+    {
+     "seed": 3,
+     "gnn_mean_f1": 0.029827546885142362,
+     "tree_mean_f1": 0.0,
+     "gap": 0.029827546885142362
+    },
+    {
+     "seed": 4,
+     "gnn_mean_f1": 0.02278172848997373,
+     "tree_mean_f1": 0.0,
+     "gap": 0.02278172848997373
+    }
+   ]
+  },
+  "pooled": {
+   "gap_mean": -0.04283095415110886,
+   "ci_low": -0.05514968938476851,
+   "ci_high": -0.03051221891744921,
+   "n_seeds": 5,
+   "rejected_h3": false,
+   "per_seed": [
+    {
+     "seed": 0,
+     "gnn_mean_f1": 0.4138546502408081,
+     "tree_mean_f1": 0.448350476013776,
+     "gap": -0.03449582577296789
+    },
+    {
+     "seed": 1,
+     "gnn_mean_f1": 0.40942167456016487,
+     "tree_mean_f1": 0.4505736981465137,
+     "gap": -0.04115202358634884
+    },
+    {
+     "seed": 2,
+     "gnn_mean_f1": 0.3969977275061473,
+     "tree_mean_f1": 0.450599464825605,
+     "gap": -0.053601737319457665
+    },
+    {
+     "seed": 3,
+     "gnn_mean_f1": 0.3992931820933446,
+     "tree_mean_f1": 0.45187315384715476,
+     "gap": -0.052579971753810184
+    },
+    {
+     "seed": 4,
+     "gnn_mean_f1": 0.41744382683155434,
+     "tree_mean_f1": 0.44976903915451405,
+     "gap": -0.03232521232295971
+    }
+   ]
+  },
+  "rejected": true,
+  "decision_window": "post_drift (steps 43-49)",
+  "rule": "H3 rejected if 95% CI of mean GNN - tree illicit F1 gap is above 0",
+  "leaderboard": [
+   {
+    "rank": 1,
+    "model": "graphsage",
+    "family": "gnn",
+    "f1_illicit": 0.486101926598296,
+    "f1_illicit_std": 0.0033643937744140175,
+    "pr_auc_illicit": 0.460688353105325,
+    "recall_at_top_k": 0.4427142857142857,
+    "f1_pre_drift": 0.7976623062847177,
+    "f1_post_drift": 0.0,
+    "f1_post_drift_std": 0.0
+   },
+   {
+    "rank": 2,
+    "model": "gcn",
+    "family": "gnn",
+    "f1_illicit": 0.4718600263999869,
+    "f1_illicit_std": 0.0017661642392799873,
+    "pr_auc_illicit": 0.4378725865956926,
+    "recall_at_top_k": 0.4354285714285714,
+    "f1_pre_drift": 0.7724630338742975,
+    "f1_post_drift": 0.003310124956120939,
+    "f1_post_drift_std": 0.0018504383600766595
+   },
+   {
+    "rank": 3,
+    "model": "lightgbm",
+    "family": "tree",
+    "f1_illicit": 0.45263885290734757,
+    "f1_illicit_std": 0.0036107943064274477,
+    "pr_auc_illicit": 0.4187243298086824,
+    "recall_at_top_k": 0.425,
+    "f1_pre_drift": 0.7615929073474071,
+    "f1_post_drift": 0.0,
+    "f1_post_drift_std": 0.0
+   },
+   {
+    "rank": 4,
+    "model": "random_forest",
+    "family": "tree",
+    "f1_illicit": 0.4478274798876779,
+    "f1_illicit_std": 0.001999267906107495,
+    "pr_auc_illicit": 0.4102672880125203,
+    "recall_at_top_k": 0.4185714285714286,
+    "f1_pre_drift": 0.7645660797599174,
+    "f1_post_drift": 0.0,
+    "f1_post_drift_std": 0.0
+   },
+   {
+    "rank": 5,
+    "model": "logistic",
+    "family": "linear",
+    "f1_illicit": 0.41923209961950886,
+    "f1_illicit_std": 0.0,
+    "pr_auc_illicit": 0.4275216983495428,
+    "recall_at_top_k": 0.42857142857142855,
+    "f1_pre_drift": 0.7030162412993038,
+    "f1_post_drift": 0.0,
+    "f1_post_drift_std": 0.0
+   },
+   {
+    "rank": 6,
+    "model": "evolvegcn",
+    "family": "gnn",
+    "f1_illicit": 0.2642446837409286,
+    "f1_illicit_std": 0.029202655248454067,
+    "pr_auc_illicit": 0.20827964247014202,
+    "recall_at_top_k": 0.2692857142857143,
+    "f1_pre_drift": 0.40323994558542803,
+    "f1_post_drift": 0.08271362530112053,
+    "f1_post_drift_std": 0.013987612004161633
+   }
+  ],
+  "protocol": {
+   "train_steps": [
+    1,
+    34
+   ],
+   "test_steps": [
+    35,
+    49
+   ],
+   "drift_step": 43,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "primary_metric": "illicit-class F1",
+   "threshold": 0.5,
+   "graph": {
+    "name": "synthetic_elliptic_v1",
+    "n_nodes": 203769,
+    "n_edges": 234355,
+    "n_steps": 49,
+    "n_features": 23,
+    "n_illicit": 4203,
+    "n_licit": 42019,
+    "n_unknown": 157547,
+    "unknown_share": 0.7731647110208127,
+    "drift_step": 43,
+    "train_steps": [
+     1,
+     34
+    ],
+    "test_steps": [
+     35,
+     49
+    ]
+   }
+  },
+  "data_note": "SYNTHETIC Elliptic-like graph (203,769 nodes / 234,355 edges / 49 steps / 23 features). Uses Elliptic's public counts and schema only. Contains no Elliptic rows. Licence-safe for the public demo."
+ },
+ "updated_at": "2026-12-24T15:22:46+00:00",
+ "H4": {
+  "hypothesis": "H4: Price-driven entry forecasts difficulty better than a naive trend",
+  "data": "synthetic BTC monthly series (120 months; difficulty change = 1% + 0.35 x previous-month price return + N(0, 3%))",
+  "data_note": "SYNTHETIC. The generator builds difficulty from the lagged price return, so this run checks the test machinery, not the hypothesis. The real-data test uses Coin Metrics BTC data (scripts/run_real_study.py).",
+  "design": {
+   "forecast_target": "monthly change in log difficulty",
+   "candidate": "expanding-window OLS on the previous-month price return",
+   "benchmark": "naive trend = driftless random walk (zero expected log change)",
+   "test": "Diebold-Mariano, squared-error loss, one-sided (candidate better)",
+   "oos_start": "2018-01-01",
+   "oos_end": "2025-12-01",
+   "n_forecasts": 96
+  },
+  "dm_statistic": 4.57508958610317,
+  "p_value": 2.3800812610774713e-06,
+  "p_two_sided": 4.760162522154943e-06,
+  "mean_loss_diff": 0.0028700834709447305,
+  "mse_price": 0.0013008406221990687,
+  "mse_naive": 0.004170924093143799,
+  "oos_r2_vs_naive": 0.6881169272925869,
+  "better": "candidate",
+  "error_reduction_significant": true,
+  "rejected": false,
+  "rule": "H4 rejected if the price-driven forecast gives no significant error reduction over the naive trend (one-sided Diebold-Mariano p >= 0.05)",
+  "verdict": "H4 not rejected: the price-driven forecast significantly reduces difficulty forecast error",
+  "robustness_drift_trend": {
+   "pre_registered": false,
+   "benchmark": "drift-only trend = expanding mean of past monthly log-difficulty changes",
+   "dm_statistic": 4.984910120774746,
+   "p_value": 3.0995311306458717e-07,
+   "p_two_sided": 6.199062261291743e-07,
+   "mean_loss_diff": 0.0030566462163453254,
+   "mse_price": 0.0013008406221990687,
+   "mse_benchmark": 0.004357486838544394,
+   "oos_r2": 0.7014699824925665,
+   "better": "candidate",
+   "error_reduction_significant": true,
+   "reading": "The price term adds significant accuracy over a drift-only trend"
+  },
+  "last_beta_price": 0.34174169365364393,
+  "series_tail": [
+   {
+    "month": "2025-07-01",
+    "actual": -0.06946950322127776,
+    "forecast_price": -0.041997933817418856,
+    "forecast_naive": 0.0,
+    "forecast_trend": 0.005357322874186456,
+    "beta_price": 0.33506369075794273,
+    "err_price": -0.027471569403858906,
+    "err_naive": -0.06946950322127776,
+    "err_trend": -0.07482682609546422
+   },
+   {
+    "month": "2025-08-01",
+    "actual": 0.07157913403000293,
+    "forecast_price": 0.025195649000503015,
+    "forecast_naive": 0.0,
+    "forecast_trend": 0.0047009472066823835,
+    "beta_price": 0.33642969441696646,
+    "err_price": 0.04638348502949992,
+    "err_naive": 0.07157913403000293,
+    "err_trend": 0.06687818682332056
+   },
+   {
+    "month": "2025-09-01",
+    "actual": 0.15125707233647034,
+    "forecast_price": 0.11331544045782246,
+    "forecast_naive": 0.0,
+    "forecast_trend": 0.005282496657319954,
+    "beta_price": 0.3374225931082178,
+    "err_price": 0.03794163187864788,
+    "err_naive": 0.15125707233647034,
+    "err_trend": 0.1459745756791504
+   },
+   {
+    "month": "2025-10-01",
+    "actual": 0.014399606037116541,
+    "forecast_price": -0.0031882766239729604,
+    "forecast_naive": 0.0,
+    "forecast_trend": 0.0065408981717953885,
+    "beta_price": 0.341543144983198,
+    "err_price": 0.0175878826610895,
+    "err_naive": 0.014399606037116541,
+    "err_trend": 0.007858707865321153
+   },
+   {
+    "month": "2025-11-01",
+    "actual": 0.07588725142218422,
+    "forecast_price": 0.06996533919029467,
+    "forecast_naive": 0.0,
+    "forecast_trend": 0.006608066615088732,
+    "beta_price": 0.34137323688941384,
+    "err_price": 0.005921912231889551,
+    "err_naive": 0.07588725142218422,
+    "err_trend": 0.0692791848070955
+   },
+   {
+    "month": "2025-12-01",
+    "actual": -0.007368715363565315,
+    "forecast_price": 0.035080530906125895,
+    "forecast_naive": 0.0,
+    "forecast_trend": 0.007195178350742083,
+    "beta_price": 0.34174169365364393,
+    "err_price": -0.04244924626969121,
+    "err_naive": -0.007368715363565315,
+    "err_trend": -0.014563893714307398
+   }
+  ]
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "generated_at": "2026-12-24T15:08:00+00:00",
+ "notes": "Admission gate: named source, usable licence, point-in-time timestamps, measured coverage, SHA-256. Synthetic entries are prototypes for offline demos and tests. Real Kaggle data requires scripts/download_data.py.",
+ "datasets": [
+  {
+   "name": "synthetic_equities_v1",
+   "source": "QuantAI synthetic generator (equities, 240 names, 2700 business days)",
+   "licence": "CC0-1.0",
+   "rows": 602133,
+   "bytes": 9078300,
+   "synthetic": true,
+   "sha256": "aa30d3273ba3599a\u2026",
+   "sha256_full": "aa30d3273ba3599a765ff3a8802e11096184531fa0982843575c03605e04a6ca",
+   "coverage": {
+    "start": "2016-08-26",
+    "end": "2026-12-31",
+    "n_days": 2700,
+    "n_assets": 240,
+    "survivors": 192,
+    "delisted": 31,
+    "late_listed": 17,
+    "sample_series_coverage_pct": 100.0
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "NOT real market data. Surviving, delisted and late-listed names are simulated."
+  },
+  {
+   "name": "synthetic_equities_membership_v1",
+   "source": "QuantAI synthetic generator (equity listing intervals)",
+   "licence": "CC0-1.0",
+   "rows": 240,
+   "bytes": 2089,
+   "synthetic": true,
+   "sha256": "0c502642014003d7\u2026",
+   "sha256_full": "0c502642014003d722c5c76077893719f08a58878ba641933a7a888a381049e9",
+   "coverage": {
+    "start": "2016-08-26",
+    "end": "2026-12-31",
+    "n_assets": 240
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Point-in-time listing intervals (start, end; end empty = still listed)."
+  },
+  {
+   "name": "synthetic_crypto_v1",
+   "source": "QuantAI synthetic generator (crypto, 50 pairs, 2700 calendar days)",
+   "licence": "CC0-1.0",
+   "rows": 115081,
+   "bytes": 1759006,
+   "synthetic": true,
+   "sha256": "ed25775ff945b62c\u2026",
+   "sha256_full": "ed25775ff945b62c6d4bfaa96c962826a99692cacc424dc03eac9ac291db7845",
+   "coverage": {
+    "start": "2019-08-11",
+    "end": "2026-12-31",
+    "n_days": 2700,
+    "n_pairs": 50,
+    "current": 34,
+    "dead": 10,
+    "late_listed": 6
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "NOT real market data. Includes dead coins and late listings."
+  },
+  {
+   "name": "synthetic_crypto_membership_v1",
+   "source": "QuantAI synthetic generator (crypto listing intervals)",
+   "licence": "CC0-1.0",
+   "rows": 50,
+   "bytes": 1922,
+   "synthetic": true,
+   "sha256": "88fdca21581fa03e\u2026",
+   "sha256_full": "88fdca21581fa03e4d48fbbd17574bdeb9b7eb3196857db12a1eaf4d6a2bdad0",
+   "coverage": {
+    "start": "2019-08-11",
+    "end": "2026-12-31",
+    "n_pairs": 50
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Point-in-time listing intervals (start, end; end empty = still listed)."
+  },
+  {
+   "name": "synthetic_elliptic_v1",
+   "source": "QuantAI synthetic generator (Elliptic-like graph: 203,769 nodes, 234,355 edges, 49 steps, 23 features)",
+   "licence": "CC0-1.0",
+   "rows": 203769,
+   "bytes": 17771904,
+   "synthetic": true,
+   "sha256": "818bdafdd4a85322\u2026",
+   "sha256_full": "818bdafdd4a85322706f12aa4aaf4874d000675d39f34a853317001e9f824bf5",
+   "coverage": {
+    "n_nodes": 203769,
+    "n_edges": 234355,
+    "n_steps": 49,
+    "n_features": 23,
+    "n_illicit": 4203,
+    "n_licit": 42019,
+    "n_unknown": 157547,
+    "unknown_share": 0.7732,
+    "drift_step": 43
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Licence-safe synthetic graph using Elliptic's public counts and schema only. Contains no Elliptic rows."
+  },
+  {
+   "name": "synthetic_elliptic_edges_v1",
+   "source": "QuantAI synthetic generator (Elliptic-like temporal edges)",
+   "licence": "CC0-1.0",
+   "rows": 234355,
+   "bytes": 1332114,
+   "synthetic": true,
+   "sha256": "d8ce3f665f9e6624\u2026",
+   "sha256_full": "d8ce3f665f9e66247b9a8ce85532e800dd1edfc1f3195424294ebe493fa90c40",
+   "coverage": {
+    "n_edges": 234355,
+    "n_steps": 49
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Edge list for synthetic_elliptic_v1. Contains no Elliptic rows."
+  },
+  {
+   "name": "synthetic_btc_monthly_v1",
+   "source": "QuantAI synthetic generator (BTC monthly price and difficulty)",
+   "licence": "CC0-1.0",
+   "rows": 120,
+   "bytes": 5013,
+   "synthetic": true,
+   "sha256": "8837948ef85cc8e9\u2026",
+   "sha256_full": "8837948ef85cc8e9fd8021653a927803e37cb30b7cb7adb3ddc6aeb6508d8912",
+   "coverage": {
+    "start": "2016-01-01",
+    "end": "2025-12-01",
+    "months": 120
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Simulated with the guide's difficulty model. NOT real data."
+  },
+  {
+   "name": "synthetic_example_graph_v1",
+   "source": "QuantAI synthetic generator (small example graph for the web screen)",
+   "licence": "CC0-1.0",
+   "rows": 320,
+   "bytes": 53422,
+   "synthetic": true,
+   "sha256": "cd5970c7ca059945\u2026",
+   "sha256_full": "cd5970c7ca0599453e3e873da2c4aaee0d6b241ff00c5f6bad9085ade60401d3",
+   "coverage": {
+    "n_nodes": 320,
+    "n_edges": 613,
+    "synthetic": true
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Licence-safe synthetic example graph. Contains no Elliptic rows."
+  },
+  {
+   "name": "real_crypto_panel_v1",
+   "source": "Yahoo Finance chart API (daily OHLCV), point-in-time S&P 500 membership from fja05680",
+   "licence": "Yahoo Finance unofficial public API (research/education use)",
+   "rows": 70096,
+   "bytes": 634441,
+   "synthetic": false,
+   "sha256": "bb01e6eb70ea5fc6\u2026",
+   "sha256_full": "bb01e6eb70ea5fc66961cd50110e5963a578bc292a2645790c2fcd1046407151",
+   "coverage": {
+    "start": "2019-01-01",
+    "end": "2026-12-17",
+    "n_days": 2908,
+    "n_assets": 26
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real crypto pairs, Yahoo daily prices."
+  },
+  {
+   "name": "real_crypto_membership_v1",
+   "source": "QuantAI (static list of major pairs, all listed for whole window)",
+   "licence": "QuantAI (original)",
+   "rows": 26,
+   "bytes": 1441,
+   "synthetic": false,
+   "sha256": "5930928a044143b8\u2026",
+   "sha256_full": "5930928a044143b897b434d9898fa0b8736ae55fa927b75ac543eb8335f41966",
+   "coverage": {
+    "n_assets": 26
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "All crypto pairs treated as listed for the whole window."
+  },
+  {
+   "name": "coinmetrics_btc_daily",
+   "source": "Coin Metrics community data archive, github.com/coinmetrics/data (csv/<asset>.csv) (btc.csv)",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 5789,
+   "bytes": 2488849,
+   "synthetic": false,
+   "sha256": "0e6115134e518475\u2026",
+   "sha256_full": "0e6115134e51847509f0bd108eda180ccda6f9cd66632fc9bef4d54f7bfa20c3",
+   "coverage": {
+    "start": "2010-07-18",
+    "end": "2026-05-23"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. Difficulty recovered as HashRate*1e12*86400/(BlkCnt*2^32). Non-commercial: do not republish rows."
+  },
+  {
+   "name": "real_cm_btc_monthly",
+   "source": "QuantAI monthly aggregate of coinmetrics_btc_daily",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 190,
+   "bytes": 10391,
+   "synthetic": false,
+   "sha256": "9583a039e9ca2bf2\u2026",
+   "sha256_full": "9583a039e9ca2bf2b3ed8cb8899aa8e0df95c8d76c82f3ada268a035a1404522",
+   "coverage": {
+    "start": "2010-07-01",
+    "end": "2026-04-01"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Month-end price, block-weighted mean difficulty, monthly price return. Complete months only."
+  },
+  {
+   "name": "real_cm_crypto_panel",
+   "source": "Coin Metrics community data archive, github.com/coinmetrics/data (csv/<asset>.csv)",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 215245,
+   "bytes": 4025046,
+   "synthetic": false,
+   "sha256": "9f74b7b90c56ab04\u2026",
+   "sha256_full": "9f74b7b90c56ab0488806f03866e0603cc4a1620d4da48f2f1bbdfb286ef8dc1",
+   "coverage": {
+    "start": "2017-01-01",
+    "end": "2026-05-23",
+    "n_assets_ever_member": 79,
+    "n_members_last_date": 40,
+    "ended_before_last_date": 9
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. monthly top-N by trailing 30-day reported spot volume, ranked at the end of the previous month; top 40. Stablecoins and wrapped copies removed by rule. Volume = reported spot USD volume / price (units)."
+  },
+  {
+   "name": "real_cm_crypto_membership",
+   "source": "QuantAI point-in-time membership from real_cm_crypto_panel volume ranks",
+   "licence": "CC-BY-NC-4.0",
+   "rows": 382,
+   "bytes": 4581,
+   "synthetic": false,
+   "sha256": "31adb882b24b770b\u2026",
+   "sha256_full": "31adb882b24b770b7f712e1a7b854d414fc74d8eaf6f29fc7d8dbe8d89df80cd",
+   "coverage": {
+    "start": "2017-01-01",
+    "end": "2026-05-23",
+    "n_assets": 79
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Intervals per asset; an asset leaves when it drops out of the top-N or its data ends."
+  },
+  {
+   "name": "real_equities_panel_v2",
+   "source": "Yahoo Finance chart API; Kaggle borismarjanovic/price-volume-data-for-all-us-stocks-etfs for names Yahoo dropped",
+   "licence": "Vendor terms, local research use only; rows never republished",
+   "rows": 1728933,
+   "bytes": 19084374,
+   "synthetic": false,
+   "sha256": "49795ad9225b2223\u2026",
+   "sha256_full": "49795ad9225b22235d0d96968f80ed6c6a2a674f419f8b57c41e1357049bf50e",
+   "coverage": {
+    "start": "2016-01-01",
+    "end": "2026-12-22",
+    "n_assets": 720,
+    "min_year_pct": 86.1
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "All index members since start, not today's list. Adjusted closes. Supersedes real_equities_panel_v1."
+  },
+  {
+   "name": "real_equities_membership_v2",
+   "source": "GitHub fja05680/sp500 (historical components)",
+   "licence": "MIT (repository)",
+   "rows": 729,
+   "bytes": 11339,
+   "synthetic": false,
+   "sha256": "0af5a15229a3828a\u2026",
+   "sha256_full": "0af5a15229a3828aea517cd72f5e4ea4026132662d70ff9b05a55b85e56f2ae5",
+   "coverage": {
+    "start": "2016-01-01",
+    "end": "2026-12-22",
+    "n_assets": 720
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Index membership intervals; a ticker can have several."
+  }
+ ],
+ "register": [
+  {
+   "slug": "ellipticco/elliptic-data-set",
+   "name": "Elliptic Bitcoin transaction graph",
+   "job": "BTC-X core: 203,769 tx, 234,355 edges, 49 steps; about 690 MB",
+   "terms": "CC BY-NC-ND 4.0",
+   "catch": "Non-commercial. Do not republish raw or modified data."
+  },
+  {
+   "slug": "devaangbarthwal/s-and-p-500-holdings-and-weights-spy-2000-2024",
+   "name": "S&P 500 holdings and weights (SPY, 2000-2024)",
+   "job": "Point-in-time S&P 500 membership",
+   "terms": "CC0",
+   "catch": "Annual snapshots. Patch intra-year changes with GitHub fja05680/sp500."
+  },
+  {
+   "slug": "borismarjanovic/price-volume-data-for-all-us-stocks-etfs",
+   "name": "US stocks and ETFs daily price/volume",
+   "job": "Long equity price history to 2017",
+   "terms": "check page",
+   "catch": "Measure how many past members are missing."
+  },
+  {
+   "slug": "rodas86/arandkei-historical-delisted-assets-archive",
+   "name": "Historical delisted assets archive",
+   "job": "Fill prices of delisted names",
+   "terms": "CC BY 4.0",
+   "catch": "Partial archive; report coverage per year."
+  },
+  {
+   "slug": "andrewmvd/sp-500-stocks",
+   "name": "S&P 500 stocks (recent)",
+   "job": "Recent out-of-time check (slug from guide; confirm before use)",
+   "terms": "check page",
+   "catch": "Never use today's members as a past universe."
+  },
+  {
+   "slug": "camnugent/sandp500",
+   "name": "S&P 500 stocks 2013-2018 (biased by design)",
+   "job": "Negative control: quantify survivorship bias, 2013-2018",
+   "terms": "check page",
+   "catch": "Biased by design here; never a headline result."
+  },
+  {
+   "slug": "mczielinski/bitcoin-historical-data",
+   "name": "Bitcoin historical 1-minute data",
+   "job": "BTC 1-minute bars: regimes, costs, mining revenue",
+   "terms": "check page",
+   "catch": "One venue; audit gaps and zero-volume bars."
+  },
+  {
+   "slug": "jorijnsmit/binance-full-history",
+   "name": "Binance full history",
+   "job": "Cross-section of crypto; take 50 pairs or fewer",
+   "terms": "check page",
+   "catch": "Full set is about 12 GB. Listing and delisting bias."
+  }
+ ],
+ "non_kaggle_register": [
+  {
+   "name": "Elliptic++ wallet graph",
+   "source": "GitHub git-disl/EllipticPlusPlus",
+   "job": "Wallet-level graph: 822,942 addresses [15]",
+   "terms": "check repo",
+   "catch": "Large; load only needed files."
+  },
+  {
+   "name": "fja05680/sp500",
+   "source": "GitHub fja05680/sp500",
+   "job": "Intra-year S&P 500 membership changes",
+   "terms": "check repo",
+   "catch": "Patch annual snapshots."
+  },
+  {
+   "name": "Ken French factor library",
+   "source": "Dartmouth Ken French data library",
+   "job": "Risk factors / benchmarks",
+   "terms": "research use, check page",
+   "catch": "Monthly and daily files differ; document frequency."
+  },
+  {
+   "name": "mempool.space / blockchain.com",
+   "source": "Public Bitcoin APIs",
+   "job": "Difficulty, hashrate, fees",
+   "terms": "check page",
+   "catch": "Record fetch date; snapshot raw responses."
+  },
+  {
+   "name": "EIA / local tariff tables",
+   "source": "EIA or local utility tariff table",
+   "job": "Power price for mining simulation",
+   "terms": "check page",
+   "catch": "Tariffs vary by region and contract; vary as an assumption."
+  },
+  {
+   "name": "G-Research Crypto Forecasting",
+   "source": "Kaggle competition",
+   "job": "Optional external validation of crypto signals",
+   "terms": "competition rules",
+   "catch": "Local only. Read rules before any use."
+  }
+ ]
+}
