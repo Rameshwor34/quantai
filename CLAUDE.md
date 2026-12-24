@@ -19,8 +19,9 @@ A negative result is a valid outcome. Never tune the story to a preferred answer
 3. **No exchange keys, orders, wallets or mining code.** No exchange account, no wallet, no order
    routing, no rig control, no pool client.
 4. **Ask before spending or publishing.** No AWS resource is created until the user sees the resource
-   list + monthly cost and a US$5 budget alert plan. The GitHub repo stays **private** until the user
-   approves a secret scan. Never push the repo public without explicit written approval.
+   list + monthly cost and a US$5 budget alert plan. The GitHub repo is **public** by the
+   owner's decision (24 December 2026). Everything pushed is published, so rules 1, 2 and 6 apply to every
+   push and the gitleaks scan in CI must pass before a merge into `main`.
 5. **Keep folder + Docker use under 10 GB** (hard cap 15 GB). Run `python scripts/size_check.py` (or
    `make size`) before commits that add dependencies or artifacts.
 6. **Secrets stay out of commits and chat.** `.env` is git-ignored; gitleaks runs in pre-commit and CI.
@@ -100,4 +101,4 @@ python scripts\size_check.py             # folder + Docker disk guard
 - Money = amber, risk = teal, leakage warnings = red, dark "terminal" theme.
 - The site footer always shows: `QuantAI · F7 · Research and education only. Not financial advice. No live trading or mining.`
 - Do not add live trading, wallets, exchange connectors, or real mining control. Ever.
-- Tests before features. Commit and push to the **private** repo after each green milestone.
+- Tests before features. Commit and push to the **public** repo after each green milestone.
