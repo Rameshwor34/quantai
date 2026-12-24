@@ -76,6 +76,26 @@ def run_h4() -> dict:
     return primary
 
 
+def difficulty_crosscheck() -> dict | None:
+    """Compare the difficulty recovered from Coin Metrics with mempool.space's list of difficulty adjustments."""
+    path = DATA_DIR / "open" / "mempool_difficulty.json"
+    if not path.exists():
+        return None
+    adj = pd.DataFrame(json.loads(path.read_text(encoding="utf-8")), columns=["ts", "height", "difficulty", "change"]).sort_values("ts")
+    s = pd.Series(adj["difficulty"].to_numpy(), index=pd.to_datetime(adj["ts"], unit="s"))
+    hourly = s.resample("h").last().ffill()  # difficulty is constant between adjustments
+    ref = hourly.groupby(hourly.index.to_period("M")).mean()
+    df = pd.read_parquet(DATA_DIR / "raw" / "real_cm" / "btc_monthly.parquet")
+    ours = pd.Series(df["difficulty"].to_numpy(), index=pd.to_datetime(df["month"]).dt.to_period("M"))
+    both = pd.concat([ours.rename("cm"), ref.rename("mempool")], axis=1, join="inner").loc["2012-01":]
+    err = (both["cm"] / both["mempool"] - 1.0).abs()
+    return {
+        "months": len(both), "start": str(both.index[0]), "end": str(both.index[-1]),
+        "median_abs_error": float(err.median()), "max_abs_error": float(err.max()), "worst_month": str(err.idxmax()),
+        "note": "Coin Metrics is weighted by blocks, mempool.space by time, so small gaps in fast-growing months are expected.",
+    }
+
+
 def run_survivorship() -> dict | None:
     path = DATA_DIR / "open" / "sp500_history_fja05680.csv"
     if not path.exists():
@@ -88,7 +108,7 @@ def run_survivorship() -> dict | None:
     today = set(members_on(h, last))
     cov = coverage_by_year(h, today, range(2016, last.year + 1))
     return {
-        "source": "fja05680/sp500 S&P 500 Historical Components & Changes (GitHub)",
+        "source": "fja05680/sp500 S&P 500 Historical Components (GitHub)",
         "sha256": sha256_file(path),
         "window": [start.date().isoformat(), last.date().isoformat()],
         "members_any_time_in_window": len(cands),
@@ -109,6 +129,7 @@ def main() -> None:
     stamp = datetime.now(UTC).isoformat(timespec="seconds")
     h4 = run_h4()
     h4["generated_at"] = stamp
+    h4["difficulty_crosscheck"] = difficulty_crosscheck()
     (OUT / "h4_real.json").write_text(json.dumps(native(h4), indent=1, allow_nan=False), encoding="utf-8")
     print(
         f"[real] H4: {h4['design']['n_forecasts']} forecasts {h4['design']['oos_start']}..{h4['design']['oos_end']} "

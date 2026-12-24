@@ -253,8 +253,11 @@ def fig_regimes(regimes: dict, out: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
-def load_real(name: str) -> dict:
-    p = ARTIFACTS_DIR / "real_cm" / name
+REAL_DIRS = {"equities": "real_eq", "crypto": "real_cm"}
+
+
+def load_real(name: str, folder: str = "real_cm") -> dict:
+    p = ARTIFACTS_DIR / folder / name
     if not p.exists():
         return {}
     try:
@@ -263,93 +266,113 @@ def load_real(name: str) -> dict:
         return {}
 
 
-def real_section(add, f2, fnum, pct) -> None:
-    """§4.8: results on real public data (Coin Metrics crypto + BTC, S&P 500 membership history)."""
-    add("### 4.8 Real data: crypto cross-section, BTC difficulty and S&P 500 survivorship")
+def real_market_section(add, market: str, number: str) -> bool:
+    """One real-data campaign: ladder, pre-registered tests, holdout, exploratory diagnostics."""
+    d = REAL_DIRS[market]
+    summ, hyp, hold, lad, diag = (
+        load_real(f"{n}.json", d) for n in ("campaign_summary", "hypotheses", "holdout", "ladder", "diagnostics")
+    )
+    m = (summ.get("markets") or {}).get(market) or {}
+    if not m:
+        return False
+    proto = summ.get("protocol") or {}
+    add(f"#### {number} {'S&P 500 equities' if market == 'equities' else 'Crypto cross-section'}")
     add("")
-    summ = load_real("campaign_summary.json")
-    hyp = load_real("hypotheses.json")
-    hold = load_real("holdout.json")
-    lad = load_real("ladder.json")
-    h4 = load_real("h4_real.json")
-    surv = load_real("sp500_survivorship.json")
-    data_rep = load_real("data_report.json")
-    if not any((summ, h4, surv)):
-        add("_Not run: `scripts/build_coinmetrics_panels.py` then `scripts/run_real_study.py` and the real campaign._")
+    window = (
+        f"Development window {m.get('eval_start')} → {m.get('eval_end')} ({m.get('eval_days')} days), holdout "
+        f"{m.get('holdout_start')} → {m.get('holdout_end')}. The survivors-only universe has {m.get('n_survivors_only')} of the "
+        f"{m.get('n_assets')} assets. Trials logged: {proto.get('trials_logged', '—')}"
+        + (f", plus {proto['prior_trials_counted']} from the first run, all counted in the DSR." if proto.get("prior_trials_counted") else ".")
+    )
+    if market == "equities":
+        cov = load_real("equities_coverage.json", "real")
+        src = cov.get("by_source") or {}
+        years = cov.get("coverage_by_year") or []
+        add(
+            f"**Universe.** Every ticker that was an index member at any time since {cov.get('start')}: {cov.get('candidates')} "
+            f"names, of which {cov.get('left_index')} have left. {cov.get('priced')} have usable prices "
+            f"({src.get('yahoo')} Yahoo Finance, {src.get('kaggle')} from a Kaggle archive for names Yahoo no longer serves). "
+            f"Where both vendors overlap, company identity is checked by return correlation ({cov.get('identity_checked')} names, median "
+            f"{fnum(cov.get('identity_median_corr'), 4)}) and {len(cov.get('conflict_days_neutralised') or [])} days on which they contradict each other, "
+            "mostly mis-adjusted spin-offs, are set to a zero return. " + window
+        )
         add("")
-        return
-    add("Real public data only, run with the same code, protocol and decision rules as the demo. Sources: Coin")
-    add("Metrics community archive (CC BY-NC 4.0, attribution: Coin Metrics, Inc.) and the fja05680/sp500 membership")
-    add("history. Rows are never committed; only aggregates are reported.")
+        add(
+            "**What is still missing.** Share of (member, day) slots with a price on that day: "
+            + ", ".join(f"{c['year']} {c['coverage_pct']}%" for c in years)
+            + ". The gap is mostly companies acquired or failed after November 2017, when the free archive ends. It is remaining "
+            "survivorship bias, so the point-in-time cells are still somewhat optimistic for long books, and there are no delisting returns."
+        )
+    else:
+        cp = load_real("data_report.json").get("crypto_panel") or {}
+        ended = cp.get("ended_before_last_date") or []
+        add(
+            f"**Universe.** Each month the top {cp.get('top_n', '—')} assets by trailing 30-day reported spot volume, ranked at the end of the "
+            f"previous month ({cp.get('n_ever_members', '—')} assets were members at some point, {cp.get('n_members_last_date', '—')} at the end, "
+            f"{len(ended)} stopped trading before the end: {', '.join(ended)}). Stablecoins ({len(cp.get('stablecoins_dropped') or [])}) and wrapped or "
+            f"bridged copies ({len(cp.get('duplicates_dropped') or [])}) are removed by rule. " + window
+        )
+        add("")
+        add(
+            "**Correction.** The first published version of this study standardised, trained, ranked and benchmarked on every priced coin and "
+            "removed coins outside the monthly top 40 only afterwards; 58% of the panel's rows are outside it. The point-in-time cells were "
+            "therefore wrong (LightGBM honest net Sharpe was given as −0.20). The table below is the corrected rerun. Its holdout is "
+            "evaluated for the second time, so it is no longer a once-opened holdout."
+        )
     add("")
-    cp = (data_rep or {}).get("crypto_panel") or {}
-    m = (summ.get("markets") or {}).get("crypto") or {}
-    if m:
+    lc = (lad.get("markets") or {}).get(market) or {}
+    add("| Model (seed 42) | naive | + purge | + PIT | + costs (honest) | Loss | Shapley split | Shapley universe | Shapley costs |")
+    add("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for model, by_seed in lc.items():
+        cell = by_seed.get("42") or next(iter(by_seed.values()), {})
+        path = cell.get("path") or []
+        dec = cell.get("decomposition") or {}
+        sh = dec.get("shapley", {})
+        p = [path[i]["sharpe"] if i < len(path) else None for i in range(4)]
         add(
-            f"**Crypto universe.** Each month the top {cp.get('top_n', '—')} assets by trailing 30-day reported spot volume, "
-            f"ranked at the end of the previous month ({cp.get('n_ever_members', '—')} assets were members at some point, "
-            f"{cp.get('n_members_last_date', '—')} at the end, {len(cp.get('ended_before_last_date') or [])} stopped trading "
-            f"before the end: {', '.join(cp.get('ended_before_last_date') or [])}). Stablecoins "
-            f"({len(cp.get('stablecoins_dropped') or [])}) and wrapped or bridged copies "
-            f"({len(cp.get('duplicates_dropped') or [])}) are removed by rule. Development window "
-            f"{m.get('eval_start')} → {m.get('eval_end')} ({m.get('eval_days')} days), holdout "
-            f"{m.get('holdout_start')} → {m.get('holdout_end')}; survivors-only universe = {m.get('n_survivors_only')} of "
-            f"{m.get('n_assets')} assets. Trials logged: {(summ.get('protocol') or {}).get('trials_logged', '—')}."
+            f"| {model} | {f2(p[0])} | {f2(p[1])} | {f2(p[2])} | {f2(p[3])} | {f2(dec.get('total_loss'))} | "
+            f"{f2(sh.get('split'))} | {f2(sh.get('universe'))} | {f2(sh.get('costs'))} |"
+        )
+    add("")
+    add("Net Sharpe ratios. A positive Shapley value is Sharpe removed by that safeguard; a negative one means the safeguard raised it.")
+    add("")
+    dg = (diag.get("markets") or {}).get(market) or {}
+    spread = {m: v for m, v in (dg.get("seed_sharpes") or {}).items() if m in ("lightgbm", "lstm")}
+    if spread:
+        def cell(c: dict) -> str:
+            return ", ".join(f2(c[s]) for s in sorted(c)) + f" (mean {f2(sum(c.values()) / len(c))})"
+
+        add(
+            "**Seed spread.** The table shows seed 42 only. Net Sharpe for seeds 42, 43, 44: "
+            + "; ".join(f"{m} naive {cell(v['naive'])}, honest {cell(v['honest'])}" for m, v in spread.items())
+            + ". H1 uses seed 42, as run; H2 and the gate use all three seeds."
         )
         add("")
-    lc = (lad.get("markets") or {}).get("crypto") or {}
-    if lc:
-        add("| Model | naive | + purge | + PIT | + costs (honest) | Loss | Shapley split | Shapley universe | Shapley costs |")
-        add("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
-        for model, by_seed in lc.items():
-            cell = by_seed.get("42") or next(iter(by_seed.values()), {})
-            path = cell.get("path") or []
-            dec = cell.get("decomposition") or {}
-            sh = dec.get("shapley", {})
-            p = [path[i]["sharpe"] if i < len(path) else None for i in range(4)]
+    h1 = (hyp.get("H1") or {}).get(market) or {}
+    g = (hyp.get("verdict_gate") or {}).get(market) or {}
+    add("| ID | Decision (pre-registered rule) | Evidence (honest cell) |")
+    add("|---|---|---|")
+    add(
+        f"| H1 | {'rejected' if h1.get('rejected') else 'not rejected'} | net Sharpe LightGBM {f2(h1.get('lightgbm_net_sharpe'))} vs ridge "
+        f"{f2(h1.get('ridge_net_sharpe'))}; gap {f2(h1.get('gap'))} [{f2(h1.get('ci_low'))}, {f2(h1.get('ci_high'))}] |"
+    )
+    for model, h2 in ((hyp.get("H2") or {}).get(market) or {}).items():
+        if isinstance(h2, dict) and "mean_inflation" in h2:
             add(
-                f"| {model} | {f2(p[0])} | {f2(p[1])} | {f2(p[2])} | {f2(p[3])} | {f2(dec.get('total_loss'))} | "
-                f"{f2(sh.get('split'))} | {f2(sh.get('universe'))} | {f2(sh.get('costs'))} |"
+                f"| H2 {model} | {'supported' if h2.get('inflation_significant') else 'not supported (interval includes zero)'} | random K-fold minus purged "
+                f"net Sharpe {f2(h2.get('mean_inflation'))} [{f2(h2.get('ci_low'))}, {f2(h2.get('ci_high'))}] over 3 seeds |"
             )
-        lg = (lc.get("lightgbm") or {}).get("42") or {}
-        sh = (lg.get("decomposition") or {}).get("shapley") or {}
-        tot = (lg.get("decomposition") or {}).get("total_loss")
-        univ_ml = [((lc.get(mm) or {}).get("42") or {}).get("decomposition", {}).get("shapley", {}).get("universe")
-                   for mm in ("ridge", "lightgbm", "lstm")]
-        univ_1n = (((lc.get("one_over_n") or {}).get("42") or {}).get("decomposition") or {}).get("shapley", {}).get("universe")
-        if sh and tot is not None:
-            add(
-                f"Reading: of LightGBM's {f2(tot)} Sharpe loss from the naive to the honest cell, purged splitting "
-                f"accounts for {f2(sh.get('split'))} and costs for {f2(sh.get('costs'))}. The point-in-time universe "
-                f"works the other way for the long-short ML books (Shapley {', '.join(f2(u) for u in univ_ml)} for ridge, "
-                f"LightGBM, LSTM; consistent with, but not a test of, coins that later stop trading being easy shorts) but removes {f2(univ_1n)} "
-                "from the long-only 1/N book, which is the classic survivorship direction."
-            )
-        add("")
-    if hyp:
-        h1 = (hyp.get("H1") or {}).get("crypto") or {}
-        h2 = ((hyp.get("H2") or {}).get("crypto") or {}).get("lightgbm") or {}
-        g = (hyp.get("verdict_gate") or {}).get("crypto") or {}
-        add("| ID | Decision (pre-registered rule) | Evidence (real crypto, honest cell) |")
-        add("|---|---|---|")
+    if g:
         add(
-            f"| H1 | {'rejected' if h1.get('rejected') else 'not rejected'} | net Sharpe LightGBM {f2(h1.get('lightgbm_net_sharpe'))} vs ridge "
-            f"{f2(h1.get('ridge_net_sharpe'))}; gap {f2(h1.get('gap'))} [{f2(h1.get('ci_low'))}, {f2(h1.get('ci_high'))}] |"
+            f"| Gate | {'PASS' if (g.get('gate') or {}).get('passed') else 'FAIL'} | best honest model `{g.get('best_honest_model')}`, "
+            f"mean net Sharpe {f2(g.get('honest_net_sharpe_mean'))}, DSR {fnum((g.get('dsr') or {}).get('dsr'), 3)}, "
+            f"SPA consistent p {fnum(g.get('spa_p_consistent'), 3)}, N = {g.get('n_trials')} |"
         )
-        add(
-            f"| H2 | {'rejected (no significant inflation)' if h2.get('rejected') else 'not rejected (K-fold overstates)'} | "
-            f"LightGBM inflation {f2(h2.get('mean_inflation'))} [{f2(h2.get('ci_low'))}, {f2(h2.get('ci_high'))}] over 3 seeds |"
-        )
-        if g:
-            add(
-                f"| Gate | {'PASS' if (g.get('gate') or {}).get('passed') else 'FAIL'} | best honest model `{g.get('best_honest_model')}`, "
-                f"mean net Sharpe {f2(g.get('honest_net_sharpe_mean'))}, DSR {fnum((g.get('dsr') or {}).get('dsr'), 3)}, "
-                f"SPA consistent p {fnum(g.get('spa_p_consistent'), 3)}, N = {g.get('n_trials')} |"
-            )
-        add("")
-    hc = (hold.get("markets") or {}).get("crypto") or {}
+    add("")
+    hc = (hold.get("markets") or {}).get(market) or {}
     if hc:
-        add(f"**Real crypto holdout** ({hc.get('start')} → {hc.get('end')}, opened once, honest costs):")
+        note = "opened once" if hc.get("opened_once", True) else "second evaluation, see the correction above"
+        add(f"**Holdout** ({hc.get('start')} → {hc.get('end')}, {note}, honest costs):")
         add("")
         add("| Model | Net Sharpe | Gross Sharpe | CAGR | Max DD | Cost drag |")
         add("|---|---:|---:|---:|---:|---:|")
@@ -360,36 +383,134 @@ def real_section(add, f2, fnum, pct) -> None:
                 f"{pct(mm.get('total_cost'))} |"
             )
         add("")
+        worst = {m: v for m, v in (dg.get("holdout_costliest_day") or {}).items() if v["cost"] > 0.05}
+        if worst:
+            add(
+                "**Capacity caveat.** "
+                + " ".join(
+                    f"On {v['day']} the cost model charges {m} {pct(v['cost'])} of its capital in one day. Without that day its net Sharpe is "
+                    f"{f2(v['net_sharpe_without_day'])} and its CAGR {pct(v['cagr_without_day'])}." for m, v in worst.items())
+                + " The book is US$1 billion, and a coin whose volume had collapsed to a few thousand dollars a day (FUN) was still in the monthly "
+                "top 40. No such trade could be executed, and a square-root impact model is not valid there. The table keeps the registered "
+                "numbers; this check was made after seeing them and changes no verdict."
+            )
+            add("")
+    if dg:
+        add("**Exploratory diagnostics (not pre-registered; they do not change a verdict).**")
+        add("")
+        pb = dg.get("pbo") or {}
+        label = {"all_configurations": "all configurations", "random_kfold_only": "random K-fold runs only", "honest_cell_only": "honest cell only"}
+        add(
+            "Probability of backtest overfitting (CSCV, 16 blocks), the chance that the best in-sample configuration ranks in the bottom half "
+            "out of sample: "
+            + "; ".join(
+                f"{label.get(k, k)} {fnum(v.get('pbo'), 2)} (n = {v.get('n_configs')}, winner's Sharpe {f2(v.get('mean_is_sharpe'))} in sample, "
+                f"{f2(v.get('mean_oos_sharpe'))} out of sample)" for k, v in pb.items())
+            + ". A low value for a family that contains leaky runs is not good news: a leak persists out of sample too, so PBO cannot detect it."
+        )
+        add("")
+        fac = dg.get("factors") or {}
+        be = dg.get("break_even_bps") or {}
+
+        def bps(b: dict) -> str:  # a book that hardly trades has no meaningful break-even
+            return "> 1000" if (b.get("bps") or 0) > 1000 else fnum(b.get("bps"), 1)
+
+        if fac:
+            add("| Model (honest, seed 42) | Alpha / year | 95% CI | t (Newey-West) | Market beta | Momentum beta | R² | Break-even cost (bps) | Turnover / year |")
+            add("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+            for model, v in fac.items():
+                b = be.get(model) or {}
+                add(
+                    f"| {model} | {pct(v['alpha_annual'])} | [{pct(v['alpha_ci'][0])}, {pct(v['alpha_ci'][1])}] | {f2(v['alpha_t'])} | "
+                    f"{f2(v['betas']['Mkt-RF'])} | {f2(v['betas']['Mom'])} | {f2(v['r2'])} | {bps(b)} | {fnum(b.get('annual_turnover'), 0)}× |"
+                )
+            add("")
+            add("Alpha is what remains after the Fama-French five factors and momentum (Kenneth R. French Data Library, daily). The p-values are not adjusted for the number of models.")
+        else:
+            add("| Model (honest, seed 42) | Break-even cost (bps) | Turnover / year |")
+            add("|---|---:|---:|")
+            for model, b in be.items():
+                add(f"| {model} | {bps(b)} | {fnum(b.get('annual_turnover'), 0)}× |")
+        add("")
+        add("Break-even is the cost per unit of turnover that brings the mean gross return to zero; a dash means the gross return is already negative.")
+        add("")
+    return True
+
+
+def real_section(add) -> None:
+    """§4.8: every study run on real public data."""
+    add("### 4.8 Real data")
+    add("")
+    h4, surv = load_real("h4_real.json"), load_real("sp500_survivorship.json")
+    add("Same code, protocol and decision rules as the demo, on real public data. Rows are never committed; only aggregates are")
+    add("reported. Sources: Yahoo Finance and a Kaggle archive (equity prices), fja05680/sp500 (index membership), Coin Metrics")
+    add("community archive (crypto and BTC, CC BY-NC 4.0, attribution: Coin Metrics, Inc.), Elliptic (CC BY-NC-ND 4.0) and the Kenneth R. French Data Library.")
+    add("")
+    missing = []
+    for i, market in enumerate(("equities", "crypto"), 1):
+        if not real_market_section(add, market, f"4.8.{i}"):
+            missing.append(f"real {market} campaign")
+    bt, h3 = load_real("btcx_metrics.json", "real_elliptic"), load_real("hypotheses.json", "real_elliptic").get("H3") or {}
+    if bt and h3:
+        add("#### 4.8.3 Elliptic transaction graph (H3)")
+        add("")
+        gr = bt.get("graph") or {}
+        add(
+            f"Real Elliptic graph: {gr.get('n_nodes', 0):,} transactions, {gr.get('n_edges', 0):,} edges, {gr.get('n_illicit', 0):,} labelled illicit, "
+            f"{gr.get('n_licit', 0):,} licit, {gr.get('n_unknown', 0):,} unknown. Train steps 1–34, test 35–49, {len(bt.get('seeds') or [])} seeds."
+        )
+        add("")
+        add("| Model | Family | Illicit F1 | PR-AUC | F1 before t = 43 | F1 from t = 43 |")
+        add("|---|---|---:|---:|---:|---:|")
+        for r in bt.get("leaderboard") or []:
+            add(
+                f"| {r['model']} | {r['family']} | {fnum(r['f1_illicit'], 3)} ± {fnum(r['f1_illicit_std'], 3)} | {fnum(r['pr_auc_illicit'], 3)} | "
+                f"{fnum(r['f1_pre_drift'], 3)} | {fnum(r['f1_post_drift'], 3)} |"
+            )
+        add("")
+        q, a = h3.get("post_drift") or {}, h3.get("pooled") or {}
+        add(
+            f"**H3 depends on the window.** The registered rule names test steps 35–49: there the GNN − tree F1 gap is {fnum(a.get('gap_mean'), 3)} "
+            f"[{fnum(a.get('ci_low'), 3)}, {fnum(a.get('ci_high'), 3)}], so H3 is **{'rejected' if a.get('rejected_h3') else 'not rejected'}**. The hypothesis itself says "
+            f"'after the regime shift', and the campaign code decides on steps 43–49: there the gap is {fnum(q.get('gap_mean'), 4)} [{fnum(q.get('ci_low'), 5)}, "
+            f"{fnum(q.get('ci_high'), 4)}], which counts as **{'rejected' if q.get('rejected_h3') else 'not rejected'}**. We report both because the registration is ambiguous. "
+            f"In practice no model is usable after the shift: the best post-drift F1 is {fnum(max(r['f1_post_drift'] for r in bt['leaderboard']), 3)}."
+        )
+        add("")
+    else:
+        missing.append("real Elliptic benchmark")
     if h4:
         d = h4.get("design") or {}
         rb = h4.get("robustness_drift_trend") or {}
         r16 = h4.get("robustness_oos_from_2016") or {}
+        add("#### 4.8.4 BTC mining difficulty (H4)")
+        add("")
         add(
-            f"**H4 on real BTC data.** {d.get('n_forecasts')} monthly out-of-sample forecasts, {d.get('oos_start')} → "
-            f"{d.get('oos_end')}. Pre-registered test: DM {f2(h4.get('dm_statistic'))}, one-sided p "
-            f"{fnum(h4.get('p_value'), 3)}, OOS R² vs driftless naive {fnum(h4.get('oos_r2_vs_naive'), 3)} → "
-            f"**{h4.get('verdict')}**. Robustness (not pre-registered): against a drift-only trend DM "
-            f"{f2(rb.get('dm_statistic'))}, p {fnum(rb.get('p_value'), 3)}, R² {fnum(rb.get('oos_r2'), 3)}; forecasts from "
-            f"2016 only: DM {f2(r16.get('dm_statistic'))}, p {fnum(r16.get('p_value'), 3)}. Latest price coefficient "
-            f"{f2(h4.get('last_beta_price'), 3)}: the lagged price return moves difficulty in the expected direction, "
-            "but not enough to beat a naive forecast out of sample at the monthly horizon."
+            f"{d.get('n_forecasts')} monthly out-of-sample forecasts, {d.get('oos_start')} → {d.get('oos_end')}. Pre-registered test: DM "
+            f"{f2(h4.get('dm_statistic'))}, one-sided p {fnum(h4.get('p_value'), 3)}, OOS R² vs driftless naive "
+            f"{fnum(h4.get('oos_r2_vs_naive'), 3)} → **{h4.get('verdict')}**. Robustness (not pre-registered): against a drift-only trend DM "
+            f"{f2(rb.get('dm_statistic'))}, p {fnum(rb.get('p_value'), 3)}, R² {fnum(rb.get('oos_r2'), 3)}; forecasts from 2016 only: DM "
+            f"{f2(r16.get('dm_statistic'))}, p {fnum(r16.get('p_value'), 3)}. Latest price coefficient {f2(h4.get('last_beta_price'), 3)}."
         )
+        xc = h4.get("difficulty_crosscheck") or {}
+        if xc:
+            add("")
+            add(
+                f"Cross-source check: the difficulty recovered from Coin Metrics agrees with mempool.space over {xc['months']} months "
+                f"({xc['start']} → {xc['end']}) with a median gap of {pct(xc['median_abs_error'], 2)} and a largest gap of {pct(xc['max_abs_error'], 1)} ({xc['worst_month']})."
+            )
         add("")
     if surv:
-        cov = surv.get("todays_members_cover_each_year") or []
+        add("#### 4.8.5 S&P 500 survivorship")
+        add("")
         add(
-            f"**S&P 500 survivorship (real membership history).** {surv.get('reading')} Share of each year's "
-            "members that a today's-members universe contains: "
-            + ", ".join(f"{c['year']} {c['coverage_pct']}%" for c in cov)
-            + ". This is why the equity panel must start from every historical member; the earlier real-data"
-            " equity panel (built from 200 of today's members) could not measure the point-in-time factor."
+            f"{surv.get('reading')} Share of each year's members that a today's-members universe contains: "
+            + ", ".join(f"{c['year']} {c['coverage_pct']}%" for c in surv.get("todays_members_cover_each_year") or []) + "."
         )
         add("")
-    add("**Not run here (blocked hosts in the cloud build).** Real S&P 500 prices (Yahoo / Kaggle), the real Elliptic")
-    add("graph (Kaggle) and the Ken French factors need hosts this build environment cannot reach. The code paths")
-    add("exist and are tested on made-up fixtures: `scripts/build_real_panels.py` (all historical members + per-year")
-    add("coverage), `scripts/run_btcx.py --data elliptic`. Run them on the desktop to complete H1–H3 on real data.")
-    add("")
+    if missing:
+        add(f"_Not run on this machine: {', '.join(missing)}. See the README for the commands._")
+        add("")
 
 
 def main() -> None:
@@ -436,9 +557,9 @@ def main() -> None:
     add(f"> {DISCLAIMER}")
     add(">")
     add("> **Data note:** §4.1–4.7 use **SYNTHETIC demo data** built to follow the guide's schema and public")
-    add("> counts (not real market data, and no Elliptic rows). §4.8 uses **real public data** (Coin Metrics crypto")
-    add("> and BTC, S&P 500 membership history). Numbers are regenerated by `scripts/build_report.py` from")
-    add("> `artifacts/` and `artifacts/real_cm/`. Legal: Nepal Rastra Bank prohibits cryptocurrency")
+    add("> counts (not real market data, and no Elliptic rows). §4.8 uses **real public data** (S&P 500 equities,")
+    add("> crypto, BTC difficulty and the Elliptic graph). Numbers are regenerated by `scripts/build_report.py` from")
+    add("> `artifacts/` and its `real_*` folders. Legal: Nepal Rastra Bank prohibits cryptocurrency")
     add("> trading and mining; BTC-X and MineAI are analysis and simulation only.")
     add("")
 
@@ -584,6 +705,13 @@ def main() -> None:
     add("committed code on Linux with the locked dependencies also moved the synthetic H4 statistic from the")
     add("published DM −1.75 to DM +4.58: the earlier artifact was not produced by the committed generator. On")
     add("synthetic data this is expected, since the generator itself links difficulty to the lagged price return.")
+    add("")
+    add("**Erratum (24 Dec 2026).** Earlier versions standardised features and ranked momentum on every ticker with a value, and")
+    add("removed non-members only afterwards. On the synthetic panels a delisted name kept stale momentum values for about 21 days,")
+    add("so it still shifted the cross-section of the others. Members only are used now, in training, scoring, ranking and the")
+    add("benchmark (`tests/leakage/test_universe.py`). With the fix switched off, this code reproduces the earlier ridge and LightGBM numbers to four")
+    add("decimals (seed 42), so the change comes from the fix alone. Net Sharpe of single ML runs moved by up to 0.55; no H1, H2 or gate decision on")
+    add("the synthetic data changed. The effect on the real crypto study was larger (§4.8.2).")
     add("")
     gate = hyp.get("verdict_gate", {})
     for m in MARKETS:
@@ -743,7 +871,7 @@ def main() -> None:
         add("_Not run: `python scripts/audit_data.py` writes `artifacts/data_audit.json`._")
         add("")
 
-    real_section(add, f2, fnum, pct)
+    real_section(add)
 
     # 5. Limits
     add("## 5. Limits")
@@ -753,8 +881,8 @@ def main() -> None:
     for t, w, c in THREATS:
         add(f"| {t} | {w} | {c} |")
     add("")
-    add("What the data cannot show: §4.1–4.7 are synthetic panels; §4.8 covers real crypto and BTC data only")
-    add("(Coin Metrics reported volumes, on-chain-covered assets, data to May 2026); the Kaggle equity sets are prototype grade;")
+    add("What the data cannot show: §4.1–4.7 are synthetic panels; §4.8 covers one real panel per market.")
+    add("The equity panel still misses some delisted names and all delisting returns; crypto volumes are exchange-reported and end in May 2026;")
     add("Elliptic labels are partial and its features anonymised; no claim is made about individuals. The")
     add("factorial audit shows how much Sharpe each safeguard removes — it does not prove that no edge exists.")
     add("")

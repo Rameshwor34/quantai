@@ -330,7 +330,7 @@ export default function RiskStudioPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-12">
         <aside className="lg:col-span-3">
           <div className="space-y-4 lg:sticky lg:top-20">
             <Panel title="Portfolio settings" subtitle="Long-only by default (bounds [0, 1]).">
@@ -374,7 +374,7 @@ export default function RiskStudioPage() {
           </div>
         </aside>
 
-        <div className="space-y-4 lg:col-span-9">
+        <div className="min-w-0 space-y-4 lg:col-span-9">
           {error ? <ErrorPanel message={error} onRetry={() => load(setId, method, alpha)} /> : null}
 
           {!payload && loading ? (

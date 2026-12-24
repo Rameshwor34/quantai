@@ -7,6 +7,7 @@ checks against test windows. Function-free free of look-ahead: see tests/leakage
 
 from __future__ import annotations
 
+import os
 import warnings
 from dataclasses import dataclass
 
@@ -29,6 +30,8 @@ FEATURE_COLUMNS: list[str] = [
     "ma_gap_21",
     "adv_z",
 ]
+
+LGBM_THREADS = max(1, int(os.environ.get("QUANTAI_THREADS", "1")))
 
 MODEL_NAMES = ["buy_and_hold", "one_over_n", "momentum", "ridge", "lightgbm", "lstm"]
 ML_MODELS = ["ridge", "lightgbm", "lstm"]
@@ -70,14 +73,19 @@ def compute_features(close: pd.DataFrame, volume: pd.DataFrame | None = None) ->
     return feats
 
 
-def cross_sectional_z(frame: pd.DataFrame) -> pd.DataFrame:
-    """Z-score each row (date) across assets using only that date's cross-section."""
-    arr = frame.to_numpy(dtype=float)
+def cross_sectional_z(frame: pd.DataFrame, member: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Z-score each row (date) across assets using only that date's cross-section.
+
+    With ``member`` (boolean, same shape) the mean and deviation come from that date's universe
+    members only, so a stock outside the universe never influences a member's feature.
+    """
+    values = frame.to_numpy(dtype=float)
+    arr = values if member is None else np.where(member.reindex_like(frame).to_numpy(dtype=bool), values, np.nan)
     with np.errstate(invalid="ignore"), warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         mu = np.nanmean(arr, axis=1, keepdims=True)
         sd = np.nanstd(arr, axis=1, keepdims=True)
-    z = (arr - mu) / np.where(sd > 1e-12, sd, np.nan)
+    z = (values - mu) / np.where(sd > 1e-12, sd, np.nan)
     return pd.DataFrame(z, index=frame.index, columns=frame.columns)
 
 
@@ -105,8 +113,14 @@ def make_long_frame(
     close: pd.DataFrame,
     volume: pd.DataFrame | None = None,
     horizon: int = 1,
+    member: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
-    """Tidy (row = date x ticker) frame with features, label, sigma, adv and time index."""
+    """Tidy (row = date x ticker) frame with features, label, sigma, adv and time index.
+
+    ``member`` (boolean date x ticker) restricts the usable rows to universe members on that date:
+    non-member rows get NaN features, so they are neither trained on nor scored. A member's own
+    price history from before it joined still feeds its rolling features (known at the time).
+    """
     dates = pd.DatetimeIndex(close.index)
     tickers = [str(c) for c in close.columns]
     t_len, m_len = len(dates), len(tickers)
@@ -119,8 +133,10 @@ def make_long_frame(
         "time_idx": np.repeat(np.arange(t_len), m_len),
     }
     # Features are standardised across assets each day (no time-series information is used).
+    inside = None if member is None else member.reindex(index=close.index, columns=close.columns).to_numpy(dtype=bool)
     for col in FEATURE_COLUMNS:
-        data[col] = cross_sectional_z(feats[col]).to_numpy(dtype=float).ravel()
+        z = cross_sectional_z(feats[col], member).to_numpy(dtype=float)
+        data[col] = (z if inside is None else np.where(inside, z, np.nan)).ravel()
     data["label"] = label.to_numpy(dtype=float).ravel()
     data["sigma"] = sigma.to_numpy(dtype=float).ravel()
     data["adv"] = adv.to_numpy(dtype=float).ravel()
@@ -221,7 +237,7 @@ class LGBMRegressor:
             colsample_bytree=0.8,
             reg_lambda=1.0,
             random_state=int(seed),
-            n_jobs=1,
+            n_jobs=LGBM_THREADS,  # results do not depend on this (deterministic row-wise histograms)
             verbose=-1,
             deterministic=True,
             force_row_wise=True,
@@ -393,6 +409,7 @@ def run_ml_oof(
     volume: pd.DataFrame | None = None,
     max_lstm_train: int = 3500,
     label_horizon: int = 1,
+    member: pd.DataFrame | None = None,
 ) -> OOFResult:
     """Generate out-of-fold predictions for ridge, lightgbm or lstm on the given folds.
 
@@ -402,7 +419,7 @@ def run_ml_oof(
     if model_name == "lstm":
         if close is None:
             raise ValueError("LSTM needs the wide close frame")
-        return _run_lstm_oof(model_name, long_df, folds, close=close, volume=volume, seed=seed, max_train=max_lstm_train, label_horizon=label_horizon)
+        return _run_lstm_oof(model_name, long_df, folds, close=close, volume=volume, seed=seed, max_train=max_lstm_train, label_horizon=label_horizon, member=member)
     X = long_df[feature_cols].to_numpy(dtype=float)
     y = long_df["label"].to_numpy(dtype=float)
     t_all = long_df["time_idx"].to_numpy(dtype=int)
@@ -443,16 +460,19 @@ def _run_lstm_oof(
     seq_len: int = 20,
     epochs: int = 4,
     hidden: int = 16,
+    member: pd.DataFrame | None = None,
 ) -> OOFResult:
     tickers = list(close.columns)
     feats = compute_features(close, volume)
-    f_arr = np.stack([cross_sectional_z(feats[c]).to_numpy(dtype=float) for c in FEATURE_COLUMNS], axis=-1)  # (T, M, F)
+    f_arr = np.stack([cross_sectional_z(feats[c], member).to_numpy(dtype=float) for c in FEATURE_COLUMNS], axis=-1)  # (T, M, F)
     n_t, _, n_f = f_arr.shape
     y_wide = compute_labels(close, label_horizon).to_numpy(dtype=float)  # (T, M)
     t_all = long_df["time_idx"].to_numpy(dtype=int)
     tk_index = {t: i for i, t in enumerate(tickers)}
     m_all = long_df["ticker"].map(tk_index).to_numpy(dtype=int)
     feat_ok = np.isfinite(f_arr).all(axis=-1)  # (T, M)
+    if member is not None:  # train on and score members only
+        feat_ok &= member.reindex(index=close.index, columns=close.columns).to_numpy(dtype=bool)
     rng = np.random.default_rng(seed)
     parts: list[pd.DataFrame] = []
     chosen: list[dict] = []

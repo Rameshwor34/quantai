@@ -19,7 +19,7 @@ export function Panel({
 }) {
   return (
     <section
-      className={`rounded-xl border border-white/[0.07] bg-ink-850/80 shadow-panel backdrop-blur-sm ${className}`}
+      className={`min-w-0 rounded-xl border border-white/[0.07] bg-ink-850/80 shadow-panel backdrop-blur-sm ${className}`}
     >
       {title || right ? (
         <header className="flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.06] px-4 py-3 sm:px-5">

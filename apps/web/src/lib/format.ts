@@ -43,6 +43,11 @@ export const MODEL_LABELS: Record<string, string> = {
   ridge: "Ridge",
   lightgbm: "LightGBM",
   lstm: "LSTM",
+  logistic: "Logistic regression",
+  random_forest: "Random forest",
+  gcn: "GCN",
+  graphsage: "GraphSAGE",
+  evolvegcn: "EvolveGCN",
 };
 
 export const SPLITTER_LABELS: Record<string, string> = {

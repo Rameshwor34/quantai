@@ -235,9 +235,10 @@ def prepare_market(market: str, data_source: str = "synthetic") -> dict:
         volume_u = volume_all[cols]
         rets = close_u.pct_change(fill_method=None)
         sigma, adv = cost_inputs(close_u, volume_u)
-        long_df = make_long_frame(close_u, volume_u, horizon=LABEL_HORIZON)
         member = membership_mask(uni, close_all.index, cols)
-        bench = rets.mean(axis=1, skipna=True)  # passive equal-weight of listed assets
+        # Members only, on every date: standardisation, training rows, scores, ranks and benchmark.
+        long_df = make_long_frame(close_u, volume_u, horizon=LABEL_HORIZON, member=member)
+        bench = rets.where(member).mean(axis=1, skipna=True)  # passive equal-weight of universe members
         universes[kind] = {
             "cols": cols,
             "close": close_u,
@@ -287,7 +288,7 @@ def _weights_for(U: dict, model: str, folds: list[Fold] | None, eval_idx: pd.Dat
         active = U["close"].reindex(index=eval_idx, columns=cols).notna() & member
         w = equal_weight_weights(active, rebalance="ME")
     elif model == "momentum":
-        scores = momentum_scores(U["close"]).reindex(index=eval_idx, columns=cols)
+        scores = momentum_scores(U["close"]).reindex(index=eval_idx, columns=cols).where(member)
         w = mask_to_rebalance(scores_to_weights(scores), "W-FRI")
     else:
         if folds is None:
@@ -301,6 +302,7 @@ def _weights_for(U: dict, model: str, folds: list[Fold] | None, eval_idx: pd.Dat
             close=U["close"],
             volume=U["volume"],
             label_horizon=LABEL_HORIZON,
+            member=U["member"],
         )
         scores = oof_to_scores_wide(oof.predictions, U["close"]).reindex(index=eval_idx, columns=cols)
         w = mask_to_rebalance(scores_to_weights(scores), "W-FRI")
@@ -574,13 +576,27 @@ def _key_for(split: str, cost: int) -> str:
 # Hypotheses, SPA, DSR, holdout
 # ---------------------------------------------------------------------------
 
-def evaluate_hypotheses(prep_all: dict[str, dict], results_all: dict[str, dict], log: TrialLog) -> dict:
+def save_trial_returns(prep_all: dict[str, dict], results_all: dict[str, dict]) -> None:
+    """Daily gross/net returns and turnover of every trial (local, git-ignored): input of run_diagnostics.py."""
+    for market, results in results_all.items():
+        for field in ("net", "gross", "turnover"):
+            frame = pd.DataFrame(
+                {f"{m}|{u}|{sp}|{c}|{s}": r[field] for (m, u, sp, c, s), r in results.items()},
+                index=prep_all[market]["eval_idx"],
+            )
+            frame.astype("float32").to_parquet(ARTIFACTS_DIR / f"trial_{field}_{market}.parquet")
+
+
+def evaluate_hypotheses(
+    prep_all: dict[str, dict], results_all: dict[str, dict], log: TrialLog, prior_trials: int = 0
+) -> dict:
     trial_srs = log.trial_srs()
-    n_trials = log.count()
+    n_trials = log.count() + int(prior_trials)
     synthetic = all(p.get("data_source", "synthetic") == "synthetic" for p in prep_all.values())
     out: dict = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "trial_count": int(n_trials),
+        "prior_trials_counted": int(prior_trials),
         "data": "synthetic" if synthetic else "real",
         "data_note": (
             "All tests below use SYNTHETIC demo data."
@@ -773,7 +789,7 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
     )
     U = prep["universes"]["pit"]
     if U.get("long") is None:
-        U["long"] = make_long_frame(U["close"], U["volume"], horizon=LABEL_HORIZON)
+        U["long"] = make_long_frame(U["close"], U["volume"], horizon=LABEL_HORIZON, member=U["member"])
     hold_dates = prep["hold_dates"]
     out: dict = {"market": market, "models": {}}
     series: dict[str, pd.Series] = {}
@@ -852,6 +868,10 @@ def main() -> None:
         help="comma-separated markets to run (default: equities,crypto). Set QUANTAI_ARTIFACTS_DIR to keep a "
         "real-data campaign apart from the synthetic demo artifacts.",
     )
+    ap.add_argument("--prior-trials", type=int, default=0,
+                    help="trials already spent on this data in earlier campaigns; added to N in the deflated Sharpe ratio")
+    ap.add_argument("--holdout-reopened", default="", metavar="REASON",
+                    help="state why the holdout is evaluated again (recorded in holdout.json; it is then no longer 'opened once')")
     args = ap.parse_args()
     data_source = args.data
     if not data_source.replace("_", "").isalnum():
@@ -897,9 +917,10 @@ def main() -> None:
     if not ok:
         raise SystemExit("trial log verification failed")
 
-    hypotheses = evaluate_hypotheses(prep_all, results_all, log)
+    save_trial_returns(prep_all, results_all)
+    hypotheses = evaluate_hypotheses(prep_all, results_all, log, args.prior_trials)
     trial_srs = log.trial_srs()
-    n_trials = log.count()
+    n_trials = log.count() + args.prior_trials
 
     ladders_all: dict[str, dict] = {}
     for market, prep in prep_all.items():
@@ -943,6 +964,11 @@ def main() -> None:
 
     # Holdout (opened once, after everything else is fixed).
     holdout_all = open_holdouts(prep_all, cmodel, commit)
+    if args.holdout_reopened:
+        for h in holdout_all.values():
+            h["opened_once"] = False
+            h["reopened_reason"] = args.holdout_reopened
+            h["data_note"] = "Real-data panels. This holdout was evaluated before; see reopened_reason."
 
     write_json(ARTIFACTS_DIR / "ladder.json", {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"), "markets": ladders_all})
     write_json(ARTIFACTS_DIR / "hypotheses.json", hypotheses)
@@ -969,7 +995,8 @@ def main() -> None:
             "honest_cost_bps": HONEST_COST_BPS,
             "honest_cost_model": cmodel[HONEST_COST_BPS].to_dict(),
             "models": list(MODEL_NAMES),
-            "trials_logged": int(n_trials),
+            "trials_logged": int(log.count()),
+            "prior_trials_counted": int(args.prior_trials),
             "trial_log_verified": True,
         },
         "markets": {

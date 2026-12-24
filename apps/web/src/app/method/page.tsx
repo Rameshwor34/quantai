@@ -55,82 +55,6 @@ const REGISTER = [
   ["G-Research Crypto Forecasting (competition)", "Optional external validation of crypto signals", "competition rules", "Local only. Read rules before any use."],
 ];
 
-function RealDataPanel({ real }: { real: AnyRec }) {
-  const cr: AnyRec = real.crypto || {};
-  const mk: AnyRec = cr.market || {};
-  const uni: AnyRec = cr.universe || {};
-  const h1: AnyRec = cr.H1 || {};
-  const h2: AnyRec = cr.H2_lightgbm || {};
-  const gate: AnyRec = cr.gate || {};
-  const hold: AnyRec = cr.holdout || {};
-  const h4: AnyRec = real.H4 || {};
-  const surv: AnyRec = real.sp500_survivorship || {};
-  return (
-    <Panel title="Real data results" subtitle="Same code, protocol and decision rules, run on real public data. Aggregates only.">
-      <div className="grid gap-3 lg:grid-cols-3">
-        {mk.eval_start ? (
-          <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3.5 text-[11px] text-muted">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-money/80">Crypto, point-in-time top {uni.top_n ?? "—"}</div>
-            <div className="num mt-1.5">
-              {uni.n_ever_members ?? "—"} assets ever in the universe · {(uni.ended_before_last_date || []).length} stopped trading · dev{" "}
-              {mk.eval_start} → {mk.eval_end} · {cr.trials ?? "—"} trials
-            </div>
-            <div className="num mt-1.5">
-              H1 gap LightGBM − ridge {fmtSigned(h1.gap, 2)} [{fmtSigned(h1.ci_low, 2)}, {fmtSigned(h1.ci_high, 2)}] ·{" "}
-              <Badge tone={h1.rejected ? "red" : "teal"}>{h1.rejected ? "rejected" : "not rejected"}</Badge>
-            </div>
-            <div className="num mt-1.5">
-              H2 LightGBM inflation {fmtSigned(h2.mean_inflation, 2)} [{fmtSigned(h2.ci_low, 2)}, {fmtSigned(h2.ci_high, 2)}] ·{" "}
-              <Badge tone={h2.rejected ? "red" : "teal"}>{h2.rejected ? "rejected" : "not rejected"}</Badge>
-            </div>
-            <div className="num mt-1.5">
-              Verdict gate <Badge tone={gate.passed ? "teal" : "red"}>{gate.passed ? "pass" : "fail"}</Badge> · best honest{" "}
-              {gate.best_honest_model ?? "—"} net Sharpe {fmtSigned(gate.honest_net_sharpe_mean, 2)} · DSR {fmtNum(gate.dsr, 3)} · SPA p{" "}
-              {fmtNum(gate.spa_p_consistent, 3)}
-            </div>
-            {hold.start ? (
-              <div className="num mt-1.5">
-                Holdout {hold.start} → {hold.end}: best {hold.best_model} net Sharpe{" "}
-                {fmtSigned(hold.models?.[hold.best_model]?.net_sharpe, 2)}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-        {h4.verdict ? (
-          <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3.5 text-[11px] text-muted">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-money/80">H4 on real BTC difficulty</div>
-            <div className="num mt-1.5">
-              {fmtNum(Number(h4.design?.n_forecasts ?? 0), 0)} monthly forecasts {h4.design?.oos_start} → {h4.design?.oos_end}
-            </div>
-            <div className="num mt-1.5">
-              DM {fmtNum(h4.dm_statistic, 2)} · one-sided p {fmtNum(h4.p_value, 3)} · OOS R² {fmtNum(h4.oos_r2_vs_naive, 3)}
-            </div>
-            <div className="mt-1.5">
-              <Badge tone={h4.rejected ? "red" : "teal"}>{h4.rejected ? "rejected" : "not rejected"}</Badge> {h4.verdict}
-            </div>
-            <div className="num mt-1.5 text-faint">
-              Not pre-registered: vs drift-only trend DM {fmtNum(h4.robustness_drift_trend?.dm_statistic, 2)}, p{" "}
-              {fmtNum(h4.robustness_drift_trend?.p_value, 3)}
-            </div>
-          </div>
-        ) : null}
-        {surv.reading ? (
-          <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3.5 text-[11px] text-muted">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-money/80">S&amp;P 500 survivorship</div>
-            <p className="mt-1.5 leading-relaxed">{surv.reading}</p>
-            <div className="num mt-1.5">
-              {(surv.todays_members_cover_each_year || [])
-                .map((c: AnyRec) => `${c.year}: ${c.coverage_pct}%`)
-                .join(" · ")}
-            </div>
-          </div>
-        ) : null}
-      </div>
-      <p className="mt-2 text-[10px] text-faint">{real.attribution}</p>
-    </Panel>
-  );
-}
-
 function statusBadge(status: string) {
   if (status === "pass") return <Badge tone="teal">pass</Badge>;
   if (status === "fail") return <Badge tone="red">fail</Badge>;
@@ -397,7 +321,7 @@ export default function MethodPage() {
                   <div>
                     MSE price {fmtNum(H4.mse_price, 6)} vs naive {fmtNum(H4.mse_naive, 6)} · OOS R² {fmtNum(H4.oos_r2_vs_naive, 3)}
                   </div>
-                  <div>forecasts: {fmtNum(Number(H4.design?.n_forecasts ?? 0), 0)} months · synthetic BTC monthly series (real-data result below)</div>
+                  <div>forecasts: {fmtNum(Number(H4.design?.n_forecasts ?? 0), 0)} months · synthetic BTC monthly series (real-data result on the Real evidence page)</div>
                 </div>
                 <p className="mt-2 text-[10px] text-faint">
                   {H4.verdict || "H4 rejected if the price-driven forecast gives no significant error reduction."} Target: monthly change in log
@@ -408,7 +332,13 @@ export default function MethodPage() {
             </div>
           </Panel>
 
-          {index.real_data ? <RealDataPanel real={index.real_data as AnyRec} /> : null}
+          {index.real_data ? (
+            <Panel title="Real data results" subtitle="Same code, protocol and decision rules, run on real public data.">
+              <Link href="/evidence/" className="text-[13px] text-money underline-offset-4 hover:underline">
+                See what survives on S&amp;P 500 equities, crypto, Bitcoin difficulty and the Elliptic graph
+              </Link>
+            </Panel>
+          ) : null}
 
           {/* 3. ladder + maths */}
           <div className="grid gap-4 lg:grid-cols-2">
@@ -698,7 +628,7 @@ export default function MethodPage() {
                 {"python scripts/build_demo_data.py     # synthetic panels + manifest\npython scripts/run_campaign.py        # 432 trials, 288 Lab runs\npython scripts/run_btcx.py            # BTC-X leaderboard + H3\npython scripts/run_mine.py            # readings A–D + H4\npython scripts/export_web_data.py     # public web JSON + leakage status\npytest tests/leakage -q               # six look-ahead checks\nnpm --prefix apps/web run build       # static site -> apps/web/out"}
               </div>
               <p className="mt-2 text-[10px] leading-relaxed text-faint">
-                Local data are seeded synthetic panels; they reproduce every number on this site. To use real data, place
+                Local data are seeded synthetic panels; they reproduce every number outside the Real evidence page. To use real data, place
                 Kaggle tokens in .env, run scripts/download_data.py, then rebuild the manifest and campaigns.
               </p>
             </Panel>

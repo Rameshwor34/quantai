@@ -2,8 +2,12 @@
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE || "").replace(/\/+$/, "");
 
+// Same rule as next.config.mjs: fetch() does not add the base path by itself.
+const base = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/^\/+|\/+$/g, "");
+export const BASE_PATH = base ? `/${base}` : "";
+
 export function dataUrl(path: string): string {
-  return `/data/${path.replace(/^\/+/, "")}`;
+  return `${BASE_PATH}/data/${path.replace(/^\/+/, "")}`;
 }
 
 export async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {

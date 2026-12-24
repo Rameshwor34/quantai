@@ -12,7 +12,16 @@ import pytest
 
 from quantai.backtest.costs import CostModel
 from quantai.backtest.engine import run_backtest
+from quantai.backtest.models import (
+    FEATURE_COLUMNS,
+    make_long_frame,
+    momentum_scores,
+    oof_to_scores_wide,
+    run_ml_oof,
+    scores_to_weights,
+)
 from quantai.data.pit import PointInTimeUniverse, check_universe_violations
+from quantai.validate.purge import PurgedWalkForward
 
 
 def _universe():
@@ -97,3 +106,67 @@ def test_survivors_only_is_the_biased_universe():
     assert surv.tickers() == ["BBB", "CCC"]
     assert surv.is_member("BBB", "2021-01-05")
     assert not surv.is_member("AAA", "2021-01-05")
+
+
+# --- Point-in-time selection: ranking, standardising, training and benchmarking on members only ---
+
+
+def _index_like_panel(n_days: int = 420, n_members: int = 20, n_outside: int = 12, seed: int = 7):
+    """Members for the whole sample, plus priced names that only join the index near the end."""
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range("2020-01-01", periods=n_days)
+    cols = [f"M{i:02d}" for i in range(n_members)] + [f"X{i:02d}" for i in range(n_outside)]
+    rets = rng.normal(0.0, 0.01, size=(n_days, len(cols)))
+    rets[:, n_members:] += 0.01  # future entrants run up before they are added: the classic selection bias
+    close = pd.DataFrame(100.0 * np.exp(np.cumsum(rets, axis=0)), index=dates, columns=cols)
+    volume = pd.DataFrame(rng.uniform(1e5, 1e6, size=close.shape), index=dates, columns=cols)
+    member = pd.DataFrame(True, index=dates, columns=cols)
+    member.iloc[: n_days - 40, n_members:] = False
+    return close, volume, member
+
+
+def test_non_members_never_enter_training_or_scoring_rows():
+    close, volume, member = _index_like_panel()
+    long = make_long_frame(close, volume, horizon=5, member=member)
+    usable = np.isfinite(long[FEATURE_COLUMNS].to_numpy(dtype=float)).all(axis=1)
+    flags = member.stack().rename("member").rename_axis(["date", "ticker"]).reset_index()
+    joined = long.merge(flags, on=["date", "ticker"], how="left")
+    assert usable.sum() > 0
+    assert joined.loc[usable, "member"].all(), "a non-member row is usable for training or scoring"
+
+
+def test_member_features_do_not_depend_on_non_member_prices():
+    close, volume, member = _index_like_panel()
+    changed = close.copy()
+    outside = [c for c in close.columns if c.startswith("X")]
+    changed[outside] = changed[outside] * np.linspace(1.0, 50.0, len(close))[:, None]
+    a = make_long_frame(close, volume, horizon=5, member=member)
+    b = make_long_frame(changed, volume, horizon=5, member=member)
+    cut = close.index[-41]
+    keep = (a["date"] <= cut) & a["ticker"].str.startswith("M")
+    np.testing.assert_allclose(
+        a.loc[keep, FEATURE_COLUMNS].to_numpy(dtype=float), b.loc[keep, FEATURE_COLUMNS].to_numpy(dtype=float)
+    )
+
+
+@pytest.mark.parametrize("model", ["ridge", "lstm"])
+def test_out_of_fold_scores_exist_for_members_only(model):
+    close, volume, member = _index_like_panel()
+    folds = PurgedWalkForward(n_folds=2, label_horizon=5, min_train_frac=0.7).split(len(close))
+    long = make_long_frame(close, volume, horizon=5, member=member)
+    oof = run_ml_oof(model, long, folds, close=close, volume=volume, member=member, label_horizon=5, tune=False)
+    wide = oof_to_scores_wide(oof.predictions, close)
+    assert wide.notna().to_numpy().sum() > 0
+    assert not (wide.notna() & ~member).to_numpy().any()
+
+
+def test_point_in_time_book_is_fully_invested_and_dollar_neutral():
+    """Ranking all priced names and zeroing non-members afterwards leaves a lopsided, under-invested book."""
+    close, _, member = _index_like_panel()
+    scores = momentum_scores(close)
+    late = scores.index[300:360]
+    old = scores_to_weights(scores).where(member, 0.0).loc[late]
+    assert old.sum(axis=1).abs().max() > 0.25, "fixture should reproduce the flaw"
+    new = scores_to_weights(scores.where(member)).loc[late]
+    np.testing.assert_allclose(new.abs().sum(axis=1), 1.0)
+    np.testing.assert_allclose(new.sum(axis=1), 0.0, atol=1e-12)

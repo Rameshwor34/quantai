@@ -210,16 +210,23 @@ def load_elliptic_parquet(path_dir: str | Path) -> dict[str, Any]:
 OPEN_SOURCES: list[dict[str, str]] = [
     {
         "name": "sp500_history_fja05680",
-        "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv",
+        "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components.csv",
         "file": "open/sp500_history_fja05680.csv",
         "job": "Intra-year S&P 500 membership changes (patch annual snapshots)",
         "licence": "check repository",
     },
     {
-        "name": "ken_french_factors_daily",
-        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
-        "file": "open/ken_french_factors_daily.zip",
-        "job": "Risk factors / benchmarks",
+        "name": "ken_french_five_factors_daily",
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+        "file": "open/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+        "job": "Factor attribution of the real equity campaign (backtest.attribution)",
+        "licence": "research use, check Ken French library page",
+    },
+    {
+        "name": "ken_french_momentum_daily",
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip",
+        "file": "open/F-F_Momentum_Factor_daily_CSV.zip",
+        "job": "Momentum factor for the same regression",
         "licence": "research use, check Ken French library page",
     },
     {
@@ -267,28 +274,6 @@ def download_open_sources(dest: str | Path | None = None, *, timeout: int = 60) 
             status.update({"ok": False, "error": str(exc)[:300]})
         results.append(status)
     return results
-
-
-def parse_ken_french_daily(zip_path: str | Path) -> pd.DataFrame:
-    """Parse the Ken French daily factors CSV inside the downloaded zip."""
-    import zipfile
-
-    with zipfile.ZipFile(zip_path) as zf:
-        csv_name = next(n for n in zf.namelist() if n.lower().endswith(".csv"))
-        raw = zf.read(csv_name).decode("latin-1")
-    lines = raw.splitlines()
-    start = next(i for i, line in enumerate(lines) if line.strip().lower().startswith(",mkt-rf"))
-    rows = []
-    for line in lines[start + 1 :]:
-        parts = [p.strip() for p in line.split(",")]
-        if len(parts) < 5 or len(parts[0]) != 8 or not parts[0].isdigit():
-            break
-        rows.append(parts[:5])
-    df = pd.DataFrame(rows, columns=["date", "mkt_rf", "smb", "hml", "rf"])
-    df["date"] = pd.to_datetime(df["date"], format="%Y%m%d")
-    for c in ["mkt_rf", "smb", "hml", "rf"]:
-        df[c] = pd.to_numeric(df[c], errors="coerce") / 100.0
-    return df
 
 
 def ensure_no_nan_columns(frame: pd.DataFrame, min_obs: int = 20) -> list[str]:
