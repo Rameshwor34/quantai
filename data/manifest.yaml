@@ -1,12 +1,12 @@
 version: 1
-generated_at: '2026-12-24T15:01:59+00:00'
+generated_at: '2026-12-24T15:08:00+00:00'
 datasets:
   synthetic_equities_v1:
     source: QuantAI synthetic generator (equities, 240 names, 2700 business days)
     licence: CC0-1.0
     path: raw/synthetic/equities_panel.parquet
-    sha256: dc1019da97a93bf6ade42024e8fa7085b2852261c83cfbe26af232ce7c4aa5b6
-    bytes: 9077934
+    sha256: aa30d3273ba3599a765ff3a8802e11096184531fa0982843575c03605e04a6ca
+    bytes: 9078300
     rows: 602133
     timestamps: true
     coverage:
@@ -20,7 +20,7 @@ datasets:
       sample_series_coverage_pct: 100.0
     synthetic: true
     notes: NOT real market data. Surviving, delisted and late-listed names are simulated.
-    registered_at: '2026-12-21T09:53:52+00:00'
+    registered_at: '2026-12-24T15:07:59+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -41,7 +41,7 @@ datasets:
       n_assets: 240
     synthetic: true
     notes: Point-in-time listing intervals (start, end; end empty = still listed).
-    registered_at: '2026-12-21T09:53:52+00:00'
+    registered_at: '2026-12-24T15:07:59+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -52,8 +52,8 @@ datasets:
     source: QuantAI synthetic generator (crypto, 50 pairs, 2700 calendar days)
     licence: CC0-1.0
     path: raw/synthetic/crypto_panel.parquet
-    sha256: aaf0eb3a16b4f216188b82db58f81cc0fa3bc11d6078a27fe29c801875e60e37
-    bytes: 1759053
+    sha256: ed25775ff945b62c6d4bfaa96c962826a99692cacc424dc03eac9ac291db7845
+    bytes: 1759006
     rows: 115081
     timestamps: true
     coverage:
@@ -66,7 +66,7 @@ datasets:
       late_listed: 6
     synthetic: true
     notes: NOT real market data. Includes dead coins and late listings.
-    registered_at: '2026-12-21T09:53:52+00:00'
+    registered_at: '2026-12-24T15:08:00+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -87,7 +87,7 @@ datasets:
       n_pairs: 50
     synthetic: true
     notes: Point-in-time listing intervals (start, end; end empty = still listed).
-    registered_at: '2026-12-21T09:53:52+00:00'
+    registered_at: '2026-12-24T15:08:00+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -116,7 +116,7 @@ datasets:
     synthetic: true
     notes: Licence-safe synthetic graph using Elliptic's public counts and schema
       only. Contains no Elliptic rows.
-    registered_at: '2026-12-21T09:53:53+00:00'
+    registered_at: '2026-12-24T15:08:00+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -146,7 +146,7 @@ datasets:
     source: QuantAI synthetic generator (BTC monthly price and difficulty)
     licence: CC0-1.0
     path: raw/synthetic/btc_monthly.parquet
-    sha256: c43e1e81cc2b1490c0eb8c5a34de467ce4ea7264f9503bc930fb9eb43cafdfa2
+    sha256: 8837948ef85cc8e9fd8021653a927803e37cb30b7cb7adb3ddc6aeb6508d8912
     bytes: 5013
     rows: 120
     timestamps: true
@@ -156,7 +156,7 @@ datasets:
       months: 120
     synthetic: true
     notes: Simulated with the guide's difficulty model. NOT real data.
-    registered_at: '2026-12-21T09:53:53+00:00'
+    registered_at: '2026-12-24T15:08:00+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -177,7 +177,7 @@ datasets:
       synthetic: true
     synthetic: true
     notes: Licence-safe synthetic example graph. Contains no Elliptic rows.
-    registered_at: '2026-12-21T09:53:53+00:00'
+    registered_at: '2026-12-24T15:08:00+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -438,21 +438,26 @@ notes: 'Admission gate: named source, usable licence, point-in-time timestamps, 
   Real Kaggle data requires scripts/download_data.py.'
 open_sources:
 - name: sp500_history_fja05680
-  url: https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv
+  url: https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components.csv
   file: open/sp500_history_fja05680.csv
   ok: true
-  bytes: 5530907
-  sha256: 36326709d46d6cd25834de5df457b16f5f96fad3a06b9beac28f7b88aa0b0d54
-  seconds: 1.01
-  fetched_at: '2026-12-17T07:33:48.255281+00:00'
-- name: ken_french_factors_daily
-  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip
-  file: open/ken_french_factors_daily.zip
+  bytes: 1552402
+  sha256: dad1297ea2e84debcc069486f97503399bd7f4c6a8c3eeb49374cbee840c6320
+  fetched_at: '2026-12-24T14:51:40.613977+00:00'
+- name: ken_french_five_factors_daily
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip
+  file: open/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip
   ok: true
-  bytes: 178487
-  sha256: 22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa
-  seconds: 2.12
-  fetched_at: '2026-12-17T07:33:50.378079+00:00'
+  bytes: 150745
+  sha256: 29ab4cd571e8bf181e2ec4146223f086bd335a74c42890bfdef51b966fa7e69e
+  fetched_at: '2026-12-24T14:51:44.830574+00:00'
+- name: ken_french_momentum_daily
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip
+  file: open/F-F_Momentum_Factor_daily_CSV.zip
+  ok: true
+  bytes: 85436
+  sha256: f85df2c620ed02244006c06f6f69d04f745265a2dcc6464ff840faf30e017b41
+  fetched_at: '2026-12-24T14:51:46.891451+00:00'
 - name: mempool_difficulty
   url: https://mempool.space/api/v1/mining/difficulty-adjustments
   file: open/mempool_difficulty.json

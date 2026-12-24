@@ -84,6 +84,8 @@ python scripts\run_mine.py               # MineAI readings A-D
 python scripts\build_report.py           # reports\paper.md + figures
 python scripts\export_web_data.py        # public JSON for the static web app
 python scripts\run_regimes.py            # yearly + volatility-regime breakdown (regime control)
+python scripts\build_real_panels.py       # real S&P 500 panel; all real-study commands are in DATASETS.md
+python scripts\run_diagnostics.py        # PBO, factor alpha, break-even cost (after a campaign)
 pytest -q                                # all tests (includes tests\leakage)
 ruff check .                             # lint
 npm --prefix apps/web run build          # static export to apps/web/out

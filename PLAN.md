@@ -58,25 +58,11 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
       ever in a monthly top-40, 9 that stopped trading), real H1/H2/ladder/holdout on crypto, real
       H4 on BTC difficulty 2012–2026, S&P 500 survivorship measured from fja05680. Paper §4.8,
       Method page "Real data results", `DATASETS.md`.
-- [ ] Real equities and real Elliptic (desktop: needs Yahoo/Kaggle hosts): `scripts/build_real_panels.py`
-      now downloads all 771 historical members; `scripts/run_btcx.py --data elliptic` is ready.
+- [x] Real equities and real Elliptic (24 Dec 2026): S&P 500 panel from two vendors (720 of 773 members since 2016,
+      86–98% of member-days a year), H1/H2/ladder/holdout, Elliptic H3 with 5 seeds, factor attribution, overfitting
+      probability, break-even cost, "Real evidence" page. Fixed a universe leak in the real crypto cells (paper §4.8.2).
 - [ ] AWS deploy: waits for the owner's AWS account and spend OK (US$5 budget).
 
 ## Current results
 
-Synthetic demo data (§4.1–4.7):
-
-- Campaign: 432 trials (hash-chained, verified), 288 Lab runs; gate FAIL in both markets.
-- H1: rejected in equities (gap −2.01 [−2.89, −1.16]); not rejected in crypto (+0.53 [−0.83, +1.85]).
-- H2: not rejected (K-fold overstates LightGBM: +1.98 equities, +2.73 crypto).
-- H3: rejected (post-drift GNN − tree illicit F1 gap +0.022 [+0.009, +0.036], 5 seeds).
-- H4: not rejected on synthetic data (DM +4.58), which the generator decides by construction.
-
-Real data (§4.8):
-
-- Crypto (Coin Metrics, PIT top-40, 216 trials): LightGBM net Sharpe +2.19 naive → −0.20 honest
-  (purge −1.70, costs −1.31 Shapley); H1 not rejected (gap −0.26 [−1.36, +0.93]); H2 not rejected
-  (LightGBM inflation +1.38 [+0.65, +2.11]); gate FAIL (best honest = buy-and-hold); every ML model
-  negative net Sharpe in the 2024-11 → 2026-05 holdout.
-- H4 (BTC 2012–2026, 166 forecasts): rejected — no significant error reduction (DM +0.35, p 0.36).
-- S&P 500: today's 503 members cover only 62.5% of the 2016 index; 268 of 771 members since 2016 left.
+See the two result tables in `README.md` and `reports/paper.md`; both are built from the stored artifacts.

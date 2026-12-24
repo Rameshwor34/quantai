@@ -6,7 +6,7 @@ export default function SiteFooter() {
           QuantAI · F7 · Research and education only. Not financial advice. No live trading or mining.
         </p>
         <p className="num text-[10px] uppercase tracking-[0.12em]">
-          Synthetic demo data · no raw data · no Elliptic rows
+          Demo pages use synthetic data · no raw data · no Elliptic rows
         </p>
       </div>
     </footer>

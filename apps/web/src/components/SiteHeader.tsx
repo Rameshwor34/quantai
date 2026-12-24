@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 const NAV = [
   { href: "/", label: "Backtest Lab", short: "Backtest" },
+  { href: "/evidence/", label: "Real evidence", short: "Evidence" },
   { href: "/risk/", label: "Risk Studio", short: "Risk" },
   { href: "/btcx/", label: "BTC-X Chain Graph", short: "BTC-X" },
   { href: "/mine/", label: "MineAI Desk", short: "MineAI" },
@@ -63,8 +64,8 @@ export default function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2 lg:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-risk" />
-            synthetic demo
+            <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
+            {current === "/evidence/" ? "real data" : "synthetic demo"}
           </span>
           <button
             type="button"

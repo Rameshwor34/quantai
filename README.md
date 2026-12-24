@@ -10,28 +10,46 @@ QuantAI measures how much of a machine-learning trading edge survives point-in-t
 validation, trading costs and multiple-testing correction, and whether the answer differs between
 equities and crypto. The product is the instrument that answers it. A negative result is a valid outcome.
 
-The public demo runs on **synthetic demo data** that follows the guide's schema and public counts.
-It is not a backtest on real market data. No raw data is uploaded. No Elliptic rows are published.
+The **Real evidence** page shows the studies on real public data (aggregates only). The interactive pages run on
+**synthetic demo data** that follows the guide's schema and public counts. No raw data is uploaded and no Elliptic rows are published.
 
 ## Screens
 
 | Screen | What a reviewer can do | API |
 |---|---|---|
 | **Backtest Lab** (`/`) | Pick universe, model, splitter, costs and seed; see equity curve, drawdown and the **Alpha Survival Ladder** (2×2×2 factorial, Shapley attribution, verdict gate) | `POST /runs`, `GET /runs/{id}` |
+| **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
 | **Risk Studio** (`/risk`) | HRP vs mean–variance vs 1/N vs min-CVaR: weights, efficient frontier, rolling VaR/CVaR, stress windows, weight heat-map | `POST /portfolio/optimise` |
 | **BTC-X Chain Graph** (`/btcx`) | Leaderboard (illicit F1, PR-AUC, recall@top-k), per-step curve with the drift marker at t = 43, H3 test, interactive synthetic example graph | `GET /btcx/metrics` |
 | **MineAI Desk** (`/mine`) | Sliders for BTC price, difficulty, tariff and rig; margin/day, break-even tariff, loss probability, halving scenario, readings A–D | `POST /mine/simulate` |
 | **Method & data** (`/method`) | Research question, H1–H4 verdicts, maths, leakage tests, dataset register, holdout, threats, references, legal line | — |
 
-## Headline results (synthetic demo data)
+## Headline results on real data
+
+S&P 500 equities (720 point-in-time members, evaluated 2020-09-25 to 2025-06-23) and the monthly top-40 crypto assets. Net Sharpe ratios.
+
+| | S&P 500 equities | Crypto top 40 |
+|---|---|---|
+| LightGBM, naive backtest (seed 42) | +1.20 | +2.19 |
+| LightGBM, honest backtest (seed 42) | **−0.56** | **−0.93** |
+| LightGBM, honest backtest (mean of 3 seeds) | −0.55 | −0.45 |
+| H1: LightGBM's edge over ridge vanishes after costs | not rejected, gap −0.32 [−0.74, +0.09] | not rejected, gap −0.55 [−1.69, +0.65] |
+| H2: random K-fold overstates LightGBM | supported, +0.90 [+0.58, +1.21] | not supported, +1.05 [−1.27, +3.37] |
+| Verdict gate (DSR and SPA) | FAIL: best honest model is buy-and-hold (+0.92) | FAIL: best honest model is buy-and-hold (+0.92) |
+
+- **H3 (Elliptic graph)** depends on the window. On the registered test steps 35–49, graph models trail trees by 0.31 F1 (not rejected). On steps 43–49, after the market shutdown, they lead by 0.006 (rejected), but no model is usable there.
+- **H4 (Bitcoin difficulty)** is not supported: DM +0.35, one-sided p 0.36, 166 monthly forecasts.
+- **Limits:** 53 of 773 index members have no usable free price history, so some survivorship bias remains. The crypto holdout was evaluated a second time after a universe leak was fixed; the correction is in `reports/paper.md` §4.8.2.
+
+## Results on the synthetic demo data
 
 | ID | Hypothesis | Decision | Evidence |
 |---|---|---|---|
-| H1 | LightGBM's edge over ridge shrinks to insignificance after costs | rejected in equities; not rejected in crypto | equities gap −2.01 [−2.89, −1.16]; crypto gap +0.53 [−0.83, +1.85] |
-| H2 | Random K-fold overstates performance against purged walk-forward | rejected (LightGBM, both markets) | inflation +1.98 equities, +2.73 crypto (net Sharpe, K-fold − PWF) |
-| H3 | Graph models do not beat tree models on BTC-X after the regime shift | rejected | post-drift GNN − tree illicit F1 gap +0.029 [0.023, 0.035], 5 seeds |
-| H4 | Price-driven entry forecasts difficulty better than a naive trend | not rejected | Diebold–Mariano −1.75, one-sided p 0.96 |
-| Gate | Fully honest cell must pass DSR and SPA | **FAIL** in both markets | DSR ≈ 0, SPA consistent p = 1.0 with every trial counted |
+| H1 | LightGBM's edge over ridge shrinks to insignificance after costs | rejected in equities; not rejected in crypto | equities gap −2.04 [−2.97, −1.16]; crypto gap +0.16 [−1.23, +1.51] |
+| H2 | Random K-fold overstates performance against purged walk-forward | supported in equities; supported in crypto (LightGBM) | inflation +2.09 [+1.52, +2.66] equities, +3.08 [+2.38, +3.78] crypto |
+| H3 | Graph models do not beat tree models on BTC-X after the regime shift | rejected | post-drift GNN − tree illicit F1 gap +0.029 [+0.023, +0.035], 5 seeds |
+| H4 | Price-driven entry forecasts difficulty better than a naive trend | supported (built into the generator) | Diebold–Mariano +4.58, one-sided p 0.000 |
+| Gate | Fully honest cell must pass DSR and SPA | **FAIL** in both markets | SPA consistent p 1.00 equities, 1.00 crypto |
 
 _Negative results are reported, not hidden._ See `reports/paper.md` (built by `scripts/build_report.py`).
 
@@ -99,6 +117,9 @@ The guide's threats table is answered with code, not prose:
 | Regime dependence | Yearly breakdown and high/low volatility regimes of the honest cell; a bar's regime uses only earlier bars | `quantai.validate.regime`, `scripts/run_regimes.py`, paper §4.6 |
 | Vendor error | Schema and membership checks on every local panel; split / bad-tick / jump scan; cross-source sample audit (`--compare A B`) | `quantai.data.audit`, `scripts/audit_data.py`, paper §4.7 |
 
+Real data also gets an identity check: where two vendors overlap, their returns must agree before a symbol is trusted
+(`quantai.data.equities`), and `scripts/run_diagnostics.py` reports overfitting probability, factor alpha and break-even cost.
+
 The cross-source audit needs two vendors for the same tickers and dates, so it does not run on the synthetic
 demo (one source per market). With real data: `python scripts/audit_data.py --compare vendor_a.parquet vendor_b.parquet`.
 
@@ -131,6 +152,7 @@ Locked Python dependencies: `requirements.lock` (all platforms, Python 3.12; `ma
   and `data/processed/elliptic_synthetic/`, and records SHA-256 hashes in `data/manifest.yaml`. Public counts:
   equities 240 names × 2,700 days; crypto 50 pairs × 2,700 days; Elliptic-like graph 203,769 nodes / 234,355 edges
   / 49 steps / 23 features; 120 BTC months.
+- **Real studies:** the full command list is in `DATASETS.md`.
 - **Real sources (optional):** put `KAGGLE_USERNAME` and `KAGGLE_KEY` in `.env`, then run
   `scripts/download_data.py`. The dataset register (licences, coverage, catches) is on the Method & data page
   and in `data/manifest.yaml`.
@@ -185,7 +207,7 @@ no secrets and no Elliptic rows are tracked.
 
 1. Never upload raw data. Never publish Elliptic rows.
 2. No exchange keys, orders, wallets, or mining code — BTC-X and MineAI are analysis and simulation only.
-3. Ask before AWS spending or publishing; repo stays private until approved.
+3. Ask before AWS spending or publishing; ask before every push, because this repository is public.
 4. Folder + Docker use under 10 GB (`python scripts/size_check.py`).
 5. Secrets stay out of commits and chat (`.env` is git-ignored; gitleaks in pre-commit and CI).
 6. Only S3 (×2), CloudFront, Lambda, ECR, CloudWatch, Budgets, IAM OIDC. Tag `project=quantai`.

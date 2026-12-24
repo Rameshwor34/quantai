@@ -316,57 +316,91 @@ def build_manifest_summary() -> dict:
     }
 
 
-def real_data_summary() -> dict | None:
-    """Aggregates from artifacts/real_cm (Coin Metrics, CC BY-NC 4.0; fja05680). No data rows."""
-    base = ARTIFACTS_DIR / "real_cm"
+REAL_DIRS = {"equities": "real_eq", "crypto": "real_cm"}
 
-    def rd(name: str) -> dict:
-        p = base / name
-        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
-    summ, hyp, hold, lad, h4, surv, rep = (
-        rd("campaign_summary.json"), rd("hypotheses.json"), rd("holdout.json"), rd("ladder.json"),
-        rd("h4_real.json"), rd("sp500_survivorship.json"), rd("data_report.json"),
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _real_market(market: str) -> dict | None:
+    """Aggregates of one real-data campaign (artifacts/real_eq or artifacts/real_cm). No data rows."""
+    base = ARTIFACTS_DIR / REAL_DIRS[market]
+    summ, hyp, hold, lad, diag = (
+        _read(base / f"{n}.json") for n in ("campaign_summary", "hypotheses", "holdout", "ladder", "diagnostics")
     )
-    if not any((summ, h4, surv)):
+    info = (summ.get("markets") or {}).get(market)
+    if not info:
         return None
-    ladder_rows = []
-    for model, by_seed in ((lad.get("markets") or {}).get("crypto") or {}).items():
+    ladder = []
+    for model, by_seed in ((lad.get("markets") or {}).get(market) or {}).items():
         cell = by_seed.get("42") or {}
-        path = cell.get("path") or []
-        ladder_rows.append(
-            {
-                "model": model,
-                "naive": path[0]["sharpe"] if len(path) > 0 else None,
-                "honest": path[3]["sharpe"] if len(path) > 3 else None,
-                "shapley": (cell.get("decomposition") or {}).get("shapley"),
-            }
-        )
-    h1 = (hyp.get("H1") or {}).get("crypto") or {}
-    h2 = ((hyp.get("H2") or {}).get("crypto") or {}).get("lightgbm") or {}
-    gate = (hyp.get("verdict_gate") or {}).get("crypto") or {}
-    hc = (hold.get("markets") or {}).get("crypto") or {}
+        ladder.append({
+            "model": model,
+            "path": [p["sharpe"] for p in cell.get("path") or []],
+            "shapley": (cell.get("decomposition") or {}).get("shapley"),
+        })
+    h1 = (hyp.get("H1") or {}).get(market) or {}
+    gate = (hyp.get("verdict_gate") or {}).get(market) or {}
+    hc = (hold.get("markets") or {}).get(market) or {}
+    proto = summ.get("protocol") or {}
     return {
-        "attribution": "Crypto and BTC data: Coin Metrics, Inc. community data, CC BY-NC 4.0. S&P 500 membership: fja05680/sp500.",
-        "crypto": {
-            "market": (summ.get("markets") or {}).get("crypto"),
-            "universe": {k: (rep.get("crypto_panel") or {}).get(k) for k in ("top_n", "n_ever_members", "n_members_last_date", "ended_before_last_date", "selection")},
-            "trials": (summ.get("protocol") or {}).get("trials_logged"),
-            "ladder_seed42": ladder_rows,
-            "H1": {k: h1.get(k) for k in ("gap", "ci_low", "ci_high", "rejected", "lightgbm_net_sharpe", "ridge_net_sharpe")},
-            "H2_lightgbm": {k: h2.get(k) for k in ("mean_inflation", "ci_low", "ci_high", "rejected", "inflation_significant")},
-            "gate": {
-                "passed": (gate.get("gate") or {}).get("passed"),
-                "best_honest_model": gate.get("best_honest_model"),
-                "honest_net_sharpe_mean": gate.get("honest_net_sharpe_mean"),
-                "dsr": (gate.get("dsr") or {}).get("dsr"),
-                "spa_p_consistent": gate.get("spa_p_consistent"),
-            } if gate else None,
-            "holdout": {
-                "start": hc.get("start"), "end": hc.get("end"), "best_model": hc.get("best_model"),
-                "models": {m: {k: v.get(k) for k in ("net_sharpe", "gross_sharpe", "cagr", "max_drawdown")} for m, v in (hc.get("models") or {}).items()},
-            } if hc else None,
+        "market": info,
+        "trials": proto.get("trials_logged"),
+        "prior_trials": proto.get("prior_trials_counted", 0),
+        "ladder_seed42": ladder,
+        "H1": {k: h1.get(k) for k in ("gap", "ci_low", "ci_high", "rejected", "lightgbm_net_sharpe", "ridge_net_sharpe")},
+        "H2": {
+            m: {k: v.get(k) for k in ("mean_inflation", "ci_low", "ci_high", "rejected", "inflation_significant")}
+            for m, v in ((hyp.get("H2") or {}).get(market) or {}).items() if isinstance(v, dict)
         },
+        "gate": {
+            "passed": (gate.get("gate") or {}).get("passed"),
+            "best_honest_model": gate.get("best_honest_model"),
+            "honest_net_sharpe_mean": gate.get("honest_net_sharpe_mean"),
+            "honest_net_sharpe_by_model_mean": gate.get("honest_net_sharpe_by_model_mean"),
+            "dsr": (gate.get("dsr") or {}).get("dsr"),
+            "n_trials": gate.get("n_trials"),
+            "spa_p_consistent": gate.get("spa_p_consistent"),
+        },
+        "holdout": {
+            "start": hc.get("start"), "end": hc.get("end"), "best_model": hc.get("best_model"),
+            "opened_once": hc.get("opened_once", True), "reopened_reason": hc.get("reopened_reason"),
+            "models": {m: {k: v.get(k) for k in ("net_sharpe", "gross_sharpe", "cagr", "max_drawdown")} for m, v in (hc.get("models") or {}).items()},
+        },
+        "diagnostics": (diag.get("markets") or {}).get(market),
+    }
+
+
+def _real_elliptic() -> dict | None:
+    """H3 on the real Elliptic graph: aggregate metrics only (CC BY-NC-ND 4.0, no rows)."""
+    base = ARTIFACTS_DIR / "real_elliptic"
+    met, h3 = _read(base / "btcx_metrics.json"), _read(base / "hypotheses.json").get("H3")
+    if not met or not h3:
+        return None
+    return {"leaderboard": met.get("leaderboard"), "per_step": met.get("per_step"), "H3": h3}
+
+
+def real_data_summary() -> dict | None:
+    """Aggregates of every study run on real public data. No data rows."""
+    markets = {m: r for m in REAL_DIRS if (r := _real_market(m))}
+    cm = ARTIFACTS_DIR / "real_cm"
+    h4, surv = _read(cm / "h4_real.json"), _read(cm / "sp500_survivorship.json")
+    rep = _read(cm / "data_report.json").get("crypto_panel") or {}
+    cov = _read(ARTIFACTS_DIR / "real" / "equities_coverage.json")
+    elliptic = _real_elliptic()
+    if not any((markets, h4, surv, elliptic)):
+        return None
+    if "crypto" in markets:
+        markets["crypto"]["universe"] = {k: rep.get(k) for k in ("top_n", "n_ever_members", "n_members_last_date", "ended_before_last_date", "selection")}
+    if "equities" in markets:
+        markets["equities"]["data"] = {k: v for k, v in cov.items() if k != "excluded"}
+    return {
+        "attribution": "Crypto and BTC: Coin Metrics, Inc. community data, CC BY-NC 4.0. S&P 500 membership: fja05680/sp500. "
+        "Equity prices: Yahoo Finance and Kaggle borismarjanovic. Factors: Kenneth R. French Data Library. "
+        "Transaction graph: Elliptic, CC BY-NC-ND 4.0, aggregate metrics only.",
+        "markets": markets,
+        "elliptic": elliptic,
         "H4": {k: h4.get(k) for k in ("data", "design", "dm_statistic", "p_value", "oos_r2_vs_naive", "rejected", "error_reduction_significant", "verdict", "robustness_drift_trend", "robustness_oos_from_2016")} if h4 else None,
         "sp500_survivorship": surv or None,
     }
