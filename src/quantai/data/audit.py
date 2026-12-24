@@ -78,7 +78,13 @@ def schema_check(panel: pd.DataFrame, *, max_zero_volume_share: float = 0.05) ->
 
 
 def membership_check(membership: pd.DataFrame, panel: pd.DataFrame | None = None) -> dict[str, Any]:
-    """Check listing intervals; if a panel is given, count price rows outside each ticker's interval."""
+    """Check membership intervals; if a panel is given, compare its rows with them.
+
+    A ticker may leave a universe and come back, so several intervals are normal; intervals that
+    *overlap* are an error. Prices outside membership are also normal (a stock trades before it joins
+    an index, and its history feeds its features), so they are counted, not failed: the campaign masks
+    them. A priced ticker with no interval at all is an error.
+    """
     issues: list[str] = []
     missing = [c for c in MEMBERSHIP_COLUMNS if c not in membership.columns]
     if missing:
@@ -88,25 +94,33 @@ def membership_check(membership: pd.DataFrame, panel: pd.DataFrame | None = None
     end = pd.to_datetime(m["end"], errors="coerce")  # NaT = still listed
     n_bad_start = int(start.isna().sum())
     n_inverted = int((end.notna() & start.notna() & (end < start)).sum())
-    n_dupes = int(m["ticker"].duplicated().sum())
+    iv = pd.DataFrame({"ticker": m["ticker"], "start": start, "end": end}).sort_values(["ticker", "start"])
+    prev_end = iv.groupby("ticker")["end"].shift(1)
+    again = iv["ticker"].duplicated()
+    n_overlap = int((again & (prev_end.isna() | (iv["start"] <= prev_end))).sum())
     _issue(issues, n_bad_start > 0, f"{n_bad_start} intervals without a start date")
     _issue(issues, n_inverted > 0, f"{n_inverted} intervals end before they start")
-    _issue(issues, n_dupes > 0, f"{n_dupes} tickers with more than one interval")
+    _issue(issues, n_overlap > 0, f"{n_overlap} overlapping intervals")
     out: dict[str, Any] = {
         "rows": int(len(m)),
         "still_listed": int(end.isna().sum()),
         "ended": int(end.notna().sum()),
+        "tickers_with_several_intervals": int(iv.loc[again, "ticker"].nunique()),
     }
     if panel is not None and not missing:
-        iv = pd.DataFrame({"ticker": m["ticker"], "start": start, "end": end}).drop_duplicates("ticker")
-        p = pd.DataFrame({"ticker": panel["ticker"], "date": pd.to_datetime(panel["date"], errors="coerce")})
-        j = p.merge(iv, on="ticker", how="left")
-        no_interval = int(j["start"].isna().sum())
-        outside = int(((j["date"] < j["start"]) | (j["end"].notna() & (j["date"] > j["end"]))).sum())
+        dates = pd.to_datetime(panel["date"], errors="coerce").to_numpy()
+        inside = np.zeros(len(panel), dtype=bool)
+        rows_of = panel.reset_index(drop=True).groupby("ticker").indices
+        for r in iv.itertuples(index=False):
+            pos = rows_of.get(r.ticker)
+            if pos is None or pd.isna(r.start):
+                continue
+            d = dates[pos]
+            inside[pos] |= (d >= np.datetime64(r.start)) & (True if pd.isna(r.end) else d <= np.datetime64(r.end))
+        no_interval = int((~panel["ticker"].isin(set(iv["ticker"]))).sum())
         out["panel_rows_without_interval"] = no_interval
-        out["panel_rows_outside_interval"] = outside
+        out["panel_rows_outside_interval"] = int((~inside).sum()) - no_interval
         _issue(issues, no_interval > 0, f"{no_interval} panel rows for tickers with no interval")
-        _issue(issues, outside > 0, f"{outside} panel rows outside their listing interval")
     out["issues"] = issues
     out["passed"] = not issues
     return out

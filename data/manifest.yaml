@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-12-21T09:59:47+00:00'
+generated_at: '2026-12-24T15:01:59+00:00'
 datasets:
   synthetic_equities_v1:
     source: QuantAI synthetic generator (equities, 240 names, 2700 business days)
@@ -184,50 +184,6 @@ datasets:
       point_in_time_timestamps: true
       measured_coverage: true
       sha256: true
-  real_equities_panel_v1:
-    source: Yahoo Finance chart API (daily OHLCV), point-in-time S&P 500 membership
-      from fja05680
-    licence: Yahoo Finance unofficial public API (research/education use)
-    path: raw/real/equities_panel.parquet
-    sha256: bf83b63bcd68448deffadef4de273914d592ea8b4e22ddd372d2390aa0b4e6e5
-    bytes: 4018231
-    rows: 525435
-    timestamps: true
-    coverage:
-      start: '2016-01-04'
-      end: '2026-12-16'
-      n_days: 2755
-      n_assets: 197
-    synthetic: false
-    notes: Real S&P 500 constituents, point-in-time membership, Yahoo daily prices.
-    registered_at: '2026-12-17T12:57:54+00:00'
-    admission:
-      named_source: true
-      usable_licence: true
-      point_in_time_timestamps: true
-      measured_coverage: true
-      sha256: true
-  real_equities_membership_v1:
-    source: fja05680 S&P 500 historical membership (Kaggle) — point-in-time intervals
-    licence: Kaggle dataset fja05680 (public); research/education use
-    path: raw/real/equities_membership.parquet
-    sha256: 268203a59b6b55317b0373d87bb2e4419c4dde8591d2cb54d4a67c6d1c9238c8
-    bytes: 2813
-    rows: 215
-    timestamps: true
-    coverage:
-      n_assets: 200
-      start: '1996-01-02'
-      end: '2026-12-31'
-    synthetic: false
-    notes: Point-in-time S&P 500 listing intervals (start, end; end null = still listed).
-    registered_at: '2026-12-17T12:57:54+00:00'
-    admission:
-      named_source: true
-      usable_licence: true
-      point_in_time_timestamps: true
-      measured_coverage: true
-      sha256: true
   real_crypto_panel_v1:
     source: Yahoo Finance chart API (daily OHLCV), point-in-time S&P 500 membership
       from fja05680
@@ -275,8 +231,8 @@ datasets:
       (btc.csv)
     licence: CC-BY-NC-4.0
     path: raw/coinmetrics/btc.csv
-    sha256: 06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3
-    bytes: 2482497
+    sha256: 0e6115134e51847509f0bd108eda180ccda6f9cd66632fc9bef4d54f7bfa20c3
+    bytes: 2488849
     rows: 5789
     timestamps: true
     coverage:
@@ -285,7 +241,7 @@ datasets:
     synthetic: false
     notes: 'Real data. Difficulty recovered as HashRate*1e12*86400/(BlkCnt*2^32).
       Non-commercial: do not republish rows.'
-    registered_at: '2026-12-21T09:59:41+00:00'
+    registered_at: '2026-12-24T15:01:27+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -306,7 +262,7 @@ datasets:
     synthetic: false
     notes: Month-end price, block-weighted mean difficulty, monthly price return.
       Complete months only.
-    registered_at: '2026-12-21T09:59:41+00:00'
+    registered_at: '2026-12-24T15:01:27+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -331,7 +287,7 @@ datasets:
     notes: Real data. monthly top-N by trailing 30-day reported spot volume, ranked
       at the end of the previous month; top 40. Stablecoins and wrapped copies removed
       by rule. Volume = reported spot USD volume / price (units).
-    registered_at: '2026-12-21T09:59:47+00:00'
+    registered_at: '2026-12-24T15:01:59+00:00'
     admission:
       named_source: true
       usable_licence: true
@@ -353,7 +309,52 @@ datasets:
     synthetic: false
     notes: Intervals per asset; an asset leaves when it drops out of the top-N or
       its data ends.
-    registered_at: '2026-12-21T09:59:47+00:00'
+    registered_at: '2026-12-24T15:01:59+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_equities_panel_v2:
+    source: Yahoo Finance chart API; Kaggle borismarjanovic/price-volume-data-for-all-us-stocks-etfs
+      for names Yahoo dropped
+    licence: Vendor terms, local research use only; rows never republished
+    path: raw/real/equities_panel.parquet
+    sha256: 49795ad9225b22235d0d96968f80ed6c6a2a674f419f8b57c41e1357049bf50e
+    bytes: 19084374
+    rows: 1728933
+    timestamps: true
+    coverage:
+      start: '2016-01-01'
+      end: '2026-12-22'
+      n_assets: 720
+      min_year_pct: 86.1
+    synthetic: false
+    notes: All index members since start, not today's list. Adjusted closes. Supersedes
+      real_equities_panel_v1.
+    registered_at: '2026-12-24T14:59:56+00:00'
+    admission:
+      named_source: true
+      usable_licence: true
+      point_in_time_timestamps: true
+      measured_coverage: true
+      sha256: true
+  real_equities_membership_v2:
+    source: GitHub fja05680/sp500 (historical components)
+    licence: MIT (repository)
+    path: raw/real/equities_membership.parquet
+    sha256: 0af5a15229a3828aea517cd72f5e4ea4026132662d70ff9b05a55b85e56f2ae5
+    bytes: 11339
+    rows: 729
+    timestamps: true
+    coverage:
+      start: '2016-01-01'
+      end: '2026-12-22'
+      n_assets: 720
+    synthetic: false
+    notes: Index membership intervals; a ticker can have several.
+    registered_at: '2026-12-24T14:59:56+00:00'
     admission:
       named_source: true
       usable_licence: true

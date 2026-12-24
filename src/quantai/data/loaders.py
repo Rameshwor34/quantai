@@ -210,7 +210,7 @@ def load_elliptic_parquet(path_dir: str | Path) -> dict[str, Any]:
 OPEN_SOURCES: list[dict[str, str]] = [
     {
         "name": "sp500_history_fja05680",
-        "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv",
+        "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components.csv",
         "file": "open/sp500_history_fja05680.csv",
         "job": "Intra-year S&P 500 membership changes (patch annual snapshots)",
         "licence": "check repository",

@@ -54,14 +54,25 @@ def test_zero_volume_is_a_warning_not_a_failure() -> None:
     assert out["warnings"]
 
 
-def test_membership_check_flags_rows_outside_interval() -> None:
+def test_membership_check_counts_rows_outside_membership_without_failing() -> None:
     p = _long_panel(n_days=50, n_assets=2)
     mem = pd.DataFrame({"ticker": ["T0", "T1"], "start": ["2020-01-01", "2020-01-15"], "end": [None, None]})
     out = membership_check(mem, p)
-    assert not out["passed"]
-    assert out["panel_rows_outside_interval"] == 10  # T1 trades on 10 business days before listing
+    assert out["passed"]  # a stock trades before it joins an index; the campaign masks those days
+    assert out["panel_rows_outside_interval"] == 10  # T1 trades on 10 business days before joining
     mem_ok = pd.DataFrame({"ticker": ["T0", "T1"], "start": ["2020-01-01", "2020-01-01"], "end": [None, None]})
     assert membership_check(mem_ok, p)["passed"]
+
+
+def test_membership_check_accepts_rejoining_but_flags_overlap_and_unknown_tickers() -> None:
+    p = _long_panel(n_days=50, n_assets=1)
+    rejoin = pd.DataFrame({"ticker": ["T0", "T0"], "start": ["2020-01-01", "2020-02-03"], "end": ["2020-01-10", None]})
+    out = membership_check(rejoin, p)
+    assert out["passed"] and out["tickers_with_several_intervals"] == 1
+    assert out["panel_rows_outside_interval"] == 15  # 13 Jan .. 31 Jan
+    overlap = rejoin.assign(start=["2020-01-01", "2020-01-08"])
+    assert "overlapping" in membership_check(overlap, p)["issues"][0]
+    assert membership_check(rejoin.assign(ticker="ZZ"), p)["panel_rows_without_interval"] == 50
 
 
 def test_membership_check_flags_inverted_interval() -> None:
