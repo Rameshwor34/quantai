@@ -513,6 +513,29 @@ def real_section(add) -> None:
         add("")
 
 
+def authenticity_section(add) -> None:
+    """Agreement of each real dataset with an independent source (scripts/verify_data.py)."""
+    path = REPORTS / "data_authenticity.json"
+    if not path.exists():
+        return
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    add("### 4.9 Are the real datasets genuine?")
+    add("")
+    add(f"Each real dataset was compared with an independent source on {rep['checked_on']} (`scripts/verify_data.py`). Thresholds were fixed "
+        "before this script first ran, although hand checks earlier that day had already shown the difficulty and Elliptic results. "
+        "A check that misses its threshold stays in the table as a failure.")
+    add("")
+    add("| Dataset | Checked against | Measure | Result | Needed | Status |")
+    add("|---|---|---|---:|---:|---|")
+    for c in rep["checks"]:
+        value = "n/a" if c["value"] is None else f"{c['value']:.3f}"
+        add(f"| {c['dataset']} | {c['against']} | {c['measure']} | {value} | {c['threshold']:.4g} | {c['status']} |")
+    add("")
+    for c in rep["checks"]:
+        add(f"- **{c['dataset']} against {c['against']}:** {c['detail']}")
+    add("")
+
+
 def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)
@@ -872,6 +895,7 @@ def main() -> None:
         add("")
 
     real_section(add)
+    authenticity_section(add)
 
     # 5. Limits
     add("## 5. Limits")

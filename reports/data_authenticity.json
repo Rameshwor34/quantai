@@ -1,0 +1,105 @@
+{
+ "checked_on": "2026-12-24",
+ "checks": [
+  {
+   "id": "equity-index",
+   "dataset": "S&P 500 share prices",
+   "against": "official index level (FRED, St. Louis Fed)",
+   "measure": "correlation of the rebuilt and the official index, daily returns",
+   "value": 0.993,
+   "threshold": 0.95,
+   "status": "pass",
+   "detail": "2,262 days, 2017 to 2025. The index is rebuilt from our prices with the previous year's SPY fund weights; priced names hold 99% of the weight."
+  },
+  {
+   "id": "market-factor",
+   "dataset": "Fama-French market factor",
+   "against": "official index level (FRED, St. Louis Fed)",
+   "measure": "correlation of daily returns",
+   "value": 0.9959,
+   "threshold": 0.95,
+   "status": "pass",
+   "detail": "2,474 days. The factor covers the whole US market, so a small gap is expected."
+  },
+  {
+   "id": "equity-iex",
+   "dataset": "S&P 500 share prices",
+   "against": "IEX exchange prices 2016 to 2018 (Kaggle)",
+   "measure": "share of companies whose daily returns correlate at least 0.95",
+   "value": 0.9502,
+   "threshold": 0.9,
+   "status": "pass",
+   "detail": "502 companies. Median correlation 0.998. Below 0.95: LNT, CAG, DHR, YUM, NWL, MRK, HPE, FLR, BHGE, EFX, VNO, COL, MPC, XRX, EQR, MRO, SYMC, ICE, EQT, NSC, CTXS, FTV, COP, DVA, WRK. Leaving out the three worst days lifts every one of them above 0.95. Those days are mostly bad prices in the IEX file, such as 2017-09-14, and splits or spin-offs it does not adjust for."
+  },
+  {
+   "id": "members-spy",
+   "dataset": "S&P 500 membership history",
+   "against": "SPY fund holdings 2016 to 2024 (Kaggle)",
+   "measure": "share of fund holdings that were members at year end",
+   "value": 0.9223,
+   "threshold": 0.95,
+   "status": "fail",
+   "detail": "Lowest year 85.6%. The fund file has one snapshot a year and uses some of today's symbols for past companies. The largest miss, 2016, was looked up by hand: the fund file labels past companies with a later owner's symbol (Monsanto as BAYRY, Tiffany as LVMUY). For the 2016 file, 25 of the 26 unmatched rows were looked up and all 25 companies are in our history at that date, so the history was kept unchanged."
+  },
+  {
+   "id": "members-wikipedia",
+   "dataset": "S&P 500 membership history",
+   "against": "Wikipedia list of members",
+   "measure": "overlap of the current member lists",
+   "value": 0.998,
+   "threshold": 0.95,
+   "status": "pass",
+   "detail": "503 and 502 symbols. Of 177 members added since 2016, 162 have the same joining date within 5 days. Both lists are kept by volunteers and may share sources."
+  },
+  {
+   "id": "crypto-binance",
+   "dataset": "Coin Metrics crypto prices",
+   "against": "Binance public file archive",
+   "measure": "share of coins whose daily returns correlate at least 0.95",
+   "value": 0.9848,
+   "threshold": 0.9,
+   "status": "pass",
+   "detail": "66 of 79 coins compared, 1491 files, each matching Binance's own SHA-256 checksum. Median correlation 0.992. Below 0.95: REP 0.89. Not compared: BSV, CRO, EURC, GRIN, HT, LEND, MAID, PAY, QASH, SDAI, SUSDE, VTC, XAUT."
+  },
+  {
+   "id": "btc-bitstamp",
+   "dataset": "Coin Metrics Bitcoin price",
+   "against": "Bitstamp one-minute bars (Kaggle)",
+   "measure": "correlation of daily returns",
+   "value": 0.9919,
+   "threshold": 0.95,
+   "status": "pass",
+   "detail": "3,429 days. Median daily gap 0.155 percentage points."
+  },
+  {
+   "id": "difficulty",
+   "dataset": "Bitcoin mining difficulty (Coin Metrics)",
+   "against": "mempool.space",
+   "measure": "share of adjustment periods equal within 0.01%",
+   "value": 1.0,
+   "threshold": 0.9999,
+   "status": "pass",
+   "detail": "456 of 456 periods match."
+  },
+  {
+   "id": "elliptic",
+   "dataset": "Elliptic transaction graph",
+   "against": "counts in the original paper (Weber et al., 2019)",
+   "measure": "share of published counts that match exactly",
+   "value": 1.0,
+   "threshold": 1.0,
+   "status": "pass",
+   "detail": "203,769 transactions; 234,355 payments; 49 time steps; 4,545 illicit; 42,019 licit. The labels are Elliptic's own and cannot be checked from outside."
+  },
+  {
+   "id": "fingerprints",
+   "dataset": "Every registered file",
+   "against": "saved SHA-256 fingerprints",
+   "measure": "share of files unchanged",
+   "value": 1.0,
+   "threshold": 1.0,
+   "status": "pass",
+   "detail": "22 files."
+  }
+ ]
+}

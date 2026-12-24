@@ -46,6 +46,12 @@ implemented in `scripts/download_data.py`; raw data never leaves the desktop.
 | `real_cm_crypto_membership` | 382 | 0.0 MB | no | `31adb882b24b770b…` |
 | `real_equities_panel_v2` | 1,728,933 | 19.1 MB | no | `49795ad9225b2223…` |
 | `real_equities_membership_v2` | 729 | 0.0 MB | no | `0af5a15229a3828a…` |
+| `real_elliptic_features` | 203,769 | 689.7 MB | no | `fd7f83573443c9e3…` |
+| `real_elliptic_edgelist` | 234,355 | 4.5 MB | no | `a35053ba68a98e43…` |
+| `real_elliptic_classes` | 203,769 | 3.3 MB | no | `93e2e7b2405c735b…` |
+| `verify_fred_sp500` | 0 | 0.0 MB | no | `bf73913b5dd34f08…` |
+| `verify_wikipedia_sp500` | 0 | 0.1 MB | no | `a405303d24f048e0…` |
+| `verify_binance_sample` | 0 | 0.3 MB | no | `dd027deda9fa1069…` |
 
 ## 3. Method
 
@@ -361,6 +367,34 @@ Cross-source check: the difficulty recovered from Coin Metrics agrees with mempo
 #### 4.8.5 S&P 500 survivorship
 
 A universe of the 503 members on 2026-12-21 holds only 62.3% of the names that were in the index on 2 January 2016; 270 of the 773 tickers that were members since 2016 have left. Share of each year's members that a today's-members universe contains: 2016 62.3%, 2017 65.7%, 2018 69.1%, 2019 72.1%, 2020 76.2%, 2021 78.8%, 2022 80.6%, 2023 84.7%, 2024 87.7%, 2025 91.1%, 2026 94.6%.
+
+### 4.9 Are the real datasets genuine?
+
+Each real dataset was compared with an independent source on 2026-12-24 (`scripts/verify_data.py`). Thresholds were fixed before this script first ran, although hand checks earlier that day had already shown the difficulty and Elliptic results. A check that misses its threshold stays in the table as a failure.
+
+| Dataset | Checked against | Measure | Result | Needed | Status |
+|---|---|---|---:|---:|---|
+| S&P 500 share prices | official index level (FRED, St. Louis Fed) | correlation of the rebuilt and the official index, daily returns | 0.993 | 0.95 | pass |
+| Fama-French market factor | official index level (FRED, St. Louis Fed) | correlation of daily returns | 0.996 | 0.95 | pass |
+| S&P 500 share prices | IEX exchange prices 2016 to 2018 (Kaggle) | share of companies whose daily returns correlate at least 0.95 | 0.950 | 0.9 | pass |
+| S&P 500 membership history | SPY fund holdings 2016 to 2024 (Kaggle) | share of fund holdings that were members at year end | 0.922 | 0.95 | fail |
+| S&P 500 membership history | Wikipedia list of members | overlap of the current member lists | 0.998 | 0.95 | pass |
+| Coin Metrics crypto prices | Binance public file archive | share of coins whose daily returns correlate at least 0.95 | 0.985 | 0.9 | pass |
+| Coin Metrics Bitcoin price | Bitstamp one-minute bars (Kaggle) | correlation of daily returns | 0.992 | 0.95 | pass |
+| Bitcoin mining difficulty (Coin Metrics) | mempool.space | share of adjustment periods equal within 0.01% | 1.000 | 0.9999 | pass |
+| Elliptic transaction graph | counts in the original paper (Weber et al., 2019) | share of published counts that match exactly | 1.000 | 1 | pass |
+| Every registered file | saved SHA-256 fingerprints | share of files unchanged | 1.000 | 1 | pass |
+
+- **S&P 500 share prices against official index level (FRED, St. Louis Fed):** 2,262 days, 2017 to 2025. The index is rebuilt from our prices with the previous year's SPY fund weights; priced names hold 99% of the weight.
+- **Fama-French market factor against official index level (FRED, St. Louis Fed):** 2,474 days. The factor covers the whole US market, so a small gap is expected.
+- **S&P 500 share prices against IEX exchange prices 2016 to 2018 (Kaggle):** 502 companies. Median correlation 0.998. Below 0.95: LNT, CAG, DHR, YUM, NWL, MRK, HPE, FLR, BHGE, EFX, VNO, COL, MPC, XRX, EQR, MRO, SYMC, ICE, EQT, NSC, CTXS, FTV, COP, DVA, WRK. Leaving out the three worst days lifts every one of them above 0.95. Those days are mostly bad prices in the IEX file, such as 2017-09-14, and splits or spin-offs it does not adjust for.
+- **S&P 500 membership history against SPY fund holdings 2016 to 2024 (Kaggle):** Lowest year 85.6%. The fund file has one snapshot a year and uses some of today's symbols for past companies. The largest miss, 2016, was looked up by hand: the fund file labels past companies with a later owner's symbol (Monsanto as BAYRY, Tiffany as LVMUY). For the 2016 file, 25 of the 26 unmatched rows were looked up and all 25 companies are in our history at that date, so the history was kept unchanged.
+- **S&P 500 membership history against Wikipedia list of members:** 503 and 502 symbols. Of 177 members added since 2016, 162 have the same joining date within 5 days. Both lists are kept by volunteers and may share sources.
+- **Coin Metrics crypto prices against Binance public file archive:** 66 of 79 coins compared, 1491 files, each matching Binance's own SHA-256 checksum. Median correlation 0.992. Below 0.95: REP 0.89. Not compared: BSV, CRO, EURC, GRIN, HT, LEND, MAID, PAY, QASH, SDAI, SUSDE, VTC, XAUT.
+- **Coin Metrics Bitcoin price against Bitstamp one-minute bars (Kaggle):** 3,429 days. Median daily gap 0.155 percentage points.
+- **Bitcoin mining difficulty (Coin Metrics) against mempool.space:** 456 of 456 periods match.
+- **Elliptic transaction graph against counts in the original paper (Weber et al., 2019):** 203,769 transactions; 234,355 payments; 49 time steps; 4,545 illicit; 42,019 licit. The labels are Elliptic's own and cannot be checked from outside.
+- **Every registered file against saved SHA-256 fingerprints:** 22 files.
 
 ## 5. Limits
 

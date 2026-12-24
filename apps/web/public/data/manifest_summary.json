@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:08:00+00:00",
+ "generated_at": "2026-12-24T16:20:27+00:00",
  "notes": "Admission gate: named source, usable licence, point-in-time timestamps, measured coverage, SHA-256. Synthetic entries are prototypes for offline demos and tests. Real Kaggle data requires scripts/download_data.py.",
  "datasets": [
   {
@@ -383,6 +383,132 @@
     "sha256": true
    },
    "notes": "Index membership intervals; a ticker can have several."
+  },
+  {
+   "name": "real_elliptic_features",
+   "source": "Elliptic, Kaggle ellipticco/elliptic-data-set",
+   "licence": "CC BY-NC-ND 4.0",
+   "rows": 203769,
+   "bytes": 689683771,
+   "synthetic": false,
+   "sha256": "fd7f83573443c9e3\u2026",
+   "sha256_full": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
+   "coverage": {
+    "n_steps": 49
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. Never publish rows; aggregate metrics only."
+  },
+  {
+   "name": "real_elliptic_edgelist",
+   "source": "Elliptic, Kaggle ellipticco/elliptic-data-set",
+   "licence": "CC BY-NC-ND 4.0",
+   "rows": 234355,
+   "bytes": 4470584,
+   "synthetic": false,
+   "sha256": "a35053ba68a98e43\u2026",
+   "sha256_full": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
+   "coverage": {
+    "n_steps": 49
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. Never publish rows; aggregate metrics only."
+  },
+  {
+   "name": "real_elliptic_classes",
+   "source": "Elliptic, Kaggle ellipticco/elliptic-data-set",
+   "licence": "CC BY-NC-ND 4.0",
+   "rows": 203769,
+   "bytes": 3305144,
+   "synthetic": false,
+   "sha256": "93e2e7b2405c735b\u2026",
+   "sha256_full": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493",
+   "coverage": {
+    "n_steps": 49
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Real data. Never publish rows; aggregate metrics only."
+  },
+  {
+   "name": "verify_fred_sp500",
+   "source": "FRED series SP500, Federal Reserve Bank of St. Louis",
+   "licence": "S&P Dow Jones Indices copyright; local check only",
+   "rows": null,
+   "bytes": 48891,
+   "synthetic": false,
+   "sha256": "bf73913b5dd34f08\u2026",
+   "sha256_full": "bf73913b5dd34f084b86c4430410dca0f066621c5d7ac3f2ddbd3d309bb9f16c",
+   "coverage": {
+    "use": "authenticity check only"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Used by scripts/verify_data.py, not by any strategy."
+  },
+  {
+   "name": "verify_wikipedia_sp500",
+   "source": "Wikipedia, List of S&P 500 companies",
+   "licence": "CC BY-SA 4.0",
+   "rows": null,
+   "bytes": 86664,
+   "synthetic": false,
+   "sha256": "a405303d24f048e0\u2026",
+   "sha256_full": "a405303d24f048e09da6f178da6db04e6f849ca1c6cafd45eaa3f6a36fe5bd0f",
+   "coverage": {
+    "use": "authenticity check only"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Used by scripts/verify_data.py, not by any strategy."
+  },
+  {
+   "name": "verify_binance_sample",
+   "source": "Binance public file archive, data.binance.vision",
+   "licence": "Public archive, local check only; rows never republished",
+   "rows": null,
+   "bytes": 309196,
+   "synthetic": false,
+   "sha256": "dd027deda9fa1069\u2026",
+   "sha256_full": "dd027deda9fa10692bbc64bbc32fa42eba059c2c5e1b876c1424e0ef3e57e9c7",
+   "coverage": {
+    "use": "authenticity check only"
+   },
+   "admission": {
+    "named_source": true,
+    "usable_licence": true,
+    "point_in_time_timestamps": true,
+    "measured_coverage": true,
+    "sha256": true
+   },
+   "notes": "Used by scripts/verify_data.py, not by any strategy."
   }
  ],
  "register": [

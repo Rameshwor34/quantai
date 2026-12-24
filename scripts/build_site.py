@@ -224,7 +224,17 @@ def real_chapter(paper: str, real: dict) -> str:
         ("Why the universe matters",
          p(f"Today's {sv['members_on_last_date']} index members contain only {sv['todays_members_cover_each_year'][0]['coverage_pct']}% "
            f"of the companies that were in the index in January 2016. {sv['left_index_in_window']} of {sv['members_any_time_in_window']} have left. A backtest on today's list never sees them.")),
+        ("Is the data genuine?", authenticity(paper, real["authenticity"])),
     ])
+
+
+def authenticity(paper: str, rep: dict) -> str:
+    failed = [c for c in rep["checks"] if c["status"] != "pass"]
+    return (p(f"Each real dataset was compared with an independent source on {rep['checked_on']}. {len(rep['checks']) - len(failed)} of {len(rep['checks'])} checks pass. "
+              "The thresholds were fixed before the script first ran.")
+            + paper_table(paper, "4.9 ", "Dataset", "Agreement with independent sources", ["Dataset", "Checked against", "Result", "Needed", "Status"])
+            + "".join(callout(f"Failed: {c['against']}", c["detail"], "warn") for c in failed)
+            + p("Some limits remain. Yahoo's feed is unofficial, volunteers maintain the index history, exchanges report their own crypto volume, and Elliptic's labels are its own."))
 
 
 def reproduce_chapter(ref: str) -> str:

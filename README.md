@@ -69,7 +69,7 @@ Desktop\quantai\
 │  ├─ btcx           BTC-X graph data, node/graph models, per-step protocol
 │  └─ mine           miner margin, break-even tariff, Monte Carlo simulator
 ├─ tests\            unit tests + tests\leakage (6 mandatory look-ahead checks)
-├─ scripts\          build_demo_data, audit_data, download_data, run_campaign, run_btcx, run_mine, export_web_data, run_regimes, build_report, size_check
+├─ scripts\          build_demo_data, audit_data, verify_data, download_data, run_campaign, run_btcx, run_mine, export_web_data, run_regimes, build_report, size_check
 ├─ infra\            template.yaml (SAM), samconfig.toml, teardown.ps1
 ├─ reports\          preregistration.md, paper.md, figures/
 ├─ ship.ps1          tests → commit/push → web build → image → ECR → sam deploy → sync → invalidate
@@ -83,6 +83,7 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -e ".[dev]"
 .\.venv\Scripts\python scripts\build_demo_data.py   # synthetic panels + manifest
 .\.venv\Scripts\python scripts\audit_data.py       # schema checks, split / bad-tick scan (vendor-error control)
+.\.venv\Scripts\python scripts\verify_data.py      # compare each real dataset with an independent source
 .\.venv\Scripts\python scripts\run_campaign.py      # 432 trials, 288 Lab runs, ladder, H1/H2, holdout (~11 min)
 .\.venv\Scripts\python scripts\run_btcx.py          # BTC-X leaderboard + H3 (~7 min)
 .\.venv\Scripts\python scripts\run_mine.py          # MineAI readings A–D + H4 (~1 min)
@@ -125,6 +126,7 @@ The guide's threats table is answered with code, not prose:
 |---|---|---|
 | Regime dependence | Yearly breakdown and high/low volatility regimes of the honest cell; a bar's regime uses only earlier bars | `quantai.validate.regime`, `scripts/run_regimes.py`, paper §4.6 |
 | Vendor error | Schema and membership checks on every local panel; split / bad-tick / jump scan; cross-source sample audit (`--compare A B`) | `quantai.data.audit`, `scripts/audit_data.py`, paper §4.7 |
+| Data authenticity | Each real dataset compared with an independent source; thresholds fixed in the script; failures published | `quantai.data.authenticity`, `scripts/verify_data.py`, paper §4.9 |
 
 Real data also gets an identity check: where two vendors overlap, their returns must agree before a symbol is trusted
 (`quantai.data.equities`), and `scripts/run_diagnostics.py` reports overfitting probability, factor alpha and break-even cost.
