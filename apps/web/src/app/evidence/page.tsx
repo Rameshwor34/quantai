@@ -214,6 +214,7 @@ export default function EvidencePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [real]);
   const ell: AnyRec | null = real?.elliptic || null;
+  const authenticity: AnyRec | null = real?.authenticity || null;
   const elliptic = useMemo(() => {
     if (!ell?.per_step || !ell.leaderboard) return null;
     const best = (gnn: boolean) => (ell.leaderboard as AnyRec[]).find((r) => (r.family === "gnn") === gnn)?.model as string;
@@ -489,6 +490,48 @@ export default function EvidencePage() {
           </Panel>
         ) : null}
       </div>
+
+      {authenticity?.checks?.length ? (
+        <Panel
+          className="mt-4"
+          title="Is the data genuine?"
+          subtitle={`Every real dataset compared with an independent source on ${authenticity.checked_on}. Thresholds were fixed before the script first ran.`}
+        >
+          <div className="overflow-x-auto">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Checked against</th>
+                  <th>Status</th>
+                  <th className="num">Result</th>
+                  <th className="num">Needed</th>
+                  <th>Measure</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(authenticity.checks as AnyRec[]).map((c) => (
+                  <tr key={c.id}>
+                    <td>{c.dataset}</td>
+                    <td>{c.against}</td>
+                    <td className={c.status === "pass" ? "text-risk" : "text-red-300"}>{c.status}</td>
+                    <td className="num">{fmtNum(c.value, 3)}</td>
+                    <td className="num">{c.threshold}</td>
+                    <td className="text-muted">{c.measure}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {(authenticity.checks as AnyRec[])
+            .filter((c) => c.status !== "pass")
+            .map((c) => (
+              <Note key={c.id}>
+                <strong>{c.against}:</strong> {c.detail}
+              </Note>
+            ))}
+        </Panel>
+      ) : null}
 
       <p className="mt-5 text-[11px] leading-relaxed text-muted">{real.attribution}</p>
     </main>

@@ -28,14 +28,27 @@ How BTC difficulty is obtained: Coin Metrics' community file has no difficulty c
 `D = HashRate × 10¹² × 86400 / (BlkCnt × 2³²)` recovers it exactly (86.39 T on 2024-04-19 and 18.60 T on
 2021-01-01, the published values; pinned in `tests/test_coinmetrics.py`).
 
+## Used only to check that the data is genuine
+
+`python scripts/verify_data.py` compares each real dataset with an independent source and writes
+`reports/data_authenticity.json` (aggregates only). None of these files feeds a strategy.
+
+| Dataset | Source | Licence | Checks |
+|---|---|---|---|
+| Daily crypto bars, sampled months | [Binance public file archive](https://data.binance.vision/), each file verified with Binance's SHA-256 checksum | public archive; local check only, rows never republished | Coin Metrics prices |
+| Bitcoin one-minute bars (Bitstamp) | Kaggle `mczielinski/bitcoin-historical-data` | check page; local check only | Coin Metrics Bitcoin price |
+| S&P 500 index level | [FRED series SP500](https://fred.stlouisfed.org/series/SP500) | S&P Dow Jones Indices copyright; local check only | Share prices and the market factor |
+| IEX share prices 2013–2018 | Kaggle `camnugent/sandp500` | check page; local check only | Share prices |
+| SPY fund holdings, yearly | Kaggle `devaangbarthwal/s-and-p-500-holdings-and-weights-spy-2000-2024` | CC0 | Index membership and index weights |
+| Current S&P 500 members | [Wikipedia](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) | CC BY-SA 4.0 | Index membership |
+
+The Binance archive is read as plain files. The project has no exchange account, key or order code.
+
 ## In the guide's register, not used in a published result
 
 | Dataset | Source | Licence | Size | Job | Status |
 |---|---|---|---|---|---|
 | Delisted assets archive | Kaggle `rodas86/arandkei-historical-delisted-assets-archive` | CC BY 4.0 | check page | Fill prices of delisted S&P names | Checked on 24 Dec 2026: 21 assets, none of them a missing S&P 500 name, so not used |
-| S&P 500 holdings 2000–2024 | Kaggle `devaangbarthwal/s-and-p-500-holdings-and-weights-spy-2000-2024` | CC0 | small | Cross-check of the fja05680 membership | Kaggle host |
-| S&P 500 2013–2018 | Kaggle `camnugent/sandp500` | check page | ~30 MB | Negative control (survivorship by design) | Kaggle host |
-| BTC 1-minute bars | Kaggle `mczielinski/bitcoin-historical-data` | check page | ~300 MB | Regimes, intraday costs | Kaggle host |
 | Binance full history | Kaggle `jorijnsmit/binance-full-history` | check page | ~12 GB | Crypto cross-section with delistings | Kaggle host and 12 GB disk; Coin Metrics panel used instead |
 | Elliptic++ | GitHub `git-disl/EllipticPlusPlus` | check repo | large | Wallet-level graph | Not started |
 | G-Research Crypto Forecasting | Kaggle competition | competition rules | large | Optional external validation | Read the rules first |
@@ -69,5 +82,6 @@ QUANTAI_ARTIFACTS_DIR=artifacts/real_cm python scripts/run_campaign.py --data re
 QUANTAI_ARTIFACTS_DIR=artifacts/real_elliptic python scripts/run_btcx.py --data elliptic
 QUANTAI_ARTIFACTS_DIR=artifacts/real_eq python scripts/run_diagnostics.py --holdout-cost-check real
 QUANTAI_ARTIFACTS_DIR=artifacts/real_cm python scripts/run_diagnostics.py --holdout-cost-check real_cm
+python scripts/verify_data.py                        # is the data genuine? (needs the Kaggle files above)
 python scripts/build_report.py && python scripts/export_web_data.py
 ```

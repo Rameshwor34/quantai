@@ -79,6 +79,7 @@ Desktop\quantai\
 python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -e ".[dev]"
 python scripts\build_demo_data.py        # deterministic synthetic demo datasets + manifest
 python scripts\audit_data.py             # schema checks + split/bad-tick scan (vendor-error control)
+python scripts\verify_data.py            # compare each real dataset with an independent source (exit 1 on a miss)
 python scripts\run_campaign.py           # factorial ladder + trials log + artifacts/public
 python scripts\run_btcx.py               # BTC-X leaderboard (5 seeds)
 python scripts\run_mine.py               # MineAI readings A-D

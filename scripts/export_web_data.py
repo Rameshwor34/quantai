@@ -403,6 +403,7 @@ def real_data_summary() -> dict | None:
         "elliptic": elliptic,
         "H4": {k: h4.get(k) for k in ("data", "design", "dm_statistic", "p_value", "oos_r2_vs_naive", "rejected", "error_reduction_significant", "verdict", "robustness_drift_trend", "robustness_oos_from_2016")} if h4 else None,
         "sp500_survivorship": surv or None,
+        "authenticity": _read(ROOT / "reports" / "data_authenticity.json") or None,
     }
 
 
