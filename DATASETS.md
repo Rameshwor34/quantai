@@ -67,7 +67,7 @@ python scripts/run_real_study.py                     # H4, survivorship, difficu
 QUANTAI_ARTIFACTS_DIR=artifacts/real_eq python scripts/run_campaign.py --data real --markets equities
 QUANTAI_ARTIFACTS_DIR=artifacts/real_cm python scripts/run_campaign.py --data real_cm --markets crypto
 QUANTAI_ARTIFACTS_DIR=artifacts/real_elliptic python scripts/run_btcx.py --data elliptic
-QUANTAI_ARTIFACTS_DIR=artifacts/real_eq python scripts/run_diagnostics.py
-QUANTAI_ARTIFACTS_DIR=artifacts/real_cm python scripts/run_diagnostics.py
+QUANTAI_ARTIFACTS_DIR=artifacts/real_eq python scripts/run_diagnostics.py --holdout-cost-check real
+QUANTAI_ARTIFACTS_DIR=artifacts/real_cm python scripts/run_diagnostics.py --holdout-cost-check real_cm
 python scripts/build_report.py && python scripts/export_web_data.py
 ```
