@@ -7,7 +7,7 @@ export const COLORS = {
   tealSoft: "#7de6d8",
   red: "#ef4444",
   muted: "#8298a4",
-  faint: "#4d6270",
+  faint: "#7890a0",
   grid: "rgba(130,152,164,0.10)",
   axis: "rgba(130,152,164,0.28)",
   text: "#8298a4",

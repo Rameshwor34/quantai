@@ -357,7 +357,7 @@ export default function BtcxPage() {
               </>
             }
           >
-            {stepOption ? <EChart option={stepOption as EChartsCoreOption} height={310} /> : null}
+            {stepOption ? <EChart label="Line chart of illicit F1 per time step for each model, with the drift at step 43" option={stepOption as EChartsCoreOption} height={310} /> : null}
           </Panel>
 
           {/* graph explorer */}

@@ -37,11 +37,14 @@ echarts.use([
 ]);
 
 export default function EChart({
+  label,
   option,
   height = 300,
   className = "",
   onEvents,
 }: {
+  /** What the chart shows, for screen readers. */
+  label: string;
   option: EChartsCoreOption;
   height?: number;
   className?: string;
@@ -76,5 +79,5 @@ export default function EChart({
     chartRef.current?.setOption(option, true);
   }, [option]);
 
-  return <div ref={ref} className={className} style={{ width: "100%", height }} />;
+  return <div ref={ref} role="img" aria-label={label} className={className} style={{ width: "100%", height }} />;
 }
