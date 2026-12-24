@@ -507,10 +507,10 @@ export default function BacktestLabPage() {
                 subtitle={`Growth of 1 · ${run.meta.universe_title} · weights decided at t trade at t+1 · ${run.meta.cost_label}`}
                 right={<Badge tone="muted">weekly points</Badge>}
               >
-                {equityOption ? <EChart option={equityOption as EChartsCoreOption} height={300} /> : null}
+                {equityOption ? <EChart label="Line chart of gross, net and benchmark equity curves" option={equityOption as EChartsCoreOption} height={300} /> : null}
                 <div className="mt-2 border-t border-white/[0.06] pt-3">
                   <div className="mb-1 text-[10px] uppercase tracking-[0.12em] text-faint">Drawdown (net)</div>
-                  {drawdownOption ? <EChart option={drawdownOption as EChartsCoreOption} height={150} /> : null}
+                  {drawdownOption ? <EChart label="Area chart of net drawdown" option={drawdownOption as EChartsCoreOption} height={150} /> : null}
                 </div>
               </Panel>
 
@@ -528,7 +528,7 @@ export default function BacktestLabPage() {
                     <div className="mb-1 text-[11px] text-muted">
                       Safeguards switched on one at a time (wireframe path)
                     </div>
-                    {pathOption ? <EChart option={pathOption as EChartsCoreOption} height={230} /> : null}
+                    {pathOption ? <EChart label="Chart of net Sharpe from the naive to the honest cell" option={pathOption as EChartsCoreOption} height={230} /> : null}
                   </div>
                   <div>
                     <div className="mb-1 text-[11px] text-muted">
@@ -536,7 +536,7 @@ export default function BacktestLabPage() {
                       {fmtSigned(run.ladder.decomposition.naive_sharpe, 2)} to honest{" "}
                       {fmtSigned(run.ladder.decomposition.honest_sharpe, 2)})
                     </div>
-                    {shapleyOption ? <EChart option={shapleyOption as EChartsCoreOption} height={230} /> : null}
+                    {shapleyOption ? <EChart label="Bar chart of the Sharpe loss attributed to each safeguard" option={shapleyOption as EChartsCoreOption} height={230} /> : null}
                   </div>
                 </div>
 
@@ -554,7 +554,7 @@ export default function BacktestLabPage() {
                       <span className="inline-block h-2 w-2 rounded-sm bg-alert/70" /> naive cell
                     </span>
                   </div>
-                  {factorialOption ? <EChart option={factorialOption as EChartsCoreOption} height={250} /> : null}
+                  {factorialOption ? <EChart label="Chart of net Sharpe in all eight cells of the ladder" option={factorialOption as EChartsCoreOption} height={250} /> : null}
                 </div>
 
                 <div className="mt-4 grid gap-3 md:grid-cols-3">

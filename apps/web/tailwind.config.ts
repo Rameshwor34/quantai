@@ -26,7 +26,7 @@ const config: Config = {
         alert: "#ef4444",
         mist: "#d9e4ea",
         muted: "#8298a4",
-        faint: "#4d6270",
+        faint: "#7890a0",
       },
       fontFamily: {
         sans: [

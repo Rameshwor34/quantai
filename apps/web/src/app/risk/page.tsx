@@ -409,10 +409,10 @@ export default function RiskStudioPage() {
 
               <div className="grid gap-4 xl:grid-cols-2">
                 <Panel title="Weights" subtitle={`${METHOD_LABELS[payload.config.method] || payload.config.method} · ${payload.title || payload.returns_set}`}>
-                  {weightsOption ? <EChart option={weightsOption as EChartsCoreOption} height={Math.max(200, 34 + 30 * Object.keys(payload.weights).length)} /> : null}
+                  {weightsOption ? <EChart label="Bar chart of portfolio weights" option={weightsOption as EChartsCoreOption} height={Math.max(200, 34 + 30 * Object.keys(payload.weights).length)} /> : null}
                 </Panel>
                 <Panel title="Efficient frontier" subtitle="Min volatility for a grid of target returns (Ledoit–Wolf covariance); dots are the four methods.">
-                  {frontierOption ? <EChart option={frontierOption as EChartsCoreOption} height={Math.max(260, 34 + 30 * Object.keys(payload.weights).length)} /> : null}
+                  {frontierOption ? <EChart label="Efficient frontier with the four portfolio methods marked" option={frontierOption as EChartsCoreOption} height={Math.max(260, 34 + 30 * Object.keys(payload.weights).length)} /> : null}
                 </Panel>
               </div>
 
@@ -454,7 +454,7 @@ export default function RiskStudioPage() {
 
               <div className="grid gap-4 xl:grid-cols-2">
                 <Panel title="Rolling VaR / CVaR" subtitle={`60-day trailing historical window · ${Math.round(payload.config.alpha * 100)}% confidence`}>
-                  {rollingOption ? <EChart option={rollingOption as EChartsCoreOption} height={250} /> : <p className="text-xs text-muted">Not enough observations.</p>}
+                  {rollingOption ? <EChart label="Line chart of rolling VaR and CVaR" option={rollingOption as EChartsCoreOption} height={250} /> : <p className="text-xs text-muted">Not enough observations.</p>}
                 </Panel>
                 <Panel title="Stress windows" subtitle="Worst non-overlapping 20-day windows of the weighted portfolio.">
                   <div className="grid gap-2.5 sm:grid-cols-2">
@@ -491,7 +491,7 @@ export default function RiskStudioPage() {
                 right={<Badge tone="muted">{payload.heatmap.dates.length} rebalances</Badge>}
               >
                 {heatmapOption ? (
-                  <EChart option={heatmapOption as EChartsCoreOption} height={Math.max(240, 110 + 26 * payload.heatmap.assets.length)} />
+                  <EChart label="Heat map of portfolio weights by month and asset" option={heatmapOption as EChartsCoreOption} height={Math.max(240, 110 + 26 * payload.heatmap.assets.length)} />
                 ) : (
                   <p className="text-xs text-muted">Heat-map not available for this combination.</p>
                 )}

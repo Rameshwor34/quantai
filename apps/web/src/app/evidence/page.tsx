@@ -368,7 +368,7 @@ export default function EvidencePage() {
 
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <Panel title="Alpha survival ladder" subtitle="Net Sharpe as each safeguard is switched on, seed 42">
-              {ladder ? <EChart option={ladder} height={320} /> : null}
+              {ladder ? <EChart label="Chart of net Sharpe for each model as each safeguard is switched on" option={ladder} height={320} /> : null}
             </Panel>
             <Panel title="Sharpe removed by each safeguard" subtitle="Shapley values; a negative number means it raised the Sharpe" bodyClassName="overflow-x-auto p-2 sm:p-3">
               <table className="data">
@@ -431,24 +431,26 @@ export default function EvidencePage() {
               </Panel>
             ) : null}
             <Panel className={factors.length ? "" : "lg:col-span-2"} title="Robustness" subtitle="Exploratory. Not pre-registered and never used for a verdict.">
-              <table className="data">
-                <thead>
-                  <tr>
-                    <th>Model</th>
-                    <th className="num">Break-even cost</th>
-                    <th className="num">Turnover / year</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries((diag.break_even_bps as AnyRec) || {}).map(([k, v]) => (
-                    <tr key={k}>
-                      <td>{name(k)}</td>
-                      <td className="num">{(v as AnyRec).bps === null ? "loses before costs" : (v as AnyRec).bps > 1000 ? "> 1,000 bps" : `${fmtNum((v as AnyRec).bps, 1)} bps`}</td>
-                      <td className="num">{fmtNum((v as AnyRec).annual_turnover, 0)}×</td>
+              <div className="overflow-x-auto">
+                <table className="data">
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th className="num">Break-even cost</th>
+                      <th className="num">Turnover / year</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {Object.entries((diag.break_even_bps as AnyRec) || {}).map(([k, v]) => (
+                      <tr key={k}>
+                        <td>{name(k)}</td>
+                        <td className="num">{(v as AnyRec).bps === null ? "loses before costs" : (v as AnyRec).bps > 1000 ? "> 1,000 bps" : `${fmtNum((v as AnyRec).bps, 1)} bps`}</td>
+                        <td className="num">{fmtNum((v as AnyRec).annual_turnover, 0)}×</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <Note>
                 Break-even is the total cost per unit of turnover that wipes out the gross return. The honest cost model charges
                 5 bps plus market impact for US$1 billion of capital, so a book can lose money above 5 bps.
@@ -468,7 +470,7 @@ export default function EvidencePage() {
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {coverage ? (
           <Panel title="How much of the index is in the data" subtitle="S&P 500 members with prices, by year. Axis starts at 50%.">
-            <EChart option={coverage} height={280} />
+            <EChart label="Chart of the share of S&P 500 members with prices, by year" option={coverage} height={280} />
             <Note>
               {data.priced} of the {data.candidates} companies that were members since 2016 have usable prices, including{" "}
               {data.priced_that_left_index} that have since left. Companies acquired or failed after 2017 are the main gap, so some
@@ -478,7 +480,7 @@ export default function EvidencePage() {
         ) : null}
         {elliptic && ell ? (
           <Panel title="Illicit transactions after the drift" subtitle="Illicit-class F1 per step: best tabular model and best graph model, 5 seeds">
-            <EChart option={elliptic} height={280} />
+            <EChart label="Line chart of illicit F1 per step for the best tabular and best graph model" option={elliptic} height={280} />
             <Note>
               The registered rule names steps 35–49, where graph models trail trees by{" "}
               {fmtNum(Math.abs(ell.H3?.pooled?.gap_mean ?? 0), 2)} F1. The hypothesis says &ldquo;after the shift&rdquo;, and on steps 43–49

@@ -509,7 +509,7 @@ export default function MinePage() {
             title="Margin per day vs electricity tariff"
             subtitle={`${rig.name} highlighted · current price $${price.toLocaleString("en-US")} and difficulty ${difficultyT.toFixed(2)} T`}
           >
-            <EChart option={marginOption as EChartsCoreOption} height={280} />
+            <EChart label="Line chart of miner margin per day against electricity tariff" option={marginOption as EChartsCoreOption} height={280} />
           </Panel>
 
           <Panel
@@ -517,7 +517,7 @@ export default function MinePage() {
             subtitle={`${rig.name} · Monte Carlo 1,200 paths · seed 42 · monthly lognormal BTC price (55% vol), difficulty +1%/mo + 0.35 × price return + N(0, 3%), halving at month ${DEFAULTS.halvingMonth} (subsidy halves, −10% difficulty)`}
             right={<Badge tone={sim.lossProbability > 0.2 ? "red" : "teal"}>loss probability {fmtPct(sim.lossProbability, 1)}</Badge>}
           >
-            <EChart option={fanOption as EChartsCoreOption} height={300} />
+            <EChart label="Fan chart of simulated miner margin over 24 months" option={fanOption as EChartsCoreOption} height={300} />
             <p className="mt-2 text-[10px] text-faint">
               All values are simulated. This is a scenario tool, not a forecast. Research and education only. Not financial
               advice. No live trading or mining.
@@ -526,7 +526,7 @@ export default function MinePage() {
 
           <div className="grid gap-4 xl:grid-cols-2">
             <Panel title="Halving scenario — margin per day" subtitle={`Immediate effect at constant price and tariff: subsidy halved, difficulty −10%.`}>
-              <EChart option={halvingOption as EChartsCoreOption} height={220} />
+              <EChart label="Bar chart of margin per day before and after the halving" option={halvingOption as EChartsCoreOption} height={220} />
               <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] text-muted">
                 <div className="flex justify-between rounded border border-white/[0.06] bg-ink-900/50 px-2.5 py-1.5">
                   <span>Change in margin / day</span>
@@ -543,7 +543,7 @@ export default function MinePage() {
               title="Loss probability vs tariff (reading B)"
               subtitle="Precomputed at the guide base case ($47.4k, 134.68 T) · 1,000 paths per point · 24 months"
             >
-              {lossOption ? <EChart option={lossOption as EChartsCoreOption} height={220} /> : <LoadingBlock height={200} />}
+              {lossOption ? <EChart label="Line chart of loss probability against electricity tariff" option={lossOption as EChartsCoreOption} height={220} /> : <LoadingBlock height={200} />}
             </Panel>
           </div>
 

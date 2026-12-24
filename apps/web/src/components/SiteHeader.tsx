@@ -42,13 +42,14 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
           {NAV.map((item) => {
             const active = current === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`relative rounded-md px-3 py-1.5 text-[13px] transition-colors ${
                   active ? "text-money" : "text-muted hover:text-mist"
                 }`}
@@ -87,13 +88,14 @@ export default function SiteHeader() {
       </div>
 
       {open ? (
-        <nav className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 lg:hidden">
+        <nav aria-label="Main" className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 lg:hidden">
           {NAV.map((item) => {
             const active = current === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm ${
                   active ? "bg-money/10 text-money" : "text-muted hover:bg-white/[0.03] hover:text-mist"
                 }`}
