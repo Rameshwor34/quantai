@@ -61,6 +61,8 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
 - [x] Real equities and real Elliptic (24 Dec 2026): S&P 500 panel from two vendors (720 of 773 members since 2016,
       86–98% of member-days a year), H1/H2/ladder/holdout, Elliptic H3 with 5 seeds, factor attribution, overfitting
       probability, break-even cost, "Real evidence" page. Fixed a universe leak in the real crypto cells (paper §4.8.2).
+- [x] Website on GitHub Pages (24 Dec 2026): guide at `/quantai/` and the static web app at `/quantai/app/`, published
+      with `scripts/publish_site.py`.
 - [ ] AWS deploy: waits for the owner's AWS account and spend OK (US$5 budget).
 
 ## Current results

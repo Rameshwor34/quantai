@@ -1,6 +1,6 @@
 # QuantAI — an evidence-first quant research platform
 
-[**Open website**](https://rameshwor34.github.io/quantai/)
+**Website:** [<ins>Read the project guide</ins>](https://rameshwor34.github.io/quantai/) · [<ins>Open the interactive web app</ins>](https://rameshwor34.github.io/quantai/app/)
 
 **Roadmap project F7 · Rameshwor Poudel**
 
@@ -99,7 +99,14 @@ npm --prefix apps/web run build          # -> apps\web\out
 npm --prefix apps/web run dev            # http://127.0.0.1:3000
 ```
 
-To host it under a sub-path, set `NEXT_PUBLIC_BASE_PATH` (for example `quantai/app`) before the build.
+Publish the website (guide and web app) to GitHub Pages from a pushed commit:
+
+```powershell
+.\.venv\Scripts\python scripts\publish_site.py          # build and check only
+.\.venv\Scripts\python scripts\publish_site.py --push   # publish and confirm the live pages
+```
+
+To host it under another sub-path, set `NEXT_PUBLIC_BASE_PATH` (for example `quantai/app`) before the build.
 
 Serve the static export locally: `python -m http.server 8080 --directory apps/web/out`.
 

@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Rameshwor34/quantai"
 SITE = "https://rameshwor34.github.io/quantai/"
+APP = SITE + "app/"
 MODEL = {"buy_and_hold": "Buy & hold", "one_over_n": "1/N", "momentum": "12–1 momentum", "ridge": "Ridge", "lightgbm": "LightGBM",
          "lstm": "LSTM", "logistic": "Logistic regression", "random_forest": "Random forest", "gcn": "GCN", "graphsage": "GraphSAGE",
          "evolvegcn": "EvolveGCN"}
@@ -34,6 +35,11 @@ STYLE = """/*site-fixes*/
 .mag-body,.chapter>*,.ch-body>*,.sec>*{min-width:0;max-width:100%}
 @media(max-width:560px){.top .who{display:none}}
 /*end-site-fixes*/"""
+
+
+def cta() -> str:
+    return (f'<div class="cta"><a class="btn solid" href="{APP}">Open the web app</a><a class="btn" href="#question">Start reading</a>'
+            f'<a class="btn" href="{REPO}">View the code</a></div>')
 
 
 def esc(s: object) -> str:
@@ -258,7 +264,7 @@ def limits_chapter(real: dict) -> str:
         ])),
         ("Next steps", leads([
             ("Better price history.", "A survivorship-free vendor such as CRSP would close the remaining gap."),
-            ("Hosting.", "The AWS design is written and tested but not deployed; it needs the owner's approval of the cost."),
+            ("Live API.", "The web app runs on GitHub Pages with precomputed runs. The AWS design for a live API is written and tested but not deployed; it needs the owner's approval of the cost."),
         ])),
         ("Glossary", leads([
             ("Sharpe ratio.", "Average return divided by its volatility, per year."), ("Net and gross.", "After and before trading costs."),
@@ -307,6 +313,9 @@ def build(page: str, paper: str, index: dict, ref: str) -> str:
                 'Seed 42. Honest = purged split + point-in-time universe + costs. <a href="#real-data-1">Full table in section 7.1</a>'))
     page = re.sub(r'(<[^>]+>)[-−+][\d.]+(</[^>]+>\s*<[^>]+>)LightGBM honest net Sharpe, (?:real crypto|S&amp;P 500)(?=</[^>]+>(?:</[^>]+>)*\s*</div>\s*<section class="insights")',
                   lambda m: f"{m[1]}{num(lad[4]['path'][3])}{m[2]}LightGBM honest net Sharpe, S&amp;P 500", page, count=1)
+    page = sub1(page, r'<div class="cta">.*?</div>', cta())
+    page = page.replace("guarded by tests, but nothing is deployed.</p>", "guarded by tests, but not deployed. "
+                        f'The app itself is <a href="{APP}">live on GitHub Pages</a> with precomputed runs.</p>')
     trials = eq["trials"] + cr["trials"] + cr["prior_trials"]
     cards = [
         (num(lad[4]["path"][3]), "LightGBM honest net Sharpe, S&amp;P 500", f"{num(lad[4]['path'][0])} in the naive backtest. Costs and purged splitting remove most of it.", "#real-data-1"),
