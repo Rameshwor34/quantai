@@ -14,16 +14,53 @@ import numpy as np
 import pandas as pd
 
 
+def _calendar_date(value) -> pd.Timestamp:
+    ts = pd.Timestamp(value)
+    if pd.isna(ts) or ts.tz is not None or ts != ts.normalize():
+        raise ValueError("history requires timezone-naive calendar dates")
+    return ts
+
+
+def _validate_history(history: pd.DataFrame) -> None:
+    dates = pd.DatetimeIndex(history["date"])
+    if dates.empty or dates.hasnans or dates.tz is not None or not dates.equals(dates.normalize()):
+        raise ValueError("history requires nonempty calendar dates")
+    if not dates.is_unique or not dates.is_monotonic_increasing:
+        raise ValueError("history dates must be unique and increasing")
+    for members in history["members"]:
+        if not isinstance(members, frozenset) or not members or not all(
+            isinstance(t, str) and t and t == t.strip() for t in members
+        ):
+            raise ValueError("invalid snapshot membership set")
+
+
 def read_history(path) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    df["date"] = pd.to_datetime(df["date"])
-    df["members"] = [frozenset(t.strip() for t in str(s).split(",") if t.strip()) for s in df["tickers"]]
-    return df.sort_values("date").reset_index(drop=True)[["date", "members"]]
+    df = pd.read_csv(path, dtype={"date": str, "tickers": str})
+    df["date"] = [_calendar_date(d) for d in df["date"]]
+    snapshots = []
+    for raw in df["tickers"]:
+        if not isinstance(raw, str):
+            raise ValueError("missing constituent list")
+        labels = [t.strip() for t in raw.split(",")]
+        if any(not t for t in labels) or len(labels) != len(set(labels)):
+            raise ValueError("blank or duplicate ticker in historical snapshot")
+        snapshots.append(frozenset(labels))
+    df["members"] = snapshots
+    out = df.sort_values("date").reset_index(drop=True)[["date", "members"]]
+    _validate_history(out)
+    return out
 
 
-def members_on(history: pd.DataFrame, when) -> frozenset[str]:
-    """Members on ``when``: the last snapshot dated on or before it."""
-    when = pd.Timestamp(when)
+def members_on(history: pd.DataFrame, when, *, known_through=None) -> frozenset[str]:
+    """Last effective snapshot on/before date; optional independent observation cutoff.
+
+    The cutoff describes the vintage known to the caller. It does not establish actual
+    historical publication latency, which the source does not provide.
+    """
+    _validate_history(history)
+    when = _calendar_date(when)
+    if known_through is not None and when > _calendar_date(known_through):
+        raise ValueError("requested membership date is beyond known history coverage")
     prior = history[history["date"] <= when]
     if prior.empty:
         return frozenset()
@@ -32,18 +69,20 @@ def members_on(history: pd.DataFrame, when) -> frozenset[str]:
 
 def historical_members(history: pd.DataFrame, start, end) -> set[str]:
     """Every ticker that was a member at any time in [start, end] (not only today's members)."""
-    start, end = pd.Timestamp(start), pd.Timestamp(end)
+    start, end = _calendar_date(start), _calendar_date(end)
+    if end < start:
+        raise ValueError("history range end precedes start")
     inside = history[(history["date"] > start) & (history["date"] <= end)]["members"].tolist()
     sets = [members_on(history, start), *inside]
     return set().union(*sets) if sets else set()
 
 
 def membership_intervals(history: pd.DataFrame, tickers: set[str] | None = None, end=None) -> pd.DataFrame:
-    """ticker, start, end intervals from the snapshots. ``end`` empty = still a member at the last snapshot.
-
-    A ticker stays a member until the day before the first snapshot that no longer lists it, the
-    same rule ``members_on`` uses (last snapshot on or before the date).
-    """
+    """Inclusive intervals, optionally truncated to an explicit as-of coverage end."""
+    _validate_history(history)
+    cutoff = _calendar_date(end) if end is not None else None
+    if cutoff is not None:
+        history = history[history["date"] <= cutoff]
     dates = history["date"].tolist()
     rows = []
     open_since: dict[str, int] = {}
@@ -55,10 +94,10 @@ def membership_intervals(history: pd.DataFrame, tickers: set[str] | None = None,
                 del open_since[t]
         for t in mem:
             open_since.setdefault(t, i)
-    for t, s in open_since.items():
-        rows.append((t, dates[s], None))
+    for t, start_idx in open_since.items():
+        rows.append((t, dates[start_idx], cutoff))
     out = pd.DataFrame(rows, columns=["ticker", "start", "end"]).sort_values(["ticker", "start"]).reset_index(drop=True)
-    out["start"] = out["start"].dt.date.astype(str)
+    out["start"] = pd.to_datetime(out["start"]).dt.date.astype(str)
     out["end"] = [None if e is None or pd.isna(e) else pd.Timestamp(e).date().isoformat() for e in out["end"]]
     return out
 

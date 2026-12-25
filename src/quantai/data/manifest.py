@@ -7,6 +7,8 @@ point-in-time joins, measured coverage, and a SHA-256 recorded in data/manifest.
 from __future__ import annotations
 
 import hashlib
+import os
+import tempfile
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -38,12 +40,34 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """Reject duplicate YAML keys rather than letting a later row hide an earlier one."""
+
+
+def _unique_mapping(loader, node):
+    loader.flatten_mapping(node)
+    mapping = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node)
+        try:
+            duplicate = key in mapping
+        except TypeError as exc:
+            raise ValueError("manifest keys must be hashable") from exc
+        if duplicate:
+            raise ValueError(f"duplicate manifest key: {key!r}")
+        mapping[key] = loader.construct_object(value_node)
+    return mapping
+
+
+_UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
+
+
 def load_manifest(path: str | Path | None = None) -> dict[str, Any]:
     p = Path(path) if path is not None else MANIFEST_PATH
     if not p.exists():
         return {"version": 1, "generated_at": None, "datasets": {}, "register": []}
     with open(p, encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+        data = yaml.load(fh, Loader=_UniqueKeyLoader)
     if not isinstance(data, dict) or not isinstance(data.get("datasets"), dict):
         raise ValueError("manifest must contain a datasets mapping")
     data.setdefault("version", 1)
@@ -57,8 +81,19 @@ def save_manifest(manifest: dict[str, Any], path: str | Path | None = None) -> P
     p.parent.mkdir(parents=True, exist_ok=True)
     manifest = dict(manifest)
     manifest["generated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
-    with open(p, "w", encoding="utf-8") as fh:
-        yaml.safe_dump(manifest, fh, sort_keys=False, allow_unicode=True)
+    # Write in the same directory and replace only after a durable complete serialization.
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=p.parent, prefix=p.name + ".",
+                                         suffix=".tmp", delete=False) as fh:
+            temp = Path(fh.name)
+            yaml.safe_dump(manifest, fh, sort_keys=False, allow_unicode=True)
+            fh.flush()
+            os.fsync(fh.fileno())
+        temp.replace(p)
+    finally:
+        if temp is not None and temp.exists():
+            temp.unlink()
     return p
 
 
@@ -149,12 +184,16 @@ def verify_manifest(
         return ["manifest: datasets must be a mapping"]
     if wanted is not None:
         problems.extend(f"{name}: dataset not registered" for name in sorted(wanted - datasets.keys()))
-    for name, entry in datasets.items():
+    for name, entry in sorted(datasets.items(), key=lambda item: str(item[0])):
         if wanted is not None and name not in wanted:
             continue
         if not isinstance(entry, dict):
             problems.append(f"{name}: invalid manifest entry")
             continue
+        if "rows" in entry and entry["rows"] is not None and (type(entry["rows"]) is not int or entry["rows"] < 0):
+            problems.append(f"{name}: invalid row count")
+        if "synthetic" in entry and type(entry["synthetic"]) is not bool:
+            problems.append(f"{name}: invalid synthetic flag")
         checks = admission_gate(entry)
         for k in REQUIRED_GATE_FIELDS:
             if not checks.get(k, False):

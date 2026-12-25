@@ -151,27 +151,37 @@ class PointInTimeUniverse:
     def coverage_report(self, panel: pd.DataFrame) -> dict:
         """Per-year data availability of point-in-time members (coverage %)."""
         idx = pd.DatetimeIndex(panel.index)
-        years: dict[str, dict[str, float | int]] = {}
+        if idx.hasnans or idx.tz is not None or not idx.is_unique or not idx.is_monotonic_increasing:
+            raise ValueError("coverage dates must be unique, increasing and timezone-naive")
+        if not panel.columns.is_unique:
+            raise ValueError("coverage tickers must be unique")
+        years: dict[str, dict] = {}
+        # Count every supplied session, including memberships without a corresponding price column.
+        index_dates = idx.normalize()
         for year in sorted(set(idx.year)):
-            rows = idx[idx.year == year]
-            if len(rows) == 0:
-                continue
-            member_slots = 0
-            present_slots = 0
-            missing: set[str] = set()
-            sample = rows[:: max(1, len(rows) // 24)]
-            for d in sample:
-                mem = self.members(d)
-                member_slots += len(mem)
-                for t in mem:
-                    if t in panel.columns and pd.notna(panel.at[d, t]):
-                        present_slots += 1
-                    else:
-                        missing.add(t)
+            positions = np.flatnonzero(idx.year == year)
+            dates = index_dates[positions]
+            member_slots = present_slots = 0
+            missing = set()
+            for ticker, spans in self.intervals.items():
+                eligible = np.zeros(len(positions), dtype=bool)
+                for start, end in spans:
+                    eligible |= np.asarray((dates >= start) & ((dates <= end) if end is not None else True))
+                member_slots += int(eligible.sum())
+                if ticker in panel.columns:
+                    prices = pd.to_numeric(panel[ticker].iloc[positions], errors="coerce").to_numpy(dtype=float, na_value=np.nan)
+                    present = eligible & np.isfinite(prices)
+                    present_slots += int(present.sum())
+                else:
+                    present = np.zeros(len(positions), dtype=bool)
+                if np.any(eligible & ~present):
+                    missing.add(ticker)
             years[str(year)] = {
-                "coverage_pct": round(100.0 * present_slots / max(1, member_slots), 2),
-                "member_slots": int(member_slots),
+                "coverage_pct": round(100.0 * present_slots / member_slots, 2) if member_slots else None,
+                "member_slots": member_slots,
+                "present_slots": present_slots,
                 "missing_tickers": len(missing),
+                "sessions": len(positions),
             }
         return years
 

@@ -71,45 +71,51 @@ def member_days(index: pd.DatetimeIndex, spans: list[tuple[pd.Timestamp, pd.Time
     return ok
 
 
-def return_agreement(a: pd.Series, b: pd.Series) -> tuple[float | None, int]:
-    """Rank correlation of daily returns on shared dates.
+def _aligned_returns(a: pd.Series, b: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Returns with identical adjacent observations in both original vendor series."""
+    for series in (a, b):
+        idx = series.index
+        if not isinstance(idx, pd.DatetimeIndex) or idx.hasnans or idx.tz is not None or not idx.is_unique or not idx.is_monotonic_increasing:
+            raise ValueError("vendor dates must be unique increasing timezone-naive observations")
+        if not np.isfinite(series.to_numpy(dtype=float, na_value=np.nan)).all() or (series <= 0).any():
+            raise ValueError("vendor prices must be finite and positive")
+    dates = a.index.intersection(b.index)
+    pa = a.index.to_series(index=a.index).shift().reindex(dates)
+    pb = b.index.to_series(index=b.index).shift().reindex(dates)
+    valid = pa.notna() & pa.eq(pb)
+    return a.pct_change(fill_method=None).reindex(dates)[valid], b.pct_change(fill_method=None).reindex(dates)[valid]
 
-    Returns, because levels differ by adjustment method; ranks, because one mis-adjusted spin-off day
-    would otherwise dominate the statistic and make a company look unlike itself.
-    """
-    common = a.index.intersection(b.index)
-    if len(common) < 3:
-        return None, int(len(common))
-    ra, rb = a.reindex(common).pct_change().iloc[1:], b.reindex(common).pct_change().iloc[1:]
-    ok = np.isfinite(ra) & np.isfinite(rb)
-    n = int(ok.sum())
-    if n < 3 or ra[ok].std() < 1e-12 or rb[ok].std() < 1e-12:
+
+def return_agreement(a: pd.Series, b: pd.Series) -> tuple[float | None, int]:
+    """Rank correlation on matched return intervals, not compressed common-date prices."""
+    ra, rb = _aligned_returns(a, b)
+    n = len(ra)
+    if n < 3 or ra.std() < 1e-12 or rb.std() < 1e-12:
         return None, n
-    return float(ra[ok].corr(rb[ok], method="spearman")), n
+    corr = float(ra.corr(rb, method="spearman"))
+    return (corr if np.isfinite(corr) else None), n
 
 
 def neutralise_conflicts(
     chosen: pd.Series, other: pd.Series | None, tol: float = CONFLICT_TOL
 ) -> tuple[pd.Series, list[dict]]:
-    """Set the return to zero on days where two agreeing vendors contradict each other by more than ``tol``.
-
-    Neither value can be trusted on such a day, and zero favours neither long nor short books. Earlier
-    prices are rescaled so that every other day's return is untouched.
-    """
+    """Apply an explicit zero-return sensitivity assumption, not an observed correction."""
+    if not np.isfinite(tol) or tol < 0:
+        raise ValueError("conflict tolerance must be finite and nonnegative")
     if other is None or other.empty:
         return chosen, []
-    common = chosen.index.intersection(other.index)
-    ra, rb = chosen.reindex(common).pct_change(), other.reindex(common).pct_change()
-    # Only compare returns that both vendors measure over the same single step of the chosen series.
-    step_ok = pd.Series(common, index=common).shift(1).eq(
-        pd.Series(chosen.index, index=chosen.index).shift(1).reindex(common))
-    bad = common[((ra - rb).abs() > tol) & step_ok]
+    ra, rb = _aligned_returns(chosen, other)
+    bad = ra.index[(ra - rb).abs() > tol]
     out = chosen.astype(float).copy()
+    records = []
     for d in bad:
-        ratio = out.loc[d] / out.shift(1).loc[d]
+        previous = chosen.index[chosen.index.get_loc(d) - 1]
+        ratio = out.loc[d] / out.loc[previous]
         out.loc[out.index < d] *= ratio
-    return out, [{"date": d.date().isoformat(), "return_kept": round(float(ra[d]), 4),
-                  "return_other": round(float(rb[d]), 4)} for d in bad]
+        records.append({"date": d.date().isoformat(), "previous_date": previous.date().isoformat(),
+                        "return_kept": round(float(ra[d]), 4), "return_other": round(float(rb[d]), 4),
+                        "assumed_return": 0.0, "treatment": "unresolved_vendor_conflict_zero_sensitivity"})
+    return out, records
 
 
 def splice_periods(
@@ -123,13 +129,24 @@ def splice_periods(
             continue
         lo = pd.Timestamp(start) if start else f["date"].min()
         hi = pd.Timestamp(end) if end else f["date"].max()
-        parts.append(f[(f["date"] >= lo) & (f["date"] <= hi)].copy())
+        part = f[(f["date"] >= lo) & (f["date"] <= hi)].copy().sort_values("date")
+        if part["date"].duplicated().any() or part["date"].isna().any() or not np.isfinite(part["close"]).all() or (part["close"] <= 0).any():
+            raise ValueError("invalid or duplicate source prices at identity splice")
+        part["source_symbol"] = symbol
+        part["identity_seam"] = False
+        part["seam_return_assumed"] = False
+        parts.append(part)
     parts = [p for p in parts if len(p)]
     if not parts:
         return None
     for i in range(len(parts) - 2, -1, -1):  # scale earlier parts so the seam itself is a zero return
         parts[i]["close"] *= float(parts[i + 1]["close"].iloc[0]) / float(parts[i]["close"].iloc[-1])
-    return pd.concat(parts, ignore_index=True)
+    for part in parts[1:]:
+        part.loc[part.index[0], ["identity_seam", "seam_return_assumed"]] = True
+    out = pd.concat(parts, ignore_index=True)
+    if out["date"].duplicated().any() or not out["date"].is_monotonic_increasing:
+        raise ValueError("identity periods overlap or are out of order")
+    return out
 
 
 def choose_series(
@@ -143,15 +160,22 @@ def choose_series(
 
     n_p, n_s = days(primary), days(secondary)
     corr, overlap = None, 0
-    if n_p and n_s:  # compare only while the ticker was a member: before that, either may be another firm
-        corr, overlap = return_agreement(
-            primary[member_days(primary.index, spans)], secondary[member_days(secondary.index, spans)])
+    if n_p and n_s:  # each spell is separate; no synthetic return across a membership break
+        pairs = [_aligned_returns(primary[member_days(primary.index, [span])],
+                                  secondary[member_days(secondary.index, [span])]) for span in spans]
+        ra = pd.concat([p[0] for p in pairs])
+        rb = pd.concat([p[1] for p in pairs])
+        overlap = len(ra)
+        if overlap >= 3 and ra.std() >= 1e-12 and rb.std() >= 1e-12:
+            value = float(ra.corr(rb, method="spearman"))
+            corr = value if np.isfinite(value) else None
     if n_p >= MIN_MEMBER_DAYS:
         if overlap >= MIN_OVERLAP and corr is not None and corr < MIN_RETURN_CORR:
             if n_s >= MIN_MEMBER_DAYS:
-                return Choice("secondary", "primary symbol is a different company", corr, overlap)
+                return Choice("secondary", "different company suspected: vendor returns disagree (identity unverified)", corr, overlap)
             return Choice(None, "vendors disagree and no second source during membership", corr, overlap)
-        return Choice("primary", "ok" if overlap >= MIN_OVERLAP else "ok (no overlap to cross-check)", corr, overlap)
+        reason = "matched vendor returns agree" if overlap >= MIN_OVERLAP and corr is not None else "identity unverified (insufficient informative overlap)"
+        return Choice("primary", reason, corr, overlap)
     if n_s >= MIN_MEMBER_DAYS:
         return Choice("secondary", "primary has no prices during membership", corr, overlap)
     return Choice(None, "no prices during membership in either source", corr, overlap)
