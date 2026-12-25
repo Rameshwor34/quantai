@@ -76,6 +76,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_equity_supervised_cohort_coverage.py", "scripts/run_conditional_forecast_ability.py",
     "scripts/audit_es_attribution.py", "scripts/audit_btcx_community_transfer.py",
     "scripts/audit_cli_startup.py",
+    "scripts/audit_btc_minute_daily_observability.py", "scripts/run_rare_tail_verification.py",
+    "scripts/audit_nested_tail_risk.py", "scripts/audit_btcx_ranking_prevalence.py",
+    "scripts/verify_extension_claims.py",
 )
 
 

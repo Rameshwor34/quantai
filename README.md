@@ -156,6 +156,8 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M801-M840: joint calibration, nested inference, HTTP integrity and synthetic witness annex](reports/extension_840_milestones.md).
 - [M841-M880: rank reliability, missing-tail bounds, clustered selection and reproducibility](reports/extension_880_milestones.md).
 - [M881-M920: cohort observability, conditional skill, ES attribution and CLI integrity](reports/extension_920_milestones.md).
+- [M921-M960: minute-bar support, rare tails, nested ES and resumable workflows](reports/extension_960_milestones.md).
+- [Extended scientific evidence and replication companion](reports/research_extension_evidence_companion.md).
 - [Pinned declared-lock CycloneDX dependency inventory](reports/dependency_inventory_cdx.json) (not a complete build SBOM or vulnerability/license clearance).
 
 

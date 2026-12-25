@@ -1,0 +1,667 @@
+{
+  "claim_count": 19,
+  "claims": [
+    {
+      "anchor": {
+        "line": 50,
+        "line_sha256": "8cb037b7cd136e2ee62fe6cfb9dbac5617ad8dd91657409d6f5e0be1603926e3",
+        "prefix": "- Joint archive audit:",
+        "report": "reports/extension_800_milestones.md",
+        "report_blob_sha256": "e74e93f449daa36b05bb1690937705a784198c3524c77b0616960c631d482d48"
+      },
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "crypto-joint-availability",
+      "limitation": "Retrospective completion is not first publication, historical vintage, liquidity or market skill.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_crypto_joint_rank_availability.py",
+          "sha256": "2e1fb222fab7831e99eade61f7a68300254c1a2d7fd80ad1c03cce21b7b957eb"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/audit_crypto_joint_rank_availability.py",
+          "--help"
+        ],
+        "inputs": "Existing 2,258-file local crypto archive; fixed 113-month scope and source hash inventory.",
+        "mode": "authorized-local-data",
+        "module": {
+          "path": "src/quantai/data/crypto_joint_rank_availability.py",
+          "sha256": "f7d37662626c63ec68a2361306ab12a8441b2ed25a800c6371f979a41560999e"
+        }
+      },
+      "reported_aggregate_sha256": "9a6f53e94d1be6bbc2c2b92de6a98874c0e14bab2a4507504831d67588b70f4d",
+      "statement": "Mean rank selects 4,290 asset-months ungated at lag0, zero gated at lag0 and 2,522 gated at lag1/2."
+    },
+    {
+      "anchor": {
+        "line": 50,
+        "line_sha256": "be1ad0df727575f0d73437eeb9c93399c2121cd54863ef58fe43337574ca752c",
+        "prefix": "- BTC monthly provenance:",
+        "report": "reports/extension_840_milestones.md",
+        "report_blob_sha256": "7f9351a5d25196335138b1d2fa1a66f727113a0973133975e0c2622f629b2ed0"
+      },
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "btc-monthly-clock",
+      "limitation": "Last full asset calculation is not publication; positive offsets lie inside the target month.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_btc_monthly_availability.py",
+          "sha256": "fca80962ba1a8dd0f42aae617b7a6c9df1965d7bfcf41aefaaced3ca4163ec41"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/audit_btc_monthly_availability.py",
+          "--help"
+        ],
+        "inputs": "Two existing BTC daily source copies plus stored monthly parquet; fixed reported date scope.",
+        "mode": "authorized-local-data",
+        "module": {
+          "path": "src/quantai/data/btc_monthly_availability.py",
+          "sha256": "3f845c053673873acbc392126cfc85c1f442f8e4503b94f647898ddddb5ab43d"
+        }
+      },
+      "reported_aggregate_sha256": "828d5847ec2612ee6ee745baa4546487a8b2f49dba4815f6df33e47763eac0fd",
+      "statement": "189 complete BTC aggregates match; completion proxy supports 0/63/63/64 joint months at +0/1/7/30 days."
+    },
+    {
+      "anchor": {
+        "line": 55,
+        "line_sha256": "ac3bec15eb1103ba0e2f5fbe3d17e75c09c4dfd7086aea89e04b0e03726b634c",
+        "prefix": "- Equity vendor basis read-only actual audit:",
+        "report": "reports/extension_880_milestones.md",
+        "report_blob_sha256": "71f914d70092137fcd04b616c77c2e9723bb5f03e2c8ed4cc11d5ac78a24bdc9"
+      },
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "equity-vendor-basis",
+      "limitation": "Vendor level/volume disagreement is not proof of corporate actions, tradable liquidity or historical accuracy.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_equity_vendor_notional_compatibility.py",
+          "sha256": "b0c8a6a10d3f16bcb1a979a4fe0bf9901b86a5593a0cf5f9a24044e7ff9fbae4"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/audit_equity_vendor_notional_compatibility.py",
+          "--help"
+        ],
+        "inputs": "Existing source-gated equity archive, deterministic 40-name candidate sample, 2016\u201317 sessions.",
+        "mode": "authorized-local-data",
+        "module": {
+          "path": "src/quantai/data/equity_vendor_notional_compatibility.py",
+          "sha256": "8a56486fe08e842806d807f62ea0d5c458c4d10ae6c5a0942f8f6308421a2496"
+        }
+      },
+      "reported_aggregate_sha256": "936ba4267f996a2c085bdaa3ba57e7d2b57868b66c175d5c048f87a994434514",
+      "statement": "6,646 matched positive-volume observations; 547 opposite-sign price/volume differences beyond log2, 260 products within log1.05."
+    },
+    {
+      "anchor": {
+        "line": 57,
+        "line_sha256": "c29f5185012e7d1af3e7c5b53c614ef20a64578bec2a0d424ec56a0f2d2cc262",
+        "prefix": "- Actual retrospective equity supervised cohort observability:",
+        "report": "reports/extension_920_milestones.md",
+        "report_blob_sha256": "e89cf2630271469f35e82a9283886eb3e82b013acdf1b3231cb4cb2e3db74e28"
+      },
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "equity-supervised-cohort",
+      "limitation": "Continued future membership can select outcomes; archive observability is not verified first availability or adjusted price lineage.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_equity_supervised_cohort_coverage.py",
+          "sha256": "4a498b641b970bb87a3253a757d7d175ade159ae2163ffd4832e93d758e6f65c"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/audit_equity_supervised_cohort_coverage.py",
+          "--help"
+        ],
+        "inputs": "Existing source-gated equity reconstruction, fixed 2018/2025 horizons; no labels exported.",
+        "mode": "authorized-local-data",
+        "module": {
+          "path": "src/quantai/data/equity_supervised_cohort_coverage.py",
+          "sha256": "8c13f811afd46eb99d8c2486db617721fe869c4638b693f4259318b223102464"
+        }
+      },
+      "reported_aggregate_sha256": "1796e9521306a157ac51ec09f7ba915c71de569a9097dd900f52e3d401ff6785",
+      "statement": "2018 L20/H20: 106,551 decisions, 91,338 feature/target-ready, 91,140 with future membership; strict basis zero."
+    },
+    {
+      "anchor": {
+        "line": 51,
+        "line_sha256": "cd6ae90ff34ecdd4d2842ba017db1b94ada4813dd9f2963b30a4d6553075849b",
+        "prefix": "- Selective prediction fixed synthetic",
+        "report": "reports/extension_760_milestones.md",
+        "report_blob_sha256": "1c85c62c0389997d60f53dc196276ddc643d1d03722217c25c27cc6329a803cc"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "selective-shift",
+      "limitation": "Fixed generated shift, not empirical or operational confidence calibration.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/run_selective_abstention.py",
+          "sha256": "57db1b7baa9f6573c8d2ddbf40b319c4b820323aa18c0a09704d99c5530e987c"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/run_selective_abstention.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/run_selective_abstention.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated cohorts; no local data.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/validate/selective_abstention.py",
+          "sha256": "47f371d9afd8495353fdef211aa7a259d5f046c472785082c79828a8101fc57f"
+        }
+      },
+      "reported_aggregate_sha256": "f9da847496225dea8cd2ae10dc0e20f91f19b090d1fca29ca9e2e7b25ab8667e",
+      "statement": "Stationary accepted ~43% at known risk .08; concept-ranking shift accepted ~43% at known risk .40."
+    },
+    {
+      "anchor": {
+        "line": 51,
+        "line_sha256": "f40c7c41fcac6499b35b50349309e094cd6891dbb5ea7c1c014a0e0809863011",
+        "prefix": "- Synthetic conformal stress:",
+        "report": "reports/extension_800_milestones.md",
+        "report_blob_sha256": "e74e93f449daa36b05bb1690937705a784198c3524c77b0616960c631d482d48"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "conformal-coverage",
+      "limitation": "Known density ratio and invariant conditional law required; no universal conditional or time-series guarantee.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/run_conformal_shift.py",
+          "sha256": "2c36e23575a0478170f2d39809dc196614b4a5b7bccb11b44d53dad8b57283e4"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/run_conformal_shift.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/run_conformal_shift.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated Gaussian cohorts; no local data.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/validate/conformal_shift.py",
+          "sha256": "3c8cd0b48311ccce8f86af94b66406a219cae1707814e7e6e2cea4346ffc026c"
+        }
+      },
+      "reported_aggregate_sha256": "c0be1b5e47777ddd82aefefdb7cf56d329c2f3f0193e5b8164a76b831dd40a01",
+      "statement": "Under covariate shift weighted coverage ~93%, but 12% of intervals infinite; concept shift still breaks coverage."
+    },
+    {
+      "anchor": {
+        "line": 52,
+        "line_sha256": "5ef974d65c3cce73bafc3077d78d94ec9190b1d71741c56a2d56f48ac6bf9b39",
+        "prefix": "- Covariance stability:",
+        "report": "reports/extension_800_milestones.md",
+        "report_blob_sha256": "e74e93f449daa36b05bb1690937705a784198c3524c77b0616960c631d482d48"
+      },
+      "evidence_class": "conditional_mathematical_witness",
+      "id": "covariance-stability",
+      "limitation": "Optimization certificate conditional on a stipulated sample estimator, not population future risk.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_covariance_stability.py",
+          "sha256": "ba15772095ac3a0b200bc3731f91634679bbc307401f15f16cb9e96e24326e0b"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_covariance_stability.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_covariance_stability.py",
+          "--help"
+        ],
+        "inputs": "Three exact committed synthetic return panels; default public panel root.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/portfolio/covariance_stability.py",
+          "sha256": "4b4d6e382503719aa88fe7e1bf31d40d338b57c7b9633ca1cfe9288e8d091e19"
+        }
+      },
+      "reported_aggregate_sha256": "1c57e1e37a62197a6290fe60253affc94a29ef2dd453acc24df9fa39497af8c4",
+      "statement": "48 synthetic certified targets; better covariance conditioning did not establish lower held-out variance."
+    },
+    {
+      "anchor": {
+        "line": 51,
+        "line_sha256": "84999dd2a7ba846d0526e1a8176b9a0404855c61ef7f24185edcff041046c5ec",
+        "prefix": "- Joint forecast dependence:",
+        "report": "reports/extension_840_milestones.md",
+        "report_blob_sha256": "7f9351a5d25196335138b1d2fa1a66f727113a0973133975e0c2622f629b2ed0"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "joint-dependence",
+      "limitation": "Known Gaussian DGP and fixed portfolios, not a real market risk estimate.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/run_joint_forecast_dependence.py",
+          "sha256": "d24730448820a47d8167b1219eb20df75d558ce1966211c69d17da2a2667b73d"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/run_joint_forecast_dependence.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/run_joint_forecast_dependence.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated Gaussian observations and ensembles.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/validate/joint_forecast_dependence.py",
+          "sha256": "efd4378c39fd76f77d5f2ba69548b7df7411bcab365bdadf3b993f131bf9357d"
+        }
+      },
+      "reported_aggregate_sha256": "bbeb99846dbf260f45fba397ecce5dad77d5f66827ad486a4c040586ad78c0ad",
+      "statement": "Equal marginals with true rho .6 versus independence imply synthetic equal-weight breach ~16% versus intended 5%."
+    },
+    {
+      "anchor": {
+        "line": 52,
+        "line_sha256": "2ef6c6cb607952237564e3eead1b5ba0a57b66cfac01984661dc7da02e6182a0",
+        "prefix": "- Nested H4 exploratory inference:",
+        "report": "reports/extension_840_milestones.md",
+        "report_blob_sha256": "7f9351a5d25196335138b1d2fa1a66f727113a0973133975e0c2622f629b2ed0"
+      },
+      "evidence_class": "retrospective_real_sensitivity",
+      "id": "nested-h4",
+      "limitation": "Fixed exploratory retrospective 165 OOS dates, approximate HAC reference; registered H4 unchanged.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_h4_nested_inference.py",
+          "sha256": "8e9d67db4639c3fd43a6a3ca33dae4e0240f59e33f904f68e042d69139577b1e"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/audit_h4_nested_inference.py",
+          "--help"
+        ],
+        "inputs": "Existing authorized Coin Metrics BTC daily archive; complete-month fixed comparisons.",
+        "mode": "authorized-local-data",
+        "module": {
+          "path": "src/quantai/mine/h4_nested_inference.py",
+          "sha256": "34a1fdbb41b0ace1d64f81195bb94e4148711d5c2672ce82c3ec870c194b77cd"
+        }
+      },
+      "reported_aggregate_sha256": "5e97e69fb9560aab56699b4026f10bd645a1d310731e91a5e4202b4cbcdbda6d",
+      "statement": "Price versus drift passes adjusted comparison despite worse raw MSE; price added to AR1 not established, Holm p .53273."
+    },
+    {
+      "anchor": {
+        "line": 53,
+        "line_sha256": "96fbe0d4dd671f27fd719343f792fd87ce64f0cb86c11947d25d3597eeb315c9",
+        "prefix": "- Generated graph conformal:",
+        "report": "reports/extension_800_milestones.md",
+        "report_blob_sha256": "e74e93f449daa36b05bb1690937705a784198c3524c77b0616960c631d482d48"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "graph-conformal-shift",
+      "limitation": "Generated as-issued graph only; delayed label selection and drift violate exchangeability.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_btcx_as_issued_conformal.py",
+          "sha256": "6f09872f07202ae17aa0b019818e464352e06b194fe9236a36011d5034d85b5f"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_btcx_as_issued_conformal.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_btcx_as_issued_conformal.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated graph and label clocks; no registered data.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/btcx/as_issued_conformal.py",
+          "sha256": "be593b49befbf5681c95ab08a3c60101a26ca2c1a7bbe2efd974a916e63fab85"
+        }
+      },
+      "reported_aggregate_sha256": "8c38943d1190db93ff809ba9dfdd98e22e776fca948f996273f6d0ab3e5a8355",
+      "statement": "Nominal 90%-target coverage stable .966667 versus shifted .155556; singleton error .029579 versus .956262."
+    },
+    {
+      "anchor": {
+        "line": 53,
+        "line_sha256": "966e8c8582fbafc8b2112a2232c86c705531bf90f3a36c2d962eacc1018db699",
+        "prefix": "- Generated selection weighting:",
+        "report": "reports/extension_840_milestones.md",
+        "report_blob_sha256": "7f9351a5d25196335138b1d2fa1a66f727113a0973133975e0c2622f629b2ed0"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "label-selection-weighting",
+      "limitation": "Known oracle selection probabilities not established for real graph labels; positivity required.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_btcx_selection_weighting.py",
+          "sha256": "64a7c3576f623b95e87f0d57cbf323420266a4ee670c12203f0482195403122f"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_btcx_selection_weighting.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_btcx_selection_weighting.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated population and selection masks.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/btcx/selection_weighting.py",
+          "sha256": "95c5849ab1b7b6f803e79ce9d7b63232615ddd9e8e4a0289a97e1e1da4472d6b"
+        }
+      },
+      "reported_aggregate_sha256": "eaf77b8f63a88c3a2edec32e425afa672f2601e09171aa7d2eb9c776f7ccd468",
+      "statement": "MNAR generated true prevalence .300 vs observed .150512, oracle HT .291436, incorrect MCAR HT .160808."
+    },
+    {
+      "anchor": {
+        "line": 52,
+        "line_sha256": "b21387fb4519bb032fa72c8afe45ada7f7f35e07822347836be82bc8ac6bda7c",
+        "prefix": "- Clustered label selection:",
+        "report": "reports/extension_880_milestones.md",
+        "report_blob_sha256": "71f914d70092137fcd04b616c77c2e9723bb5f03e2c8ed4cc11d5ac78a24bdc9"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "cluster-selection-variance",
+      "limitation": "Known synthetic design, not evidence of real Elliptic component sampling or universal normal coverage.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_btcx_cluster_selection.py",
+          "sha256": "9f203e7ec35c72b9865f7adb5a1d9a7beda4c0930aa71a7a40db113664bf5d4c"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_btcx_cluster_selection.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_btcx_cluster_selection.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated components and repeated masks.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/btcx/cluster_selection.py",
+          "sha256": "9a36380aa0ee62b80de596133d19aced2f3a949913cbb9e0c723114b35a381fe"
+        }
+      },
+      "reported_aggregate_sha256": "a1743437cbee6e64eca02f560901ba50c777a61ca1a22367be34f33a4bf2fe79",
+      "statement": "Clustered design variance 4.214x IID with equal marginal inclusion; naive Brier normal coverage 57.7% vs oracle 96%."
+    },
+    {
+      "anchor": {
+        "line": 50,
+        "line_sha256": "77890b0e540b2005fa88a494c9c919df18e40332948fcba5e4b7186a7c773da9",
+        "prefix": "- Cross-sectional rank reliability:",
+        "report": "reports/extension_880_milestones.md",
+        "report_blob_sha256": "71f914d70092137fcd04b616c77c2e9723bb5f03e2c8ed4cc11d5ac78a24bdc9"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "group-rank-reliability",
+      "limitation": "Generated groups and fixed exposure assumptions, not trade skill or return forecasts.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/run_rank_reliability.py",
+          "sha256": "fad182c055c820f1193ccc30a8cfa95ef2128a7e6fdf483dcdd9e80b23dd61ff"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/run_rank_reliability.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/run_rank_reliability.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated rank and return-loss cohorts.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/validate/rank_reliability.py",
+          "sha256": "cdab687bc23204579ee23e37c7be36181e8057efc6ae0033bd604bb8d8b2d301"
+        }
+      },
+      "reported_aggregate_sha256": "6ada126e2c0178ae68908f3e13807d87196cc9325b148bba4db6a04ca6d3f160",
+      "statement": "Group-only factor global IC ~.51, within-group IC undefined and group-neutral spread zero."
+    },
+    {
+      "anchor": {
+        "line": 51,
+        "line_sha256": "6f31e3e95d874d731f738dcf4afec4f7440c72311b196406763f7a2cb40bd521",
+        "prefix": "- Partial-identification tail risk:",
+        "report": "reports/extension_880_milestones.md",
+        "report_blob_sha256": "71f914d70092137fcd04b616c77c2e9723bb5f03e2c8ed4cc11d5ac78a24bdc9"
+      },
+      "evidence_class": "conditional_mathematical_witness",
+      "id": "missing-tail-identification",
+      "limitation": "Sharp conditional completion bounds are not population intervals or authentication of missing return support.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_missing_tail_bounds.py",
+          "sha256": "953f66e5c198c0bd0a13bdf8d5f468bee2627656ab31faac8931b3d1c749b639"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_missing_tail_bounds.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_missing_tail_bounds.py",
+          "--help"
+        ],
+        "inputs": "Three exact committed synthetic return panels and fixed masks/supports.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/portfolio/missing_tail_bounds.py",
+          "sha256": "310887363bcf4aeb2a90544d99cdd5fb0b983505dd089ad0dff5c3539c393781"
+        }
+      },
+      "reported_aggregate_sha256": "96f64b6f89b510b6ea5b5e0864e67c6911f44b0d5077f8e252e1dc45be27f12c",
+      "statement": "18 synthetic cases' withheld scalar truth contained under stipulated support; crypto wide ES width .908397 vs narrow .158397."
+    },
+    {
+      "anchor": {
+        "line": 50,
+        "line_sha256": "2630696263c6512bc96c1dbc0567a965d64ce600caabe9039017d9f1907d0627",
+        "prefix": "- Conditional synthetic forecast ability:",
+        "report": "reports/extension_920_milestones.md",
+        "report_blob_sha256": "e89cf2630271469f35e82a9283886eb3e82b013acdf1b3231cb4cb2e3db74e28"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "state-conditional-ability",
+      "limitation": "Approximate HAC/Wald and finite DGP, not universal calibration or exact named GW test.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/run_conditional_forecast_ability.py",
+          "sha256": "5f074b49fbe03adf50c6579bbae691b3c106ff0bcbefa6a6d29e7a72f1c166a4"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/run_conditional_forecast_ability.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/run_conditional_forecast_ability.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated state and loss-difference cohorts.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/validate/conditional_forecast_ability.py",
+          "sha256": "6827844a03f74dc3ce5114b2fe6cc9141a7ca5492546ae766d4f4deb767f970f"
+        }
+      },
+      "reported_aggregate_sha256": "87184b36f98e5db9ebd6dd3b4401a4f1c49b30334354aa640d1621ec1bce6743",
+      "statement": "Opposing-state unconditional rejection 5%/9% versus conditional 100%/92%; null conditional rejects 9%/12%."
+    },
+    {
+      "anchor": {
+        "line": 51,
+        "line_sha256": "cdf735a6e265dafe8810ed3b01bbafcf41934e09b2d49eb5827700f1f89690eb",
+        "prefix": "- Exact ES attribution:",
+        "report": "reports/extension_920_milestones.md",
+        "report_blob_sha256": "e89cf2630271469f35e82a9283886eb3e82b013acdf1b3231cb4cb2e3db74e28"
+      },
+      "evidence_class": "conditional_mathematical_witness",
+      "id": "expected-shortfall-attribution",
+      "limitation": "Individually sharp component ranges need not be simultaneously attainable; retrospective synthetic risk only.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_es_attribution.py",
+          "sha256": "bdc66265f99ab96baac345fb9e6c5e944347952749e6e09715d28aaf74adab8a"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_es_attribution.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_es_attribution.py",
+          "--help"
+        ],
+        "inputs": "Three exact committed synthetic return panels, prior/held-out fixed targets.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/portfolio/es_attribution.py",
+          "sha256": "c559dc1d8743d1e757b76ae2b29b258c9d00e2894539d5af9b6e4a03be5f8ec9"
+        }
+      },
+      "reported_aggregate_sha256": "fe3fcf17d880ad7526dec01fd1d3c1cb171eebc5b3d1c6a26f0f1b845b821a88",
+      "statement": "48 paired synthetic targets/96 attributions, 14 nonunique active faces, top contributor changes 32/48."
+    },
+    {
+      "anchor": {
+        "line": 52,
+        "line_sha256": "122edb203a5f706b72149386f830aae042afb140e3042e7e4b9ecca23a156ada",
+        "prefix": "- Generated community interpolation vs transfer:",
+        "report": "reports/extension_920_milestones.md",
+        "report_blob_sha256": "e89cf2630271469f35e82a9283886eb3e82b013acdf1b3231cb4cb2e3db74e28"
+      },
+      "evidence_class": "synthetic_methodology",
+      "id": "community-transfer",
+      "limitation": "Historical labels legitimately available are not automatically leakage; warm interpolation cannot prove cold transfer.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_btcx_community_transfer.py",
+          "sha256": "52aaedb5412c4ab71aad1f6cd5d09cbc6ddcc05242e45f811a8c5917d4a2e9b7"
+        },
+        "fixed_default_command": [
+          "python",
+          "scripts/audit_btcx_community_transfer.py"
+        ],
+        "help_command": [
+          "python",
+          "scripts/audit_btcx_community_transfer.py",
+          "--help"
+        ],
+        "inputs": "Fixed generated communities, historical labels and matched test nodes.",
+        "mode": "synthetic-default",
+        "module": {
+          "path": "src/quantai/btcx/community_transfer.py",
+          "sha256": "bf56348582b88b6d992a35e07d0bcda72b7f365ee75985d6a2e5fecaa4f89453"
+        }
+      },
+      "reported_aggregate_sha256": "f5377e1a4b40635f2815787d8d564355d091c4718657e25ba255a9b79a373f82",
+      "statement": "Local Brier .18722, stable warm blend .14288, reversed warm .29205, no superiority in cold transfer."
+    },
+    {
+      "anchor": {
+        "line": 56,
+        "line_sha256": "6c8ed4ba8eb970ec0816ddf1be0f3d2a997dff238c3198613460174285ecc53c",
+        "prefix": "- M880 hosted run51829772658",
+        "report": "reports/extension_920_milestones.md",
+        "report_blob_sha256": "e89cf2630271469f35e82a9283886eb3e82b013acdf1b3231cb4cb2e3db74e28"
+      },
+      "evidence_class": "engineering_verification",
+      "id": "cross-runtime-replay",
+      "limitation": "Checks fixed reduced scientific summaries, not full byte equivalence or independent empirical research.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/compare_synthetic_annexes.py",
+          "sha256": "cd60adc6353d74f44819b43e6b0c7e72a6827899e6f271cb0bc9b3e9f3422469"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/compare_synthetic_annexes.py",
+          "--help"
+        ],
+        "inputs": "Existing pinned historical synthetic annex and independently rebuilt Linux candidate; exact workflow inputs.",
+        "mode": "hosted-aggregate-verification",
+        "module": {
+          "path": "src/quantai/research/synthetic_replay_comparison.py",
+          "sha256": "f8d3164e698aabaebdc7041815d16e241fcdcfb1412c25dd51c16bde5a1005e9"
+        }
+      },
+      "reported_aggregate_sha256": "8b262e46efaa2da9a32f21ff031533f867a1da3b755ebdd21a89378134ad1f41",
+      "statement": "Four exact discrete design/support signatures agree; covariance summary max abs6.01e-12, remaining selected summaries identical."
+    },
+    {
+      "anchor": {
+        "line": 54,
+        "line_sha256": "520fb07970f8a14756af3c36806089c88c8988f6c09a9572faae78c733c3cd4d",
+        "prefix": "- CLI startup:",
+        "report": "reports/extension_920_milestones.md",
+        "report_blob_sha256": "e89cf2630271469f35e82a9283886eb3e82b013acdf1b3231cb4cb2e3db74e28"
+      },
+      "evidence_class": "engineering_verification",
+      "id": "cli-startup",
+      "limitation": "Descriptive same-host startup timings, not a deterministic wall-time receipt or empirical scientific result.",
+      "replay": {
+        "entrypoint": {
+          "path": "scripts/audit_cli_startup.py",
+          "sha256": "ebc784e67787591ffb717c693a39552dd778d102ad9654ffd1aa104f0ae30758"
+        },
+        "fixed_default_command": null,
+        "help_command": [
+          "python",
+          "scripts/audit_cli_startup.py",
+          "--help"
+        ],
+        "inputs": "Pinned historical source plus current approved CLI scripts, no market data.",
+        "mode": "same-host-timing",
+        "module": {
+          "path": "src/quantai/research/cli_startup.py",
+          "sha256": "e4b78d122f2ddfc0ea4981f4edeaac848a6f4d86575d7a78891f56643d228417"
+        }
+      },
+      "reported_aggregate_sha256": null,
+      "statement": "Seven help commands summed median time 50.79s versus 1.21s, exact help bytes and three valid-path outputs."
+    }
+  ],
+  "classes": [
+    "actual_local_metadata_audit",
+    "conditional_mathematical_witness",
+    "engineering_verification",
+    "retrospective_real_sensitivity",
+    "synthetic_methodology"
+  ],
+  "content_sha256": "a411daca75a49a362f056a5616f2b2bcc2314d387e6ce191636ec5bea09e29c9",
+  "note": "Documentary lineage, exact code/entrypoint paths and reported aggregates only. Commands are not executed by this verifier. Local licensed data require authorized provision; no source authenticity, real skill, legal clearance or publication acceptance inferred.",
+  "replay_modes": [
+    "authorized-local-data",
+    "hosted-aggregate-verification",
+    "same-host-timing",
+    "synthetic-default"
+  ],
+  "revision": "44ac2f7cb9d79ddeb53ec5d79173000c72db0bab",
+  "schema": "quantai-extension-claim-registry-v1",
+  "scope": "curated M721-M920 documentary evidence and bounded replay admission; not independent empirical validity, legal clearance, or real-market forecasting skill"
+}
