@@ -2,6 +2,11 @@
 
 Routes (also mounted under /api for CloudFront):
   GET  /health
+  GET  /capabilities          API features and request limits
+  GET  /runs                  Filtered, paginated demo catalogue
+  GET  /runs/compare          Descriptive historical snapshot comparison
+  GET  /evidence/provenance   Published data attribution and evidence vintage
+  GET  /portfolio/returns-sets Available demo return panels
   POST /runs                  {universe, model, splitter, cost_bps, seed} -> {run_id}
   GET  /runs/{run_id}         metrics, intervals, equity series, data hashes, git commit
   POST /portfolio/optimise    {returns_set, method, alpha, bounds} -> {weights, VaR, CVaR, ...}
@@ -16,9 +21,11 @@ Research and education only. Not financial advice. No live trading or mining.
 
 from __future__ import annotations
 
+import hashlib
 import os
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, FastAPI, HTTPException, Request, Response
+from fastapi import APIRouter, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -26,12 +33,23 @@ from mangum import Mangum
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from quantai_api import __version__
+from quantai_api.discovery import (
+    MAX_PAGE_SIZE,
+    IncomparableRuns,
+    catalogue,
+    compare,
+    provenance,
+    returns_catalogue,
+)
 from quantai_api.schemas import (
     HealthResponse,
     MineRequest,
+    ModelName,
     PortfolioRequest,
     RunRequest,
     RunResponse,
+    SplitterName,
+    Universe,
 )
 from quantai_api.service import (
     ReturnsSetNotFound,
@@ -107,6 +125,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["ETag"],
 )
 
 router = APIRouter()
@@ -162,12 +181,88 @@ def create_run(req: RunRequest, request: Request) -> RunResponse:
     return RunResponse(run_id=run_id)
 
 
+def _snapshot_response(request: Request, payload: dict) -> Response:
+    # Hash exactly the bytes served, rather than timestamps or metadata that
+    # can stay unchanged across a correction. Revalidate on every use.
+    response = JSONResponse(payload)
+    etag = '"' + hashlib.sha256(response.body).hexdigest() + '"'
+    headers = {"ETag": etag, "Cache-Control": "public, no-cache"}
+    candidates = request.headers.get("if-none-match", "").split(",")
+    if any(token.strip().removeprefix("W/") in ("*", etag) for token in candidates):
+        return Response(status_code=304, headers=headers)
+    response.headers.update(headers)
+    return response
+
+
+@router.get("/capabilities")
+def capabilities(request: Request) -> Response:
+    return _snapshot_response(request, {
+        "api_version": __version__,
+        "features": {
+            "runs": "precomputed lookup, catalogue and descriptive comparison",
+            "portfolio": "on-request risk analysis of committed demo returns",
+            "mine": "on-request scenario simulation",
+            "evidence": "published snapshot metadata; no fresh validation",
+        },
+        "limits": {"request_bytes": MAX_REQUEST_BYTES, "catalogue_page_size": MAX_PAGE_SIZE},
+        "training": False, "live_trading": False, "live_market_data": False,
+        "disclaimer": DISCLAIMER,
+    })
+
+
+@router.get("/runs")
+def list_runs(
+    request: Request,
+    universe: Universe | None = None,
+    model: ModelName | None = None,
+    splitter: SplitterName | None = None,
+    cost_bps: Literal["0", "5", "10", "20"] | None = None,
+    seed: Literal["42", "43", "44"] | None = None,
+    offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
+    limit: Annotated[int, Query(ge=1, le=MAX_PAGE_SIZE)] = 50,
+) -> Response:
+    filters = {
+        "universe": universe, "model": model,
+        "splitter": {"purged_walk_forward": "pwf", "random_kfold": "kfold"}.get(splitter, splitter),
+        "cost_bps": int(cost_bps) if cost_bps is not None else None,
+        "seed": int(seed) if seed is not None else None,
+    }
+    return _snapshot_response(request, catalogue(_store(request), filters, offset, limit))
+
+
+@router.get("/runs/compare")
+def compare_runs(
+    request: Request,
+    left: Annotated[str, Query(min_length=2, max_length=81)],
+    right: Annotated[str, Query(min_length=2, max_length=81)],
+) -> Response:
+    store = _store(request)
+    a, b = store.get_run(left), store.get_run(right)
+    if a is None or b is None:
+        raise HTTPException(status_code=404, detail="comparison run not found")
+    try:
+        payload = compare(a, b)
+    except IncomparableRuns as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return _snapshot_response(request, payload)
+
+
+@router.get("/evidence/provenance")
+def evidence_provenance(request: Request) -> Response:
+    return _snapshot_response(request, provenance(_store(request)))
+
+
+@router.get("/portfolio/returns-sets")
+def portfolio_returns_sets(request: Request) -> Response:
+    return _snapshot_response(request, returns_catalogue(_store(request)))
+
+
 @router.get("/runs/{run_id}")
-def get_run(run_id: str, request: Request) -> JSONResponse:
+def get_run(run_id: str, request: Request) -> Response:
     payload = _store(request).get_run(run_id)
     if payload is None:
         raise HTTPException(status_code=404, detail="run not found")
-    return JSONResponse(payload)
+    return _snapshot_response(request, payload)
 
 
 @router.post("/portfolio/optimise")
@@ -191,27 +286,27 @@ def mine_simulate(req: MineRequest) -> JSONResponse:
 
 
 @router.get("/btcx/metrics")
-def btcx_metrics(request: Request) -> JSONResponse:
+def btcx_metrics(request: Request) -> Response:
     payload = _store(request).btcx_metrics()
     if payload is None:
         raise HTTPException(status_code=404, detail="BTC-X metrics not built yet")
-    return JSONResponse(payload)
+    return _snapshot_response(request, payload)
 
 
 @router.get("/hypotheses")
-def hypotheses(request: Request) -> JSONResponse:
+def hypotheses(request: Request) -> Response:
     payload = _store(request).hypotheses()
     if payload is None:
         raise HTTPException(status_code=404, detail="hypotheses not built yet")
-    return JSONResponse(payload)
+    return _snapshot_response(request, payload)
 
 
 @router.get("/readings")
-def readings(request: Request) -> JSONResponse:
+def readings(request: Request) -> Response:
     payload = _store(request).readings()
     if payload is None:
         raise HTTPException(status_code=404, detail="readings not built yet")
-    return JSONResponse(payload)
+    return _snapshot_response(request, payload)
 
 
 app.include_router(router)

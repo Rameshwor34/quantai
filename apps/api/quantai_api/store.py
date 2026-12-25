@@ -197,6 +197,9 @@ class WebStore:
     def hypotheses(self) -> dict | None:
         return self._optional("hypotheses.json")
 
+    def manifest_summary(self) -> dict | None:
+        return self._optional("manifest_summary.json")
+
     def returns_set(self, name: str) -> pd.DataFrame | None:
         if not SET_RE.fullmatch(name) or name not in PERIODS_PER_YEAR:
             return None
