@@ -1,0 +1,208 @@
+{
+  "caveats": [
+    "Unknown labels are excluded from known-class metrics.",
+    "Anonymous supplied feature timing is not independently verified.",
+    "Five paired seeds share the same held-out dates; intervals quantify conditional seed dispersion only.",
+    "Failure to reject is not equivalence. No alternative family is selected post hoc.",
+    "This corrected aggregate is separate from the immutable historical public web JSON."
+  ],
+  "content_sha256": "15933533368006b75e942640b4d66b03d7615baa933ee07691ce6c94db256fb0",
+  "graph_counts": {
+    "n_edges": 234355,
+    "n_features": 165,
+    "n_illicit": 4545,
+    "n_licit": 42019,
+    "n_nodes": 203769,
+    "n_steps": 49,
+    "n_unknown": 157205,
+    "unknown_share": 0.7714863399241297
+  },
+  "h3": {
+    "pooled": {
+      "ci_high": -0.2798839092332766,
+      "ci_low": -0.3181157026466788,
+      "gap_mean": -0.2989998059399777,
+      "n_seeds": 5,
+      "rejected_h3": false
+    },
+    "post_drift": {
+      "ci_high": 0.007098733107836448,
+      "ci_low": -0.006939036644879466,
+      "gap_mean": 7.984823147849166e-05,
+      "n_seeds": 5,
+      "rejected_h3": false
+    }
+  },
+  "known_support": {
+    "pooled": {
+      "n": 16670,
+      "n_illicit": 1083
+    },
+    "post_drift": {
+      "n": 6687,
+      "n_illicit": 169
+    },
+    "pre_drift": {
+      "n": 9983,
+      "n_illicit": 914
+    }
+  },
+  "model_mean_f1_ranked_pooled": [
+    {
+      "family": "tree",
+      "model": "lightgbm",
+      "pooled_mean_f1": 0.7726992237624819,
+      "post_drift_mean_f1": 0.03330341560747524
+    },
+    {
+      "family": "tree",
+      "model": "random_forest",
+      "pooled_mean_f1": 0.7709846219197986,
+      "post_drift_mean_f1": 0.022021901178291753
+    },
+    {
+      "family": "gnn",
+      "model": "graphsage",
+      "pooled_mean_f1": 0.6134474553595943,
+      "post_drift_mean_f1": 0.02582126683962227
+    },
+    {
+      "family": "gnn",
+      "model": "gcn",
+      "pooled_mean_f1": 0.56964888514815,
+      "post_drift_mean_f1": 0.00895358503255713
+    },
+    {
+      "family": "linear",
+      "model": "logistic",
+      "pooled_mean_f1": 0.30667739340305716,
+      "post_drift_mean_f1": 0.10536044362292052
+    },
+    {
+      "family": "gnn",
+      "model": "evolvegcn",
+      "pooled_mean_f1": 0.23543001019574328,
+      "post_drift_mean_f1": 0.04845266800090656
+    }
+  ],
+  "per_seed_f1": {
+    "pooled": {
+      "evolvegcn": {
+        "0": 0.19201541260836988,
+        "1": 0.21520716345424193,
+        "2": 0.2516944495328815,
+        "3": 0.2917240023589542,
+        "4": 0.22650902302426884
+      },
+      "gcn": {
+        "0": 0.5937645416472779,
+        "1": 0.5877862595419847,
+        "2": 0.5653357531760435,
+        "3": 0.5490375802016498,
+        "4": 0.5523202911737943
+      },
+      "graphsage": {
+        "0": 0.5764388489208633,
+        "1": 0.6485900216919739,
+        "2": 0.6575342465753425,
+        "3": 0.5983899821109123,
+        "4": 0.5862841774988794
+      },
+      "lightgbm": {
+        "0": 0.7694538424359594,
+        "1": 0.7767464582315583,
+        "2": 0.7773437499999999,
+        "3": 0.7687861271676301,
+        "4": 0.7711659409772618
+      },
+      "logistic": {
+        "0": 0.30667739340305716,
+        "1": 0.30667739340305716,
+        "2": 0.30667739340305716,
+        "3": 0.30667739340305716,
+        "4": 0.30667739340305716
+      },
+      "random_forest": {
+        "0": 0.7690072639225181,
+        "1": 0.7647058823529412,
+        "2": 0.7753303964757708,
+        "3": 0.7748538011695907,
+        "4": 0.7710257656781722
+      }
+    },
+    "post_drift": {
+      "evolvegcn": {
+        "0": 0.05809128630705395,
+        "1": 0.048281505728314245,
+        "2": 0.0430672268907563,
+        "3": 0.033483580167417905,
+        "4": 0.059339740910990396
+      },
+      "gcn": {
+        "0": 0.007194244604316547,
+        "1": 0.017467248908296942,
+        "2": 0.012232415902140671,
+        "3": 0.007874015748031496,
+        "4": 0.0
+      },
+      "graphsage": {
+        "0": 0.024390243902439025,
+        "1": 0.029126213592233007,
+        "2": 0.029850746268656716,
+        "3": 0.021739130434782608,
+        "4": 0.024
+      },
+      "lightgbm": {
+        "0": 0.03676470588235294,
+        "1": 0.022813688212927757,
+        "2": 0.03968253968253968,
+        "3": 0.029520295202952032,
+        "4": 0.03773584905660378
+      },
+      "logistic": {
+        "0": 0.10536044362292052,
+        "1": 0.10536044362292052,
+        "2": 0.10536044362292052,
+        "3": 0.10536044362292052,
+        "4": 0.10536044362292052
+      },
+      "random_forest": {
+        "0": 0.021660649819494587,
+        "1": 0.02135231316725979,
+        "2": 0.022813688212927757,
+        "3": 0.022304832713754646,
+        "4": 0.02197802197802198
+      }
+    }
+  },
+  "protocol": {
+    "completed_pairs": 30,
+    "drift_step": 43,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "test_steps": [
+      35,
+      49
+    ],
+    "threshold": 0.5,
+    "train_steps": [
+      1,
+      34
+    ]
+  },
+  "schema": "quantai-registered-graph-summary-v1",
+  "scope": "complete registered aggregate replay; seed-paired arithmetic only, not raw-score verification, independent temporal uncertainty or operational AML",
+  "source_identity": {
+    "checkpoint_sha256": "10a72ecf10dc5100309c0c2fc6a01d9ff396eba7066a03e8dbbd5e32d989e59a",
+    "final_aggregate_sha256": "4fc5f715a2cd408e4bc33b7d0b4ca1760431fde23894aeb152660c439912e80d",
+    "frozen_revision": "fc6c9ae7f56e6997e812358a7307bef104fe29dd",
+    "graph_sha256": "1c330583d9776ab18871aec29510f7c944ba106ae9fdb03e45cac50fa411bdb2",
+    "independent_family_audit_sha256": "04a92550f90df11fd13ca7445b97ffd2561177606aebb25d6f44f4bdd220686b",
+    "source_sha256": "e3005b348c12c0595575a0f8ce9e48650c26a30fa78496f2542ac9cf1a04cda9"
+  }
+}

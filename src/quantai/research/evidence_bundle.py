@@ -35,8 +35,10 @@ def _git(repo: Path, *args: str) -> bytes:
     return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True).stdout
 
 
+REGISTERED_GRAPH_SUMMARY = "reports/registered_graph_replay_summary.json"
+
 def allowed_path(name: str) -> bool:
-    return name in FIXED_DOCS or REPORT.fullmatch(name) is not None
+    return name in FIXED_DOCS or name == REGISTERED_GRAPH_SUMMARY or REPORT.fullmatch(name) is not None
 
 
 def milestone_catalog(files: dict[str, bytes]) -> list[dict]:
@@ -115,7 +117,7 @@ def _manifest(revision: str, files: dict[str, bytes]) -> dict:
     sha = receipt["snapshot_sha256"]
     if not FINGERPRINT.fullmatch(sha):
         raise ValueError("invalid public receipt fingerprint")
-    return {"schema": "quantai-research-evidence-v1", "revision": revision,
+    result = {"schema": "quantai-research-evidence-v1", "revision": revision,
             "scope": "public documentation and engineering evidence catalogue; not verified scientific skill",
             "license_boundary": "No dataset rows, trained model weights, credentials or operational deployment; "
                                 "consult DATASETS.md for source-specific commercial-use restrictions.",
@@ -124,6 +126,13 @@ def _manifest(revision: str, files: dict[str, bytes]) -> dict:
             "pending_milestones": [r["id"] for r in catalogue if r["status"] == "pending"],
             "milestones": catalogue,
             "files": {p: {"bytes": len(c), "sha256": digest(c)} for p, c in sorted(files.items())}}
+    if REGISTERED_GRAPH_SUMMARY in files:
+        from quantai.research.registered_graph_summary import validate_summary
+        validated = validate_summary(_strict_json(files[REGISTERED_GRAPH_SUMMARY]))
+        result["registered_graph_summary"] = {"sha256": digest(files[REGISTERED_GRAPH_SUMMARY]),
+                                              "content_sha256": validated["content_sha256"],
+                                              "registered_pairs": validated["registered_pairs"]}
+    return result
 
 
 def build_bundle(repo: Path, revision: str) -> bytes:
@@ -168,4 +177,5 @@ def verify_bundle(payload: bytes, *, expected_sha256: str | None = None) -> dict
             "documents": len(files), "documented_milestones": manifest["documented_milestones"],
             "pending_milestones": manifest["pending_milestones"],
             "public_artifact_snapshot_sha256": manifest["public_artifact_snapshot_sha256"],
-            "scope": manifest["scope"]}
+            "scope": manifest["scope"]} | ({"registered_graph_summary": manifest["registered_graph_summary"]}
+                                            if "registered_graph_summary" in manifest else {})

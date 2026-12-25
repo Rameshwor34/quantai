@@ -49,6 +49,9 @@ ADDITIONAL_CLI = (
     "scripts/verify_test_selection.py", "scripts/audit_equity_supervised_admission.py",
     "scripts/run_inference_calibration.py", "scripts/audit_mine_liquidity.py",
     "scripts/audit_btcx_aggregate_feasibility.py",
+    "scripts/verify_registered_graph_summary.py", "scripts/audit_crypto_completion_sensitivity.py",
+    "scripts/run_selection_optimism.py", "scripts/audit_dependence_bounds.py",
+    "scripts/audit_btcx_unknown_calibration.py",
 )
 
 
@@ -164,7 +167,7 @@ def release_preflight(repo: Path, revision: str, *, smoke: bool = False) -> dict
     missing = [p for p in REQUIRED_CLI if p not in tree]
     if missing:
         raise ValueError("documented research CLI missing")
-    return {"scope": "pinned repository release preflight, not scientific or legal clearance",
+    return ({"scope": "pinned repository release preflight, not scientific or legal clearance",
             "revision": revision, "tracked_files": len(tree), "tracked_bytes": sum(v["bytes"] for v in tree.values()),
             "public_artifacts": receipt, "documentation_bundle_sha256": evidence["sha256"],
             "documented_milestones": evidence["documented_milestones"],
@@ -172,4 +175,6 @@ def release_preflight(repo: Path, revision: str, *, smoke: bool = False) -> dict
             "license_file_present": has_license_file,
             "release_warnings": ([] if has_license_file else ["No root LICENSE/COPYING file; verify intended license text before commercial distribution."])
             + ["Data-source terms separately limit commercial use; no licensing or investment clearance implied."],
-            "offline_help_smoke": offline_help_smoke(repo, revision) if smoke else None}
+            "offline_help_smoke": offline_help_smoke(repo, revision) if smoke else None} |
+            ({"registered_graph_summary": evidence["registered_graph_summary"]}
+             if "registered_graph_summary" in evidence else {}))
