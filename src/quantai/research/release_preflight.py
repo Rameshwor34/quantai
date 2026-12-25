@@ -58,6 +58,8 @@ ADDITIONAL_CLI = (
     "scripts/export_dependency_inventory.py", "scripts/audit_equity_membership_vintage.py",
     "scripts/run_equivalence_calibration.py", "scripts/audit_turnover_budget.py",
     "scripts/audit_btcx_budget_robustness.py",
+    "scripts/audit_equity_restatement_footprint.py", "scripts/run_anytime_monitoring.py",
+    "scripts/audit_fillability_bounds.py", "scripts/audit_mine_breakeven_bounds.py",
 )
 
 

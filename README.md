@@ -145,7 +145,22 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M521-M560: research controls and corrected graph visibility](reports/extension_560_milestones.md).
 - [M561-M600: uncertainty, conformance and supply-chain evidence](reports/extension_600_milestones.md).
 - [M601-M640: membership-source uncertainty, inference and release hardening](reports/extension_640_milestones.md).
+- [M641-M680: scientific robustness and portable verification](reports/extension_680_milestones.md).
 - [Pinned declared-lock CycloneDX dependency inventory](reports/dependency_inventory_cdx.json) (not a complete build SBOM or vulnerability/license clearance).
+
+
+### Installed read-only evidence verification
+
+After installing an appropriate local wheel or editable package, use the read-only `quantai` console command. Explicit source paths and independently pinned SHA-256 are mandatory for the graph, dependency inventory and test-receipt checks. These commands do not train, submit trades, contact external services or establish operational/scientific validity.
+
+```powershell
+quantai verify-graph-summary reports/registered_graph_replay_summary.json --expected-sha256 f8f948f786ffddf24a85958f932f2c6161e834bc75f43d41874539613af82460
+quantai verify-dependency-inventory reports/dependency_inventory_cdx.json --repo . --expected-sha256 e02996b00f8691a64b61b0a4594db6c6b37a1daf855e137ee3415419cf15dfc0
+quantai audit-npm-lock --repo . --revision 8864f559d0917a9b36efa428c5119e7454697f35
+quantai verify-test-receipt <local-aggregate-receipt.json> --expected-sha256 <independently-known-digest>
+```
+
+The dependency inventory replay requires the pinned source commit in local Git history. The aggregate test receipt verifier cannot reverify absent raw JUnit. No package distribution or commercial license clearance is implied.
 
 ## Public artifact release gate
 
