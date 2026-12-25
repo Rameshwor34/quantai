@@ -1,5 +1,6 @@
 "use client";
 
+import PairedPolicyWorkbench from "@/components/PairedPolicyWorkbench";
 import CorrectedGraphEvidence from "@/components/CorrectedGraphEvidence";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
@@ -173,6 +174,7 @@ export default function BtcxPage() {
       <SnapshotNotice>Stored graph benchmarks and example graph predate milestones M01-M40. These historical synthetic public snapshots have not been rerun to produce new JSON; they are not the separate completed corrected real M280 results.</SnapshotNotice>
 
       <CorrectedGraphEvidence/>
+      <PairedPolicyWorkbench/>
 
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/export_web_data.py after scripts/run_btcx.py." /> : null}
 
