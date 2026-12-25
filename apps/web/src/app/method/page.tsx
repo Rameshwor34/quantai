@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import EvidenceVersion from "@/components/EvidenceVersion";
+import ResearchAudit from "@/components/ResearchAudit";
 import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel } from "@/components/Ui";
 import { dataUrl, fetchJson, loadIndex } from "@/lib/data";
 import type { IndexData, ReadingsData } from "@/lib/data";
@@ -134,6 +135,7 @@ export default function MethodPage() {
         Kaggle sources are listed in the register and can be downloaded on your desktop.
       </PageIntro>
 
+      <ResearchAudit/>
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/export_web_data.py to build the public data." /> : null}
 
       {loading && !index ? (
@@ -153,7 +155,7 @@ export default function MethodPage() {
                 and multiple-testing correction, and does the answer differ between equities and crypto?
               </p>
               <p className="mt-2 text-[12px] leading-relaxed text-muted">
-                The product is the instrument that answers it. A negative result is a valid, publishable-quality outcome.
+                The product is the instrument for investigating it. A negative result is informative; publication quality requires independent methodological review.
                 Hypotheses H1–H4 were fixed in <span className="num">reports/preregistration.md</span> before any backtest
                 ran. Every run is appended to the trial log; DSR and SPA count all of them.
               </p>
@@ -163,12 +165,12 @@ export default function MethodPage() {
                 <Badge tone="muted">seeds: {Array.isArray(protocol.seeds) ? protocol.seeds.join(", ") : "—"}</Badge>
                 <Badge tone="muted">embargo: {protocol.embargo_frac !== undefined ? fmtPct(Number(protocol.embargo_frac), 0) : "1%"} of T</Badge>
                 <Badge tone="muted">label horizon: {String(protocol.label_horizon_days ?? 5)} days</Badge>
-                <Badge tone="muted">holdout: {String(protocol.holdout_months ?? 18)} months, opened once</Badge>
+                <Badge tone="muted">holdout: {String(protocol.holdout_months ?? 18)} months, historical protocol</Badge>
               </div>
             </Panel>
             <Panel
-              title="Verdict gate"
-              right={<Badge tone={gate?.overall?.passed ? "teal" : "red"}>{gate?.overall?.passed ? "pass" : "fail"}</Badge>}
+              title="Historical synthetic verdict gate"
+              right={<Badge tone={gate?.overall?.passed === true ? "teal" : gate?.overall?.passed === false ? "red" : "muted"}>{gate?.overall?.passed === true ? "pass" : gate?.overall?.passed === false ? "fail" : "unavailable"}</Badge>}
             >
               <p className="text-[12px] leading-relaxed text-muted">
                 The fully honest ladder cell must also pass DSR (≥ 0.95) and SPA (consistent p &lt; 0.05), counting every
@@ -381,7 +383,7 @@ export default function MethodPage() {
               <p className="mt-2 text-[12px] leading-relaxed text-muted">
                 Models: buy-and-hold, 1/N [9], 12–1 momentum, ridge, LightGBM [7], LSTM [6]. Report: net Sharpe, CAGR, max
                 drawdown, CVaR, turnover, block-bootstrap intervals. Purged walk-forward is the only splitter allowed to
-                report headline numbers; the last 18 months are frozen as a holdout and opened once.
+                report headline numbers; the original protocol froze the last 18 months as a holdout. M120 intentionally reopened the synthetic holdout.
               </p>
             </Panel>
 
@@ -469,7 +471,7 @@ export default function MethodPage() {
           </div>
 
           {/* 6. holdout */}
-          <Panel title="Frozen holdout — opened once" subtitle="Train on development data only, evaluate the last 18 months at honest costs, seed 42.">
+          <Panel title="Historical frozen-holdout snapshot" subtitle="Original protocol: train on development data only, evaluate the last 18 months at honest costs, seed 42. Not a new independent holdout.">
             {holdout?.markets ? (
               <div className="overflow-x-auto">
                 <table className="data">
@@ -501,7 +503,7 @@ export default function MethodPage() {
                           <td className="num">{fmtSigned(mm.net_sharpe, 2)}</td>
                           <td className="num">{fmtSigned(mm.gross_sharpe, 2)}</td>
                           <td className="num">{fmtPct(mm.cagr, 1, true)}</td>
-                          <td className="num">{fmtPct(-(mm.max_drawdown ?? 0), 1)}</td>
+                          <td className="num">{fmtPct(mm.max_drawdown == null ? null : -mm.max_drawdown, 1)}</td>
                           <td className="num">{fmtPct(mm.cvar_95, 2)}</td>
                           <td className="num">{fmtPct(mm.total_cost, 1)}</td>
                           <td className="num text-faint">
@@ -517,8 +519,7 @@ export default function MethodPage() {
               <p className="text-xs text-muted">Holdout results not available yet.</p>
             )}
             <p className="mt-2 text-[10px] text-faint">
-              All holdout numbers are synthetic demo results. The holdout is never used for tuning or model selection; each
-              market opens it once with its pre-registered seed.
+              All displayed holdout numbers are historical synthetic demo results from the original protocol. M120 reopened the synthetic equities holdout for a corrected replay; it is not a new untouched evaluation.
             </p>
           </Panel>
 

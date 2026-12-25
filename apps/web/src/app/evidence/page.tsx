@@ -6,6 +6,7 @@ import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
 import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel, Pill, StatTile, SnapshotNotice } from "@/components/Ui";
 import { loadIndex } from "@/lib/data";
+import ResearchAudit from "@/components/ResearchAudit";
 import { COLORS, TOOLTIP, axisLabel, baseGrid, baseLegend, yValue } from "@/lib/charts";
 import { MODEL_LABELS, decisionLabel, fmtNum, fmtPct, fmtProbability, fmtSigned } from "@/lib/format";
 
@@ -234,6 +235,7 @@ export default function EvidencePage() {
     return (
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <ErrorPanel message={error || "This build has no real-data results."} />
+        <ResearchAudit/>
       </main>
     );
 
@@ -253,14 +255,15 @@ export default function EvidencePage() {
       <PageIntro
         eyebrow="Real evidence"
         title="What survives on real data"
-        right={<Badge tone="teal">real public data</Badge>}
+        right={<Badge tone="teal">historical real aggregates</Badge>}
       >
-        Every study below ran through the pre-registered protocol on real public data. The other pages demonstrate the same
-        tools on synthetic panels. Only aggregates are published; no price, coin or transaction rows.
+        The historical real-data studies report stored aggregates. The audit separately identifies corrected synthetic and bounded graph work. Only aggregates are published; no raw price, coin or transaction rows.
       </PageIntro>
       <SnapshotNotice>These historical real-data aggregates predate milestones M01-M40 and have not been rerun using the corrected research code. They are not validation of the latest implementation.</SnapshotNotice>
 
-      <Panel title="Pre-registered hypotheses" bodyClassName="px-4 py-1 sm:px-5">
+      <ResearchAudit/>
+
+      <Panel title="Historical pre-registered hypotheses" bodyClassName="px-4 py-1 sm:px-5">
         <div className="hidden gap-x-6 pt-3 text-[11px] uppercase tracking-[0.06em] text-muted lg:grid lg:grid-cols-[minmax(0,1.1fr)_1fr_1fr]">
           <span>Hypothesis</span>
           <span>Equities</span>
