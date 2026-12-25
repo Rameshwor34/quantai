@@ -1,5 +1,6 @@
 "use client";
 
+import JointDependenceWitness from "@/components/JointDependenceWitness";
 import SelectiveWitness from "@/components/SelectiveWitness";
 import AnytimeWitness from "@/components/AnytimeWitness";
 import MethodologyEvidence from "@/components/MethodologyEvidence";
@@ -146,6 +147,7 @@ export default function MethodPage() {
       <MethodologyEvidence/>
       <AnytimeWitness/>
       <SelectiveWitness/>
+      <JointDependenceWitness/>
       <PublicReceiptAudit/>
       <CommandPlanBuilder/>
       <AggregateComparisonWorkbench/>
