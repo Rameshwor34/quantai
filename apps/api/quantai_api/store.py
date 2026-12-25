@@ -5,6 +5,7 @@ No training or raw market-data access happens in the API request path.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import math
 import os
@@ -26,6 +27,13 @@ MAX_JSON_BYTES = 8 * 1024 * 1024
 MAX_RETURN_ROWS = 10_000
 MAX_RETURN_ASSETS = 64
 PERIODS_PER_YEAR = {"equity_sectors": 252.0, "multi_asset": 252.0, "crypto_majors": 365.0}
+# Canonical JSON digests pin these new research endpoints to the three
+# checked-in synthetic panels. Updating a panel requires explicit admission.
+SYNTHETIC_PANEL_SHA256 = {
+    "crypto_majors": "5cdd34dfcde2f4b849daf55bd1ee4dce586a1ed037765cb932b068996d1fbab5",
+    "equity_sectors": "8c183646a355b376daa0cc4d2bcd542cbab034d908bcc3fa1927a5b604b96d50",
+    "multi_asset": "564481143b12b9bb4f679714f36586cac2d1516d7208558f072e27c40c04298e",
+}
 CONFIG_FIELDS = ("universe", "model", "splitter", "cost_bps", "seed")
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -206,6 +214,22 @@ class WebStore:
         raw = self._optional(f"returns/{name}.json")
         if raw is None:
             return None
+        return self._validate_returns(name, raw)
+
+    def synthetic_panel(self, name: str) -> tuple[pd.DataFrame, str] | None:
+        expected = SYNTHETIC_PANEL_SHA256.get(name)
+        if expected is None:
+            return None
+        raw = self._optional(f"returns/{name}.json")
+        if raw is None:
+            return None
+        canonical = json.dumps(raw, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
+        digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        if digest != expected:
+            raise StoreDataError("research panel is not an approved synthetic snapshot")
+        return self._validate_returns(name, raw), digest
+
+    def _validate_returns(self, name: str, raw: dict) -> pd.DataFrame:
         assets = raw.get("assets")
         dates = raw.get("dates")
         values = raw.get("returns")

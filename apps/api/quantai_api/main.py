@@ -41,9 +41,22 @@ from quantai_api.discovery import (
     provenance,
     returns_catalogue,
 )
+from quantai_api.research import (
+    forecast_bootstrap,
+    forecast_csv,
+    forecast_summary,
+    operating,
+    portfolio_drawdowns,
+    sensitivity,
+)
 from quantai_api.schemas import (
+    DrawdownRequest,
+    ForecastBootstrapRequest,
+    ForecastRequest,
     HealthResponse,
+    MineOperatingRequest,
     MineRequest,
+    MineSensitivityRequest,
     ModelName,
     PortfolioRequest,
     RunRequest,
@@ -203,6 +216,8 @@ def capabilities(request: Request) -> Response:
             "portfolio": "on-request risk analysis of committed demo returns",
             "mine": "on-request scenario simulation",
             "evidence": "published snapshot metadata; no fresh validation",
+            "research_diagnostics": "approved synthetic panels: historical forecast coverage, bootstrap, drawdowns and CSV summary",
+            "mine_sensitivity": "bounded common-seed scenario comparisons and operating-cost scenarios",
         },
         "limits": {"request_bytes": MAX_REQUEST_BYTES, "catalogue_page_size": MAX_PAGE_SIZE},
         "training": False, "live_trading": False, "live_market_data": False,
@@ -283,6 +298,53 @@ def mine_simulate(req: MineRequest) -> JSONResponse:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return JSONResponse(payload)
+
+
+def _diagnostic_call(func, *args):
+    try:
+        return func(*args)
+    except ReturnsSetNotFound as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.post("/portfolio/forecast")
+def portfolio_forecast(req: ForecastRequest, request: Request) -> JSONResponse:
+    """Historical one-observation-ahead coverage and scoring on approved synthetic panels."""
+    return JSONResponse(_diagnostic_call(forecast_summary, _store(request), req))
+
+
+@router.post("/portfolio/forecast/bootstrap")
+def portfolio_forecast_bootstrap(req: ForecastBootstrapRequest, request: Request) -> JSONResponse:
+    """Conditional circular moving-block intervals (not a new forecast or retraining)."""
+    return JSONResponse(_diagnostic_call(forecast_bootstrap, _store(request), req))
+
+
+@router.post("/portfolio/drawdowns")
+def drawdowns(req: DrawdownRequest, request: Request) -> JSONResponse:
+    """Peak-to-recovery episode summaries of fixed equal-weight synthetic returns."""
+    return JSONResponse(_diagnostic_call(portfolio_drawdowns, _store(request), req))
+
+
+@router.post("/portfolio/forecast/export", response_class=Response)
+def forecast_export(req: ForecastRequest, request: Request) -> Response:
+    """Download one aggregate calibration summary row as CSV; no raw observations."""
+    return Response(
+        _diagnostic_call(forecast_csv, _store(request), req),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="quantai-forecast-summary.csv"'},
+    )
+
+
+@router.post("/mine/operating-cost")
+def mine_operating_cost(req: MineOperatingRequest) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(operating, req))
+
+
+@router.post("/mine/sensitivity")
+def mine_sensitivity(req: MineSensitivityRequest) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(sensitivity, req))
 
 
 @router.get("/btcx/metrics")

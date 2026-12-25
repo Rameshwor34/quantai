@@ -87,3 +87,65 @@ class HealthResponse(BaseModel):
     trials: int
     data: str = "synthetic"
     disclaimer: str = "Research and education only. Not financial advice. No live trading or mining."
+
+ReturnsSet = Literal["equity_sectors", "crypto_majors", "multi_asset"]
+
+
+class DrawdownRequest(RequestModel):
+    returns_set: ReturnsSet
+
+
+class ForecastRequest(DrawdownRequest):
+    window: StrictInt = Field(default=120, ge=20, le=366)
+    alpha: FiniteNumber = Field(default=0.95, gt=0.5, le=0.995)
+
+
+class ForecastBootstrapRequest(ForecastRequest):
+    block_len: StrictInt = Field(default=10, ge=2, le=120)
+    n_boot: StrictInt = Field(default=500, ge=100, le=1000)
+    level: FiniteNumber = Field(default=0.95, gt=0.5, le=0.99)
+    seed: StrictInt = Field(default=42, ge=0, le=2**31 - 1)
+
+
+class MineOperatingRequest(RequestModel):
+    price: FiniteNumber = Field(default=47_400.0, gt=0, le=1_000_000)
+    difficulty: FiniteNumber = Field(default=134.68e12, gt=0, le=1e18)
+    tariff: FiniteNumber = Field(default=0.06, ge=0, le=2.0)
+    rig: RigName = "s21_pro"
+    subsidy: FiniteNumber = Field(default=3.125, ge=0, le=100)
+    uptime: FiniteNumber = Field(default=1.0, ge=0, le=1)
+    auxiliary_power_fraction: FiniteNumber = Field(default=0.0, ge=0, le=1)
+    fixed_cost_usd_day: FiniteNumber = Field(default=0.0, ge=0, le=1000)
+
+
+class MineVariant(RequestModel):
+    price: FiniteNumber | None = Field(default=None, gt=0, le=1_000_000)
+    difficulty: FiniteNumber | None = Field(default=None, gt=0, le=1e18)
+    tariff: FiniteNumber | None = Field(default=None, ge=0, le=2.0)
+    rig: RigName | None = None
+    subsidy: FiniteNumber | None = Field(default=None, ge=0, le=100)
+    volatility: FiniteNumber | None = Field(default=None, ge=0, le=3.0)
+    drift: FiniteNumber | None = Field(default=None, ge=-1.0, le=1.0)
+    halving_month: StrictInt | None = Field(default=None, ge=1, le=60)
+
+    @model_validator(mode="after")
+    def _check_overrides(self) -> MineVariant:
+        values = self.model_dump(exclude_unset=True)
+        if not values or any(v is None and k != "subsidy" for k, v in values.items()):
+            raise ValueError("scenario needs non-null assumption overrides (subsidy may reset to default)")
+        return self
+
+
+ScenarioName = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,39}$")]
+MAX_SWEEP_PATH_MONTHS = 1_000_000
+
+
+class MineSensitivityRequest(RequestModel):
+    baseline: MineRequest = Field(default_factory=MineRequest)
+    variants: dict[ScenarioName, MineVariant] = Field(min_length=1, max_length=6)
+
+    @model_validator(mode="after")
+    def _check_budget(self) -> MineSensitivityRequest:
+        if self.baseline.horizon_months * self.baseline.n_paths * (len(self.variants) + 1) > MAX_SWEEP_PATH_MONTHS:
+            raise ValueError("scenario sweep exceeds path-month budget")
+        return self
