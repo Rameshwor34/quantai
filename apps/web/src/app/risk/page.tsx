@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
 import EvidenceVersion from "@/components/EvidenceVersion";
+import RiskForecastDiagnostics from "@/components/RiskForecastDiagnostics";
 import {
   Badge,
   ErrorPanel,
@@ -331,6 +332,7 @@ export default function RiskStudioPage() {
       <SnapshotNotice>Static Risk Studio results use synthetic return-set snapshots. API portfolio requests use the connected server implementation; neither mode provides live market forecasts.</SnapshotNotice>
 
       {index ? <div className="mb-4"><EvidenceVersion index={index} section="risk"/></div> : null}
+      {currentSet ? <p className="mb-4 text-xs"><a href="#risk-forecast-diagnostics" className="text-money underline">Explore prior-only risk forecast diagnostics</a></p> : null}
       {indexError ? (
         <div className="mb-4">
           <ErrorPanel message={indexError} onRetry={loadIdx} hint="Run scripts/export_web_data.py to build the public data." />
@@ -516,6 +518,7 @@ export default function RiskStudioPage() {
           ) : null}
         </div>
       </div>
+      {currentSet ? <div className="mt-4"><RiskForecastDiagnostics selected={currentSet}/></div> : null}
     </main>
   );
 }
