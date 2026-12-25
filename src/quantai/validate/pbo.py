@@ -12,9 +12,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import combinations
+from numbers import Integral
 
 import numpy as np
 import pandas as pd
+
+from quantai.validate.inputs import finite_matrix
 
 
 @dataclass(frozen=True)
@@ -26,7 +29,7 @@ class PBOResult:
     median_logit: float
     mean_is_sharpe: float  # per period, of the in-sample winner
     mean_oos_sharpe: float  # per period, of the same configuration out of sample
-    prob_oos_loss: float  # share of splits in which the winner loses money out of sample
+    prob_oos_loss: float  # share of splits with negative out-of-sample Sharpe (not compounded loss)
 
     def to_dict(self) -> dict:
         return dict(self.__dict__)
@@ -39,12 +42,19 @@ def _sharpe(total: np.ndarray, total_sq: np.ndarray, n: int) -> np.ndarray:
 
 
 def probability_of_backtest_overfitting(returns: pd.DataFrame, n_blocks: int = 16) -> PBOResult:
-    """``returns``: one column of per-period returns per configuration, on the same dates."""
-    if n_blocks < 4 or n_blocks % 2:
-        raise ValueError("n_blocks must be an even number of at least 4")
-    x = returns.fillna(0.0).to_numpy(dtype=float)
-    # Identical configurations (a baseline repeated across seeds) would only create ties.
-    x = np.unique(x, axis=1)
+    """One column of finite per-period returns per configuration, on the same ordered dates.
+
+    Identical complete configurations are deduplicated, retaining first occurrence.
+    In-sample score ties select the first remaining configuration in caller order;
+    no held-out returns are used to reorder the configurations.
+    """
+    if isinstance(n_blocks, bool) or not isinstance(n_blocks, Integral) or n_blocks < 4 or n_blocks % 2:
+        raise ValueError("n_blocks must be an even integer of at least 4")
+    x, _ = finite_matrix(returns, "returns")
+    # np.unique sorts by values across *all* periods, including held-out blocks.
+    # Keep the initial column order for a deterministic, outcome-independent tie break.
+    _, first = np.unique(x, axis=1, return_index=True)
+    x = x[:, np.sort(first)]
     if x.shape[1] < 2:
         raise ValueError("need at least two distinct configurations")
     size = len(x) // n_blocks

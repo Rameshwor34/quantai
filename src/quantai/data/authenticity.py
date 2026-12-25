@@ -7,6 +7,7 @@ numbers are seen, and every result is stored next to its threshold.
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from typing import Any
 
@@ -38,7 +39,10 @@ def compare_returns(a: pd.Series, b: pd.Series, max_gap_days: int = 1, min_overl
     ra, rb = daily_returns(both["a"], max_gap_days), daily_returns(both["b"], max_gap_days)
     if len(ra) < min_overlap:
         return None
-    return {"n": int(len(ra)), "corr": float(ra.corr(rb)), "median_abs_gap": float((ra - rb).abs().median())}
+    corr, gap = float(ra.corr(rb)), float((ra - rb).abs().median())
+    if not math.isfinite(corr) or not math.isfinite(gap):
+        return None
+    return {'n': int(len(ra)), 'corr': corr, 'median_abs_gap': gap}
 
 
 def set_overlap(a: set[str], b: set[str]) -> float:
@@ -70,6 +74,11 @@ def register_new(manifest: dict[str, Any], entries: dict[str, dict[str, Any]], f
 
 
 def check(cid: str, dataset: str, against: str, measure: str, value: float | None, threshold: float, detail: str) -> dict[str, Any]:
-    status = "not run" if value is None else "pass" if value >= threshold else "fail"
+    if not math.isfinite(threshold):
+        raise ValueError('threshold must be finite')
+    if value is not None and not math.isfinite(value):
+        value = None
+        detail += ' Non-finite measure; no valid comparison.'
+    status = 'not run' if value is None else 'pass' if value >= threshold else 'fail'
     return {"id": cid, "dataset": dataset, "against": against, "measure": measure,
             "value": None if value is None else round(float(value), 4), "threshold": threshold, "status": status, "detail": detail}

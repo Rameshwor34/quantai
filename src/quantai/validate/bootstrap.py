@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from quantai.validate.inputs import bootstrap_settings, finite_vector, paired_vectors
+
 
 def sharpe_ratio(returns: np.ndarray, periods_per_year: float = 252.0) -> float:
     r = np.asarray(returns, dtype=float)
@@ -84,16 +86,18 @@ def block_bootstrap_ci(
     seed: int = 42,
 ) -> dict:
     """Percentile block-bootstrap CI for a statistic of a 1D series (default: Sharpe)."""
-    arr = np.asarray(values, dtype=float)
-    arr = arr[np.isfinite(arr)]
+    arr = finite_vector(values, 'values')
     n = len(arr)
     if stat_fn is None:
         stat_fn = lambda x: sharpe_ratio(x)  # noqa: E731
     if n < 5:
         return {"estimate": float("nan"), "ci_low": float("nan"), "ci_high": float("nan"), "n_boot": 0, "block_len": 0}
-    bl = int(block_len) if block_len is not None else default_block_len(n)
+    bl = block_len if block_len is not None else default_block_len(n)
+    bootstrap_settings(n, n_boot, bl, alpha)
     boots = _bootstrap_stats(arr, stat_fn, int(n_boot), bl, int(seed))
     boots = boots[np.isfinite(boots)]
+    if len(boots) == 0:
+        raise ValueError('bootstrap statistic is undefined for every draw')
     return {
         "estimate": float(stat_fn(arr)),
         "ci_low": float(np.quantile(boots, alpha / 2.0)),
@@ -117,17 +121,19 @@ def paired_block_bootstrap_gap(
     """Paired block bootstrap of Sharpe(A) - Sharpe(B) on the same time indices.
 
     Resamples time blocks jointly for both return series (preserves cross-correlation).
-    Returns the observed gap, percentile CI and bootstrap p-value for gap <= 0.
+    Requires equal lengths, matching ordered Series indices and finite observations.
+    Returns the observed gap, percentile CI and bootstrap tail fraction for gap <= 0.
+    The legacy p_value field is that fraction, not a null-centered test p-value.
     """
-    a = np.asarray(returns_a, dtype=float).ravel()
-    b = np.asarray(returns_b, dtype=float).ravel()
-    m = np.isfinite(a) & np.isfinite(b)
-    a, b = a[m], b[m]
+    a, b = paired_vectors(returns_a, returns_b, ('returns_a', 'returns_b'))
+    if not np.isfinite(periods_per_year) or periods_per_year <= 0:
+        raise ValueError('periods_per_year must be positive and finite')
     n = len(a)
     if n < 5:
         nan = float("nan")
         return {"gap": nan, "ci_low": nan, "ci_high": nan, "p_value": nan, "prob_positive": nan, "n_boot": 0}
-    bl = int(block_len) if block_len is not None else default_block_len(n)
+    bl = block_len if block_len is not None else default_block_len(n)
+    bootstrap_settings(n, n_boot, bl, alpha)
     rng = np.random.default_rng(seed)
     idx = circular_block_index_matrix(n, bl, int(n_boot), rng)
     gaps = np.empty(int(n_boot))

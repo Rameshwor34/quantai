@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
+from quantai.validate.inputs import paired_vectors
+
 FACTORS = ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
 
 
@@ -78,5 +80,8 @@ def factor_regression(
 
 def break_even_cost_bps(gross: pd.Series, turnover: pd.Series) -> float | None:
     """Linear cost per unit of turnover (bps) at which the mean net return is zero; None if gross <= 0."""
-    g, t = float(gross.mean()), float(turnover.mean())
+    gross_values, turnover_values = paired_vectors(gross, turnover, ('gross', 'turnover'))
+    if len(gross_values) == 0 or np.any(turnover_values < 0):
+        raise ValueError('gross and turnover need nonempty observations and nonnegative turnover')
+    g, t = float(gross_values.mean()), float(turnover_values.mean())
     return None if g <= 0 or t <= 0 else 1e4 * g / t

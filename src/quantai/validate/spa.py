@@ -2,7 +2,7 @@
 
 H0: no strategy in the set beats the benchmark in expected value.
 Bootstrap: circular block bootstrap, statistics studentised by Newey-West variances.
-Hansen's three p-values: lower (conservative) <= consistent <= upper.
+Hansen's three p-values: lower <= consistent <= upper (conservative bound).
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from quantai.validate.bootstrap import default_block_len
+from quantai.validate.inputs import bootstrap_settings, finite_matrix, finite_vector
 
 
 @dataclass
@@ -68,13 +69,27 @@ def newey_west_var(x: np.ndarray, lag: int | None = None) -> float:
     return max(var, 1e-18)
 
 
-def _as_matrix(returns_matrix) -> tuple[np.ndarray, list[str]]:
-    if isinstance(returns_matrix, pd.DataFrame):
-        return returns_matrix.to_numpy(dtype=float), [str(c) for c in returns_matrix.columns]
-    arr = np.asarray(returns_matrix, dtype=float)
-    if arr.ndim == 1:
-        arr = arr[:, None]
-    return arr, [f"strategy_{i}" for i in range(arr.shape[1])]
+def _relative_returns(returns_matrix, benchmark) -> tuple[np.ndarray, list[str]]:
+    r, names = finite_matrix(returns_matrix, "returns_matrix")
+    t = r.shape[0]
+    if t < 5:
+        raise ValueError("returns_matrix needs at least 5 time rows")
+    if benchmark is None:
+        bench = np.zeros(t)
+    else:
+        bench = finite_vector(benchmark, "benchmark")
+        if len(bench) != t:
+            raise ValueError("benchmark and returns_matrix must have equal lengths")
+        if (
+            isinstance(returns_matrix, pd.DataFrame)
+            and isinstance(benchmark, pd.Series)
+            and not returns_matrix.index.equals(benchmark.index)
+        ):
+            raise ValueError("benchmark and returns_matrix must have identical ordered observation indices")
+    d = r - bench[:, None]
+    if not np.isfinite(d).all():
+        raise ValueError("relative returns must be finite")
+    return d, names
 
 
 def _bootstrap_means(d: np.ndarray, n_boot: int, block_len: int, seed: int) -> np.ndarray:
@@ -102,21 +117,12 @@ def reality_check(
     seed: int = 42,
 ) -> dict:
     """White's (2000) Reality Check for data snooping."""
-    r, names = _as_matrix(returns_matrix)
-    if r.ndim != 2 or r.shape[0] < 5:
-        raise ValueError("returns_matrix needs at least 5 time rows")
-    t, m = r.shape
-    if benchmark is None:
-        bench = np.zeros(t)
-    else:
-        bench = np.asarray(benchmark, dtype=float).ravel()
-    d = r - bench[:, None]
-    finite = np.isfinite(d).all(axis=1)
-    d = d[finite]
-    t = d.shape[0]
+    d, names = _relative_returns(returns_matrix, benchmark)
+    t, m = d.shape
     dbar = d.mean(axis=0)
     v_stat = float(np.sqrt(t) * np.max(dbar))
-    bl = int(block_len) if block_len is not None else default_block_len(t)
+    bl = block_len if block_len is not None else default_block_len(t)
+    bootstrap_settings(t, n_boot, bl)
     boot_means = _bootstrap_means(d, int(n_boot), bl, int(seed))
     boot_stats = np.sqrt(t) * np.max(boot_means - dbar[None, :], axis=1)
     p_value = float(np.mean(boot_stats >= v_stat - 1e-12))
@@ -141,24 +147,15 @@ def spa_test(
     seed: int = 42,
 ) -> SPAResult:
     """Hansen's (2005) SPA test with lower, consistent and upper p-values."""
-    r, names = _as_matrix(returns_matrix)
-    if r.ndim != 2 or r.shape[0] < 5:
-        raise ValueError("returns_matrix needs at least 5 time rows")
-    t, m = r.shape
-    if benchmark is None:
-        bench = np.zeros(t)
-    else:
-        bench = np.asarray(benchmark, dtype=float).ravel()
-    d = r - bench[:, None]
-    finite = np.isfinite(d).all(axis=1)
-    d = d[finite]
-    t = d.shape[0]
+    d, names = _relative_returns(returns_matrix, benchmark)
+    t, m = d.shape
     dbar = d.mean(axis=0)
     omega = np.sqrt(np.array([newey_west_var(d[:, k]) for k in range(m)]))
     omega = np.maximum(omega, 1e-12)
     t_stats = np.sqrt(t) * dbar / omega
     statistic = float(max(0.0, np.max(t_stats)))
-    bl = int(block_len) if block_len is not None else default_block_len(t)
+    bl = block_len if block_len is not None else default_block_len(t)
+    bootstrap_settings(t, n_boot, bl)
     boot_means = _bootstrap_means(d, int(n_boot), bl, int(seed))
 
     def _p_value(g: np.ndarray) -> float:
