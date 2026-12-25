@@ -5,6 +5,7 @@ import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
 import EvidenceVersion from "@/components/EvidenceVersion";
 import RiskForecastDiagnostics from "@/components/RiskForecastDiagnostics";
+import ExecutionCapacityWorkbench from "@/components/ExecutionCapacityWorkbench";
 import {
   Badge,
   ErrorPanel,
@@ -333,6 +334,7 @@ export default function RiskStudioPage() {
 
       {index ? <div className="mb-4"><EvidenceVersion index={index} section="risk"/></div> : null}
       {currentSet ? <p className="mb-4 text-xs"><a href="#risk-forecast-diagnostics" className="text-money underline">Explore prior-only risk forecast diagnostics</a></p> : null}
+      {currentSet ? <p className="mb-4 text-xs"><a href="#execution-capacity-workbench" className="text-money underline">Explore hypothetical execution capacity</a></p> : null}
       {indexError ? (
         <div className="mb-4">
           <ErrorPanel message={indexError} onRetry={loadIdx} hint="Run scripts/export_web_data.py to build the public data." />
@@ -519,6 +521,7 @@ export default function RiskStudioPage() {
         </div>
       </div>
       {currentSet ? <div className="mt-4"><RiskForecastDiagnostics selected={currentSet}/></div> : null}
+      {currentSet ? <div className="mt-4"><ExecutionCapacityWorkbench selected={currentSet}/></div> : null}
     </main>
   );
 }
