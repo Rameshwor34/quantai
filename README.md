@@ -39,7 +39,7 @@ S&P 500 equities (720 point-in-time members, evaluated 2020-09-25 to 2025-06-23)
 | H2: random K-fold overstates LightGBM | supported, +0.90 [+0.58, +1.21] | not supported, +1.05 [−1.27, +3.37] |
 | Verdict gate (DSR and SPA) | FAIL: best honest model is buy-and-hold (+0.92) | FAIL: best honest model is buy-and-hold (+0.92) |
 
-- **H3 (Elliptic graph)** depends on the window. On the registered test steps 35–49, graph models trail trees by 0.31 F1 (not rejected). On steps 43–49, after the market shutdown, they lead by 0.006 (rejected), but no model is usable there.
+- **H3 (Elliptic graph, historical snapshot):** graph models trail trees by 0.31 F1 pooled; the old post-drift gap +0.006 supported rejection. **Corrected full registered replay:** pooled gap -0.2990 (95% seed interval [-0.3181,-0.2799]); post-drift gap +0.00008 ([-0.00694,+0.00710]); H3 is not rejected in either window. See the independent M280 completion report above. This is not a prospective or operational AML result.
 - **H4 (Bitcoin difficulty)** is not supported: DM +0.35, one-sided p 0.36, 166 monthly forecasts.
 - **Limits:** 53 of 773 index members have no usable free price history, so some survivorship bias remains. The crypto holdout was evaluated a second time after a universe leak was fixed; the correction is in `reports/paper.md` §4.8.2.
 
