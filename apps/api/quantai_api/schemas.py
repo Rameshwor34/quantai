@@ -149,3 +149,88 @@ class MineSensitivityRequest(RequestModel):
         if self.baseline.horizon_months * self.baseline.n_paths * (len(self.variants) + 1) > MAX_SWEEP_PATH_MONTHS:
             raise ValueError("scenario sweep exceeds path-month budget")
         return self
+
+class TailComparisonRequest(ForecastBootstrapRequest):
+    decay: FiniteNumber = Field(default=0.94, gt=0.5, lt=1)
+
+
+ShockFraction = Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-1, le=1)]
+AssetName = Annotated[str, Field(min_length=1, max_length=40)]
+
+
+class CoverageStressRequest(ForecastRequest):
+    level: FiniteNumber = Field(default=0.95, gt=0.5, le=0.99)
+    notional: FiniteNumber = Field(default=100_000, gt=0, le=10_000_000)
+    shocks: dict[ScenarioName, Annotated[dict[AssetName, ShockFraction], Field(min_length=1, max_length=64)]] = Field(min_length=1, max_length=6)
+
+
+Participation = Annotated[float, Field(strict=True, allow_inf_nan=False, ge=0, le=1)]
+
+
+class ExecutionCapacityRequest(DrawdownRequest):
+    offset: StrictInt = Field(default=0, ge=0, le=1000)
+    observations: StrictInt = Field(default=30, ge=2, le=90)
+    initial_cash: FiniteNumber = Field(default=100_000, gt=0, le=10_000_000)
+    hypothetical_adv_usd: FiniteNumber = Field(default=100_000, gt=0, le=100_000_000)
+    hypothetical_daily_sigma: FiniteNumber = Field(default=0.02, ge=0, le=1)
+    fee_bps: FiniteNumber = Field(default=1, ge=0, le=100)
+    half_spread_bps: FiniteNumber = Field(default=2, ge=0, le=100)
+    impact_kappa: FiniteNumber = Field(default=0.1, ge=0, le=1)
+    turnover_limit: FiniteNumber = Field(default=1, ge=0, le=2)
+    participation_limits: list[Participation] = Field(default_factory=lambda: [0.01, 0.05, 0.1], min_length=1, max_length=5)
+
+    @field_validator("participation_limits")
+    @classmethod
+    def unique_limits(cls, values: list[float]) -> list[float]:
+        if len(set(values)) != len(values):
+            raise ValueError("participation limits must be unique")
+        return values
+
+
+IsoDate = Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+
+
+class RewardWitnessRequest(RequestModel):
+    start: IsoDate
+    days: StrictInt = Field(default=90, ge=1, le=365)
+    paths: StrictInt = Field(default=128, ge=1, le=512)
+    seed: StrictInt = Field(default=42, ge=0, le=2**32 - 1)
+    initial_rate: FiniteNumber = Field(default=0.12, ge=0, le=100)
+    daily_log_sigma: FiniteNumber = Field(default=0.02, ge=0, le=0.1)
+
+
+class TariffRequest(RequestModel):
+    effective: IsoDate
+    usd_kwh: FiniteNumber = Field(ge=0, le=10)
+
+
+class MaintenanceRequest(RequestModel):
+    day: IsoDate
+    unavailable_fraction: FiniteNumber = Field(default=1, ge=0, le=1)
+    cost_usd: FiniteNumber = Field(default=0, ge=0, le=1e9)
+
+
+class EconomicScenarioRequest(RequestModel):
+    rig: RigName = "s21_pro"
+    uptime: FiniteNumber = Field(default=1, ge=0, le=1)
+    auxiliary_active_fraction: FiniteNumber = Field(default=0, ge=0, le=4)
+    standby_fraction: FiniteNumber = Field(default=0, ge=0, le=1)
+    fixed_usd_day: FiniteNumber = Field(default=0, ge=0, le=1e9)
+    tariff: list[TariffRequest] = Field(min_length=1, max_length=20)
+    maintenance: list[MaintenanceRequest] = Field(default_factory=list, max_length=20)
+    daily_hashrate_retention: FiniteNumber = Field(default=1, ge=0.9, le=1)
+    daily_efficiency_multiplier: FiniteNumber = Field(default=1, ge=1, le=1.01)
+    capex_usd: FiniteNumber = Field(default=0, ge=0, le=1e9)
+    opening_cash_usd: FiniteNumber = Field(default=0, ge=0, le=1e9)
+    annual_discount_rate: FiniteNumber = Field(default=0, ge=0, le=1)
+
+
+class MineEconomicRequest(RequestModel):
+    witness: RewardWitnessRequest
+    scenario: EconomicScenarioRequest
+
+
+class MinePairedEconomicRequest(RequestModel):
+    witness: RewardWitnessRequest
+    baseline: EconomicScenarioRequest
+    variant: EconomicScenarioRequest

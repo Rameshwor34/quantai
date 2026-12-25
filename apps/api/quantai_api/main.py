@@ -33,6 +33,14 @@ from mangum import Mangum
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from quantai_api import __version__
+from quantai_api.advanced_research import (
+    coverage_stress,
+    economic,
+    economic_pair,
+    economic_pair_csv,
+    execution_capacity,
+    tail_compare,
+)
 from quantai_api.discovery import (
     MAX_PAGE_SIZE,
     IncomparableRuns,
@@ -50,11 +58,15 @@ from quantai_api.research import (
     sensitivity,
 )
 from quantai_api.schemas import (
+    CoverageStressRequest,
     DrawdownRequest,
+    ExecutionCapacityRequest,
     ForecastBootstrapRequest,
     ForecastRequest,
     HealthResponse,
+    MineEconomicRequest,
     MineOperatingRequest,
+    MinePairedEconomicRequest,
     MineRequest,
     MineSensitivityRequest,
     ModelName,
@@ -62,6 +74,7 @@ from quantai_api.schemas import (
     RunRequest,
     RunResponse,
     SplitterName,
+    TailComparisonRequest,
     Universe,
 )
 from quantai_api.service import (
@@ -218,6 +231,7 @@ def capabilities(request: Request) -> Response:
             "evidence": "published snapshot metadata; no fresh validation",
             "research_diagnostics": "approved synthetic panels: historical forecast coverage, bootstrap, drawdowns and CSV summary",
             "mine_sensitivity": "bounded common-seed scenario comparisons and operating-cost scenarios",
+            "advanced_research": "synthetic tail-model comparison, coverage/stress, capacity and paired economic diagnostics",
         },
         "limits": {"request_bytes": MAX_REQUEST_BYTES, "catalogue_page_size": MAX_PAGE_SIZE},
         "training": False, "live_trading": False, "live_market_data": False,
@@ -345,6 +359,39 @@ def mine_operating_cost(req: MineOperatingRequest) -> JSONResponse:
 @router.post("/mine/sensitivity")
 def mine_sensitivity(req: MineSensitivityRequest) -> JSONResponse:
     return JSONResponse(_diagnostic_call(sensitivity, req))
+
+
+@router.post("/portfolio/tail-compare")
+def portfolio_tail_compare(req: TailComparisonRequest, request: Request) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(tail_compare, _store(request), req))
+
+
+@router.post("/portfolio/coverage-stress")
+def portfolio_coverage_stress(req: CoverageStressRequest, request: Request) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(coverage_stress, _store(request), req))
+
+
+@router.post("/execution/capacity")
+def capacity(req: ExecutionCapacityRequest, request: Request) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(execution_capacity, _store(request), req))
+
+
+@router.post("/mine/economics")
+def mining_economics(req: MineEconomicRequest) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(economic, req))
+
+
+@router.post("/mine/economics/compare")
+def mining_economics_compare(req: MinePairedEconomicRequest) -> JSONResponse:
+    return JSONResponse(_diagnostic_call(economic_pair, req))
+
+
+@router.post("/mine/economics/export", response_class=Response)
+def mining_economics_export(req: MinePairedEconomicRequest) -> Response:
+    return Response(
+        _diagnostic_call(economic_pair_csv, req), media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="quantai-economic-comparison.csv"'},
+    )
 
 
 @router.get("/btcx/metrics")
