@@ -6,6 +6,7 @@ The process-local admission cap avoids unbounded simultaneous calculations.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 import math
@@ -31,6 +32,11 @@ MAX_CONCURRENT_POSTS = 4
 MAX_REQUEST_FRAMES = 256
 MAX_RESPONSE_FRAMES = 4096
 BODY_READ_SECONDS = 15.0
+MAX_HEADER_COUNT = 128
+MAX_HEADER_BYTES = 32 * 1024
+MAX_HEADER_VALUE_BYTES = 8 * 1024
+MAX_CONDITIONAL_BYTES = 4096
+MAX_CONDITIONAL_TOKENS = 64
 
 logger = logging.getLogger(__name__)
 _ADMISSION = threading.BoundedSemaphore(MAX_CONCURRENT_POSTS)
@@ -113,6 +119,91 @@ def safe_location(loc, *, extra=False) -> list[str | int]:
 def _canonical_route(path: str) -> str:
     path = path[4:] if path.startswith("/api/") else path
     return path.rstrip("/") or "/"
+
+
+_SNAPSHOT_ROUTES = {
+    "/runs", "/runs/compare", "/contract", "/contract/schema", "/capabilities",
+    "/evidence/provenance", "/portfolio/returns-sets", "/btcx/metrics", "/hypotheses", "/readings",
+}
+_STRONG_TAG = re.compile(rb'"[0-9a-f]{64}"')
+_RESPONSE_SINGLETONS = {
+    b"content-length", b"content-type", b"etag", b"cache-control",
+    b"x-quantai-representation-sha256", b"x-quantai-api-version", b"x-quantai-contract-version",
+    b"x-quantai-error-code", b"x-request-id", b"x-content-type-options", b"retry-after",
+}
+
+
+def _snapshot_route(method: str, path: str) -> bool:
+    route = _canonical_route(path)
+    return method == "GET" and (route in _SNAPSHOT_ROUTES or bool(re.fullmatch(r"/runs/[^/]+", route)))
+
+
+def _validate_header_fields(headers) -> None:
+    if not isinstance(headers, (list, tuple)) or len(headers) > MAX_HEADER_COUNT:
+        raise ValueError("invalid header collection")
+    total = 0
+    for pair in headers:
+        if (not isinstance(pair, (list, tuple)) or len(pair) != 2
+                or any(type(value) is not bytes for value in pair)):
+            raise ValueError("invalid header field")
+        name, value = pair
+        total += len(name) + len(value)
+        if (len(name) > 128 or len(value) > MAX_HEADER_VALUE_BYTES or total > MAX_HEADER_BYTES
+                or not re.fullmatch(_TOKEN, name)
+                or any(ch < 32 and ch != 9 or ch == 127 for ch in value)):
+            raise ValueError("invalid or oversized header field")
+
+
+def conditional_tags(headers) -> tuple[bytes, ...]:
+    """Bounded If-None-Match list. Weak tags compare by opaque value.
+
+    Empty list elements are tolerated (bounded); a wildcard must stand alone.
+    Commas inside quoted opaque tags are data, not separators. No implicit
+    backslash escape processing is applied to entity-tag syntax.
+    """
+    fields = [value for name, value in headers if name.lower() == b"if-none-match"]
+    if not fields:
+        return ()
+    combined = b",".join(fields)
+    if len(combined) > MAX_CONDITIONAL_BYTES:
+        raise ValueError("conditional header exceeds bound")
+    if combined.strip(b" 	") == b"*":
+        return (b"*",)
+    tags = []
+    pos = tokens = 0
+    while pos < len(combined):
+        while pos < len(combined) and combined[pos] in b" 	":
+            pos += 1
+        if pos == len(combined):
+            break
+        tokens += 1
+        if tokens > MAX_CONDITIONAL_TOKENS:
+            raise ValueError("conditional token count exceeds bound")
+        if combined[pos] == 44:
+            pos += 1
+            continue
+        if combined[pos:pos+2] == b"W/":
+            pos += 2
+        if pos >= len(combined) or combined[pos] != 34:
+            raise ValueError("malformed conditional entity tag")
+        end = combined.find(b'"', pos+1)
+        if end < 0 or any(ch != 33 and not 35 <= ch <= 126 and ch < 128 for ch in combined[pos+1:end]):
+            raise ValueError("invalid conditional opaque tag")
+        tags.append(combined[pos:end+1])
+        pos = end+1
+        while pos < len(combined) and combined[pos] in b" 	":
+            pos += 1
+        if pos < len(combined):
+            if combined[pos] != 44:
+                raise ValueError("missing conditional list separator")
+            pos += 1
+    # Repeated empty list members are permitted, but a present all-empty
+    # condition is inert; never treat it as a wildcard.
+    return tuple(tags)
+
+
+def _conditional_matches(tags: tuple[bytes, ...], etag: bytes) -> bool:
+    return b"*" in tags or etag in tags
 
 
 def _validate_query(query: bytes, method: str, path: str) -> None:
@@ -246,6 +337,7 @@ class ResilienceMiddleware:
         done = False
         transport_started = False
         frame_count = 0
+        admitted_tags = ()
 
         async def guarded_send(event: Message) -> None:
             nonlocal start, done, frame_count
@@ -260,11 +352,13 @@ class ResilienceMiddleware:
                 if event.get("trailers", False):
                     raise InvalidResponse("response trailers unsupported")
                 headers = event.get("headers", [])
-                if not isinstance(headers, (list, tuple)) or any(
-                    not isinstance(pair, (tuple, list)) or len(pair) != 2
-                    or any(type(value) is not bytes for value in pair) for pair in headers
-                ):
-                    raise InvalidResponse("invalid response headers")
+                try:
+                    _validate_header_fields(headers)
+                except ValueError:
+                    raise InvalidResponse("invalid response headers") from None
+                names = [name.lower() for name, _ in headers]
+                if any(names.count(name) > 1 for name in _RESPONSE_SINGLETONS):
+                    raise InvalidResponse("duplicate response integrity header")
                 lengths = [v for k, v in headers if k.lower() == b"content-length"]
                 if lengths and (len(lengths) != 1 or len(lengths[0]) > 20 or not lengths[0].isdigit()):
                     raise InvalidResponse("invalid response length")
@@ -302,14 +396,32 @@ class ResilienceMiddleware:
                 raise InvalidResponse("application did not complete response")
             status = start["status"]
             original = start["headers"]
-            allow_public = (method == "GET" and status in (200, 304)
-                            and any(k.lower() == b"etag" for k, _ in original)
-                            and any(k.lower() == b"cache-control" and v == b"public, no-cache" for k, v in original)
-                            and path not in ("/health", "/api/health"))
+            metadata = {k.lower(): v for k, v in original}
+            known_snapshot = _snapshot_route(method, path)
+            allow_public = known_snapshot and status in (200, 304)
+            if allow_public:
+                etag = metadata.get(b"etag", b"")
+                if (_STRONG_TAG.fullmatch(etag) is None or
+                        metadata.get(b"x-quantai-representation-sha256") != etag[1:-1] or
+                        metadata.get(b"cache-control") != b"public, no-cache" or
+                        any(k in metadata for k in (b"set-cookie", b"authorization", b"www-authenticate"))):
+                    raise InvalidResponse("invalid public snapshot metadata")
+                if status == 200:
+                    if hashlib.sha256(output).hexdigest().encode("ascii") != etag[1:-1]:
+                        raise InvalidResponse("snapshot digest differs from response")
+                    if _conditional_matches(admitted_tags, etag):
+                        raise InvalidResponse("conditional match did not produce 304")
+                elif output or not _conditional_matches(admitted_tags, etag):
+                    raise InvalidResponse("304 without admitted matching condition")
+            elif status in (200, 304) and metadata.get(b"cache-control") == b"public, no-cache":
+                raise InvalidResponse("unexpected public cache route")
             headers = [(k, v) for k, v in original if k.lower() not in {
                 b"cache-control", b"x-content-type-options", b"x-quantai-api-version", b"x-quantai-error-code",
                 b"x-request-id", b"x-quantai-contract-version",
             }]
+            if not allow_public:
+                headers = [(k, v) for k, v in headers if k.lower() not in
+                           {b"etag", b"x-quantai-representation-sha256"}]
             headers.extend([
                 (b"cache-control", b"public, no-cache" if allow_public else b"private, no-store"),
                 (b"x-content-type-options", b"nosniff"),
@@ -339,6 +451,14 @@ class ResilienceMiddleware:
                 _validate_path(scope)
             except (ValueError, UnicodeError):
                 await reject(400, "invalid request path")
+                return
+            try:
+                headers = scope.get("headers", [])
+                _validate_header_fields(headers)
+                if _snapshot_route(method, path):
+                    admitted_tags = conditional_tags(headers)
+            except ValueError:
+                await reject(400, "invalid or oversized request headers")
                 return
             query = scope.get("query_string", b"")
             if not isinstance(query, bytes):

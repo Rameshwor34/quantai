@@ -67,6 +67,7 @@ from quantai_api.resilience import (
     MAX_REQUEST_BYTES,
     MAX_RESPONSE_BYTES,
     ResilienceMiddleware,
+    conditional_tags,
     safe_location,
 )
 from quantai_api.response_contracts import (
@@ -235,8 +236,8 @@ def _snapshot_response(request: Request, payload: dict, *, canonical: bool = Fal
     digest = hashlib.sha256(response.body).hexdigest()
     etag = '"' + digest + '"'
     headers = {"ETag": etag, "Cache-Control": "public, no-cache", "X-QuantAI-Representation-SHA256": digest}
-    candidates = request.headers.get("if-none-match", "").split(",")
-    if any(token.strip().removeprefix("W/") in ("*", etag) for token in candidates):
+    candidates = conditional_tags(request.scope.get("headers", []))
+    if b"*" in candidates or etag.encode("ascii") in candidates:
         return Response(status_code=304, headers=headers)
     response.headers.update(headers)
     return response
