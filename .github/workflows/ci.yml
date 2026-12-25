@@ -29,15 +29,23 @@ jobs:
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
-        run: pytest -q --ignore=tests/leakage --junitxml "$RUNNER_TEMP/quantai-unit.xml"
+        run: pytest -q -p quantai.research.test_selection tests --ignore=tests/leakage --junitxml "$RUNNER_TEMP/quantai-unit.xml" --quantai-selection-profile unit --quantai-selection-revision $(git rev-parse HEAD) --quantai-selection-output "$RUNNER_TEMP/quantai-unit-selection.json"
       - name: Leakage suite (mandatory)
-        run: pytest -q tests/leakage --junitxml "$RUNNER_TEMP/quantai-leakage.xml"
+        run: pytest -q -p quantai.research.test_selection tests/leakage --junitxml "$RUNNER_TEMP/quantai-leakage.xml" --quantai-selection-profile leakage --quantai-selection-revision $(git rev-parse HEAD) --quantai-selection-output "$RUNNER_TEMP/quantai-leakage-selection.json"
       - name: Create aggregate test validation receipt
         run: python scripts/verify_test_receipt.py create --revision $(git rev-parse HEAD) --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --profile full-ci --out "$RUNNER_TEMP/quantai-validation-receipt.json"
       - uses: actions/upload-artifact@v4
         with:
           name: quantai-validation-receipt
           path: ${{ runner.temp }}/quantai-validation-receipt.json
+      - name: Reconcile exact test collection to JUnit
+        run: |
+          sha=$(sha256sum "$RUNNER_TEMP/quantai-validation-receipt.json" | cut -d ' ' -f 1)
+          python scripts/verify_test_selection.py --validation "$RUNNER_TEMP/quantai-validation-receipt.json" --expected-validation-sha256 "$sha" --unit-selection "$RUNNER_TEMP/quantai-unit-selection.json" --leakage-selection "$RUNNER_TEMP/quantai-leakage-selection.json" --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --out "$RUNNER_TEMP/quantai-selection-reconciliation.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantai-selection-reconciliation
+          path: ${{ runner.temp }}/quantai-selection-reconciliation.json
 
   secret-scan:
     runs-on: ubuntu-latest
@@ -83,6 +91,7 @@ jobs:
           node tests/extension-web-v10.cjs
           node tests/extension-web-v11.cjs
           node tests/extension-web-v12.cjs
+          node tests/extension-web-v13.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

@@ -46,6 +46,9 @@ ADDITIONAL_CLI = (
     "scripts/verify_test_receipt.py",
     "scripts/build_equity_causal_dataset.py", "scripts/run_experiment_plan.py",
     "scripts/audit_robust_certificates.py", "scripts/audit_btcx_family_sensitivity.py",
+    "scripts/verify_test_selection.py", "scripts/audit_equity_supervised_admission.py",
+    "scripts/run_inference_calibration.py", "scripts/audit_mine_liquidity.py",
+    "scripts/audit_btcx_aggregate_feasibility.py",
 )
 
 
