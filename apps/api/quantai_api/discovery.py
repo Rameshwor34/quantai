@@ -8,13 +8,9 @@ from datetime import date
 from pydantic import ValidationError
 
 from quantai_api.schemas import RunRequest
-from quantai_api.store import CONFIG_FIELDS, DATE_RE, PERIODS_PER_YEAR, StoreDataError, WebStore
+from quantai_api.store import CONFIG_FIELDS, DATE_RE, PERIODS_PER_YEAR, RUN_METRICS, StoreDataError, WebStore
 
-METRICS = (
-    "net_sharpe", "gross_sharpe", "cagr", "annual_volatility", "max_drawdown",
-    "var_95", "cvar_95", "avg_turnover", "total_cost", "benchmark_sharpe",
-    "hit_rate", "total_return", "sharpe_per_period", "n_obs",
-)
+METRICS = RUN_METRICS
 MAX_PAGE_SIZE = 100
 
 
@@ -124,44 +120,45 @@ def compare(left: dict, right: dict) -> dict:
 
 
 def returns_catalogue(store: WebStore) -> dict:
-    rows = []
-    for name in store.returns_sets():
-        frame = store.returns_set(name)
-        if frame is None:
-            raise StoreDataError("listed returns set is missing")
-        rows.append({
-            "id": name, "assets": list(frame.columns), "n_assets": len(frame.columns),
-            "n_obs": len(frame), "start": frame.index[0].date().isoformat(),
-            "end": frame.index[-1].date().isoformat(),
-            "periods_per_year": PERIODS_PER_YEAR[name],
-            "note": "Committed public demo panel; no live market feed.",
-        })
-    return {"items": rows, "total": len(rows)}
-
+    with store.coherent_read():
+        rows = []
+        for name in store.returns_sets():
+            frame = store.returns_set(name)
+            if frame is None:
+                raise StoreDataError("listed returns set is missing")
+            rows.append({
+                "id": name, "assets": list(frame.columns), "n_assets": len(frame.columns),
+                "n_obs": len(frame), "start": frame.index[0].date().isoformat(),
+                "end": frame.index[-1].date().isoformat(),
+                "periods_per_year": PERIODS_PER_YEAR[name],
+                "note": "Committed public demo panel; no live market feed.",
+            })
+        return {"items": rows, "total": len(rows)}
 
 def provenance(store: WebStore) -> dict:
-    idx = store.index()
-    manifest = store.manifest_summary()
-    # Preserve the published evidence notes; never infer source validation from a digest.
-    if manifest is not None and not isinstance(manifest.get("datasets"), list):
-        raise StoreDataError("invalid dataset manifest")
-    datasets = [] if manifest is None else manifest["datasets"]
-    if not all(isinstance(row, dict) for row in datasets):
-        raise StoreDataError("invalid dataset manifest entry")
-    real = idx.get("real_data", {})
-    if not isinstance(real, dict):
-        raise StoreDataError("invalid real-data evidence metadata")
-    return {
-        "catalogue_generated_at": idx.get("generated_at"),
-        "catalogue_git_commit": idx.get("git_commit"),
-        "data_note": idx.get("data_note"),
-        "evidence_status": idx.get("evidence_status"),
-        "manifest_generated_at": manifest.get("generated_at") if manifest else None,
-        "manifest_available": manifest is not None,
-        "manifest_note": manifest.get("notes") if manifest else None,
-        "datasets": [{k: row[k] for k in (
-            "name", "source", "licence", "synthetic", "sha256_full", "coverage", "admission", "notes"
-        ) if k in row} for row in datasets],
-        "real_data_attribution": real.get("attribution"),
-        "assurance": "Published metadata, not a new validation of raw data, licences, or currency.",
-    }
+    with store.coherent_read():
+        idx = store.index()
+        manifest = store.manifest_summary()
+        # Preserve the published evidence notes; never infer source validation from a digest.
+        if manifest is not None and not isinstance(manifest.get("datasets"), list):
+            raise StoreDataError("invalid dataset manifest")
+        datasets = [] if manifest is None else manifest["datasets"]
+        if not all(isinstance(row, dict) for row in datasets):
+            raise StoreDataError("invalid dataset manifest entry")
+        real = idx.get("real_data", {})
+        if not isinstance(real, dict):
+            raise StoreDataError("invalid real-data evidence metadata")
+        return {
+            "catalogue_generated_at": idx.get("generated_at"),
+            "catalogue_git_commit": idx.get("git_commit"),
+            "data_note": idx.get("data_note"),
+            "evidence_status": idx.get("evidence_status"),
+            "manifest_generated_at": manifest.get("generated_at") if manifest else None,
+            "manifest_available": manifest is not None,
+            "manifest_note": manifest.get("notes") if manifest else None,
+            "datasets": [{k: row[k] for k in (
+                "name", "source", "licence", "synthetic", "sha256_full", "coverage", "admission", "notes"
+            ) if k in row} for row in datasets],
+            "real_data_attribution": real.get("attribution"),
+            "assurance": "Published metadata, not a new validation of raw data, licences, or currency.",
+        }

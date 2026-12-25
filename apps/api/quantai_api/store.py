@@ -14,6 +14,8 @@ import stat
 import sys
 import threading
 from collections import OrderedDict
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -44,6 +46,11 @@ SYNTHETIC_PANEL_SHA256 = {
     "multi_asset": "564481143b12b9bb4f679714f36586cac2d1516d7208558f072e27c40c04298e",
 }
 CONFIG_FIELDS = ("universe", "model", "splitter", "cost_bps", "seed")
+RUN_METRICS = ("net_sharpe", "gross_sharpe", "cagr", "annual_volatility", "max_drawdown",
+               "var_95", "cvar_95", "avg_turnover", "total_cost", "benchmark_sharpe",
+               "hit_rate", "total_return", "sharpe_per_period", "n_obs")
+_MAX_READ_SET = 8
+_READ_SET = ContextVar("quantai_read_set", default=None)
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -98,6 +105,88 @@ def _is_number(value: Any) -> bool:
         except OverflowError:
             return False
     return type(value) is float and math.isfinite(value)
+
+
+def _validate_metrics(metrics: dict) -> None:
+    for key in RUN_METRICS:
+        if key not in metrics or metrics[key] is None:
+            continue
+        value = metrics[key]
+        if not _is_number(value):
+            raise StoreDataError("invalid run metric")
+        if key == "n_obs" and (type(value) is not int or value <= 0):
+            raise StoreDataError("invalid run observation count")
+        if key in ("max_drawdown", "hit_rate") and not 0 <= value <= 1:
+            raise StoreDataError("invalid bounded run metric")
+        if key in ("annual_volatility", "avg_turnover", "total_cost") and value < 0:
+            raise StoreDataError("invalid nonnegative run metric")
+
+
+def _validate_probability(value) -> None:
+    if value is not None and (not _is_number(value) or not 0 <= value <= 1):
+        raise StoreDataError("invalid DSR probability")
+
+
+def _validate_series(series, names, *, drawdown=False):
+    series = _object(series)
+    days = series.get("dates")
+    if not isinstance(days, list) or not 1 <= len(days) <= MAX_RETURN_ROWS:
+        raise StoreDataError("invalid run display dates")
+    try:
+        if not all(isinstance(day, str) and DATE_RE.fullmatch(day) for day in days):
+            raise ValueError
+        parsed = [date.fromisoformat(day) for day in days]
+        if any(b <= a for a, b in zip(parsed, parsed[1:])):
+            raise ValueError
+    except ValueError as exc:
+        raise StoreDataError("invalid run display dates") from exc
+    for name in names:
+        values = series.get(name)
+        if (not isinstance(values, list) or len(values) != len(days) or not all(
+                _is_number(x) and (-1 <= x <= 0 if drawdown else x >= 0) for x in values)):
+            raise StoreDataError("invalid run display series")
+    return days
+
+
+def _validate_run_evidence(row, payload):
+    metrics = _object(payload["metrics"])
+    _validate_metrics(metrics)
+    for key in RUN_METRICS:
+        if key in row and key in metrics and row[key] != metrics[key]:
+            raise StoreDataError("run metric disagrees with catalogue")
+    counts = [metrics["n_obs"]] if metrics.get("n_obs") is not None else []
+    if "dsr" in payload:
+        dsr = _object(payload["dsr"])
+        if "dsr" in dsr:
+            _validate_probability(dsr["dsr"])
+            if "dsr" in row and row["dsr"] != dsr["dsr"]:
+                raise StoreDataError("DSR disagrees with catalogue")
+        if "pass" in dsr:
+            if type(dsr["pass"]) is not bool or ("dsr_pass" in row and row["dsr_pass"] != dsr["pass"]):
+                raise StoreDataError("DSR verdict disagrees with catalogue")
+        if "n_obs" in dsr:
+            counts.append(dsr["n_obs"])
+    days = None
+    if "equity" in payload:
+        days = _validate_series(payload["equity"], ("gross", "net", "benchmark"))
+    if "drawdown" in payload:
+        dd_days = _validate_series(payload["drawdown"], ("net",), drawdown=True)
+        if days is not None and days != dd_days:
+            raise StoreDataError("run display date grids disagree")
+    if "meta" in payload:
+        meta = _object(payload["meta"])
+        if "n_days" in meta:
+            counts.append(meta["n_days"])
+        if days is not None:
+            for key, expected in (("eval_start", days[0]), ("eval_end", days[-1])):
+                if key in meta and meta[key] != expected:
+                    raise StoreDataError("run display calendar disagrees with metadata")
+        if "periods_per_year" in meta and (not _is_number(meta["periods_per_year"]) or meta["periods_per_year"] <= 0):
+            raise StoreDataError("invalid run annualisation")
+    if any(type(count) is not int or count <= 0 or (days is not None and count < len(days)) for count in counts):
+        raise StoreDataError("invalid run observation count")
+    if counts and any(count != counts[0] for count in counts):
+        raise StoreDataError("run observation counts disagree")
 
 
 def _run_key(cfg: Any) -> tuple:
@@ -230,7 +319,7 @@ class WebStore:
             raise StoreDataError("artifact path leaves public data directory")
         return path, entry
 
-    def _cached(self, relative: str) -> Any:
+    def _read_bytes(self, relative: str) -> bytes | None:
         try:
             checked = self._checked_path(relative)
             if checked is None:
@@ -252,11 +341,43 @@ class WebStore:
                         or _file_identity(initial) != _file_identity(current[1])
                         or _file_identity(after, cross_source=True) != _file_identity(current[1], cross_source=True)):
                     raise StoreDataError("artifact changed during read or exceeds limit")
-            return _parse_artifact(data)
+            return data
         except (OSError, RuntimeError) as exc:
             if isinstance(exc, StoreDataError):
                 raise
             raise StoreDataError("artifact cannot be read") from exc
+
+    def _cached(self, relative: str) -> Any:
+        data = self._read_bytes(relative)
+        active = _READ_SET.get()
+        if active is not None and active[0] is self:
+            seen = active[1]
+            digest = None if data is None else hashlib.sha256(data).digest()
+            if relative in seen and seen[relative] != digest:
+                raise StoreDataError("artifact generation changed within read set")
+            if relative not in seen and len(seen) >= _MAX_READ_SET:
+                raise StoreDataError("artifact read set exceeds limit")
+            seen[relative] = digest
+        return None if data is None else _parse_artifact(data)
+
+    @contextmanager
+    def coherent_read(self):
+        # Context-local optimistic validation, no global file lock or claim
+        # of true atomicity/ABA detection against concurrent external writers.
+        active = _READ_SET.get()
+        if active is not None and active[0] is self:
+            yield
+            return
+        seen = {}
+        token = _READ_SET.set((self, seen))
+        try:
+            yield
+            for relative, digest in seen.items():
+                current = self._read_bytes(relative)
+                if (None if current is None else hashlib.sha256(current).digest()) != digest:
+                    raise StoreDataError("artifact generation changed before response")
+        finally:
+            _READ_SET.reset(token)
 
     def index(self) -> dict:
         value = self._cached("index.json")
@@ -280,6 +401,11 @@ class WebStore:
             run_id = row.get("run_id")
             if not isinstance(run_id, str) or not RUN_ID_RE.fullmatch(run_id):
                 raise StoreDataError("invalid run identifier")
+            _validate_metrics(row)
+            if "dsr" in row:
+                _validate_probability(row["dsr"])
+            if "dsr_pass" in row and type(row["dsr_pass"]) is not bool:
+                raise StoreDataError("invalid catalogue DSR verdict")
             key = _run_key(row.get("config", row))
             if run_id in ids or key in keys:
                 raise StoreDataError("duplicate run identity or configuration")
@@ -306,23 +432,33 @@ class WebStore:
         merged = expected | {k: config[k] for k in CONFIG_FIELDS if k in config}
         if _run_key(merged) != _run_key(expected):
             raise StoreDataError("run configuration mismatch")
+        _validate_run_evidence(row, payload)
         return payload
 
+    def get_runs(self, *run_ids: str) -> tuple[dict | None, ...]:
+        if not 1 <= len(run_ids) <= 2:
+            raise StoreDataError("invalid run selection size")
+        with self.coherent_read():
+            if not any(RUN_ID_RE.fullmatch(run_id) for run_id in run_ids):
+                return (None,) * len(run_ids)
+            rows = {row["run_id"]: row for row in self.runs_index()}
+            loaded = {}
+            for run_id in run_ids:
+                if run_id not in loaded:
+                    loaded[run_id] = self._run(rows[run_id]) if RUN_ID_RE.fullmatch(run_id) and run_id in rows else None
+            return tuple(copy.deepcopy(loaded[run_id]) for run_id in run_ids)
+
     def get_run(self, run_id: str) -> dict | None:
-        if not RUN_ID_RE.fullmatch(run_id):
-            return None
-        for row in self.runs_index():
-            if row["run_id"] == run_id:
-                return self._run(row)
-        return None
+        return self.get_runs(run_id)[0]
 
     def find_run(self, universe: str, model: str, splitter: str, cost_bps: int, seed: int) -> str | None:
         wanted = (universe, model, splitter, cost_bps, seed)
-        for row in self.runs_index():
-            if _run_key(row.get("config", row)) == wanted:
-                self._run(row)  # never return a dangling or mismatched ID
-                return row["run_id"]
-        return None
+        with self.coherent_read():
+            for row in self.runs_index():
+                if _run_key(row.get("config", row)) == wanted:
+                    self._run(row)
+                    return row["run_id"]
+            return None
 
     def _optional(self, relative: str) -> dict | None:
         value = self._cached(relative)
@@ -340,26 +476,52 @@ class WebStore:
     def manifest_summary(self) -> dict | None:
         return self._optional("manifest_summary.json")
 
+    def _validate_risk_descriptor(self, name: str, frame: pd.DataFrame) -> None:
+        # Older standalone fixtures may lack a catalogue/risk section. If
+        # descriptors are published, they must match the selected panel.
+        index = self._optional("index.json")
+        if index is None or "risk" not in index:
+            return
+        risk = _object(index["risk"])
+        descriptors = risk.get("sets")
+        if not isinstance(descriptors, list) or not all(isinstance(row, dict) for row in descriptors):
+            raise StoreDataError("invalid published risk descriptors")
+        matches = [row for row in descriptors if row.get("id") == name]
+        if len(matches) != 1:
+            raise StoreDataError("missing or duplicate published risk descriptor")
+        expected = {"assets": list(frame.columns), "start": frame.index[0].date().isoformat(),
+                    "end": frame.index[-1].date().isoformat(), "n_obs": len(frame),
+                    "periods_per_year": PERIODS_PER_YEAR[name]}
+        descriptor = matches[0]
+        if any(descriptor.get(key) != value for key, value in expected.items()) or type(descriptor.get("n_obs")) is not int:
+            raise StoreDataError("published risk descriptor disagrees with returns panel")
+
     def returns_set(self, name: str) -> pd.DataFrame | None:
         if not SET_RE.fullmatch(name) or name not in PERIODS_PER_YEAR:
             return None
-        raw = self._optional(f"returns/{name}.json")
-        if raw is None:
-            return None
-        return self._validate_returns(name, raw)
+        with self.coherent_read():
+            raw = self._optional(f"returns/{name}.json")
+            if raw is None:
+                return None
+            frame = self._validate_returns(name, raw)
+            self._validate_risk_descriptor(name, frame)
+            return frame
 
     def synthetic_panel(self, name: str) -> tuple[pd.DataFrame, str] | None:
         expected = SYNTHETIC_PANEL_SHA256.get(name)
         if expected is None:
             return None
-        raw = self._optional(f"returns/{name}.json")
-        if raw is None:
-            return None
-        canonical = json.dumps(raw, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
-        digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-        if digest != expected:
-            raise StoreDataError("research panel is not an approved synthetic snapshot")
-        return self._validate_returns(name, raw), digest
+        with self.coherent_read():
+            raw = self._optional(f"returns/{name}.json")
+            if raw is None:
+                return None
+            canonical = json.dumps(raw, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
+            digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            if digest != expected:
+                raise StoreDataError("research panel is not an approved synthetic snapshot")
+            frame = self._validate_returns(name, raw)
+            self._validate_risk_descriptor(name, frame)
+            return frame, digest
 
     def _validate_returns(self, name: str, raw: dict) -> pd.DataFrame:
         assets = raw.get("assets")

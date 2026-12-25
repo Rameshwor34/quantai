@@ -98,7 +98,8 @@ def test_cross_universe_rejected_and_missing(client):
 
 
 @pytest.mark.parametrize("mutation, status", [
-    ("interior_date", 409), ("unknown_metric", 503), ("vintage", 409),
+    # A divergent equity/drawdown grid is corrupt before cross-run comparison.
+    ("interior_date", 503), ("unknown_metric", 503), ("vintage", 409),
     ("date_order", 503), ("missing_config", 503), ("missing_vintage", 503),
 ])
 def test_comparison_failure_cases(tmp_path, mutation, status):

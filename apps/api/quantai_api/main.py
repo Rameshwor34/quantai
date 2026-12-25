@@ -325,7 +325,7 @@ def compare_runs(
     right: Annotated[str, Query(min_length=2, max_length=81)],
 ) -> Response:
     store = _store(request)
-    a, b = store.get_run(left), store.get_run(right)
+    a, b = store.get_runs(left, right)
     if a is None or b is None:
         raise HTTPException(status_code=404, detail="comparison run not found")
     try:
