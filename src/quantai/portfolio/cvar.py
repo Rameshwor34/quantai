@@ -18,13 +18,24 @@ import pandas as pd
 from scipy.optimize import minimize
 from sklearn.covariance import LedoitWolf
 
+from quantai.portfolio._inputs import (
+    aligned_weights,
+    confidence,
+    finite_returns,
+    positive_finite,
+    positive_integer,
+)
 from quantai.portfolio.hrp import hrp_weights
+from quantai.validate.inputs import finite_vector
 
 
 def _validate(alpha: float, bounds: tuple[float, float], n: int) -> tuple[float, float]:
-    if not (0.0 < alpha < 1.0):
-        raise ValueError("alpha must be in (0, 1)")
+    confidence(alpha)
+    if n < 1 or len(bounds) != 2:
+        raise ValueError("bounds require two endpoints and at least one asset")
     lo, hi = float(bounds[0]), float(bounds[1])
+    if not np.isfinite([lo, hi]).all():
+        raise ValueError("bounds must be finite")
     if lo > hi:
         raise ValueError("bounds lower must be <= upper")
     if lo < -1.0 or hi > 1.0:
@@ -51,10 +62,40 @@ def _project_to_bounds(w: np.ndarray, lo: float, hi: float) -> np.ndarray:
             break
         w = w + diff * room / total_room
         w = np.clip(w, lo, hi)
+    if not np.isfinite(w).all() or not np.isclose(w.sum(), 1.0, atol=1e-8, rtol=0):
+        raise ValueError("failed to produce finite fully invested weights")
     return w
 
 
+def _check_solution(raw: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    w = np.asarray(raw, dtype=float)
+    if not np.isfinite(w).all() or abs(w.sum() - 1) > 1e-5 or np.any(w < lo - 1e-5) or np.any(w > hi + 1e-5):
+        raise ValueError("solver returned an infeasible portfolio")
+    return _project_to_bounds(w, lo, hi)
+
+
+def _covariance_array(cov: pd.DataFrame, assets: pd.Index) -> np.ndarray:
+    if (
+        not isinstance(cov, pd.DataFrame)
+        or not cov.index.is_unique or not cov.columns.is_unique
+        or len(cov.index) != len(assets) or len(cov.columns) != len(assets)
+        or not assets.isin(cov.index).all() or not assets.isin(cov.columns).all()
+    ):
+        raise ValueError("covariance labels must match the complete asset universe")
+    c = cov.reindex(index=assets, columns=assets).to_numpy(dtype=float)
+    if not np.isfinite(c).all():
+        raise ValueError("covariance must be finite")
+    scale = max(float(np.max(np.abs(c))), 1e-18)
+    if not np.allclose(c, c.T, atol=1e-10 * scale, rtol=1e-10):
+        raise ValueError("covariance must be symmetric")
+    c = (c + c.T) / 2
+    if np.linalg.eigvalsh(c).min() < -1e-10 * scale:
+        raise ValueError("covariance must be positive semidefinite")
+    return c + np.eye(len(c)) * 1e-12
+
+
 def equal_weight_weights(returns: pd.DataFrame, bounds: tuple[float, float] = (0.0, 1.0)) -> pd.Series:
+    returns = finite_returns(returns)
     cols = list(returns.columns)
     n = len(cols)
     lo, hi = _validate(0.95, bounds, n)
@@ -63,9 +104,8 @@ def equal_weight_weights(returns: pd.DataFrame, bounds: tuple[float, float] = (0
 
 
 def shrunk_covariance(returns: pd.DataFrame) -> pd.DataFrame:
-    """Ledoit-Wolf nonlinear shrinkage of the covariance matrix (ref [10])."""
-    x = returns.dropna(axis=1, how="all")
-    x = x.fillna(0.0) if x.isna().any().any() else x
+    """Ledoit-Wolf linear shrinkage of the covariance matrix (ref [10])."""
+    x = finite_returns(returns, min_rows=2)
     lw = LedoitWolf().fit(x.to_numpy(dtype=float))
     return pd.DataFrame(lw.covariance_, index=x.columns, columns=x.columns)
 
@@ -76,19 +116,19 @@ def min_variance_weights(
     *,
     cov: pd.DataFrame | None = None,
 ) -> pd.Series:
+    returns = finite_returns(returns, min_rows=2)
     cols = list(returns.columns)
     n = len(cols)
     lo, hi = _validate(0.95, bounds, n)
+    c = _covariance_array(cov if cov is not None else shrunk_covariance(returns), returns.columns)
     if n == 1:
         return pd.Series([1.0], index=cols, name="weight")
-    c = (cov if cov is not None else shrunk_covariance(returns)).reindex(index=cols, columns=cols).to_numpy(dtype=float)
-    c = c + np.eye(n) * 1e-12
     w_var = cp.Variable(n)
     prob = cp.Problem(cp.Minimize(cp.quad_form(w_var, cp.psd_wrap(c))), [cp.sum(w_var) == 1, w_var >= lo, w_var <= hi])
     prob.solve(solver=cp.CLARABEL)
-    if w_var.value is None:
-        return equal_weight_weights(returns, bounds)
-    w = _project_to_bounds(np.asarray(w_var.value, dtype=float), lo, hi)
+    if w_var.value is None or prob.status not in {"optimal", "optimal_inaccurate"}:
+        raise ValueError(f"minimum-variance solver failed: {prob.status}")
+    w = _check_solution(w_var.value, lo, hi)
     return pd.Series(w, index=cols, name="weight")
 
 
@@ -98,14 +138,17 @@ def mean_variance_weights(
     *,
     rf: float = 0.0,
 ) -> pd.Series:
-    """Long-only maximum-Sharpe portfolio using Ledoit-Wolf shrinkage covariance."""
+    """Maximum-Sharpe portfolio using Ledoit-Wolf shrinkage covariance."""
+    returns = finite_returns(returns, min_rows=2)
+    if not np.isfinite(rf):
+        raise ValueError("risk-free rate must be finite")
     cols = list(returns.columns)
     n = len(cols)
     lo, hi = _validate(0.95, bounds, n)
     if n == 1:
         return pd.Series([1.0], index=cols, name="weight")
     cov_df = shrunk_covariance(returns)
-    mu = returns.fillna(0.0).mean().to_numpy(dtype=float)
+    mu = returns.mean().to_numpy(dtype=float)
     cov = cov_df.to_numpy(dtype=float) + np.eye(n) * 1e-12
 
     def neg_sharpe(w: np.ndarray) -> float:
@@ -122,8 +165,9 @@ def mean_variance_weights(
         constraints=[{"type": "eq", "fun": lambda w: float(np.sum(w) - 1.0)}],
         options={"maxiter": 500, "ftol": 1e-12},
     )
-    w = res.x if res.x is not None and np.all(np.isfinite(res.x)) else x0
-    w = _project_to_bounds(np.asarray(w, dtype=float), lo, hi)
+    if not res.success or res.x is None:
+        raise ValueError(f"mean-variance solver failed: {res.message}")
+    w = _check_solution(res.x, lo, hi)
     return pd.Series(w, index=cols, name="weight")
 
 
@@ -133,12 +177,13 @@ def min_cvar_weights(
     bounds: tuple[float, float] = (0.0, 1.0),
 ) -> pd.Series:
     """Solve the CVaR linear programme (Rockafellar & Uryasev, 2002) with cvxpy."""
+    returns = finite_returns(returns)
     cols = list(returns.columns)
     n = len(cols)
     lo, hi = _validate(alpha, bounds, n)
     if n == 1:
         return pd.Series([1.0], index=cols, name="weight")
-    r = returns.fillna(0.0).to_numpy(dtype=float)
+    r = returns.to_numpy(dtype=float)
     t = r.shape[0]
     w = cp.Variable(n)
     z = cp.Variable()
@@ -157,17 +202,17 @@ def min_cvar_weights(
         except Exception:  # noqa: BLE001
             continue
     if not solved or w.value is None:
-        return equal_weight_weights(returns, bounds)
-    wv = _project_to_bounds(np.asarray(w.value, dtype=float), lo, hi)
+        raise ValueError(f"minimum-CVaR solver failed: {prob.status}")
+    wv = _check_solution(w.value, lo, hi)
     return pd.Series(wv, index=cols, name="weight")
 
 
 def empirical_var_cvar(returns, alpha: float = 0.95) -> tuple[float, float]:
     """Historical VaR and CVaR as positive loss fractions."""
-    r = np.asarray(returns, dtype=float).ravel()
-    r = r[np.isfinite(r)]
+    confidence(alpha)
+    r = finite_vector(returns, "returns")
     if len(r) == 0:
-        return 0.0, 0.0
+        raise ValueError("VaR/CVaR requires at least one observation")
     q = float(np.quantile(r, 1.0 - alpha))
     tail = r[r <= q]
     var = float(max(0.0, -q))
@@ -182,17 +227,16 @@ def rolling_var_cvar(
     alpha: float = 0.95,
 ) -> pd.DataFrame:
     """Rolling historical VaR and CVaR on a trailing window."""
-    if isinstance(returns, pd.Series):
-        s = returns.astype(float)
-    else:
-        s = pd.Series(np.asarray(returns, dtype=float))
+    confidence(alpha)
+    window = positive_integer(window, "window")
+    vals = finite_vector(returns, "returns")
+    s = returns if isinstance(returns, pd.Series) else pd.Series(vals)
     rows = []
-    vals = s.to_numpy(dtype=float)
     for i in range(window, len(vals) + 1):
         win = vals[i - window : i]
         v, c = empirical_var_cvar(win, alpha)
         rows.append({"date": s.index[i - 1], "var": v, "cvar": c})
-    out = pd.DataFrame(rows)
+    out = pd.DataFrame(rows, columns=["date", "var", "cvar"])
     if not out.empty:
         out["date"] = pd.to_datetime(out["date"])
     return out
@@ -206,12 +250,20 @@ def stress_windows(
     window: int = 20,
 ) -> list[dict]:
     """Worst non-overlapping `window`-period stress windows of the weighted portfolio."""
-    w = weights.reindex(returns.columns).fillna(0.0).to_numpy(dtype=float)
-    port = pd.Series(returns.fillna(0.0).to_numpy(dtype=float) @ w, index=pd.to_datetime(returns.index))
-    if len(port) < window:
+    window = positive_integer(window, "window")
+    top_n = positive_integer(top_n, "top_n", minimum=0)
+    returns = finite_returns(returns)
+    w = aligned_weights(weights, returns.columns)
+    dates = pd.to_datetime(returns.index, errors="raise")
+    if not dates.is_unique or dates.hasnans or not dates.is_monotonic_increasing:
+        raise ValueError("stress dates must be nonmissing, unique and increasing")
+    port = pd.Series(returns.to_numpy(dtype=float) @ w, index=dates)
+    if not np.isfinite(port).all() or (port < -1).any():
+        raise ValueError("portfolio simple returns must be finite and no less than -1")
+    if len(port) < window or top_n == 0:
         return []
     roll = (1.0 + port).rolling(window).apply(np.prod, raw=True) - 1.0
-    remaining = roll.dropna().sort_values()
+    remaining = roll.dropna().sort_values(kind="stable")
     picked: list[tuple[int, int]] = []
     out: list[dict] = []
     for end in remaining.index:
@@ -238,13 +290,7 @@ def stress_windows(
 
 
 def _clean_returns(returns: pd.DataFrame) -> pd.DataFrame:
-    if not isinstance(returns, pd.DataFrame):
-        returns = pd.DataFrame(returns)
-    x = returns.apply(pd.to_numeric, errors="coerce")
-    x = x.dropna(axis=1, how="all")
-    if x.shape[1] == 0:
-        raise ValueError("returns frame has no columns with data")
-    return x.fillna(0.0)
+    return finite_returns(returns)
 
 
 def portfolio_metrics(
@@ -254,16 +300,21 @@ def portfolio_metrics(
     alpha: float = 0.95,
     periods_per_year: float = 252.0,
 ) -> dict:
-    x = returns.fillna(0.0)
-    w = weights.reindex(x.columns).fillna(0.0).to_numpy(dtype=float)
-    port = pd.Series(x.to_numpy(dtype=float) @ w, index=pd.to_datetime(x.index))
+    confidence(alpha)
+    periods_per_year = positive_finite(periods_per_year, "periods_per_year")
+    x = finite_returns(returns)
+    w = aligned_weights(weights, x.columns)
+    port = pd.Series(x.to_numpy(dtype=float) @ w, index=x.index)
+    if not np.isfinite(port).all() or (port < -1).any():
+        raise ValueError("portfolio simple returns must be finite and no less than -1")
     mean = float(port.mean())
     vol_d = float(port.std(ddof=1)) if len(port) > 1 else 0.0
     ann_ret = float((1.0 + port).prod() ** (periods_per_year / max(1, len(port))) - 1.0)
     ann_vol = float(vol_d * np.sqrt(periods_per_year))
     sharpe = float(mean / vol_d * np.sqrt(periods_per_year)) if vol_d > 1e-15 else 0.0
-    eq = (1.0 + port).cumprod()
-    mdd = float(max(0.0, -(eq / eq.cummax() - 1.0).min()))
+    # Include initial NAV=1, so a first-observation loss is not hidden.
+    eq = np.r_[1.0, (1.0 + port).cumprod().to_numpy(dtype=float)]
+    mdd = float(max(0.0, -(eq / np.maximum.accumulate(eq) - 1.0).min()))
     var_a, cvar_a = empirical_var_cvar(port, alpha)
     var95, cvar95 = empirical_var_cvar(port, 0.95)
     w_arr = np.asarray(w, dtype=float)
@@ -287,7 +338,7 @@ def _max_return_portfolio(returns: pd.DataFrame, bounds: tuple[float, float]) ->
     cols = list(returns.columns)
     n = len(cols)
     lo, hi = float(bounds[0]), float(bounds[1])
-    mu = returns.fillna(0.0).mean().to_numpy(dtype=float)
+    mu = returns.mean().to_numpy(dtype=float)
     order = np.argsort(-mu)
     w = np.full(n, lo)
     remaining = 1.0 - lo * n
@@ -306,7 +357,9 @@ def efficient_frontier(
     periods_per_year: float = 252.0,
 ) -> list[dict]:
     """Long-only frontier: minimum volatility for a grid of target annual returns."""
-    x = _clean_returns(returns)
+    x = finite_returns(returns, min_rows=2)
+    n_points = positive_integer(n_points, "n_points")
+    periods_per_year = positive_finite(periods_per_year, "periods_per_year")
     cols = list(x.columns)
     n = len(cols)
     _validate(0.95, bounds, n)
@@ -329,15 +382,18 @@ def efficient_frontier(
                 prob.solve(solver=cp.CLARABEL)
             except Exception:  # noqa: BLE001
                 continue
-            if w_var.value is None:
+            if w_var.value is None or prob.status not in {"optimal", "optimal_inaccurate"}:
                 continue
-            w = _project_to_bounds(np.asarray(w_var.value, dtype=float), bounds[0], bounds[1])
+            w = _check_solution(w_var.value, bounds[0], bounds[1])
+            if float(mu @ w) < float(target) - 1e-7:
+                continue
         variance = max(float(w @ cov @ w), 1e-18)
         vol = float(np.sqrt(variance * periods_per_year))
         ann_ret = float(target * periods_per_year)
         points.append(
             {
                 "target_return": round(ann_ret, 6),
+                "achieved_return": round(float(w @ mu) * periods_per_year, 6),
                 "volatility": round(vol, 6),
                 "sharpe": round(ann_ret / vol, 4) if vol > 1e-12 else 0.0,
             }
@@ -356,9 +412,11 @@ def optimise_portfolio(
     """Optimise weights with one of: hrp, mean_variance, equal_weight, min_cvar, min_variance."""
     x = _clean_returns(returns)
     m = str(method).lower()
-    _validate(alpha, bounds, x.shape[1])
+    lo, hi = _validate(alpha, bounds, x.shape[1])
     if m == "hrp":
-        w = hrp_weights(x)
+        hrp = hrp_weights(x)
+        # HRP itself is unconstrained; this explicitly adjusts to advertised box bounds.
+        w = pd.Series(_project_to_bounds(hrp.to_numpy(dtype=float), lo, hi), index=x.columns, name="weight")
     elif m in {"mean_variance", "markowitz", "mv"}:
         w = mean_variance_weights(x, bounds)
         m = "mean_variance"
@@ -373,10 +431,11 @@ def optimise_portfolio(
         m = "min_variance"
     else:
         raise ValueError(f"unknown method: {method}")
-    w = w.reindex(x.columns).fillna(0.0)
+    w = pd.Series(aligned_weights(w, x.columns), index=x.columns, name="weight")
     metrics = portfolio_metrics(x, w, alpha=alpha, periods_per_year=periods_per_year)
     return {
         "method": m,
+        "weight_policy": "HRP with box-bound adjustment" if m == "hrp" else "solver with box constraints",
         "alpha": float(alpha),
         "bounds": [float(bounds[0]), float(bounds[1])],
         "weights": {str(k): float(v) for k, v in w.items()},

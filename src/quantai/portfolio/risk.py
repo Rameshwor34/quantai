@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from quantai.portfolio._inputs import finite_returns, positive_integer
 from quantai.portfolio.cvar import (
     efficient_frontier,
     empirical_var_cvar,
@@ -15,14 +16,11 @@ from quantai.portfolio.cvar import (
 
 
 def clean_returns_frame(returns: pd.DataFrame) -> pd.DataFrame:
-    x = returns.apply(pd.to_numeric, errors="coerce")
-    x = x.dropna(axis=1, how="all")
-    if x.shape[1] == 0:
-        raise ValueError("returns frame has no data")
-    if x.isna().any().any():
-        x = x.fillna(0.0)
-    x.index = pd.to_datetime(x.index)
-    return x.sort_index()
+    x = finite_returns(returns)
+    x.index = pd.to_datetime(x.index, errors="raise")
+    if x.index.hasnans or not x.index.is_unique or not x.index.is_monotonic_increasing:
+        raise ValueError("risk dates must be nonmissing, unique and increasing")
+    return x
 
 
 def rolling_weights_heatmap(
@@ -36,18 +34,26 @@ def rolling_weights_heatmap(
     periods_per_year: float = 252.0,
 ) -> dict:
     """Re-optimise monthly on a trailing window to show weight drift over time."""
+    lookback = positive_integer(lookback, "lookback", minimum=3)
+    n_rebalances = positive_integer(n_rebalances, "n_rebalances")
     x = clean_returns_frame(returns)
     n = len(x)
+    empty = {"dates": [], "assets": [str(c) for c in x.columns], "values": [],
+             "avg_turnover": 0.0, "lookback_observations": None, "errors": []}
     if n < 60:
-        return {"dates": [], "assets": list(x.columns), "values": []}
+        return empty
     lb = min(lookback, max(60, n // 3))
     dates_idx = pd.DatetimeIndex(x.index)
     month_ends = pd.Series(dates_idx, index=dates_idx).groupby(dates_idx.to_period("M")).tail(1).index
     candidates = [d for d in month_ends if x.index.get_loc(d) >= lb - 1]
     if not candidates:
-        return {"dates": [], "assets": list(x.columns), "values": []}
-    step = max(1, len(candidates) // int(n_rebalances))
-    chosen = candidates[::-1][::step][::-1][: int(n_rebalances)]
+        return empty
+    # Include the latest eligible month, even when the candidate count is not a
+    # multiple of the display budget. For one point, show the latest.
+    count = min(n_rebalances, len(candidates))
+    positions = np.linspace(0, len(candidates) - 1, count, dtype=int) if count > 1 else [len(candidates) - 1]
+    chosen = [candidates[i] for i in positions]
+    errors: list[dict] = []
     dates_out: list[str] = []
     rows: list[list[float]] = []
     prev_w: np.ndarray | None = None
@@ -59,11 +65,14 @@ def rolling_weights_heatmap(
             res = optimise_portfolio(
                 window, method, alpha=alpha, bounds=bounds, periods_per_year=periods_per_year
             )
-        except Exception:  # noqa: BLE001
+        except (ValueError, ArithmeticError) as exc:
+            errors.append({"date": pd.Timestamp(d).date().isoformat(), "reason": type(exc).__name__})
             continue
-        w = np.array([res["weights"].get(a, 0.0) for a in x.columns], dtype=float)
+        w = np.array([res["weights"][str(a)] for a in x.columns], dtype=float)
         if prev_w is not None:
-            turns.append(float(np.abs(w - prev_w).sum()))
+            # One-way target-weight turnover is half the sum of absolute changes.
+            # This is not a trade simulation with intervening weight drift.
+            turns.append(float(np.abs(w - prev_w).sum() / 2.0))
         prev_w = w
         dates_out.append(pd.Timestamp(d).date().isoformat())
         rows.append([round(float(v), 5) for v in w])
@@ -72,6 +81,8 @@ def rolling_weights_heatmap(
         "assets": [str(c) for c in x.columns],
         "values": rows,
         "avg_turnover": float(np.mean(turns)) if turns else 0.0,
+        "lookback_observations": lb,
+        "errors": errors,
     }
 
 
@@ -87,20 +98,23 @@ def risk_analysis(
     """Full Risk Studio payload for one (returns_set, method, alpha, bounds) choice."""
     x = clean_returns_frame(returns)
     base = optimise_portfolio(x, method, alpha=alpha, bounds=bounds, periods_per_year=periods_per_year)
-    w = pd.Series(base["weights"]).reindex(x.columns).fillna(0.0)
+    w = pd.Series([base["weights"][str(a)] for a in x.columns], index=x.columns, name="weight")
     port = pd.Series(x.to_numpy(dtype=float) @ w.to_numpy(dtype=float), index=x.index)
 
     # Frontier + method comparison markers (HRP vs mean-variance vs 1/N vs min-CVaR).
+    diagnostics: list[dict] = []
     try:
         frontier = efficient_frontier(x, bounds, periods_per_year=periods_per_year)
-    except Exception:  # noqa: BLE001
+    except (ValueError, ArithmeticError) as exc:
         frontier = []
+        diagnostics.append({"component": "frontier", "reason": type(exc).__name__})
     markers: dict[str, dict] = {}
     comparison: list[dict] = []
     for m in ("hrp", "mean_variance", "equal_weight", "min_cvar"):
         try:
             res_m = optimise_portfolio(x, m, alpha=alpha, bounds=bounds, periods_per_year=periods_per_year)
-        except Exception:  # noqa: BLE001
+        except (ValueError, ArithmeticError) as exc:
+            diagnostics.append({"component": m, "reason": type(exc).__name__})
             continue
         mets = res_m["metrics"]
         markers[m] = {
@@ -156,6 +170,8 @@ def risk_analysis(
             "periods_per_year": float(periods_per_year),
         },
         "weights": base["weights"],
+        "weight_policy": base["weight_policy"],
+        "diagnostics": diagnostics,
         "VaR": float(var_a),
         "CVaR": float(cvar_a),
         "var_95": float(base["var_95"]),
@@ -164,6 +180,7 @@ def risk_analysis(
         "turnover": {
             "avg_one_way": float(heat.get("avg_turnover", 0.0)),
             "rebalances": len(heat.get("dates", [])),
+            "method": "half-L1 change in displayed target weights; excludes market drift",
         },
         "frontier": frontier,
         "markers": markers,
@@ -174,9 +191,12 @@ def risk_analysis(
             "dates": heat.get("dates", []),
             "assets": heat.get("assets", []),
             "values": heat.get("values", []),
+            "lookback_observations": heat.get("lookback_observations"),
+            "errors": heat.get("errors", []),
         },
         "correlations": {
             "assets": [str(c) for c in x.columns],
+            "undefined_assets": [str(c) for c in corr.columns if pd.isna(corr.at[c, c])],
             "values": [[round(float(v), 4) for v in row] for row in corr.fillna(0.0).to_numpy()],
         },
         "start": x.index[0].date().isoformat(),

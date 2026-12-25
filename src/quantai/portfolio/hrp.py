@@ -11,6 +11,8 @@ import pandas as pd
 from scipy.cluster.hierarchy import linkage
 from scipy.spatial.distance import squareform
 
+from quantai.portfolio._inputs import finite_returns
+
 
 def quasi_diagonal_order(link: np.ndarray, n: int) -> list[int]:
     """Leaf order from SciPy's linkage matrix (root is cluster id 2n-2)."""
@@ -41,12 +43,8 @@ def _cluster_var(cov: np.ndarray, subset: list[int]) -> float:
 
 def hrp_weights(returns: pd.DataFrame, linkage_method: str = "single") -> pd.Series:
     """HRP weights for a T x N return frame (rows = time, columns = assets)."""
-    if not isinstance(returns, pd.DataFrame):
-        returns = pd.DataFrame(returns)
-    cols = [c for c in returns.columns if returns[c].notna().sum() >= 3]
-    if len(cols) == 0:
-        raise ValueError("HRP needs at least one asset with 3+ observations")
-    x = returns[cols]
+    x = finite_returns(returns, min_rows=3)
+    cols = list(x.columns)
     n = len(cols)
     if n == 1:
         return pd.Series([1.0], index=cols, name="weight")
@@ -78,7 +76,8 @@ def hrp_weights(returns: pd.DataFrame, linkage_method: str = "single") -> pd.Ser
             weights[left] *= alpha
             weights[right] *= 1.0 - alpha
         clusters = [c for c in new if len(c) > 1]
-    w = pd.Series(weights, index=[cols[i] for i in order]).reindex(cols)
+    # Recursive bisection mutates entries by original asset index, not leaf-order position.
+    w = pd.Series(weights, index=cols)
     w = w.clip(lower=0.0)
     total = float(w.sum())
     if total <= 0:
