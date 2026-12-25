@@ -152,6 +152,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M641-M680: scientific robustness and portable verification](reports/extension_680_milestones.md).
 - [M681-M720: scientific validity and manuscript evidence](reports/extension_720_milestones.md).
 - [M721-M760: robustness, artifact integrity and public reviewer packet](reports/extension_760_milestones.md).
+- [M761-M800: conformal shift, covariance, data availability and verified API evidence](reports/extension_800_milestones.md).
 - [Pinned declared-lock CycloneDX dependency inventory](reports/dependency_inventory_cdx.json) (not a complete build SBOM or vulnerability/license clearance).
 
 

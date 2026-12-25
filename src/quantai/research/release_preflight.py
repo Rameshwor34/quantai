@@ -46,7 +46,7 @@ ADDITIONAL_CLI = (
     "scripts/verify_test_receipt.py",
     "scripts/build_equity_causal_dataset.py", "scripts/run_experiment_plan.py",
     "scripts/audit_robust_certificates.py", "scripts/audit_btcx_family_sensitivity.py",
-    "scripts/verify_test_selection.py", "scripts/audit_equity_supervised_admission.py",
+    "scripts/verify_test_selection.py", "scripts/verify_test_skip_policy.py", "scripts/audit_equity_supervised_admission.py",
     "scripts/run_inference_calibration.py", "scripts/audit_mine_liquidity.py",
     "scripts/audit_btcx_aggregate_feasibility.py",
     "scripts/verify_registered_graph_summary.py", "scripts/audit_crypto_completion_sensitivity.py",
@@ -66,6 +66,8 @@ ADDITIONAL_CLI = (
     "scripts/build_reviewer_packet.py", "scripts/audit_crypto_volume_rank_robustness.py",
     "scripts/run_selective_abstention.py", "scripts/audit_multibar_execution.py",
     "scripts/audit_btcx_as_issued_graph.py",
+    "scripts/audit_crypto_joint_rank_availability.py", "scripts/run_conformal_shift.py",
+    "scripts/audit_covariance_stability.py", "scripts/audit_btcx_as_issued_conformal.py",
 )
 
 

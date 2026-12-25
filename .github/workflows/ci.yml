@@ -56,6 +56,16 @@ jobs:
         with:
           name: quantai-selection-reconciliation
           path: ${{ runner.temp }}/quantai-selection-reconciliation.json
+      - name: Admit explicitly scoped skipped tests
+        run: |
+          vsha=$(sha256sum "$RUNNER_TEMP/quantai-validation-receipt.json" | cut -d ' ' -f 1)
+          ssha=$(sha256sum "$RUNNER_TEMP/quantai-selection-reconciliation.json" | cut -d ' ' -f 1)
+          python scripts/verify_test_skip_policy.py --validation "$RUNNER_TEMP/quantai-validation-receipt.json" --selection "$RUNNER_TEMP/quantai-selection-reconciliation.json" --expected-validation-sha256 "$vsha" --expected-selection-sha256 "$ssha" --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --platform linux --out "$RUNNER_TEMP/quantai-skip-policy.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantai-skip-policy
+          path: ${{ runner.temp }}/quantai-skip-policy.json
+
 
   secret-scan:
     runs-on: ubuntu-latest
@@ -108,6 +118,7 @@ jobs:
           node tests/extension-web-v17.cjs
           node tests/extension-web-v18.cjs
           node tests/extension-web-v19.cjs
+          node tests/extension-web-v20.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |
