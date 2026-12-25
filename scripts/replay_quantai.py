@@ -30,12 +30,14 @@ def main() -> int:
             p.add_argument("--timeout-seconds", type=int, default=3600)
     verify = subs.add_parser("verify")
     verify.add_argument("folder", type=Path)
+    verify.add_argument("--expected-sha256")
+    verify.add_argument("--data-dir", type=Path)
     diff = subs.add_parser("compare")
     diff.add_argument("before", type=Path)
     diff.add_argument("after", type=Path)
     args = parser.parse_args()
     if args.action == "verify":
-        print(json.dumps(verify_replay(args.folder), indent=2))
+        print(json.dumps(verify_replay(args.folder, expected_sha256=args.expected_sha256, data_dir=args.data_dir), indent=2))
         return 0
     if args.action == "compare":
         print(json.dumps(compare_results(args.before, args.after), indent=2, allow_nan=False))

@@ -147,7 +147,7 @@ def execute_job(repo: Path, data_dir: Path, spec: ReplaySpec, job_id: str, *, ti
     env = {k: v for k, v in os.environ.items() if k.upper() in allowed_env}
     env.update(QUANTAI_DATA_DIR=str(data_dir), QUANTAI_ARTIFACTS_DIR=str(folder),
                PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1")
-    result = {"schema_version": 1, "plan": plan, "status": "failed", "returncode": None}
+    result = {"schema_version": 2, "plan": plan, "status": "failed", "returncode": None}
     try:
         with (folder / "run.log").open("wb") as log:
             proc = subprocess.run([sys.executable, "-B", *plan["script_argv"]], cwd=repo,
@@ -156,12 +156,17 @@ def execute_job(repo: Path, data_dir: Path, spec: ReplaySpec, job_id: str, *, ti
         result["returncode"] = proc.returncode
         inputs = {p: file_record(data_dir, p) for p in plan["inputs"]}
         result["input_bytes_unchanged"] = inputs == plan["inputs"]
-        needed = {"mine": "readings.json", "btcx": "btcx_metrics.json", "campaign": "campaign_summary.json"}[spec.kind]
-        if proc.returncode == 0 and result["input_bytes_unchanged"] and (folder / needed).is_file():
+        result["source_unchanged"] = (
+            not _git(repo, "status", "--porcelain")
+            and _git(repo, "rev-parse", "HEAD") == plan["revision"]
+            and file_record(repo, "requirements.lock") == plan["dependency_lock"]
+        )
+        if (proc.returncode == 0 and result["input_bytes_unchanged"] and result["source_unchanged"]
+                and all((folder / name).is_file() for name in required_outputs(plan))):
             result["status"] = "complete"
     except subprocess.TimeoutExpired:
         result["error"] = "timeout; incomplete replay"
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         result["error"] = str(exc)
     result["elapsed_seconds"] = round(time.monotonic() - started, 3)
     result["outputs"] = _output_inventory(folder)
@@ -169,13 +174,69 @@ def execute_job(repo: Path, data_dir: Path, spec: ReplaySpec, job_id: str, *, ti
     return folder, result
 
 
-def verify_replay(folder: Path) -> dict:
-    receipt = json.loads((folder / RECEIPT).read_text(encoding="utf-8"))
-    if receipt["outputs"] != _output_inventory(folder):
-        raise ValueError("replay outputs do not match receipt")
-    return {"verified": True, "status": receipt["status"], "revision": receipt["plan"]["revision"],
-            "outputs": len(receipt["outputs"])}
+def required_outputs(plan: dict) -> set[str]:
+    """Expected minimum files for a completed allowlisted research job."""
+    if plan["kind"] == "mine":
+        return {"readings.json"}
+    if plan["kind"] == "btcx":
+        return {"btcx_metrics.json"}
+    if plan["kind"] != "campaign":
+        raise ValueError("invalid replay kind")
+    return {"campaign_summary.json", "hypotheses.json", "holdout.json", "ladder.json", "trials.jsonl"} | {
+        f"trial_{kind}_{market}.parquet"
+        for market in plan["markets"] for kind in ("net", "gross", "turnover")
+    }
 
+
+def verify_replay(folder: Path, *, expected_sha256: str | None = None,
+                  data_dir: Path | None = None) -> dict:
+    """Verify local evidence; an independently held digest is needed against coordinated tampering."""
+    receipt_path = folder / RECEIPT
+    if not receipt_path.is_file() or receipt_path.is_symlink() or receipt_path.is_junction():
+        raise ValueError("missing or unsafe replay receipt")
+    digest = sha256_file(receipt_path)
+    if expected_sha256 is not None and (not re.fullmatch(r"[0-9a-f]{64}", expected_sha256)
+                                       or digest != expected_sha256):
+        raise ValueError("independently pinned receipt digest mismatch")
+    receipt = _json_result(receipt_path)
+    if receipt["schema_version"] not in (1, 2) or receipt["status"] not in ("complete", "failed"):
+        raise ValueError("invalid replay receipt schema/status")
+    plan = receipt["plan"]
+    file_record(folder, "plan.json")
+    if plan != _json_result(folder / "plan.json") or plan["schema_version"] != 1:
+        raise ValueError("receipt plan does not match saved plan")
+    if not re.fullmatch(r"[0-9a-f]{40}", plan["revision"]):
+        raise ValueError("invalid replay revision")
+    note = plan["holdout_note"]
+    if note == "no claim of new untouched holdout":
+        note = ""
+    spec = ReplaySpec(plan["kind"], plan["data"], tuple(plan["markets"]), plan["prior_trials"], note)
+    argv, inputs = job_definition(spec)
+    if argv != plan["script_argv"] or set(inputs) != set(plan["inputs"]):
+        raise ValueError("receipt plan differs from allowlisted profile")
+    for row in [plan["dependency_lock"], *plan["inputs"].values()]:
+        if (not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+                or type(row["bytes"]) is not int or row["bytes"] < 0):
+            raise ValueError("invalid receipt file fingerprint")
+    inventory = _output_inventory(folder)
+    if receipt["outputs"] != inventory:
+        raise ValueError("replay outputs do not match receipt")
+    if receipt["status"] == "complete":
+        if (type(receipt["returncode"]) is not int or receipt["returncode"] != 0
+                or receipt.get("input_bytes_unchanged") is not True
+                or (receipt["schema_version"] == 2 and receipt.get("source_unchanged") is not True)
+                or not required_outputs(plan) <= set(inventory)):
+            raise ValueError("inconsistent completed replay receipt")
+    current_inputs_match = None
+    if data_dir is not None:
+        current_inputs_match = {p: file_record(data_dir, p) for p in plan["inputs"]} == plan["inputs"]
+        if not current_inputs_match:
+            raise ValueError("current input bytes differ from replay plan")
+    return {"verified": True, "status": receipt["status"], "revision": plan["revision"],
+            "outputs": len(inventory), "receipt_sha256": digest,
+            "independently_pinned": expected_sha256 is not None,
+            "current_inputs_match": current_inputs_match,
+            "postrun_source_verified": receipt.get("source_unchanged") is True}
 
 def _reject_constant(value: str):
     raise ValueError(f"invalid non-finite JSON constant {value}")
