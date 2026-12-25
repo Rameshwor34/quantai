@@ -271,6 +271,8 @@ def simulate_miner(
         price, difficulty, tariff, r, subsidy=subsidy, fee_share=fee_share, pool_fee=pool_fee,
         halving_diff_drop=halving_diff_drop,
     )
+    from quantai.mine.diagnostics import path_risk
+
     loss_prob = float(np.mean(margins < 0.0))
     return {
         "assumptions": {
@@ -301,6 +303,7 @@ def simulate_miner(
         "margin": today,
         "breakeven": float(today["breakeven_tariff"]),
         "loss_probability": loss_prob,
+        "path_risk": path_risk(margins),
         "prob_any_month_loss": float(np.mean((margins < 0).any(axis=0))),
         "prob_all_months_loss": float(np.mean((margins < 0).all(axis=0))),
         "prob_loss_first_month": float(np.mean(margins[0] < 0.0)),

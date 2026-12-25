@@ -101,6 +101,8 @@ def evaluate_test_predictions(
     steps = graph.step[test_idx]
     y = graph.labels[test_idx]
     p = np.asarray(prob, dtype=float)
+    from quantai.btcx.diagnostics import probability_diagnostics
+
     pooled = binary_metrics(y, p, threshold)
     pre = steps <= DRIFT_STEP - 1
     post = steps >= DRIFT_STEP
@@ -109,6 +111,11 @@ def evaluate_test_predictions(
         "pre_drift": binary_metrics(y[pre], p[pre], threshold) if pre.any() else None,
         "post_drift": binary_metrics(y[post], p[post], threshold) if post.any() else None,
         "per_step": {},
+        "probability_diagnostics": {
+            "pooled": probability_diagnostics(y, p) if len(y) else None,
+            "pre_drift": probability_diagnostics(y[pre], p[pre]) if pre.any() else None,
+            "post_drift": probability_diagnostics(y[post], p[post]) if post.any() else None,
+        },
     }
     for t in range(TEST_MIN_STEP, TEST_MAX_STEP + 1):
         m = steps == t
@@ -273,6 +280,9 @@ def run_btcx_benchmark(
         "h3": h3,
         "per_model_seed": {
             m: {str(s): per_model_seed[m][s]["pooled"] for s in seeds} for m in models
+        },
+        "probability_diagnostics_by_model_seed": {
+            m: {str(s): per_model_seed[m][s]["probability_diagnostics"] for s in seeds} for m in models
         },
         "per_model_seed_post_drift": {
             m: {str(s): per_model_seed[m][s]["post_drift"] for s in seeds} for m in models
