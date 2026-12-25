@@ -73,3 +73,15 @@ export const FAMILY_LABELS: Record<string, string> = {
   tree: "Tree",
   linear: "Linear",
 };
+
+/** Preserve the distinction between tiny nonzero probabilities and exact zero. */
+export function fmtProbability(value: number | null | undefined, digits = 3): string {
+  if (value == null || !Number.isFinite(value) || value < 0 || value > 1) return "-";
+  const limit = 10 ** -digits;
+  if (value > 0 && value < limit) return `<${limit.toFixed(digits)}`;
+  return value.toFixed(digits);
+}
+
+export function decisionLabel(value: unknown, yes: string, no: string): string {
+  return value === true ? yes : value === false ? no : "not run";
+}

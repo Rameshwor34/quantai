@@ -57,18 +57,20 @@ export function baseLegend(extra: Record<string, unknown> = {}) {
 }
 
 export function xCategory(dates: string[], extra: Record<string, unknown> = {}) {
-  const sparse = dates.map((d, i) => {
-    const n = dates.length;
-    const step = Math.max(1, Math.round(n / 6));
-    return i % step === 0 || i === n - 1 ? d.slice(0, 7) : "";
-  });
+  const step = Math.max(1, Math.round(dates.length / 6));
+  // Preserve the exact date in the category (tooltips and interactions use it).
+  // Thin only the rendered tick labels, never the data identity.
   return {
     type: "category",
-    data: sparse,
+    data: dates,
     boundaryGap: false,
     axisLine: { lineStyle: { color: COLORS.axis } },
     axisTick: { show: false },
-    axisLabel: axisLabel(),
+    axisLabel: axisLabel({
+      interval: (index: number) => index % step === 0 || index === dates.length - 1,
+      formatter: (date: string) => date.slice(0, 7),
+      hideOverlap: true,
+    }),
     ...extra,
   };
 }

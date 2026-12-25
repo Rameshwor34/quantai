@@ -10,19 +10,78 @@ export function dataUrl(path: string): string {
   return `${BASE_PATH}/data/${path.replace(/^\/+/, "")}`;
 }
 
-export async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, { cache: "force-cache", ...init });
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const body = await res.json();
-      if (body?.detail) detail = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail);
-    } catch {
-      // ignore
+/** Bound waits and reject non-JSON or scalar payloads before rendering. */
+export async function fetchJson<T>(url: string, init?: RequestInit, timeoutMs = 30000): Promise<T> {
+  const controller = new AbortController();
+  const external = init?.signal;
+  const abort = () => controller.abort();
+  if (external?.aborted) abort();
+  else external?.addEventListener("abort", abort, { once: true });
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; abort(); }, timeoutMs);
+  try {
+    const res = await fetch(url, { cache: "force-cache", ...init, signal: controller.signal });
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const body = await res.json();
+        if (body?.detail) detail = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail);
+      } catch {
+        // Preserve HTTP status when no JSON error is available.
+      }
+      throw new Error(detail);
     }
-    throw new Error(detail);
+    let body: unknown;
+    try {
+      body = await res.json();
+    } catch (e) {
+      if (controller.signal.aborted) throw e;
+      throw new Error("Response is not valid JSON.");
+    }
+    if (body === null || typeof body !== "object" || Array.isArray(body)) {
+      throw new Error("Response is not a data record.");
+    }
+    return body as T;
+  } catch (e) {
+    if (timedOut) throw new Error("Request timed out. Please retry.");
+    throw e;
+  } finally {
+    clearTimeout(timer);
+    external?.removeEventListener("abort", abort);
   }
-  return (await res.json()) as T;
+}
+
+export function sameRunConfig(a: RunConfig | undefined, b: RunConfig): boolean {
+  return Boolean(a && a.universe === b.universe && a.model === b.model &&
+    a.splitter === b.splitter && a.cost_bps === b.cost_bps && a.seed === b.seed);
+}
+
+export function validateRunResponse(run: RunRecord, cfg: RunConfig, runId: string): RunRecord {
+  if (run.run_id !== runId || !sameRunConfig(run.config, cfg) || !run.meta || !run.metrics || !run.dsr || !run.ladder) {
+    throw new Error("Run response does not match the requested configuration.");
+  }
+  const aligned = (dates: string[] | undefined, ...series: (number[] | undefined)[]) =>
+    Array.isArray(dates) && dates.length > 0 && series.every((values) =>
+      Array.isArray(values) && values.length === dates.length && values.every(Number.isFinite));
+  if (!aligned(run.equity?.dates, run.equity?.gross, run.equity?.net, run.equity?.benchmark) ||
+      !aligned(run.drawdown?.dates, run.drawdown?.net)) {
+    throw new Error("Run response has incomplete or invalid chart observations.");
+  }
+  return run;
+}
+
+export function validateRiskResponse(payload: RiskPayload, setId: string, method: string, alpha: number): RiskPayload {
+  if (!payload.config || payload.config.returns_set !== setId || payload.config.method !== method ||
+      Math.abs(payload.config.alpha - alpha) > 1e-12 || !Number.isFinite(payload.config.alpha) ||
+      !payload.metrics || !payload.weights || !payload.turnover || !Array.isArray(payload.comparison)) {
+    throw new Error("Risk response does not match the requested configuration.");
+  }
+  const weights = Object.values(payload.weights);
+  if (!weights.length || weights.some((value) => !Number.isFinite(value) || value < -1e-8) ||
+      Math.abs(weights.reduce((total, v) => total + v, 0) - 1) > 1e-5) {
+    throw new Error("Risk response has invalid portfolio weights.");
+  }
+  return payload;
 }
 
 export function loadIndex(): Promise<IndexData> {
@@ -43,10 +102,13 @@ export async function runBacktest(cfg: RunConfig): Promise<RunRecord> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(cfg),
     });
-    return fetchJson<RunRecord>(`${API_BASE}/runs/${created.run_id}`, { cache: "no-store" });
+    if (typeof created.run_id !== "string" || !created.run_id) throw new Error("API did not return a run identifier.");
+    const record = await fetchJson<RunRecord>(`${API_BASE}/runs/${encodeURIComponent(created.run_id)}`, { cache: "no-store" });
+    return validateRunResponse(record, cfg, created.run_id);
   }
   const runId = makeRunId(cfg.universe, cfg.model, cfg.splitter, cfg.cost_bps, cfg.seed);
-  return fetchJson<RunRecord>(dataUrl(`runs/${runId}.json`));
+  const record = await fetchJson<RunRecord>(dataUrl(`runs/${runId}.json`));
+  return validateRunResponse(record, cfg, runId);
 }
 
 export async function loadRisk(setId: string, method: string, alpha: number): Promise<RiskPayload> {
@@ -57,10 +119,11 @@ export async function loadRisk(setId: string, method: string, alpha: number): Pr
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ returns_set: setId, method, alpha, bounds: [0, 1] }),
     });
-    return payload;
+    return validateRiskResponse(payload, setId, method, alpha);
   }
   const key = `${setId}__${method}__${Math.round(alpha * 100)}`;
-  return fetchJson<RiskPayload>(dataUrl(`risk/${key}.json`));
+  const payload = await fetchJson<RiskPayload>(dataUrl(`risk/${key}.json`));
+  return validateRiskResponse(payload, setId, method, alpha);
 }
 
 export async function loadExampleGraph(): Promise<ExampleGraph> {

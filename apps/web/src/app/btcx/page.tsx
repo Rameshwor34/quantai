@@ -11,7 +11,9 @@ import {
   PageIntro,
   Panel,
   Pill,
+  Select,
   StatTile,
+  SnapshotNotice,
 } from "@/components/Ui";
 import { dataUrl, fetchJson, loadExampleGraph } from "@/lib/data";
 import type { BtcxMetrics, ExampleGraph, LeaderboardRow } from "@/lib/data";
@@ -78,6 +80,9 @@ export default function BtcxPage() {
     return graphData.nodes.find((n) => String(n.key) === selected) || null;
   }, [selected, graphData]);
 
+  const visibleNodes = useMemo(() => (graphData?.nodes || []).filter(
+    (node) => filter === "all" || node.label === filter), [graphData, filter]);
+
   const h3 = metrics?.h3;
   const proto = metrics?.protocol || {};
   const h3proto = (h3 as unknown as { protocol?: Record<string, unknown> } | undefined)?.protocol || {};
@@ -90,7 +95,8 @@ export default function BtcxPage() {
     if (!metrics?.per_step) return null;
     const ps = metrics.per_step;
     const steps = ps.steps;
-    const mk = (s: number) => (driftStep ? { xAxis: String(s) } : undefined);
+    const mk = (s: number) => (steps.includes(s) ? { xAxis: `t=${s}` } : undefined);
+    const driftVisible = steps.includes(driftStep);
     const series = Object.entries(ps.models).map(([name, m], i) => {
       const values = (stepMetric === "f1" ? m.f1_mean : m.pr_auc_mean).map((v) => Number(v.toFixed(4)));
       return {
@@ -101,7 +107,7 @@ export default function BtcxPage() {
         symbolSize: 3,
         lineStyle: { width: 1.7, color: PALETTE[i % PALETTE.length] },
         itemStyle: { color: PALETTE[i % PALETTE.length] },
-        ...(i === 0
+        ...(i === 0 && driftVisible
           ? {
               markLine: {
                 silent: true,
@@ -118,7 +124,7 @@ export default function BtcxPage() {
               markArea: {
                 silent: true,
                 itemStyle: { color: "rgba(239,68,68,0.06)" },
-                data: [[{ xAxis: String(driftStep) }, { xAxis: String(steps[steps.length - 1]) }]],
+                data: [[{ xAxis: `t=${driftStep}` }, { xAxis: `t=${steps[steps.length - 1]}` }]],
               },
             }
           : {}),
@@ -162,6 +168,7 @@ export default function BtcxPage() {
         five seeds, with a drift marker at t = {driftStep}. H3 asks whether GNN models keep a higher illicit F1 than
         tree models after the drift.
       </PageIntro>
+      <SnapshotNotice>Stored graph benchmarks and example graph predate milestones M01-M40. The corrected graph evaluation has not been rerun to produce these results.</SnapshotNotice>
 
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/export_web_data.py after scripts/run_btcx.py." /> : null}
 
@@ -304,11 +311,11 @@ export default function BtcxPage() {
             {/* H3 card */}
             <Panel
               title="H3 · Post-drift degradation"
-              right={<Badge tone={h3?.rejected ? "red" : "teal"}>{h3?.rejected ? "rejected" : "not rejected"}</Badge>}
+              right={<Badge tone={typeof h3?.rejected !== "boolean" ? "muted" : h3.rejected ? "red" : "teal"}>{typeof h3?.rejected !== "boolean" ? "not run" : h3.rejected ? "rejected" : "not rejected"}</Badge>}
             >
               <p className="text-[13px] leading-relaxed text-mist">
-                {h3?.rejected
-                  ? "H3 rejected: GNN models keep a significantly higher illicit F1 than tree models after the drift (gap CI above 0)."
+                {typeof h3?.rejected !== "boolean" ? "No H3 decision was supplied."
+                  : h3.rejected ? "H3 rejected: GNN models keep a significantly higher illicit F1 than tree models after the drift (gap CI above 0)."
                   : "H3 not rejected: the post-drift GNN − tree illicit F1 gap is not significantly above zero."}
               </p>
               {h3 ? (
@@ -357,7 +364,7 @@ export default function BtcxPage() {
               </>
             }
           >
-            {stepOption ? <EChart label="Line chart of illicit F1 per time step for each model, with the drift at step 43" option={stepOption as EChartsCoreOption} height={310} /> : null}
+            {stepOption ? <EChart label={`Line chart of ${stepMetric === "f1" ? "illicit F1" : "PR-AUC"} per time step, drift at step ${driftStep}`} option={stepOption as EChartsCoreOption} height={310} /> : null}
           </Panel>
 
           {/* graph explorer */}
@@ -400,7 +407,16 @@ export default function BtcxPage() {
               </div>
               <div className="space-y-3 lg:col-span-4">
                 <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3.5">
-                  <div className="text-[10px] uppercase tracking-[0.12em] text-faint">Selected node</div>
+                  <Select
+                    label="Inspect node (keyboard and mouse)"
+                    value={selected ?? ""}
+                    onChange={(value) => setSelected(value || null)}
+                    options={[{ value: "", label: "No node selected" }, ...visibleNodes.map((node) => ({
+                      value: String(node.key), label: `#${node.key} · ${node.label} · t=${node.step}`,
+                    }))]}
+                    hint={`${visibleNodes.length} matching synthetic nodes; selection synchronises with the graph.`}
+                  />
+                  <div aria-live="polite" className="mt-3 text-[10px] uppercase tracking-[0.12em] text-faint">Selected node</div>
                   {selectedNode ? (
                     <>
                       <div className="num mt-1.5 text-lg font-semibold text-money">#{selectedNode.key}</div>

@@ -11,11 +11,12 @@ import {
   PageIntro,
   Panel,
   StatTile,
+  SnapshotNotice,
 } from "@/components/Ui";
 import { dataUrl, fetchJson } from "@/lib/data";
 import type { ReadingsData } from "@/lib/data";
 import { COLORS, PALETTE, TOOLTIP, axisLabel, baseGrid, baseLegend, yValue } from "@/lib/charts";
-import { fmtNum, fmtPct, fmtSigned, fmtUsd } from "@/lib/format";
+import { fmtNum, fmtPct, fmtProbability, fmtSigned, fmtUsd } from "@/lib/format";
 import {
   DEFAULTS,
   RIGS,
@@ -377,6 +378,7 @@ export default function MinePage() {
         Pick a rig and move price, difficulty and electricity tariff. The desk shows miner margin per day, the
         break-even tariff and a 24-month Monte Carlo fan chart with the halving at month {DEFAULTS.halvingMonth}.
       </PageIntro>
+      <SnapshotNotice>Stored mining readings and H4 results predate milestones M01-M40 and have not been rerun using corrected research code. Interactive browser scenarios remain hypothetical calculations, not live forecasts.</SnapshotNotice>
 
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/run_mine.py and scripts/export_web_data.py." /> : null}
 
@@ -685,7 +687,7 @@ export default function MinePage() {
                   <div className="mt-3 space-y-1.5 text-[11px] text-muted">
                     <div className="flex justify-between">
                       <span>Diebold–Mariano (one-sided)</span>
-                      <span className="num text-mist">{fmtNum(h4.dm_statistic, 2)} · p = {fmtNum(h4.p_value, 4)}</span>
+                      <span className="num text-mist">{fmtNum(h4.dm_statistic, 2)} · p = {fmtProbability(h4.p_value, 4)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>OOS R² vs naive trend</span>

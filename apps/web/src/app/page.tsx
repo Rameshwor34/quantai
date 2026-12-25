@@ -7,13 +7,15 @@ import {
   Badge,
   Button,
   ErrorPanel,
+  EvidenceTable,
   LoadingBlock,
   PageIntro,
   Panel,
   Select,
   StatTile,
+  SnapshotNotice,
 } from "@/components/Ui";
-import { loadIndex, runBacktest } from "@/lib/data";
+import { API_BASE, loadIndex, runBacktest, sameRunConfig } from "@/lib/data";
 import type { IndexData, LadderCell, RunConfig, RunRecord } from "@/lib/data";
 import {
   COLORS,
@@ -30,6 +32,7 @@ import {
   SPLITTER_LABELS,
   UNIVERSE_LABELS,
   fmtNum,
+  fmtProbability,
   fmtPct,
   fmtSigned,
 } from "@/lib/format";
@@ -299,7 +302,7 @@ export default function BacktestLabPage() {
   }, [run]);
 
   const dsrValue = run ? run.dsr.dsr : null;
-  const stale = run && (run.config.universe !== cfg.universe || run.config.model !== cfg.model || run.config.splitter !== cfg.splitter || run.config.cost_bps !== cfg.cost_bps || run.config.seed !== cfg.seed);
+  const stale = run && (!sameRunConfig(run.config, cfg) || loading || error !== null);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -308,14 +311,15 @@ export default function BacktestLabPage() {
         title="Backtest Lab"
         right={
           <>
-            <Badge tone="amber">synthetic demo data</Badge>
-            <Badge tone="muted">precomputed runs</Badge>
+            <Badge tone="amber">{run ? (run.meta.synthetic ? "synthetic demo data" : "non-synthetic run - inspect source") : "awaiting data"}</Badge>
+            <Badge tone="muted">{API_BASE ? "API response" : "precomputed runs"}</Badge>
           </>
         }
       >
         Pick universe, model, costs and splitter. See the equity curve, drawdown and the Alpha Survival Ladder:
         Sharpe as each safeguard is switched on. Headline numbers come only from purged walk-forward.
       </PageIntro>
+      <SnapshotNotice>Stored campaign snapshots predate milestones M01-M40 and have not been rerun using the corrected research code. API-served precomputed runs remain historical snapshots.</SnapshotNotice>
 
       {indexError ? (
         <div className="mb-4">
@@ -412,10 +416,10 @@ export default function BacktestLabPage() {
           {run ? (
             <>
               {stale ? (
-                <div className="rounded-md border border-money/30 bg-money/[0.06] px-3 py-2 text-[11px] text-money/90">
+                <div role="status" aria-live="polite" className="rounded-md border border-money/30 bg-money/[0.06] px-3 py-2 text-[11px] text-money/90">
                   Showing the last completed run for {UNIVERSE_LABELS[run.config.universe]} · {MODEL_LABELS[run.config.model]} ·{" "}
                   {SPLITTER_LABELS[run.config.splitter]} · {run.config.cost_bps} bps · seed {run.config.seed}. Press
-                  “Run backtest” to apply the new configuration.
+                  “Run backtest” to apply the new configuration. {loading ? "A request is pending." : error ? "The latest request failed." : ""}
                 </div>
               ) : null}
 
@@ -428,7 +432,7 @@ export default function BacktestLabPage() {
                 />
                 <StatTile
                   label="Deflated Sharpe"
-                  value={dsrValue === null ? "—" : fmtNum(dsrValue, 3)}
+                  value={dsrValue === null ? "—" : fmtProbability(dsrValue, 3)}
                   tone={run.dsr.pass ? "teal" : "neutral"}
                   hint={
                     <>
@@ -508,9 +512,13 @@ export default function BacktestLabPage() {
                 right={<Badge tone="muted">weekly points</Badge>}
               >
                 {equityOption ? <EChart label="Line chart of gross, net and benchmark equity curves" option={equityOption as EChartsCoreOption} height={300} /> : null}
+                <EvidenceTable title="equity curve observations" columns={["Date", "Net", "Gross", "Benchmark"]}
+                  rows={run.equity.dates.map((date, i) => [date, fmtNum(run.equity.net[i], 6), fmtNum(run.equity.gross[i], 6), fmtNum(run.equity.benchmark[i], 6)])} />
                 <div className="mt-2 border-t border-white/[0.06] pt-3">
                   <div className="mb-1 text-[10px] uppercase tracking-[0.12em] text-faint">Drawdown (net)</div>
                   {drawdownOption ? <EChart label="Area chart of net drawdown" option={drawdownOption as EChartsCoreOption} height={150} /> : null}
+                  <EvidenceTable title="drawdown observations" columns={["Date", "Net drawdown"]}
+                    rows={run.drawdown.dates.map((date, i) => [date, fmtPct(run.drawdown.net[i], 4)])} />
                 </div>
               </Panel>
 
@@ -518,8 +526,8 @@ export default function BacktestLabPage() {
                 title="Alpha Survival Ladder"
                 subtitle={`2×2×2 factorial for ${MODEL_LABELS[run.config.model]} · seed ${run.config.seed} · net Sharpe per cell`}
                 right={
-                  <Badge tone={run.ladder.verdict_gate?.passed ? "teal" : "red"}>
-                    {run.ladder.verdict_gate?.passed ? "verdict gate: pass" : "verdict gate: fail"}
+                  <Badge tone={typeof run.ladder.verdict_gate?.passed !== "boolean" ? "muted" : run.ladder.verdict_gate.passed ? "teal" : "red"}>
+                    {typeof run.ladder.verdict_gate?.passed !== "boolean" ? "verdict gate: not run" : run.ladder.verdict_gate.passed ? "verdict gate: pass" : "verdict gate: fail"}
                   </Badge>
                 }
               >
@@ -571,7 +579,7 @@ export default function BacktestLabPage() {
                   <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3">
                     <div className="text-[10px] uppercase tracking-[0.12em] text-faint">Deflated Sharpe</div>
                     <p className="num mt-1 text-[13px] text-mist">
-                      DSR {fmtNum(run.dsr.dsr, 3)} · SR* {fmtNum(run.dsr.sr_star * Math.sqrt(run.dsr.periods_per_year), 2)} / yr
+                      DSR {fmtProbability(run.dsr.dsr, 3)} · SR* {fmtNum(run.dsr.sr_star * Math.sqrt(run.dsr.periods_per_year), 2)} / yr
                     </p>
                     <p className="mt-1 text-[11px] text-muted">
                       N = {run.dsr.n_trials} trials · σ_SR = {fmtNum(run.dsr.sr_std, 3)} per day · T = {run.dsr.n_obs}
@@ -580,12 +588,12 @@ export default function BacktestLabPage() {
                   <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3">
                     <div className="text-[10px] uppercase tracking-[0.12em] text-faint">SPA test (honest model set)</div>
                     <p className="num mt-1 text-[13px] text-mist">
-                      p consistent {run.ladder.spa ? fmtNum(run.ladder.spa.p_consistent, 3) : "—"} ·{" "}
-                      {run.ladder.spa?.pass ? "pass" : "fail"}
+                      p consistent {run.ladder.spa ? fmtProbability(run.ladder.spa.p_consistent, 3) : "—"} ·{" "}
+                      {typeof run.ladder.spa?.pass !== "boolean" ? "not run" : run.ladder.spa.pass ? "pass" : "fail"}
                     </p>
                     <p className="mt-1 text-[11px] text-muted">
-                      Lower {run.ladder.spa ? fmtNum(run.ladder.spa.p_lower, 3) : "—"} · upper{" "}
-                      {run.ladder.spa ? fmtNum(run.ladder.spa.p_upper, 3) : "—"} · best{" "}
+                      Lower {run.ladder.spa ? fmtProbability(run.ladder.spa.p_lower, 3) : "—"} · upper{" "}
+                      {run.ladder.spa ? fmtProbability(run.ladder.spa.p_upper, 3) : "—"} · best{" "}
                       {run.ladder.spa ? MODEL_LABELS[run.ladder.spa.best] || run.ladder.spa.best : "—"}
                     </p>
                   </div>
@@ -618,7 +626,7 @@ export default function BacktestLabPage() {
                             <td className="num">{fmtSigned(c.sharpe, 2)}</td>
                             <td className="num">{fmtSigned(c.metrics?.gross_sharpe, 2)}</td>
                             <td className="num">{fmtPct(c.metrics?.cagr, 1, true)}</td>
-                            <td className="num">{fmtPct(-(c.metrics?.max_drawdown ?? 0), 1)}</td>
+                            <td className="num">{fmtPct(c.metrics?.max_drawdown == null ? null : -c.metrics.max_drawdown, 1)}</td>
                             <td className="num">{fmtNum(c.metrics?.avg_turnover, 2)}</td>
                           </tr>
                         ))}

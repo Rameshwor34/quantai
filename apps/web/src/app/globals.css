@@ -150,3 +150,13 @@ table.data th.num {
   overflow-x: auto;
   white-space: pre;
 }
+
+/* Preserve focus visibility and avoid continuous motion for sensitive users. */
+:where(button, a, input, select, summary):focus-visible {
+  outline: 2px solid #f5b642;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

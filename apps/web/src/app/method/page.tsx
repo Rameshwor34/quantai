@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel } from "@/components/Ui";
 import { dataUrl, fetchJson, loadIndex } from "@/lib/data";
 import type { IndexData, ReadingsData } from "@/lib/data";
-import { fmtNum, fmtPct, fmtSigned } from "@/lib/format";
+import { fmtNum, fmtPct, fmtProbability, fmtSigned } from "@/lib/format";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyRec = Record<string, any>;
@@ -63,7 +63,7 @@ function statusBadge(status: string) {
 }
 
 function Verdict({ ok, yes, no }: { ok: boolean | undefined | null; yes: string; no: string }) {
-  if (ok === null || ok === undefined) return <Badge tone="muted">pending</Badge>;
+  if (typeof ok !== "boolean") return <Badge tone="muted">pending</Badge>;
   return <Badge tone={ok ? "red" : "teal"}>{ok ? yes : no}</Badge>;
 }
 
@@ -128,8 +128,8 @@ export default function MethodPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageIntro eyebrow="05 · Method & data" title="Method & data">
-        What goes in, what it is allowed to prove, and how leakage is caught. Everything on this site runs on{" "}
-        <span className="text-mist">synthetic demo data</span> that follows the guide&apos;s schema and counts; real
+        What goes in, what it is allowed to prove, and how leakage is caught. The interactive demo runs on{" "}
+        <span className="text-mist">synthetic demo data</span> that follows the guide&apos;s schema and counts; the Real evidence page reports separately audited historical aggregates. Real
         Kaggle sources are listed in the register and can be downloaded on your desktop.
       </PageIntro>
 
@@ -183,7 +183,7 @@ export default function MethodPage() {
                       <div className="num mt-1.5 text-[11px] text-muted">
                         best honest: {gate[m].best_honest_model} · mean net SR {fmtSigned(gate[m].honest_net_sharpe_mean, 2)} · DSR{" "}
                         {fmtNum(gate[m].dsr?.dsr, 3)} ({gate[m].dsr_pass ? "pass" : "fail"}) · SPA p{" "}
-                        {fmtNum(gate[m].spa_p_consistent, 3)} ({gate[m].spa_pass ? "pass" : "fail"})
+                        {fmtProbability(gate[m].spa_p_consistent, 3)} ({gate[m].spa_pass ? "pass" : "fail"})
                       </div>
                     </div>
                   ) : null,
@@ -317,7 +317,7 @@ export default function MethodPage() {
                   <Verdict ok={H4.rejected} yes="rejected (no error reduction)" no="not rejected" />
                 </div>
                 <div className="num mt-2.5 space-y-1 text-[11px] text-muted">
-                  <div>Diebold–Mariano statistic {fmtNum(H4.dm_statistic, 2)} · one-sided p {fmtNum(H4.p_value, 4)}</div>
+                  <div>Diebold–Mariano statistic {fmtNum(H4.dm_statistic, 2)} · one-sided p {fmtProbability(H4.p_value, 4)}</div>
                   <div>
                     MSE price {fmtNum(H4.mse_price, 6)} vs naive {fmtNum(H4.mse_naive, 6)} · OOS R² {fmtNum(H4.oos_r2_vs_naive, 3)}
                   </div>

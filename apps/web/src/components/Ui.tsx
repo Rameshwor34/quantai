@@ -167,7 +167,7 @@ export function Button({
 
 export function LoadingBlock({ lines = 4, height }: { lines?: number; height?: number }) {
   if (height) {
-    return <div className="skeleton w-full" style={{ height }} />;
+    return <div role="status" aria-live="polite" aria-label="Loading data" className="skeleton w-full" style={{ height }} />;
   }
   return (
     <div className="space-y-2.5" role="status" aria-live="polite">
@@ -243,6 +243,7 @@ export function Pill({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={`rounded-full border px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em] transition ${
         active
           ? "border-money/60 bg-money/15 text-money"
@@ -252,4 +253,33 @@ export function Pill({
       {children}
     </button>
   );
+}
+
+/** Exact numeric chart observations in a keyboard-readable table. */
+export function EvidenceTable({ title, columns, rows }: {
+  title: string;
+  columns: string[];
+  rows: (string | number)[][];
+}) {
+  return (
+    <details className="mt-3 rounded-lg border border-white/[0.07] bg-ink-900/50">
+      <summary className="cursor-pointer px-3 py-2 text-xs text-muted">View {title} ({rows.length} rows)</summary>
+      <div className="overflow-x-auto px-3 pb-3">
+        <table className="data">
+          <caption className="sr-only">{title}</caption>
+          <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+          <tbody>{rows.map((row, index) => (
+            <tr key={index}>{row.map((cell, col) => <td key={col} className={col ? "num" : ""}>{cell}</td>)}</tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+/** Separate stored historical results from current-code computation. */
+export function SnapshotNotice({ children }: { children: ReactNode }) {
+  return <aside aria-label="Result provenance" className="mb-4 rounded-lg border border-money/30 bg-money/[0.06] p-3 text-xs leading-relaxed text-muted">
+    <strong className="text-money">Result provenance:</strong> {children}
+  </aside>;
 }

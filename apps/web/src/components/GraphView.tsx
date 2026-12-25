@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Graph from "graphology";
 import Sigma from "sigma";
 import type { ExampleGraph } from "@/lib/data";
@@ -35,6 +35,7 @@ export default function GraphView({
   onSelect: (key: string | null) => void;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [renderError, setRenderError] = useState(false);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
 
@@ -66,7 +67,9 @@ export default function GraphView({
     if (!container) return;
     container.innerHTML = "";
 
-    const renderer = new Sigma(graph, container, {
+    let renderer: Sigma;
+    try {
+      renderer = new Sigma(graph, container, {
       renderEdgeLabels: false,
       defaultNodeColor: "#64748b",
       defaultEdgeColor: "rgba(130,152,164,0.22)",
@@ -119,7 +122,12 @@ export default function GraphView({
         }
         return { ...a, hidden: false, color: "rgba(130,152,164,0.05)" };
       },
-    });
+      });
+      setRenderError(false);
+    } catch {
+      setRenderError(true);
+      return;
+    }
 
     renderer.on("clickNode", ({ node }: { node: string }) => {
       onSelectRef.current(String(node));
@@ -134,10 +142,12 @@ export default function GraphView({
   }, [graph, filter, selected]);
 
   return (
-    <div
-      ref={containerRef}
-      className="h-full w-full cursor-grab rounded-lg bg-[radial-gradient(ellipse_at_center,rgba(19,78,74,0.25),rgba(5,9,12,0.9))]"
-      aria-label="Interactive example graph of synthetic transaction nodes"
-    />
+    <div className="relative h-full w-full">
+      <div ref={containerRef} className="h-full w-full cursor-grab rounded-lg bg-[radial-gradient(ellipse_at_center,rgba(19,78,74,0.25),rgba(5,9,12,0.9))]"
+        role="img" aria-label="Interactive example graph of synthetic transaction nodes" />
+      {renderError ? <p role="alert" className="absolute inset-0 grid place-content-center p-4 text-sm text-muted">
+        The graphics renderer is unavailable. Use the node selector to inspect the synthetic data without WebGL.
+      </p> : null}
+    </div>
   );
 }

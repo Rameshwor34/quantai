@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
-import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel, Pill, StatTile } from "@/components/Ui";
+import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel, Pill, StatTile, SnapshotNotice } from "@/components/Ui";
 import { loadIndex } from "@/lib/data";
 import { COLORS, TOOLTIP, axisLabel, baseGrid, baseLegend, yValue } from "@/lib/charts";
-import { MODEL_LABELS, fmtNum, fmtPct, fmtSigned } from "@/lib/format";
+import { MODEL_LABELS, decisionLabel, fmtNum, fmtPct, fmtProbability, fmtSigned } from "@/lib/format";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRec = Record<string, any>;
@@ -20,7 +20,7 @@ const MARKET_LABEL: Record<string, string> = { equities: "S&P 500 equities", cry
 const name = (m: string) => MODEL_LABELS[m] || m;
 
 function Verdict({ ok, yes, no, detail }: { ok?: boolean; yes: string; no: string; detail?: string }) {
-  if (ok === undefined || ok === null) return <span className="text-faint">not run</span>;
+  if (typeof ok !== "boolean") return <span className="text-faint">not run</span>;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
       <Badge tone={ok ? "teal" : "red"}>{ok ? `✓ ${yes}` : `✕ ${no}`}</Badge>
@@ -258,6 +258,7 @@ export default function EvidencePage() {
         Every study below ran through the pre-registered protocol on real public data. The other pages demonstrate the same
         tools on synthetic panels. Only aggregates are published; no price, coin or transaction rows.
       </PageIntro>
+      <SnapshotNotice>These historical real-data aggregates predate milestones M01-M40 and have not been rerun using the corrected research code. They are not validation of the latest implementation.</SnapshotNotice>
 
       <Panel title="Pre-registered hypotheses" bodyClassName="px-4 py-1 sm:px-5">
         <div className="hidden gap-x-6 pt-3 text-[11px] uppercase tracking-[0.06em] text-muted lg:grid lg:grid-cols-[minmax(0,1.1fr)_1fr_1fr]">
@@ -300,7 +301,7 @@ export default function EvidencePage() {
               {["equities", "crypto"].map((k) => (
                 <div key={k} className="flex flex-wrap items-center gap-2">
                     <span className="w-14 text-[11px] text-muted lg:hidden">{k === "equities" ? "Equities" : "Crypto"}</span>
-                  {markets[k] ? (
+                  {typeof markets[k]?.gate?.passed === "boolean" ? (
                     <Badge tone={markets[k].gate?.passed ? "teal" : "red"}>{markets[k].gate?.passed ? "✓ pass" : "✕ fail"}</Badge>
                   ) : (
                     <span className="text-faint">not run</span>
@@ -315,8 +316,8 @@ export default function EvidencePage() {
                   <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
                     <Badge tone="amber">depends on window</Badge>
                     <span className="num text-[11px] text-muted">
-                      steps 35–49: {ell.H3.pooled?.rejected_h3 ? "rejected" : "not rejected"} · steps 43–49:{" "}
-                      {ell.H3.post_drift?.rejected_h3 ? "rejected" : "not rejected"}, by {fmtSigned(ell.H3.post_drift?.gap_mean, 3)} F1
+                      steps 35–49: {decisionLabel(ell.H3.pooled?.rejected_h3, "rejected", "not rejected")} · steps 43–49:{" "}
+                      {decisionLabel(ell.H3.post_drift?.rejected_h3, "rejected", "not rejected")}, by {fmtSigned(ell.H3.post_drift?.gap_mean, 3)} F1
                     </span>
                   </span>
                 ) : (
@@ -331,12 +332,14 @@ export default function EvidencePage() {
                   ok={h4.error_reduction_significant}
                   yes="supported"
                   no="not supported"
-                  detail={`${fmtNum(h4.design?.n_forecasts, 0)} months · DM ${fmtNum(h4.dm_statistic)} · p ${fmtNum(h4.p_value, 3)}`}
+                  detail={`${fmtNum(h4.design?.n_forecasts, 0)} months · DM ${fmtNum(h4.dm_statistic)} · p ${fmtProbability(h4.p_value, 3)}`}
                 />
               </div>
             </div>
           </div>
       </Panel>
+
+      <p className="my-3 text-xs text-muted">A confidence interval spanning zero does not establish equivalence or prove that an edge vanishes. These are historical research results, not deployment or investment recommendations.</p>
 
       {m ? (
         <>
@@ -358,7 +361,7 @@ export default function EvidencePage() {
             <StatTile
               label="Best honest model"
               value={fmtSigned(gate.honest_net_sharpe_mean)}
-              hint={`${name(gate.best_honest_model)}, mean of 3 seeds. DSR ${fmtNum(gate.dsr, 3)} (needs 0.95), SPA p ${fmtNum(gate.spa_p_consistent, 3)}`}
+              hint={`${name(gate.best_honest_model)}, mean of 3 seeds. DSR ${fmtProbability(gate.dsr, 3)} (needs 0.95), SPA p ${fmtProbability(gate.spa_p_consistent, 3)}`}
             />
             <StatTile
               label="Holdout, same model"

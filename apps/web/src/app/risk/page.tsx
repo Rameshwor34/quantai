@@ -6,11 +6,13 @@ import EChart from "@/components/EChart";
 import {
   Badge,
   ErrorPanel,
+  EvidenceTable,
   LoadingBlock,
   PageIntro,
   Panel,
   Select,
   StatTile,
+  SnapshotNotice,
 } from "@/components/Ui";
 import { API_BASE, loadIndex, loadRisk } from "@/lib/data";
 import type { IndexData, RiskPayload } from "@/lib/data";
@@ -90,6 +92,8 @@ export default function RiskStudioPage() {
   const sets = index?.risk?.sets || [];
   const currentSet = sets.find((s) => s.id === setId);
   const methods = API_BASE ? METHOD_ORDER : STATIC_METHODS;
+  const stale = payload && (loading || error !== null || payload.config.returns_set !== setId ||
+    payload.config.method !== method || payload.config.alpha !== alpha);
 
   // ---------------- charts ----------------
   const weightsOption = useMemo(() => {
@@ -323,6 +327,7 @@ export default function RiskStudioPage() {
         weight heat-map. HRP links assets by √((1−ρ)/2) and splits capital by inverse cluster variance; min-CVaR solves
         the Rockafellar–Uryasev linear programme.
       </PageIntro>
+      <SnapshotNotice>Static Risk Studio results use synthetic return-set snapshots. API portfolio requests use the connected server implementation; neither mode provides live market forecasts.</SnapshotNotice>
 
       {indexError ? (
         <div className="mb-4">
@@ -355,8 +360,7 @@ export default function RiskStudioPage() {
                   value={alpha}
                   onChange={(v) => onSelect(setId, method, v)}
                   options={ALPHAS.map((a) => ({ value: a, label: `${a.toFixed(2)}` }))}
-                  disabled={Boolean(API_BASE)}
-                  hint={API_BASE ? "Live API: edit alpha in the request body (0.5–1.0)." : "Static demo: precomputed for α = 0.90 and 0.95."}
+                  hint={API_BASE ? "API: request the selected confidence level." : "Static demo: precomputed for 0.90 and 0.95."}
                 />
                 <div className="rounded-md border border-white/[0.07] bg-ink-900/60 px-3 py-2 text-[11px] text-muted">
                   <div className="flex items-center justify-between">
@@ -394,6 +398,10 @@ export default function RiskStudioPage() {
 
           {payload ? (
             <>
+              {stale ? <div role="status" aria-live="polite" className="rounded-lg border border-money/30 bg-money/[0.06] p-3 text-xs text-money/90">
+                Showing previous result: {payload.title || payload.config.returns_set} - {METHOD_LABELS[payload.config.method] || payload.config.method} - confidence {payload.config.alpha.toFixed(2)}.
+                {loading ? " Updating requested settings." : error ? " Latest request failed; retry to update." : " Results do not match selected settings."}
+              </div> : null}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
                 <StatTile label="Exp. return / yr" value={fmtPct(payload.metrics.ann_return, 1, true)} tone="amber" hint={`${METHOD_LABELS[payload.config.method] || payload.config.method} · α ${payload.config.alpha.toFixed(2)}`} />
                 <StatTile label="Volatility / yr" value={fmtPct(payload.metrics.ann_vol, 1)} tone="teal" hint={`${payload.n_obs} observations`} />
@@ -410,6 +418,8 @@ export default function RiskStudioPage() {
               <div className="grid gap-4 xl:grid-cols-2">
                 <Panel title="Weights" subtitle={`${METHOD_LABELS[payload.config.method] || payload.config.method} · ${payload.title || payload.returns_set}`}>
                   {weightsOption ? <EChart label="Bar chart of portfolio weights" option={weightsOption as EChartsCoreOption} height={Math.max(200, 34 + 30 * Object.keys(payload.weights).length)} /> : null}
+                  <EvidenceTable title="portfolio weight values" columns={["Asset", "Weight"]}
+                    rows={Object.entries(payload.weights).sort((a, b) => b[1] - a[1]).map(([asset, value]) => [asset, fmtPct(value, 4)])} />
                 </Panel>
                 <Panel title="Efficient frontier" subtitle="Min volatility for a grid of target returns (Ledoit–Wolf covariance); dots are the four methods.">
                   {frontierOption ? <EChart label="Efficient frontier with the four portfolio methods marked" option={frontierOption as EChartsCoreOption} height={Math.max(260, 34 + 30 * Object.keys(payload.weights).length)} /> : null}
