@@ -11,6 +11,7 @@ from quantai_api.contract import canonical_json
 from quantai_api.offline_client import ClientContractError, RequestRecipe, _parse_json, _validate_local_client
 from quantai_api.recipe_document import conditional_document, import_document
 from quantai_api.result_document import aggregate_result, compare_results, verify_result
+from quantai_api.semantic_recipe import effective_fingerprint
 
 MANIFEST_VERSION = "quantai-consumer-batch-v1"
 REPORT_VERSION = "quantai-consumer-batch-report-v1"
@@ -139,7 +140,12 @@ def _manifest(consumer: ConsumerContract, entries: list[dict], policy: str) -> d
 def draft_batch(consumer: ConsumerContract, documents: list[dict], *, policy: str = "stop") -> dict:
     if not isinstance(documents, list) or not 1 <= len(documents) <= MAX_BATCH_ITEMS:
         raise ClientContractError("invalid batch document count")
-    return _manifest(consumer, [{"document": doc} for doc in documents], policy)
+    entries = [{"document": doc} for doc in documents]
+    prepared, _ = _prepare(consumer, entries, policy)
+    identities = [effective_fingerprint(item.recipe) for item in prepared]
+    if len(identities) != len(set(identities)):
+        raise ClientContractError("duplicate effective batch inputs")
+    return _manifest(consumer, entries, policy)
 
 
 def verify_manifest(consumer: ConsumerContract, manifest: dict) -> list[_Prepared]:
@@ -152,6 +158,20 @@ def verify_manifest(consumer: ConsumerContract, manifest: dict) -> list[_Prepare
     if canonical_json(rebuilt) != canonical_json(manifest):
         raise ClientContractError("batch manifest digest, contract or budget mismatch")
     return _prepare(consumer, manifest["entries"], manifest["failure_policy"])[0]
+
+
+def review_effective_batch(consumer: ConsumerContract, manifest: dict) -> dict:
+    """Flag equivalent prior recipes without rewriting historic valid manifests."""
+    items = verify_manifest(consumer, manifest)
+    groups = {}
+    for index,item in enumerate(items):
+        groups.setdefault(effective_fingerprint(item.recipe), []).append(index)
+    value = {"version":"quantai-effective-batch-review-v1","manifest_sha256":manifest["manifest_sha256"],
+             "effective_input_count":len(groups),"item_count":len(items),
+             "duplicate_groups":[{"effective_sha256":key,"indexes":indexes}
+                                 for key,indexes in groups.items() if len(indexes)>1],
+             "scope":"Metadata review of declared effective inputs only. Existing manifest and receipt bindings unchanged."}
+    return value | {"review_sha256":_sha(value)}
 
 
 def review_batch(consumer: ConsumerContract, manifest: dict) -> dict:

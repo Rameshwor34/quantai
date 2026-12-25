@@ -90,12 +90,12 @@ def test_exact_prepared_local_wire_and_identity_response(monkeypatch):
 @pytest.mark.parametrize("headers,data",[
     ([(b"etag",b'"a"'),(b"etag",b'"a"')],b"{}"),
     ([(b"content-type",b"application/json"),(b"content-type",b"application/json")],b"{}"),
-    ([(b"content-encoding",b"gzip")],gzip.compress(b"{}")),
+    ([(b"content-encoding",b"gzip")],gzip.compress(b"{}",mtime=0)),
     ([(b"set-cookie",b"private=hidden")],b"{}"),
     ([(b"content-length",b"100")],b"{}"),
     ([(b"content-length",b"99999999")],b"{}"),
     ([(b"x-test",b"a\r\nb")],b"{}"),
-])
+], ids=["duplicate-etag", "duplicate-content-type", "gzip", "cookie", "wrong-length", "oversized-length", "header-control"])
 def test_invalid_raw_response_rejected_without_cookie_retention(headers,data,monkeypatch):
     monkeypatch.setattr(httpx.HTTPTransport,"handle_request",no_network)
     async def app(scope,receive,send):

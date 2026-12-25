@@ -16,6 +16,7 @@ from quantai_api.consumer_batch import (
     prepare_conditional_batch,
     review_batch,
     review_checkpoint,
+    review_effective_batch,
     verify_batch_report,
 )
 from quantai_api.consumer_conformance import (
@@ -61,6 +62,7 @@ from quantai_api.recipe_document import (
 from quantai_api.result_document import (
     MAX_RESULT_ENVELOPE_BYTES,
     aggregate_result,
+    compare_equivalent_results,
     compare_results,
     parse_result_envelope,
     proof_bundle,
@@ -68,6 +70,7 @@ from quantai_api.result_document import (
     verify_result,
 )
 from quantai_api.runtime_compatibility import MAX_REPORT_BYTES, compare_releases, verify_runtime_report
+from quantai_api.semantic_recipe import recipe_equivalence
 
 
 class _Parser(argparse.ArgumentParser):
@@ -102,6 +105,8 @@ def _parser() -> argparse.ArgumentParser:
         ("result", "build aggregate result from document and receipt; conditional success needs prior result"),
         ("verify-result", "verify an aggregate result entry or opt-in proof bundle without execution"),
         ("compare-results", "compare two compatible aggregate result entries; metadata only"),
+        ("compare-equivalent-results", "compare independently verified effective-equivalent result entries"),
+        ("recipe-equivalence", "review normalized effective inputs separately from exact wire identities"),
         ("proof-bundle", "explicitly bundle reviewed synthetic settings and aggregate result, no raw response"),
     ):
         command = commands.add_parser(name, help=description)
@@ -126,7 +131,7 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--input", type=Path, help="bounded JSON from file; default stdin")
         if name == "consumer-execute":
             command.add_argument("--execute-local", action="store_true", help="explicit single credential-free local request")
-    for name in ("batch-draft", "batch-review", "batch-execute", "batch-verify", "batch-conditional", "batch-compare"):
+    for name in ("batch-draft", "batch-review", "batch-execute", "batch-verify", "batch-conditional", "batch-compare", "batch-effective-review"):
         command = commands.add_parser(name, help="bounded local research batch review, execution or aggregate comparison")
         command.add_argument("--input", type=Path, help="bounded JSON batch input; default stdin")
         if name in ("batch-draft", "batch-conditional"):
@@ -301,6 +306,9 @@ def main(argv: list[str] | None = None) -> int:
             inventory = contract_inventory(schema)
             consumer = admit_consumer(canonical_json(schema), inventory, expected_sha256=inventory["canonical_schema_sha256"])
             data = _read(args.input, batch=True)
+            if args.action == "batch-effective-review":
+                _print(review_effective_batch(consumer, data))
+                return 0
             if args.action == "batch-checkpoint-execute" and set(data) in ({"manifest"}, {"manifest", "checkpoint"}):
                 if "checkpoint" in data and not isinstance(data["checkpoint"], dict):
                     raise ClientContractError("a supplied checkpoint must be a verified object")
@@ -367,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
                 "scope": "Installed local contract; digest is not a signature.",
             })
             return 0
-        if args.action in ("result", "verify-result", "compare-results", "proof-bundle"):
+        if args.action in ("result", "verify-result", "compare-results", "compare-equivalent-results", "recipe-equivalence", "proof-bundle"):
             if args.action == "proof-bundle" and not args.include_recipe:
                 raise ClientContractError("proof bundle requires explicit --include-recipe")
             data = _read(args.input, result=True)
@@ -384,10 +392,12 @@ def main(argv: list[str] | None = None) -> int:
                         raise ClientContractError("verification requires result and reviewed recipe")
                     output = verify_result(contract, data["document"], data["result"],
                                            parent_document=data.get("parent_document"), parent_result=data.get("parent_result"))
-            elif args.action == "compare-results":
+            elif args.action in ("compare-results", "compare-equivalent-results", "recipe-equivalence"):
                 if set(data) != {"left", "right"}:
                     raise ClientContractError("comparison requires two result entries")
-                output = compare_results(contract, data["left"], data["right"])
+                handler = {"compare-results":compare_results, "compare-equivalent-results":compare_equivalent_results,
+                           "recipe-equivalence":recipe_equivalence}[args.action]
+                output = handler(contract, data["left"], data["right"])
             else:
                 output = proof_bundle(contract, data)
             _print(output)

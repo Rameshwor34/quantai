@@ -22,10 +22,12 @@ from quantai_api.offline_client import (
 )
 from quantai_api.recipe_document import import_document, review_document
 from quantai_api.resilience import MAX_RESPONSE_BYTES
+from quantai_api.semantic_recipe import effective_fingerprint
 from quantai_api.store import SYNTHETIC_PANEL_SHA256
 
 RESULT_VERSION = "quantai-aggregate-result-v1"
 DIFF_VERSION = "quantai-aggregate-comparison-v1"
+EFFECTIVE_DIFF_VERSION = "quantai-effective-result-comparison-v1"
 BUNDLE_VERSION = "quantai-opt-in-proof-bundle-v1"
 MAX_RESULT_ENVELOPE_BYTES = 192 * 1024
 _HEX = re.compile(r"[0-9a-f]{64}")
@@ -199,6 +201,21 @@ def compare_results(contract: AdmittedContract, left: dict, right: dict) -> dict
     a, b = _entry(contract, left), _entry(contract, right)
     if a["semantic_recipe_sha256"] != b["semantic_recipe_sha256"] or a["contract_sha256"] != b["contract_sha256"]:
         raise ClientContractError("incompatible research recipes")
+    return _compare_verified(a, b, a["semantic_recipe_sha256"])
+
+
+def compare_equivalent_results(contract: AdmittedContract, left: dict, right: dict) -> dict:
+    """Opt-in comparison of independently verified receipts with normalized effective inputs."""
+    a, b = _entry(contract, left), _entry(contract, right)
+    ar, br = import_document(contract, left["document"]), import_document(contract, right["document"])
+    effective = effective_fingerprint(ar)
+    if effective != effective_fingerprint(br):
+        raise ClientContractError("different effective research inputs")
+    report = _compare_verified(a, b, effective, normalized=True)
+    return report
+
+
+def _compare_verified(a: dict, b: dict, semantic: str, *, normalized: bool = False) -> dict:
     if a["effective_representation"] is None or b["effective_representation"] is None:
         raise ClientContractError("cannot compare unavailable result representations")
     ar, br = a["receipt"], b["receipt"]
@@ -211,8 +228,8 @@ def compare_results(contract: AdmittedContract, left: dict, right: dict) -> dict
     if match and ae["bytes"] != be["bytes"]:
         raise ClientContractError("equal digest with incompatible declared representation size")
     report = {
-        "version": DIFF_VERSION, "contract_sha256": a["contract_sha256"],
-        "semantic_recipe_sha256": a["semantic_recipe_sha256"],
+        "version": EFFECTIVE_DIFF_VERSION if normalized else DIFF_VERSION, "contract_sha256": a["contract_sha256"],
+        "semantic_recipe_sha256": semantic,
         "left_result_sha256": a["result_sha256"], "right_result_sha256": b["result_sha256"],
         "method": ar["method"], "route_template": ar["route_template"],
         "status_codes": [ar["status_code"], br["status_code"]],
@@ -228,6 +245,10 @@ def compare_results(contract: AdmittedContract, left: dict, right: dict) -> dict
         "numeric_outcome_comparison_available": False,
         "scope": _LIMITATION,
     }
+    if normalized:
+        report["scope"] = _LIMITATION + " Effective declared inputs normalized; exact recipe identities remain independent."
+        report["exact_recipe_digests"] = [ar["recipe_sha256"], br["recipe_sha256"]]
+        report["effective_recipe_sha256"] = report.pop("semantic_recipe_sha256")
     return report | {"comparison_sha256": _sha(report)}
 
 
