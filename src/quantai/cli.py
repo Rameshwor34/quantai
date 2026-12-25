@@ -60,6 +60,19 @@ def parser() -> argparse.ArgumentParser:
     match.add_argument("before", type=Path)
     match.add_argument("after", type=Path)
     match.add_argument("--market", choices=["equities", "crypto"], required=True)
+    graph_summary = sub.add_parser("verify-graph-summary", help="verify corrected aggregate graph arithmetic without raw records")
+    graph_summary.add_argument("file", type=Path)
+    graph_summary.add_argument("--expected-sha256", required=True)
+    inventory = sub.add_parser("verify-dependency-inventory", help="reproduce a local declared-lock dependency inventory from exact Git source")
+    inventory.add_argument("file", type=Path)
+    inventory.add_argument("--repo", type=Path, required=True)
+    inventory.add_argument("--expected-sha256", required=True)
+    npm = sub.add_parser("audit-npm-lock", help="audit declared npm lock metadata offline, not installed package authenticity")
+    npm.add_argument("--repo", type=Path, required=True)
+    npm.add_argument("--revision", required=True)
+    tests = sub.add_parser("verify-test-receipt", help="verify an aggregate test receipt without claiming test execution")
+    tests.add_argument("file", type=Path)
+    tests.add_argument("--expected-sha256", required=True)
     return root
 
 
@@ -103,10 +116,28 @@ def main(argv: list[str] | None = None) -> int:
         from quantai.research.graph_aggregate_audit import audit_graph_aggregate
 
         result = audit_graph_aggregate(args.folder, require_receipt=args.require_receipt)
-    else:
+    elif command == "compare-campaign":
         from quantai.research.campaign_compare import compare_campaign_market
 
         result = compare_campaign_market(args.before, args.after, args.market)
+    elif command == "verify-graph-summary":
+        from quantai.research.registered_graph_summary import read_pinned, validate_summary
+
+        result = validate_summary(read_pinned(args.file, args.expected_sha256))
+    elif command == "verify-dependency-inventory":
+        from quantai.research.dependency_inventory import verify_inventory
+
+        result = verify_inventory(args.repo, args.file, args.expected_sha256)
+    elif command == "audit-npm-lock":
+        from quantai.research.npm_lock_audit import audit_repo
+
+        result = audit_repo(args.repo, args.revision)
+    elif command == "verify-test-receipt":
+        from quantai.research.test_validation_receipt import verify_receipt
+
+        result = verify_receipt(args.file, expected_sha256=args.expected_sha256)
+    else:
+        raise ValueError("unknown read-only command")
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     return status
 
