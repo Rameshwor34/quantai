@@ -228,6 +228,8 @@ def panel_coverage(
             "year": int(y),
             "members_avg": round(float(need[k].mean()), 1),
             "priced_avg": round(float(have[k].mean()), 1),
-            "coverage_pct": round(100.0 * float(have[k].sum()) / max(1.0, float(need[k].sum())), 1),
+            "coverage_pct": round(100.0 * float(have[k].sum()) / float(need[k].sum()), 1) if need[k].sum() else None,
+            "member_slots": int(need[k].sum()), "priced_slots": int(have[k].sum()),
+            "missing_member_slots": int(need[k].sum() - have[k].sum()),
         })
     return rows

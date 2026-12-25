@@ -109,6 +109,8 @@ def validate_lineage(panel: pd.DataFrame, provenance: pd.DataFrame) -> dict:
         raise ValueError("canonical panel and provenance keys must match in order")
     if not np.array_equal(panel["close"], provenance["close"]):
         raise ValueError("canonical closes must match provenance result")
+    if "volume" in panel and ("volume" not in provenance or not np.array_equal(panel["volume"], provenance["volume"])):
+        raise ValueError("canonical volumes must match provenance result")
     if (provenance["identity_seam"] != provenance["seam_return_assumed"]).any():
         raise ValueError("identity seam assumption flags are inconsistent")
     if (provenance["identity_seam"] & provenance["vendor_conflict_assumed"]).any():
