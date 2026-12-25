@@ -5,9 +5,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
-from quantai.btcx.unknown_calibration_bounds import (
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"src"))
+from quantai.btcx.unknown_calibration_bounds import (  # noqa: E402
     exhaustive_synthetic_witness,
     population_calibration_bounds,
     prior_odds_mean_envelope,
