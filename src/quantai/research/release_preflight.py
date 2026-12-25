@@ -28,6 +28,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_crypto_peg_proxy.py", "scripts/run_checkpoint_study.py",
     "scripts/audit_risk_family.py", "scripts/audit_btcx_baselines.py",
     "scripts/audit_btcx_policy.py", "scripts/verify_research_release.py",
+    "scripts/audit_equity_reconstruction.py", "scripts/run_econometric_control.py",
+    "scripts/audit_allocator_execution.py", "scripts/audit_btcx_controlled_drift.py",
+    "scripts/audit_graph_aggregate.py", "scripts/build_local_package.py",
 )
 
 
