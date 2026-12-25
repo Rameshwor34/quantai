@@ -2,7 +2,7 @@
 
 import {useState} from "react";
 import {Badge,Button,Panel,Select} from "@/components/Ui";
-import {AUDIT_REVISION,REPLAY_REVISION,REPLAY_RECEIPT,CRYPTO_REPLAY_REVISION,CRYPTO_REPLAY_RECEIPT,CRYPTO_REPLAY_ROWS,PUBLIC_RECEIPT,DOCS,REPLAY_ROWS,CLASS_OPTIONS,LICENSES,STEPS,filterAudit,auditUrl,reproductionText,type EvidenceClass,type AuditPath} from "@/lib/evidenceAudit";
+import {AUDIT_REVISION,REPLAY_REVISION,REPLAY_RECEIPT,CRYPTO_REPLAY_REVISION,CRYPTO_REPLAY_RECEIPT,CRYPTO_REPLAY_ROWS,PUBLIC_RECEIPT,DOCS,REGISTER_COUNT,READINESS_OPTIONS,filterReadiness,type ReadinessState,REPLAY_ROWS,CLASS_OPTIONS,LICENSES,STEPS,filterAudit,auditUrl,reproductionText,type EvidenceClass,type AuditPath} from "@/lib/evidenceAudit";
 
 function SourceLink({path,children}:{path:AuditPath;children:React.ReactNode}){
   return <a href={auditUrl(path)} target="_blank" rel="noopener noreferrer" className="break-words text-money underline underline-offset-2">{children}</a>;
@@ -10,6 +10,8 @@ function SourceLink({path,children}:{path:AuditPath;children:React.ReactNode}){
 
 export default function ResearchAudit(){
   const [category,setCategory]=useState<"all"|EvidenceClass>("all");
+  const [readiness,setReadiness]=useState<"all"|ReadinessState>("all");
+  const readinessRows=filterReadiness(readiness);
   const [copyStatus,setCopyStatus]=useState("");
   const entries=filterAudit(category);
   const plan=reproductionText();
@@ -56,6 +58,17 @@ export default function ResearchAudit(){
       </details>
       <p className="mt-3 text-xs"><SourceLink path="reports/extension_120_milestones.md">Full M120 evidence and matched-calendar results</SourceLink>{" | "}<SourceLink path="reports/extension_240_milestones.md">Full M240 evidence and matched-calendar results</SourceLink></p>
     </Panel>:null}
+    <Panel title="Research-readiness matrix" subtitle="Pinned report states only, not a live readiness score, publication guarantee or current training status. Evidence is bounded; blocked states and unmet prerequisites are not validated.">
+      <div className="max-w-sm"><Select label="Readiness state" value={readiness} options={READINESS_OPTIONS} onChange={setReadiness}/></div>
+      <p role="status" aria-live="polite" className="mt-2 text-xs text-muted">{readinessRows.length} readiness areas shown</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">{readinessRows.map(row=><article key={row.area} data-readiness-state={row.state} className="min-w-0 rounded border border-white/10 p-3">
+        <Badge tone={row.state==="evidence"?"muted":"amber"}>{READINESS_OPTIONS.find(o=>o.value===row.state)?.label}</Badge>
+        <h3 className="mt-2 text-sm font-medium text-mist">{row.area}</h3>
+        <p className="mt-2 text-xs leading-relaxed break-words text-muted">{row.evidence}</p>
+        <details className="mt-2"><summary className="cursor-pointer text-xs text-money">Next prerequisite</summary><p className="mt-2 text-xs leading-relaxed text-muted">{row.prerequisite}</p></details>
+        <p className="mt-2 text-xs"><SourceLink path={row.source}>Pinned source</SourceLink></p>
+      </article>)}</div>
+    </Panel>
     <Panel title="Data rights and research limitations" subtitle="The repository's data register documents distinct source restrictions; public visibility is not commercial permission.">
       <div className="grid gap-2 sm:grid-cols-2">{LICENSES.map(([dataset,licence,restriction])=><div key={dataset} className="rounded border border-white/10 p-3">
         <h3 className="text-xs font-semibold text-mist">{dataset}</h3><p className="mt-1 text-xs text-muted">{licence}</p>
@@ -63,10 +76,10 @@ export default function ResearchAudit(){
       <p className="mt-3 text-xs text-muted">Review current source terms and obtain suitable licences before commercial use of data, data-dependent outputs or models. Synthetic results, incomplete membership, vendor gaps, unknown graph labels, model selection and prior holdout reopening limit interpretation. No live trading, live mining, investment advice or AML alerting.</p>
       <p className="mt-3 text-xs"><SourceLink path="DATASETS.md">Pinned dataset and licence register</SourceLink></p>
     </Panel>
-    <Panel title="240 milestone registers and reproduction sources" subtitle="Six consecutive 40-milestone registers at a fixed Git commit; links require network when opened.">
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{DOCS.slice(0,6).map(doc=><li key={doc.path} className="rounded border border-white/10 p-3 text-sm"><SourceLink path={doc.path}>{doc.title}</SourceLink></li>)}</ul>
+    <Panel title="400 milestone registers and reproduction sources" subtitle="Ten consecutive 40-milestone registers at a fixed Git commit; links require network when opened.">
+      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{DOCS.slice(0,REGISTER_COUNT).map(doc=><li key={doc.path} className="rounded border border-white/10 p-3 text-sm"><SourceLink path={doc.path}>{doc.title}</SourceLink></li>)}</ul>
       <details className="mt-3 rounded border border-white/10 p-3"><summary className="cursor-pointer text-xs text-money">Additional source reports and scripts</summary>
-        <ul className="mt-3 space-y-2 text-xs">{DOCS.slice(6).map(doc=><li key={doc.path}><SourceLink path={doc.path}>{doc.title}</SourceLink></li>)}</ul>
+        <ul className="mt-3 space-y-2 text-xs">{DOCS.slice(REGISTER_COUNT).map(doc=><li key={doc.path}><SourceLink path={doc.path}>{doc.title}</SourceLink></li>)}</ul>
       </details>
     </Panel>
     <Panel title="Copy or download reproduction steps" subtitle="Local commands only; none execute in the browser. Placeholder paths and digest values must be replaced.">

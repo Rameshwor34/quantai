@@ -16,7 +16,7 @@ for(const token of [audit.CRYPTO_REPLAY_REVISION,audit.CRYPTO_REPLAY_RECEIPT,"1,
 assert(audit.filterAudit("real_heuristic").some(row=>row.summary.includes("not verified stablecoin")));
 assert(audit.reproductionText().includes(audit.CRYPTO_REPLAY_RECEIPT));
 assert(audit.reproductionText().includes("--markets crypto --prior-trials 648"));
-assert(audit.reproductionText().includes("240 milestones"));
+assert(audit.reproductionText().includes("400 milestones"));
 const catalog=read("index.json");assert.equal(data.validateIndex(catalog),catalog);
 assert.throws(()=>data.validateIndex({}),/catalog/);
 assert.throws(()=>data.validateIndex({...catalog,runs:[catalog.runs[0],catalog.runs[0]],n_runs:2}),/duplicate/);

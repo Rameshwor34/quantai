@@ -10,16 +10,16 @@ const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",windowsHi
 const show=p=>git("show",audit.AUDIT_REVISION+":"+p);
 assert.match(audit.AUDIT_REVISION,/^[a-f0-9]{40}$/);
 assert.equal(git("rev-parse",audit.AUDIT_REVISION).trim(),audit.AUDIT_REVISION);
-assert.equal(audit.DOCS.length,22);
+assert.equal(audit.DOCS.length,32);
 const ids=[];
 for(const [i,doc] of audit.DOCS.entries()){
  const url=new URL(audit.auditUrl(doc.path));
  assert.equal(url.origin,"https://github.com");
  assert.equal(url.pathname,"/Rameshwor34/quantai/blob/"+audit.AUDIT_REVISION+"/"+doc.path);
  const content=show(doc.path);assert(content.length>0);
- if(i<6)ids.push(...[...content.matchAll(/^\|\s*M(\d+)\s*\|/gm)].map(v=>Number(v[1])));
+ if(i<audit.REGISTER_COUNT)ids.push(...[...content.matchAll(/^\|\s*M(\d+)\s*\|/gm)].map(v=>Number(v[1])));
 }
-assert.deepEqual(ids,Array.from({length:240},(_,i)=>i+1));
+assert.deepEqual(ids,Array.from({length:400},(_,i)=>i+1));
 assert.throws(()=>audit.auditUrl("../unlisted"),/Unlisted/);
 const m120=show("reports/extension_120_milestones.md");
 for(const row of audit.REPLAY_ROWS)assert(m120.includes("| "+row.join(" | ")+" |"),"Mismatch: "+row[0]);
@@ -45,7 +45,7 @@ for(const step of audit.STEPS){
  for(const script of [...step.command.matchAll(/scripts\/([a-z_]+\.py)/g)])assert(show("scripts/"+script[1]).length>0);
  assert(plan.includes(step.command));
 }
-console.log("Verified all 22 pinned Git paths, consecutive 240 milestones, exact M120 metrics and receipts, evidence classes, licensing source text and deterministic reproduction plan.");
+console.log("Verified all 32 pinned Git paths, consecutive 400 milestones, exact M120 metrics and receipts, evidence classes, licensing source text and deterministic reproduction plan.");
 
 // Optional end-to-end smoke test against the freshly exported static site.
 // Requires locally installed Chrome (or QUANTAI_CHROME_PATH); no external services.

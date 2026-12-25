@@ -1,5 +1,5 @@
 /** Pinned, transcribed aggregate evidence. Source documents are the authority; no public JSON is rewritten. */
-export const AUDIT_REVISION="fc5dd11f95d67f8464f123e98f2dda0d04ae0962";
+export const AUDIT_REVISION="31526050dd2643fe6780f1ef384964464991fe47";
 export const REPLAY_REVISION="0963a38233560b85348a9548a93c924a64b7d9aa";
 export const CRYPTO_REPLAY_REVISION="c604ac54767d14fc8a225228a39ef8fad8f33f79";
 export const CRYPTO_REPLAY_RECEIPT="4c14f1149e0ea349925e202f23b4e87bb4f749e2e3dd5ed729d053c7aec9ed8c";
@@ -12,6 +12,10 @@ export const DOCS=[
   {path:"reports/extension_160_milestones.md",title:"M121–M160"},
   {path:"reports/extension_200_milestones.md",title:"M161–M200"},
   {path:"reports/extension_240_milestones.md",title:"M201–M240 (completed crypto replay)"},
+  {path:"reports/extension_280_milestones.md",title:"M241-M280 (graph replay pending)"},
+  {path:"reports/extension_320_milestones.md",title:"M281-M320"},
+  {path:"reports/extension_360_milestones.md",title:"M321-M360"},
+  {path:"reports/extension_400_milestones.md",title:"M361-M400"},
   {path:"reports/preregistration.md",title:"Pre-registration"},
   {path:"reports/paper.md",title:"Research report"},
   {path:"reports/statistical_input_integrity.md",title:"Statistical input integrity"},
@@ -28,7 +32,14 @@ export const DOCS=[
   {path:"scripts/run_execution_study.py",title:"Synthetic execution CLI"},
   {path:"scripts/verify_research_release.py",title:"Pinned release verification"},
   {path:"scripts/audit_crypto_peg_proxy.py",title:"Local crypto peg-proxy audit"},
+  {path:"scripts/audit_equity_basis_sensitivity.py",title:"Strict equity adjusted-basis audit"},
+  {path:"scripts/audit_h4_robustness.py",title:"Complete-month BTC retrospective audit"},
+  {path:"scripts/audit_btcx_structural_drift.py",title:"Full graph structural audit"},
+  {path:"scripts/audit_registered_checkpoint.py",title:"Independent registered checkpoint audit"},
+  {path:"scripts/audit_dependencies.py",title:"Installed lock discrepancy report"},
+  {path:"scripts/build_local_package.py",title:"Offline package builder and verifier"},
 ] as const;
+export const REGISTER_COUNT=10;
 export type AuditPath=typeof DOCS[number]["path"];
 export function auditUrl(path:AuditPath) {
   if(!DOCS.some(d=>d.path===path))throw new Error("Unlisted audit document.");
@@ -101,7 +112,7 @@ export const ENTRIES:EvidenceEntry[]=[
       "No claim of corrected real-trading benchmark or new skill; distinct from M240 synthetic campaign."],source:"reports/extension_240_milestones.md"},
   {id:"unvalidated",category:"prospective",title:"Corrected real campaigns and operational deployment",status:"Not independently validated",
     summary:"The pinned report register does not establish independently prospective trading performance, operational AML, or profitable mining.",
-    details:["M120 and M240 are corrected synthetic campaigns. The pinned sixth register does not include completed corrected full real-market campaigns or a full registered graph replay; neither retrospective nor prospective validation is implied.",
+    details:["M120 and M240 are corrected synthetic campaigns. The pinned tenth register does not include completed corrected full real-market campaigns or a completed full registered graph replay; neither retrospective nor prospective validation is implied.",
       "Historical equity provenance includes a one-day price/membership endpoint discrepancy. No delisting returns; 53 of 773 historical members have no usable prices, vendor conflicts and missing coverage remain.",
       "A bounded local crypto rebuild used 2,258 existing files, 241,913 canonical rows and 110 candidates. Insufficient pre-study observations meant the frozen stablecoin filter dropped zero stablecoins; publication/revision latency unverified. No claim of new trading skill.",
       "No market order, broker, mining rig or personal AML classification. Future work needs licensed sources, frozen point-in-time windows, untouched evaluation and independent reproduction."],source:"reports/extension_240_milestones.md"},
@@ -137,7 +148,17 @@ export const STEPS=[
     command:"python scripts/audit_crypto_peg_proxy.py --csv-dir LOCAL_COIN_METRICS_CSV --start 2017-01-01 --end 2026-05-23 --top-n 40",source:"scripts/audit_crypto_peg_proxy.py"},
   {title:"9. Verify exact pinned research release",note:"Run from a clean checkout at the pinned documentation revision; --smoke checks documented help commands. Does not run campaigns.",
     command:`python scripts/verify_research_release.py --revision ${AUDIT_REVISION} --smoke`,source:"scripts/verify_research_release.py"},
-  {title:"10. Rebuild the documentation-only bundle",note:"Use a fresh non-existing ZIP path; no data/weights included. Store the actual computed bundle digest separately, then substitute that value in verify.",
+  {title:"10. Verify strict equity adjusted-basis eligibility",note:"Use the original isolated reconstruction bundle and its actual local source files. Legacy price agreement does not verify corporate-action adjustments.",
+    command:'python scripts/audit_equity_basis_sensitivity.py --bundle "EQUITY_RECONSTRUCTION_BUNDLE" --source-data-dir "MATCHING_LOCAL_DATA"',source:"scripts/audit_equity_basis_sensitivity.py"},
+  {title:"11. Complete-month retrospective H4 sensitivity",note:"Supply the actual original daily and monthly files; retrospective only, not a changed primary H4 decision.",
+    command:'python scripts/audit_h4_robustness.py --daily "BTC_DAILY" --monthly "BTC_MONTHLY"',source:"scripts/audit_h4_robustness.py"},
+  {title:"12. Full structural graph and registered checkpoint verification",note:"Requires licensed local data and the original independently retained checkpoint digest, not the failed initial job receipt. Partial checkpoints never supply a verdict.",
+    command:'python scripts/audit_btcx_structural_drift.py --dataset elliptic\npython scripts/audit_registered_checkpoint.py "CHECKPOINT" --frozen-repo "FROZEN_REPO" --data-dir "MATCHING_LOCAL_DATA" --expected-sha256 CHECKPOINT_DIGEST',source:"scripts/audit_registered_checkpoint.py"},
+  {title:"13. Inspect installed runtime before reproducing",note:"Read-only. Exact lock requires every active pin to agree; the recorded Windows runtime did not pass exact-lock admission.",
+    command:"python scripts/audit_dependencies.py --summary\npython scripts/audit_dependencies.py --require-exact",source:"scripts/audit_dependencies.py"},
+  {title:"14. Verify a locally built wheel",note:"Existing wheel only. Package bytes and module checks are not a licence or clean cross-platform install guarantee.",
+    command:'python scripts/build_local_package.py verify "LOCAL_WHEEL.whl"\nquantai doctor',source:"scripts/build_local_package.py"},
+  {title:"15. Rebuild the documentation-only bundle",note:"Use a fresh non-existing ZIP path; no data/weights included. Store the actual computed bundle digest separately, then substitute that value in verify.",
     command:`python scripts/build_evidence_bundle.py build --revision ${AUDIT_REVISION} --out "NEW_DOCUMENTATION_BUNDLE.zip"\npython scripts/build_evidence_bundle.py verify "NEW_DOCUMENTATION_BUNDLE.zip" --expected-sha256 INDEPENDENT_BUNDLE_DIGEST`,source:"scripts/build_evidence_bundle.py"},
 ] as const;
 export function reproductionText(){
@@ -150,5 +171,29 @@ export function reproductionText(){
     "Research and education only; no trading, operational AML or investment advice.",
     "Use the correct pinned worktree and dependencies; substitute placeholders, never overwrite original artifacts.",
     ...STEPS.flatMap(s=>["",s.title,s.note,s.command,"Source: "+auditUrl(s.source)]),
-    "", "Pinned milestone documents (240 milestones):",...DOCS.map(d=>d.title+": "+auditUrl(d.path))].join("\n");
+    "", "Research-readiness matrix (as of pinned register only):",
+    ...READINESS.flatMap(r=>[r.area+" | "+r.state+": "+r.evidence,"Next prerequisite: "+r.prerequisite,"Source: "+auditUrl(r.source)]),
+    "", "Pinned milestone documents (400 milestones):",...DOCS.map(d=>d.title+": "+auditUrl(d.path))].join("\n");
+}
+
+export type ReadinessState="evidence"|"blocked"|"prerequisite";
+export const READINESS_OPTIONS:{value:"all"|ReadinessState;label:string}[]=[
+  {value:"all",label:"All readiness states"},{value:"evidence",label:"Bounded evidence"},
+  {value:"blocked",label:"Blocked / pending"},{value:"prerequisite",label:"Prerequisite unmet"},
+];
+type ReadinessRow={area:string;state:ReadinessState;evidence:string;prerequisite:string;source:AuditPath};
+export const READINESS:ReadinessRow[]=[
+  {area:"Synthetic model evaluation",state:"evidence",evidence:"M120 and M240 completed, reopened synthetic holdouts; DSR/SPA gates failed. Neither is independent real-market validation.",prerequisite:"Independent, untouched, licensed real evaluation with predeclared methodology.",source:"reports/extension_240_milestones.md"},
+  {area:"Real equity adjusted-price basis",state:"blocked",evidence:"ZERO strict verified-declared adjusted-basis eligible rows, assets, sessions and member-slots. All 1,728,300 rows unverified; legacy coverage is 720/773 priced candidates. Price agreement cannot authenticate adjustments.",prerequisite:"Original provider responses, explicit adjusted-close lineage, corporate-action and vintage validation, no missing-session bridges.",source:"reports/extension_320_milestones.md"},
+  {area:"Real crypto eligibility",state:"evidence",evidence:"2,258 local CSVs, 12,430 candidate-months: 858 peg, 7,212 nonpeg, 285 ambiguous, 4,075 unknown. Selected asset-months 4,290 unrestricted, 4,279 excluding peg proxy, 4,242 conservative supported nonpeg. No issuer taxonomy or skill claim.",prerequisite:"Source-vintage validation and independently verified issuer eligibility; rerun registered real campaign only on admissible data.",source:"reports/extension_240_milestones.md"},
+  {area:"BTC price/difficulty H4 sensitivity",state:"evidence",evidence:"189 complete months; 165 retrospective OOS months. Naive/drift/price-lag/AR1 MSE .039443/.034735/.035669/.008222. Holm did not reject price versus naive or drift; AR1 beats drift on both losses and price on MAE only. Primary H4 unchanged.",prerequisite:"Separately preregister independent future observations and forecast semantics; nested-model and finite-sample caveats remain.",source:"reports/extension_400_milestones.md"},
+  {area:"M280 registered real graph replay",state:"blocked",evidence:"Initial run timed out after 2,700.031 seconds (receipt failed); frozen recovery checkpoint independently audited at 20/30 pairs, source/input hashes matched, no H3/leaderboard. Pending at pinned revision, not live progress. No verdict.",prerequisite:"Complete and independently reconcile all 30 eligible pairs, then report the final result with pinned receipt.",source:"reports/extension_400_milestones.md"},
+  {area:"Real graph structural/timing evidence",state:"evidence",evidence:"203,769 nodes, 234,355 same-step edges, 157,205 unknown labels; strict-prior arcs 0 vs snapshot 468,710. Coverage 26.396% pre / 22.527% post; true prevalence change unidentified [-.75451,+.75625]. Neighbor features may not be available at issue time. No causal onset or operational AML claim.",prerequisite:"Independent label-observation mechanism, decision-time feature provenance and real prospective evaluation.",source:"reports/extension_400_milestones.md"},
+  {area:"Installed environment",state:"blocked",evidence:"Windows Python 3.12.10: 93 active pins, 81 exact, 12 drift; 19 inactive platform packages. No missing/unsatisfied metadata edges; pip check clean is not exact reproduction. Torch lock 2.16.0 vs installed 2.15.0+cpu.",prerequisite:"Reproduce clean locked environment with correct platform builds and wheel/ABI integrity checks.",source:"reports/extension_320_milestones.md"},
+  {area:"Local package reproducibility",state:"evidence",evidence:"M360 two byte-identical same-host wheels; M400 offline wheel 84 modules, 89 entries, 269,492 bytes, SHA-256 c660e0f9faa1aeb27a0efbb74bd1877c0b6300b8aaf17a981667968b377643c5. Exact Git module parity and installed doctor passed; not clean cold install or universal platform guarantee.",prerequisite:"Independent locked installations across intended platforms, explicit code/data licensing and vulnerability review.",source:"reports/extension_400_milestones.md"},
+  {area:"Commercial or operational deployment",state:"prerequisite",evidence:"No independent prospective investment, AML or mining evidence. Code MIT metadata is not explicit licence grant; source-specific noncommercial restrictions remain.",prerequisite:"Separate permissions/licences, operational controls, independent evaluation, governance and deployment validation; release engineering alone does not establish publication quality or live readiness.",source:"DATASETS.md"},
+];
+export function filterReadiness(state:"all"|ReadinessState){
+  if(!READINESS_OPTIONS.some(o=>o.value===state))throw new Error("Unknown readiness state.");
+  return state==="all"?READINESS:READINESS.filter(r=>r.state===state);
 }
