@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
 import EvidenceVersion from "@/components/EvidenceVersion";
+import NestedTailWitness from "@/components/NestedTailWitness";
 import EsAttributionWitness from "@/components/EsAttributionWitness";
 import MissingTailWitness from "@/components/MissingTailWitness";
 import TwoAssetCovarianceWorkbench from "@/components/TwoAssetCovarianceWorkbench";
@@ -527,6 +528,7 @@ export default function RiskStudioPage() {
       {currentSet ? <div className="mt-4"><RiskForecastDiagnostics selected={currentSet}/></div> : null}
       {currentSet ? <div className="mt-4"><ReturnOrderWorkbench selected={currentSet}/></div> : null}
       {currentSet ? <div className="mt-4"><TwoAssetCovarianceWorkbench key={currentSet.id} selected={currentSet}/></div> : null}
+      {currentSet ? <div className="mt-4"><NestedTailWitness key={currentSet.id} selected={currentSet}/></div> : null}
       {currentSet ? <div className="mt-4"><EsAttributionWitness key={currentSet.id} selected={currentSet}/></div> : null}
       {currentSet ? <div className="mt-4"><MissingTailWitness key={currentSet.id} selected={currentSet}/></div> : null}
       {currentSet ? <div className="mt-4"><ExecutionCapacityWorkbench selected={currentSet}/></div> : null}
