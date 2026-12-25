@@ -58,6 +58,15 @@ jobs:
           name: quantai-synthetic-replay-comparison
           path: ${{ runner.temp }}/quantai-synthetic-replay-comparison.json
 
+      - name: Build and independently smoke-check full public-source package
+        run: |
+          python scripts/build_public_source_package.py build --revision $(git rev-parse HEAD) --out "$RUNNER_TEMP/quantai-source-package.zip" > "$RUNNER_TEMP/quantai-source-package-build.json"
+          sha=$(sha256sum "$RUNNER_TEMP/quantai-source-package.zip" | cut -d ' ' -f 1)
+          python scripts/build_public_source_package.py smoke --file "$RUNNER_TEMP/quantai-source-package.zip" --expected-sha256 "$sha" > "$RUNNER_TEMP/quantai-source-package-smoke.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantai-source-package-verification
+          path: ${{ runner.temp }}/quantai-source-package-*.json
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
@@ -145,6 +154,7 @@ jobs:
           node tests/extension-web-v22.cjs
           node tests/extension-web-v23.cjs
           node tests/extension-web-v24.cjs
+          node tests/extension-web-v25.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

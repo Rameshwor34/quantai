@@ -79,6 +79,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_btc_minute_daily_observability.py", "scripts/run_rare_tail_verification.py",
     "scripts/audit_nested_tail_risk.py", "scripts/audit_btcx_ranking_prevalence.py",
     "scripts/verify_extension_claims.py",
+    "scripts/audit_equity_spy_weight_observability.py", "scripts/run_missing_label_comparison.py",
+    "scripts/audit_tv_tail_ambiguity.py", "scripts/audit_btcx_topology_uncertainty.py",
+    "scripts/build_public_source_package.py",
 )
 
 
