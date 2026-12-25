@@ -54,7 +54,42 @@ def native(obj):
 def main() -> None:
     ap = argparse.ArgumentParser(description="BTC-X graph benchmark")
     ap.add_argument("--data", choices=("synthetic", "elliptic"), default="synthetic")
+    ap.add_argument("--exploratory", action="store_true", help="bounded, non-registered run; JSON to stdout")
+    ap.add_argument("--checkpoint", type=Path, help="explicit new/resumable aggregate checkpoint")
+    ap.add_argument("--models", nargs="+", choices=ALL_MODELS, default=None)
+    ap.add_argument("--seeds", nargs="+", type=int, default=None)
+    ap.add_argument("--max-nodes-per-step", type=int, default=None)
+    ap.add_argument("--sample-seed", type=int, default=None)
+    ap.add_argument("--epochs", type=int, default=None)
+    ap.add_argument("--hidden", type=int, default=None)
+    ap.add_argument("--calibrate", action="store_true")
+    ap.add_argument("--fit-end", type=int, default=None)
+    ap.add_argument("--max-pairs", type=int, default=None)
     args = ap.parse_args()
+    if args.exploratory:
+        from quantai.btcx.exploratory import run_exploratory
+
+        if args.checkpoint is None:
+            ap.error("--exploratory requires an explicit --checkpoint")
+        if args.checkpoint.resolve().name in {"hypotheses.json", "btcx_metrics.json"}:
+            ap.error("exploratory checkpoints cannot overwrite registered artifacts")
+        graph = load_btcx(args.data)
+        result = run_exploratory(
+            graph, models=args.models if args.models is not None else ["logistic"],
+            seeds=args.seeds if args.seeds is not None else [0],
+            checkpoint=args.checkpoint,
+            max_nodes_per_step=args.max_nodes_per_step if args.max_nodes_per_step is not None else 200,
+            sample_seed=args.sample_seed if args.sample_seed is not None else 0,
+            epochs=args.epochs if args.epochs is not None else 3,
+            hidden=args.hidden if args.hidden is not None else 8,
+            calibrate=args.calibrate, fit_end=args.fit_end if args.fit_end is not None else 27,
+            max_pairs=args.max_pairs,
+        )
+        print(json.dumps(native(result), indent=1, allow_nan=False))
+        return
+    if any(v is not None for v in (args.checkpoint, args.models, args.seeds, args.max_nodes_per_step,
+                                    args.sample_seed, args.epochs, args.hidden, args.fit_end, args.max_pairs)) or args.calibrate:
+        ap.error("experimental options require --exploratory")
     t0 = time.time()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     graph = load_btcx(args.data)

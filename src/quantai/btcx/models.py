@@ -43,10 +43,13 @@ def _set_torch(seed: int) -> None:
 # Node-feature models (trees / linear)
 # ---------------------------------------------------------------------------
 
-def _registered_masks(graph: BtcxGraph) -> tuple[np.ndarray, np.ndarray]:
+def _registered_masks(graph: BtcxGraph, *, train_end: int = TRAIN_MAX_STEP,
+                      eval_start: int = TEST_MIN_STEP) -> tuple[np.ndarray, np.ndarray]:
+    if not 1 <= train_end < eval_start <= TEST_MAX_STEP:
+        raise ValueError("training and evaluation windows must be chronological and disjoint")
     valid = np.isin(graph.labels, [0, 1])
-    train = valid & (graph.step >= 1) & (graph.step <= TRAIN_MAX_STEP)
-    test = valid & (graph.step >= TEST_MIN_STEP) & (graph.step <= TEST_MAX_STEP)
+    train = valid & (graph.step >= 1) & (graph.step <= train_end)
+    test = valid & (graph.step >= eval_start) & (graph.step <= TEST_MAX_STEP)
     if set(graph.labels[train]) != {0, 1}:
         raise ValueError("BTC-X training requires both labelled classes")
     if not test.any():
@@ -54,10 +57,11 @@ def _registered_masks(graph: BtcxGraph) -> tuple[np.ndarray, np.ndarray]:
     return train, test
 
 
-def train_node_model(model_name: str, graph: BtcxGraph, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
+def train_node_model(model_name: str, graph: BtcxGraph, seed: int = 0, *,
+                     train_end: int = TRAIN_MAX_STEP, eval_start: int = TEST_MIN_STEP) -> tuple[np.ndarray, np.ndarray]:
     x = node_feature_matrix(graph, include_degree=True)
     y = graph.labels
-    train_mask, test_mask = _registered_masks(graph)
+    train_mask, test_mask = _registered_masks(graph, train_end=train_end, eval_start=eval_start)
     test_idx = np.where(test_mask)[0]
     x_tr, y_tr = x[train_mask], y[train_mask]
     if model_name == "logistic":
@@ -276,11 +280,13 @@ def train_gnn_model(
     epochs: int | None = None,
     hidden: int | None = None,
     lr: float = 0.01,
+    train_end: int = TRAIN_MAX_STEP,
+    eval_start: int = TEST_MIN_STEP,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Train GCN / GraphSAGE / EvolveGCN and return (test_idx, illicit probability)."""
     _set_torch(seed)
     y = graph.labels
-    train_mask, test_mask = _registered_masks(graph)
+    train_mask, test_mask = _registered_masks(graph, train_end=train_end, eval_start=eval_start)
     test_idx = np.where(test_mask)[0]
     x_np = node_feature_matrix(graph, include_degree=False).astype(np.float32)
     x = torch.tensor(x_np)
@@ -329,7 +335,8 @@ def train_gnn_model(
 def train_and_score(model_name: str, graph: BtcxGraph, seed: int = 0, **kwargs) -> tuple[np.ndarray, np.ndarray]:
     """Unified entry point: returns (test node indices, P(illicit))."""
     if model_name in NODE_MODELS:
-        return train_node_model(model_name, graph, seed=seed)
+        return train_node_model(model_name, graph, seed=seed,
+                                **{k: v for k, v in kwargs.items() if k in {"train_end", "eval_start"}})
     if model_name in GNN_MODELS:
         return train_gnn_model(model_name, graph, seed=seed, **kwargs)
     raise ValueError(f"unknown BTC-X model: {model_name}")
