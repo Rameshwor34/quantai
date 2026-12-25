@@ -30,7 +30,6 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from mangum import Mangum
-from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from quantai_api import __version__
 from quantai_api.advanced_research import (
@@ -56,6 +55,17 @@ from quantai_api.research import (
     operating,
     portfolio_drawdowns,
     sensitivity,
+)
+from quantai_api.resilience import (
+    MAX_CONCURRENT_POSTS,
+    MAX_JSON_DEPTH,
+    MAX_JSON_NODES,
+    MAX_JSON_STRING,
+    MAX_QUERY_BYTES,
+    MAX_REQUEST_BYTES,
+    MAX_RESPONSE_BYTES,
+    ResilienceMiddleware,
+    safe_location,
 )
 from quantai_api.schemas import (
     CoverageStressRequest,
@@ -86,57 +96,6 @@ from quantai_api.service import (
 )
 from quantai_api.store import StoreDataError, WebStore, default_store
 
-MAX_REQUEST_BYTES = 16 * 1024
-
-
-class RequestSizeLimit:
-    """Bound the actual streamed POST body, not only a caller's Content-Length."""
-
-    def __init__(self, app: ASGIApp) -> None:
-        self.app = app
-
-    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http" or scope.get("method") != "POST":
-            await self.app(scope, receive, send)
-            return
-        lengths = [v for k, v in scope.get("headers", []) if k.lower() == b"content-length"]
-        if lengths:
-            try:
-                # Conflicting or malformed lengths are not accepted.
-                if len(lengths) != 1 or not lengths[0].isdigit():
-                    raise ValueError("invalid content length")
-                if int(lengths[0]) > MAX_REQUEST_BYTES:
-                    await JSONResponse({"detail": "request body too large"}, status_code=413)(scope, receive, send)
-                    return
-            except ValueError:
-                await JSONResponse({"detail": "invalid content length"}, status_code=400)(scope, receive, send)
-                return
-        body = bytearray()
-        while True:
-            event = await receive()
-            if event["type"] == "http.disconnect":
-                return
-            if event["type"] != "http.request":
-                continue
-            chunk = event.get("body", b"")
-            if len(chunk) > MAX_REQUEST_BYTES - len(body):
-                await JSONResponse({"detail": "request body too large"}, status_code=413)(scope, receive, send)
-                return
-            body.extend(chunk)
-            if not event.get("more_body", False):
-                break
-        delivered = False
-
-        async def replay() -> Message:
-            nonlocal delivered
-            if not delivered:
-                delivered = True
-                return {"type": "http.request", "body": bytes(body), "more_body": False}
-            return await receive()
-
-        await self.app(scope, replay, send)
-
-
 DISCLAIMER = "Research and education only. Not financial advice. No live trading or mining."
 
 app = FastAPI(
@@ -144,7 +103,7 @@ app = FastAPI(
     version=__version__,
     description="Evidence-first quant research platform (roadmap F7). " + DISCLAIMER,
 )
-app.add_middleware(RequestSizeLimit)
+app.add_middleware(ResilienceMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -178,7 +137,8 @@ async def invalid_store(request: Request, exc: StoreDataError) -> JSONResponse:
 async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     # Validation errors can contain user-supplied NaN/Infinity, which cannot
     # be emitted as strict JSON. Return stable error locations/types/messages.
-    detail = [{k: err[k] for k in ("loc", "type", "msg") if k in err} for err in exc.errors()]
+    detail = [{"loc": safe_location(err.get("loc", ())), "type": err.get("type", "invalid_request"),
+               "msg": err.get("msg", "invalid request")} for err in exc.errors()]
     return JSONResponse({"detail": detail}, status_code=422)
 
 
@@ -196,6 +156,37 @@ def health(request: Request, response: Response) -> HealthResponse:
         response.status_code = 503
         return HealthResponse(status="degraded", runs=0, trials=trials, data="unavailable")
     return HealthResponse(status="ok", runs=runs, trials=trials)
+
+
+@router.get("/health/dependencies")
+def dependency_health(request: Request) -> JSONResponse:
+    """Small local numerical checks plus admission of all three pinned synthetic panels."""
+    from quantai_api.store import SYNTHETIC_PANEL_SHA256
+
+    checks = {}
+    try:
+        import numpy as np
+        import pandas as pd
+        from scipy.stats import norm
+
+        checks["numpy"] = bool(np.dot([1., 2.], [3., 4.]) == 11.)
+        checks["pandas"] = bool(pd.Series([1., 3.]).mean() == 2.)
+        checks["scipy"] = bool(abs(norm.cdf(0.) - .5) < 1e-12)
+    except Exception:
+        checks["numeric_smoke"] = False
+    panels = {}
+    for name in sorted(SYNTHETIC_PANEL_SHA256):
+        try:
+            result = _store(request).synthetic_panel(name)
+            panels[name] = result is not None
+        except (StoreDataError, ValueError):
+            panels[name] = False
+    healthy = all(checks.values()) and all(panels.values())
+    return JSONResponse({
+        "status": "ok" if healthy else "degraded",
+        "api_version": __version__, "checks": checks, "approved_synthetic_panels": panels,
+        "scope": "local smoke only; no network, market feeds, deployment or comprehensive dependency assurance",
+    }, status_code=200 if healthy else 503)
 
 
 @router.post("/runs", response_model=RunResponse)
@@ -234,6 +225,14 @@ def capabilities(request: Request) -> Response:
             "advanced_research": "synthetic tail-model comparison, coverage/stress, capacity and paired economic diagnostics",
         },
         "limits": {"request_bytes": MAX_REQUEST_BYTES, "catalogue_page_size": MAX_PAGE_SIZE},
+        "resilience": {
+            "contract": "json-research-v2", "query_bytes": MAX_QUERY_BYTES,
+            "json_depth": MAX_JSON_DEPTH, "json_nodes": MAX_JSON_NODES, "json_string": MAX_JSON_STRING,
+            "response_bytes": MAX_RESPONSE_BYTES, "process_concurrent_posts": MAX_CONCURRENT_POSTS,
+            "request_encoding": "UTF-8 JSON, no compressed bodies",
+            "cache_policy": "public snapshots revalidate; research POSTs, health and errors no-store",
+            "scope": "local process limits, not distributed rate limiting or authentication",
+        },
         "training": False, "live_trading": False, "live_market_data": False,
         "disclaimer": DISCLAIMER,
     })
@@ -301,7 +300,7 @@ def portfolio_optimise(req: PortfolioRequest, request: Request) -> JSONResponse:
     except ReturnsSetNotFound as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail="request parameters are incompatible with the research calculation") from exc
     return JSONResponse(payload)
 
 
@@ -310,7 +309,7 @@ def mine_simulate(req: MineRequest) -> JSONResponse:
     try:
         payload = simulate_mine(req)
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail="request parameters are incompatible with the research calculation") from exc
     return JSONResponse(payload)
 
 
@@ -320,7 +319,7 @@ def _diagnostic_call(func, *args):
     except ReturnsSetNotFound as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail="request parameters are incompatible with the research calculation") from exc
 
 
 @router.post("/portfolio/forecast")
