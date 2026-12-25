@@ -12,12 +12,12 @@ import math
 import re
 import threading
 import uuid
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, unquote_to_bytes
 
 from fastapi.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from quantai_api import __version__
+from quantai_api import __version__, schemas
 from quantai_api.contract import CONTRACT_VERSION
 from quantai_api.metrics import METRICS
 
@@ -65,10 +65,121 @@ def _parse_int(token: str) -> int:
     return int(token)
 
 
-def safe_location(loc) -> list[str | int]:
-    # Never echo arbitrary user-provided keys or path-like field labels.
-    return [x if type(x) is int or isinstance(x, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", x)
-            else "<field>" for x in loc]
+# Only schema-declared labels may be reflected; free-form mapping keys never are.
+_FIELDS = frozenset(
+    field for model in vars(schemas).values()
+    if isinstance(model, type) and issubclass(model, schemas.RequestModel)
+    for field in model.model_fields
+) | {"body", "query", "path", "header", "cookie", "limit", "offset", "left", "right", "run_id"}
+_QUERY_KEYS = {
+    "/runs": {"universe", "model", "splitter", "cost_bps", "seed", "offset", "limit"},
+    "/runs/compare": {"left", "right"},
+}
+_GET_ONLY = {
+    "/health", "/health/live", "/health/dependencies", "/metrics", "/contract", "/contract/schema",
+    "/capabilities", "/evidence/provenance", "/portfolio/returns-sets", "/btcx/metrics", "/hypotheses", "/readings",
+}
+_POST_ONLY = {
+    "/runs", "/portfolio/optimise", "/mine/simulate", "/portfolio/forecast", "/portfolio/forecast/bootstrap",
+    "/portfolio/drawdowns", "/portfolio/forecast/export", "/mine/operating-cost", "/mine/sensitivity",
+    "/portfolio/tail-compare", "/portfolio/coverage-stress", "/execution/capacity", "/mine/economics",
+    "/mine/economics/compare", "/mine/economics/export",
+}
+_TOKEN = rb"[!#$%&'*+.^_`|~0-9A-Za-z-]+"
+_MEDIA = re.compile(rb"application/(" + _TOKEN + rb")")
+_PARAMETER = re.compile(rb"(" + _TOKEN + rb')\s*=\s*(' + _TOKEN + rb'|"[ -!#-~]*")')
+_UNRESERVED = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+
+
+def safe_location(loc, *, extra=False) -> list[str | int]:
+    result = []
+    mapping_keys = 0
+    for item in loc:
+        if mapping_keys:
+            result.append("<field>")
+            mapping_keys -= 1
+        elif type(item) is int:
+            result.append(item)
+        elif isinstance(item, str) and item in _FIELDS:
+            result.append(item)
+            mapping_keys = {"variants": 1, "shocks": 2}.get(item, 0)
+        else:
+            result.append("<field>")
+    if extra and len(result) > 1:
+        result[-1] = "<field>"
+    return result
+
+
+def _canonical_route(path: str) -> str:
+    path = path[4:] if path.startswith("/api/") else path
+    return path.rstrip("/") or "/"
+
+
+def _validate_query(query: bytes, method: str, path: str) -> None:
+    if (re.search(rb"%(?![0-9A-Fa-f]{2})", query)
+            or any(not field or b"=" not in field or field.startswith(b"=") for field in query.split(b"&"))):
+        raise ValueError("invalid query form")
+    pairs = parse_qsl(query.decode("ascii"), keep_blank_values=True, strict_parsing=True,
+                      max_num_fields=32, errors="strict")
+    if len({k for k, _ in pairs}) != len(pairs):
+        raise ValueError("duplicate query parameter")
+    if any(not k or any(ord(ch) < 32 or 127 <= ord(ch) <= 159 for ch in k + v) for k, v in pairs):
+        raise ValueError("invalid query characters")
+    route = _canonical_route(path)
+    allowed = None
+    if method == "GET":
+        if route in _QUERY_KEYS:
+            allowed = _QUERY_KEYS[route]
+        elif route in _GET_ONLY or re.fullmatch(r"/runs/[^/]+", route):
+            allowed = set()
+    elif method == "POST" and route in _POST_ONLY:
+        allowed = set()
+    if allowed is not None and any(k not in allowed for k, _ in pairs):
+        raise ValueError("unexpected query parameter")
+    if method == "GET" and route == "/runs":
+        for k, v in pairs:
+            if k in {"offset", "limit"} and not re.fullmatch(r"-?(?:0|[1-9][0-9]*)", v):
+                raise InvalidJSON("int_parsing", "integer must use decimal notation", ("query", k))
+
+
+def _validate_path(scope: Scope) -> None:
+    path = scope.get("path", "")
+    if (not isinstance(path, str) or any(ord(ch) < 32 or 127 <= ord(ch) <= 159 for ch in path)
+            or "%" in path or "\\" in path or any(part in (".", "..") for part in path.split("/"))):
+        raise ValueError("invalid path")
+    raw = scope.get("raw_path")
+    if raw is None:
+        return  # ASGI adapters such as Mangum may omit raw_path.
+    if (not isinstance(raw, bytes) or re.search(rb"%(?![0-9A-Fa-f]{2})", raw)
+            or any(int(pair, 16) not in _UNRESERVED for pair in re.findall(rb"%([0-9A-Fa-f]{2})", raw))
+            or unquote_to_bytes(raw).decode("utf-8") != path):
+        raise ValueError("ambiguous encoded path")
+
+
+def _validate_content_type(value: bytes) -> None:
+    # JSON media parameters use a narrow token / balanced quoted syntax.
+    # No charset ambiguity or invalid subtype characters; no escaped quoted values.
+    if any(ch < 32 and ch != 9 or ch == 127 for ch in value):
+        raise ValueError("invalid media characters")
+    mime, *parameters = value.split(b";")
+    match = _MEDIA.fullmatch(mime.strip().lower())
+    if match is None:
+        raise ValueError("invalid media type")
+    subtype = match.group(1)
+    if subtype != b"json" and not (subtype.endswith(b"+json") and len(subtype) > 5):
+        raise ValueError("invalid media type")
+    seen = set()
+    for parameter in parameters:
+        parsed = _PARAMETER.fullmatch(parameter.strip())
+        if parsed is None:
+            raise ValueError("invalid media parameter")
+        key, val = parsed.groups()
+        key = key.lower()
+        if key in seen:
+            raise ValueError("duplicate media parameter")
+        seen.add(key)
+        if key == b"charset" and val.lower() not in (b"utf-8", b'"utf-8"'):
+            raise ValueError("invalid media charset")
 
 
 def _strict_json(body: bytes) -> None:
@@ -224,17 +335,24 @@ class ResilienceMiddleware:
 
         acquired = False
         try:
+            try:
+                _validate_path(scope)
+            except (ValueError, UnicodeError):
+                await reject(400, "invalid request path")
+                return
             query = scope.get("query_string", b"")
+            if not isinstance(query, bytes):
+                await reject(400, "invalid query parameters")
+                return
             if len(query) > MAX_QUERY_BYTES:
                 await reject(414, "query string too large")
                 return
             if query:
                 try:
-                    if re.search(rb"%(?![0-9A-Fa-f]{2})", query):
-                        raise ValueError("malformed query percent escape")
-                    pairs = parse_qsl(query.decode("ascii"), keep_blank_values=True, max_num_fields=32, errors="strict")
-                    if len({k for k, _ in pairs}) != len(pairs):
-                        raise ValueError("duplicate query parameter")
+                    _validate_query(query, method, path)
+                except InvalidJSON as exc:
+                    await reject(422, [{"loc": list(exc.loc), "type": exc.kind, "msg": exc.message}])
+                    return
                 except (ValueError, UnicodeError):
                     await reject(400, "invalid or repeated query parameters")
                     return
@@ -263,15 +381,10 @@ class ResilienceMiddleware:
                 if len(types) != 1:
                     await reject(415, "multiple content types are unsupported")
                     return
-                mime, *parameters = types[0].lower().split(b";")
-                mime = mime.strip()
-                charsets = [p.split(b"=", 1)[1].strip().strip(b'"') for p in parameters
-                            if b"=" in p and p.split(b"=", 1)[0].strip() == b"charset"]
-                if charsets and charsets != [b"utf-8"]:
-                    await reject(415, "request charset must be UTF-8")
-                    return
-                if mime != b"application/json" and not (mime.startswith(b"application/") and mime.endswith(b"+json")):
-                    await reject(415, "request content type must be application/json")
+                try:
+                    _validate_content_type(types[0])
+                except ValueError:
+                    await reject(415, "request content type must be valid UTF-8 JSON")
                     return
             body = bytearray()
             frames = 0

@@ -163,8 +163,9 @@ async def invalid_store(request: Request, exc: StoreDataError) -> JSONResponse:
 async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     # Validation errors can contain user-supplied NaN/Infinity, which cannot
     # be emitted as strict JSON. Return stable error locations/types/messages.
-    detail = [{"loc": safe_location(err.get("loc", ())), "type": err.get("type", "invalid_request"),
-               "msg": err.get("msg", "invalid request")} for err in exc.errors()]
+    detail = [{"loc": safe_location(err.get("loc", ()), extra=err.get("type") == "extra_forbidden"), "type": err.get("type", "invalid_request"),
+               "msg": ("invalid request" if err.get("type") in {"value_error", "assertion_error"}
+                       else err.get("msg", "invalid request"))} for err in exc.errors()]
     return JSONResponse({"detail": detail}, status_code=422)
 
 

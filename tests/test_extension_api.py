@@ -79,7 +79,8 @@ def test_containment_and_run_id_newline(client, bundle):
     _write(bundle.parent / "outside.json", {"private": True})
     with pytest.raises(StoreDataError, match="leaves public"):
         WebStore(bundle)._cached("../outside.json")
-    assert client.get(f"/runs/{RUN}%0A").status_code == 404
+    # Encoded controls now fail at the wire boundary, before any store lookup.
+    assert client.get(f"/runs/{RUN}%0A").status_code == 400
 
 
 def test_cache_snapshot_cannot_be_mutated(client, bundle):
