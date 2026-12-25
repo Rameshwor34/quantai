@@ -18,10 +18,12 @@ from __future__ import annotations
 
 import os
 
-from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from mangum import Mangum
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from quantai_api import __version__
 from quantai_api.schemas import (
@@ -38,7 +40,58 @@ from quantai_api.service import (
     optimise_portfolio,
     simulate_mine,
 )
-from quantai_api.store import WebStore, default_store
+from quantai_api.store import StoreDataError, WebStore, default_store
+
+MAX_REQUEST_BYTES = 16 * 1024
+
+
+class RequestSizeLimit:
+    """Bound the actual streamed POST body, not only a caller's Content-Length."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope.get("method") != "POST":
+            await self.app(scope, receive, send)
+            return
+        lengths = [v for k, v in scope.get("headers", []) if k.lower() == b"content-length"]
+        if lengths:
+            try:
+                # Conflicting or malformed lengths are not accepted.
+                if len(lengths) != 1 or not lengths[0].isdigit():
+                    raise ValueError("invalid content length")
+                if int(lengths[0]) > MAX_REQUEST_BYTES:
+                    await JSONResponse({"detail": "request body too large"}, status_code=413)(scope, receive, send)
+                    return
+            except ValueError:
+                await JSONResponse({"detail": "invalid content length"}, status_code=400)(scope, receive, send)
+                return
+        body = bytearray()
+        while True:
+            event = await receive()
+            if event["type"] == "http.disconnect":
+                return
+            if event["type"] != "http.request":
+                continue
+            chunk = event.get("body", b"")
+            if len(chunk) > MAX_REQUEST_BYTES - len(body):
+                await JSONResponse({"detail": "request body too large"}, status_code=413)(scope, receive, send)
+                return
+            body.extend(chunk)
+            if not event.get("more_body", False):
+                break
+        delivered = False
+
+        async def replay() -> Message:
+            nonlocal delivered
+            if not delivered:
+                delivered = True
+                return {"type": "http.request", "body": bytes(body), "more_body": False}
+            return await receive()
+
+        await self.app(scope, replay, send)
+
 
 DISCLAIMER = "Research and education only. Not financial advice. No live trading or mining."
 
@@ -47,6 +100,7 @@ app = FastAPI(
     version=__version__,
     description="Evidence-first quant research platform (roadmap F7). " + DISCLAIMER,
 )
+app.add_middleware(RequestSizeLimit)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -69,22 +123,34 @@ def _store(request: Request | None = None) -> WebStore:
     return default_store()
 
 
-def _index(request: Request) -> dict:
-    try:
-        return _store(request).index()
-    except Exception:  # noqa: BLE001
-        return {"runs": [], "protocol": {}}
+@app.exception_handler(StoreDataError)
+async def invalid_store(request: Request, exc: StoreDataError) -> JSONResponse:
+    # Internal paths, parser messages and artifact content never enter a public error.
+    return JSONResponse({"detail": "public demo data is unavailable or invalid"}, status_code=503)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # Validation errors can contain user-supplied NaN/Infinity, which cannot
+    # be emitted as strict JSON. Return stable error locations/types/messages.
+    detail = [{k: err[k] for k in ("loc", "type", "msg") if k in err} for err in exc.errors()]
+    return JSONResponse({"detail": detail}, status_code=422)
 
 
 @router.get("/health", response_model=HealthResponse)
-def health(request: Request) -> HealthResponse:
-    idx = _index(request)
-    proto = idx.get("protocol", {})
-    return HealthResponse(
-        status="ok",
-        runs=len(idx.get("runs", [])),
-        trials=int(proto.get("trials_logged", 0) or 0),
-    )
+def health(request: Request, response: Response) -> HealthResponse:
+    """Checks that the public catalogue is available and structurally valid."""
+    try:
+        idx = _store(request).index()
+    except StoreDataError:
+        response.status_code = 503
+        return HealthResponse(status="degraded", runs=0, trials=0, data="unavailable")
+    runs = len(idx["runs"])
+    trials = idx["protocol"].get("trials_logged", 0)
+    if not runs:
+        response.status_code = 503
+        return HealthResponse(status="degraded", runs=0, trials=trials, data="unavailable")
+    return HealthResponse(status="ok", runs=runs, trials=trials)
 
 
 @router.post("/runs", response_model=RunResponse)

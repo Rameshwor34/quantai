@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
+
+FiniteNumber = Annotated[float, Field(strict=True, allow_inf_nan=False)]
 
 Universe = Literal["equities", "crypto"]
 ModelName = Literal["buy_and_hold", "one_over_n", "momentum", "ridge", "lightgbm", "lstm"]
@@ -13,12 +15,17 @@ PortfolioMethod = Literal["hrp", "mean_variance", "equal_weight", "min_cvar", "m
 RigName = Literal["s19j_pro", "s21_pro", "s21_xp"]
 
 
-class RunRequest(BaseModel):
+class RequestModel(BaseModel):
+    # Reject misspelled fields and non-finite numeric JSON at the API boundary.
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+
+class RunRequest(RequestModel):
     universe: Universe
     model: ModelName
     splitter: SplitterName = "pwf"
-    cost_bps: int = 5
-    seed: int = 42
+    cost_bps: StrictInt = 5
+    seed: StrictInt = 42
 
     @field_validator("splitter")
     @classmethod
@@ -44,11 +51,11 @@ class RunResponse(BaseModel):
     run_id: str
 
 
-class PortfolioRequest(BaseModel):
+class PortfolioRequest(RequestModel):
     returns_set: Literal["equity_sectors", "crypto_majors", "multi_asset"]
     method: PortfolioMethod = "hrp"
-    alpha: float = Field(default=0.95, gt=0.5, lt=1.0)
-    bounds: tuple[float, float] = (0.0, 1.0)
+    alpha: FiniteNumber = Field(default=0.95, gt=0.5, lt=1.0)
+    bounds: tuple[FiniteNumber, FiniteNumber] = (0.0, 1.0)
 
     @model_validator(mode="after")
     def _check_bounds(self) -> PortfolioRequest:
@@ -60,18 +67,18 @@ class PortfolioRequest(BaseModel):
         return self
 
 
-class MineRequest(BaseModel):
-    price: float = Field(default=47_400.0, gt=0, le=1_000_000)
-    difficulty: float = Field(default=134.68e12, gt=0, le=1e18)
-    tariff: float = Field(default=0.06, ge=0, le=2.0)
+class MineRequest(RequestModel):
+    price: FiniteNumber = Field(default=47_400.0, gt=0, le=1_000_000)
+    difficulty: FiniteNumber = Field(default=134.68e12, gt=0, le=1e18)
+    tariff: FiniteNumber = Field(default=0.06, ge=0, le=2.0)
     rig: RigName = "s21_pro"
-    volatility: float = Field(default=0.55, ge=0.0, le=3.0)
-    drift: float = Field(default=0.0, ge=-1.0, le=1.0)
-    horizon_months: int = Field(default=24, ge=1, le=60)
-    n_paths: int = Field(default=2000, ge=100, le=5000)
-    halving_month: int = Field(default=16, ge=1, le=60)
-    subsidy: float | None = Field(default=None, ge=0, le=100)
-    seed: int = Field(default=42, ge=0, le=2**31 - 1)
+    volatility: FiniteNumber = Field(default=0.55, ge=0.0, le=3.0)
+    drift: FiniteNumber = Field(default=0.0, ge=-1.0, le=1.0)
+    horizon_months: StrictInt = Field(default=24, ge=1, le=60)
+    n_paths: StrictInt = Field(default=2000, ge=100, le=5000)
+    halving_month: StrictInt = Field(default=16, ge=1, le=60)
+    subsidy: FiniteNumber | None = Field(default=None, ge=0, le=100)
+    seed: StrictInt = Field(default=42, ge=0, le=2**31 - 1)
 
 
 class HealthResponse(BaseModel):

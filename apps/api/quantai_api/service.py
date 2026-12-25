@@ -11,9 +11,7 @@ import numpy as np
 from quantai.mine.simulator import simulate_miner
 from quantai.portfolio.risk import risk_analysis
 from quantai_api.schemas import MineRequest, PortfolioRequest, RunRequest
-from quantai_api.store import WebStore
-
-PERIODS_PER_YEAR = {"equity_sectors": 252.0, "multi_asset": 252.0, "crypto_majors": 365.0}
+from quantai_api.store import PERIODS_PER_YEAR, WebStore
 
 
 class RunNotFound(LookupError):
@@ -94,6 +92,5 @@ def data_info(store: WebStore) -> dict:
     proto = idx.get("protocol", {})
     return {
         "trials": int(proto.get("trials_logged", 0)),
-        "data_dir": str(store.base),
         "data_exists": bool((Path(store.base) / "index.json").exists()),
     }
