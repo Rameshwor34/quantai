@@ -140,7 +140,7 @@ demo (one source per market). With real data: `python scripts/audit_data.py --co
 
 ## Research extension and experiment replay
 
-The [second 40-milestone register](reports/extension_80_milestones.md) documents M41–M80, read-only data/market audits, rolling tail-risk diagnostics, version-aware A/B comparisons and replay commands. For a local frozen-commit job use `python scripts/replay_quantai.py plan --help`, then explicitly run into a fresh artifact folder and verify its receipt. Existing historical campaign results remain unchanged.
+The [second 40-milestone register](reports/extension_80_milestones.md) documents M41–M80, read-only data/market audits, rolling tail-risk diagnostics, version-aware A/B comparisons and replay commands. For a local frozen-commit job use `python scripts/replay_quantai.py plan --help`, then explicitly run into a fresh artifact folder and verify its receipt. Existing historical campaign results remain unchanged. The [third milestone register](reports/extension_120_milestones.md) records M81-M119, their verification and the pending M120 full synthetic equities replay. Risk Studio now provides interactive prior-only historical VaR/ES and drawdown diagnostics; the independent campaign audit is available through `python scripts/audit_campaign_artifacts.py <artifact-directory>`.
 
 ## Public artifact release gate
 

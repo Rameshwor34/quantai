@@ -984,7 +984,11 @@ def main() -> None:
         for h in holdout_all.values():
             h["opened_once"] = False
             h["reopened_reason"] = args.holdout_reopened
-            h["data_note"] = "Real-data panels. This holdout was evaluated before; see reopened_reason."
+            h["data_note"] = (
+                "Synthetic demo panels. This holdout was evaluated before; see reopened_reason."
+                if data_source == "synthetic"
+                else "Real-data panels. This holdout was evaluated before; see reopened_reason."
+            )
 
     write_json(ARTIFACTS_DIR / "ladder.json", {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"), "markets": ladders_all})
     write_json(ARTIFACTS_DIR / "hypotheses.json", hypotheses)
