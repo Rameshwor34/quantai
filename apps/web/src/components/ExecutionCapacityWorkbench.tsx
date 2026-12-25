@@ -2,7 +2,9 @@
 import {useEffect,useMemo,useState} from "react";
 import EChart from "@/components/EChart";
 import {Button,Panel,Select,EvidenceTable,ErrorPanel,LoadingBlock,Badge} from "@/components/Ui";
-import {dataUrl,fetchJson,type RiskSet} from "@/lib/data";
+import type {RiskSet} from "@/lib/data";
+import ExecutionRecipeControls from "@/components/ExecutionRecipeControls";
+import {createRecipe,fetchVerifiedReturnPanel} from "@/lib/executionRecipe";
 import type {ReturnPanel} from "@/lib/riskForecast";
 import {CAPACITY_FIELDS,DEFAULT_CAPACITY,capacityDraft,parseCapacityDraft,capacityComparison,type CapacityDraft} from "@/lib/executionCapacity";
 import {fmtUsd,fmtPct,fmtNum} from "@/lib/format";
@@ -13,10 +15,11 @@ export default function ExecutionCapacityWorkbench({selected}:{selected:RiskSet}
   const [draft,setDraft]=useState(()=>capacityDraft(DEFAULT_CAPACITY)),[settings,setSettings]=useState(DEFAULT_CAPACITY);
   const [loaded,setLoaded]=useState<{id:string;panel:ReturnPanel}|null>(null),[error,setError]=useState<string|null>(null);
   const [inputError,setInputError]=useState<string|null>(null),[attempt,setAttempt]=useState(0);
+  const [resetVersion,setResetVersion]=useState(0);
   useEffect(()=>{
     const controller=new AbortController();let alive=true;
     setLoaded(null);setError(null);
-    fetchJson<ReturnPanel>(dataUrl(`returns/${encodeURIComponent(selected.id)}.json`),{signal:controller.signal})
+    fetchVerifiedReturnPanel(selected.id,controller.signal)
       .then(p=>{if(alive)setLoaded({id:selected.id,panel:p});}).catch((e:Error)=>{if(alive)setError(e.message);});
     return ()=>{alive=false;controller.abort();};
   },[selected,attempt]);
@@ -28,10 +31,10 @@ export default function ExecutionCapacityWorkbench({selected}:{selected:RiskSet}
   const report=calculated?.report,stale=!same(draft,capacityDraft(settings));
   function apply(){try{const s=parseCapacityDraft(draft);setSettings(s);setDraft(capacityDraft(s));setInputError(null);}
     catch(e){setInputError(e instanceof Error?e.message:"Invalid settings.");}}
-  function reset(){setDraft(capacityDraft(DEFAULT_CAPACITY));setSettings(DEFAULT_CAPACITY);setInputError(null);}
+  function reset(){setDraft(capacityDraft(DEFAULT_CAPACITY));setSettings(DEFAULT_CAPACITY);setInputError(null);setResetVersion(n=>n+1);}
   function download(){
     if(!report||stale)return;
-    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({...report,recipe:createRecipe(selected.id,settings)},null,2)],{type:"application/json"}));
     const link=document.createElement("a");link.href=url;link.download=`quantai-execution-capacity-${selected.id}.json`;link.click();
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
@@ -56,6 +59,8 @@ export default function ExecutionCapacityWorkbench({selected}:{selected:RiskSet}
       {error?<ErrorPanel message={error} onRetry={()=>setAttempt(n=>n+1)}/>:calculated?.failure?<ErrorPanel message={calculated.failure}/>:!report?<LoadingBlock lines={3}/>:null}
       <p className="mt-3 text-xs text-muted">At the end of the first observation and every K thereafter, equal risky target weights are declared. At the next observation, previous-bar targets, ADV, sigma and eligibility determine cash-funded fills before the next return is observed. Unfilled orders expire; the final scheduled target has no execution if no next observation exists. No shorting, leverage, borrowing, order-book or intrabar model. Costs: fee + half spread on filled dollars, and square-root impact on realized fill participation.</p>
     </Panel>
+    <ExecutionRecipeControls panelId={selected.id} verified={!!report} settings={settings} stale={stale} resetVersion={resetVersion}
+      onApply={next=>{setSettings(next);setDraft(capacityDraft(next));setInputError(null);}}/>
     {report&&a&&b?<><Panel title="Capacity sensitivity: A versus B" subtitle={`Applied participation limits ${fmtPct(settings.participation_a,2)} and ${fmtPct(settings.participation_b,2)}. Different realized cash/position paths; descriptive differences only.`}>
       <EChart label="Hypothetical cash-funded ending NAV for participation scenarios A and B on identical synthetic dates" height={270}
         option={{animation:false,grid:baseGrid({left:75,top:35}),legend:baseLegend(),tooltip:{trigger:"axis",...TOOLTIP,valueFormatter:(v:number)=>fmtUsd(v,2)},

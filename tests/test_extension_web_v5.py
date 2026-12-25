@@ -52,7 +52,8 @@ def test_browser_execution_matches_python_ledger():
 def test_workbench_controls_and_static_data_only():
     s = (SRC / "components/ExecutionCapacityWorkbench.tsx").read_text(encoding="utf-8")
     assert "CAPACITY_FIELDS.map" in s
-    assert 'dataUrl(`returns/' in s
+    assert "fetchVerifiedReturnPanel(selected.id" in s
+    assert 'dataUrl(`returns/' in (SRC / "lib/executionRecipe.ts").read_text(encoding="utf-8")
     assert "parseCapacityDraft(draft)" in s
     assert "disabled={!report||stale}" in s
     assert "Unfilled orders expire" in s
