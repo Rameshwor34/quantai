@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import EvidenceVersion from "@/components/EvidenceVersion";
 import ResearchAudit from "@/components/ResearchAudit";
+import AggregateComparisonWorkbench from "@/components/AggregateComparisonWorkbench";
 import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel } from "@/components/Ui";
 import { dataUrl, fetchJson, loadIndex } from "@/lib/data";
 import type { IndexData, ReadingsData } from "@/lib/data";
@@ -135,6 +136,8 @@ export default function MethodPage() {
         Kaggle sources are listed in the register and can be downloaded on your desktop.
       </PageIntro>
 
+      <p className="mb-4 text-xs"><a href="#aggregate-comparison-workbench" className="text-money underline">Compare previously exported aggregate results offline</a></p>
+      <AggregateComparisonWorkbench/>
       <ResearchAudit/>
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/export_web_data.py to build the public data." /> : null}
 

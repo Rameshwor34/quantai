@@ -9,48 +9,74 @@ export function exactKeys(raw:unknown,expected:readonly string[],name:string):Re
   return raw as Record<string,unknown>;
 }
 
-/** Restricted JSON object grammar, with escaped key normalisation and duplicate-key rejection. */
-export function strictRecipeJson(raw:string):unknown {
-  if(typeof raw!=="string"||new TextEncoder().encode(raw).length>RECIPE_MAX_BYTES)throw new Error("Recipe exceeds the 8 KiB input limit.");
-  let i=0;
+/** Shared bounded JSON parser. Rejects duplicate/escaped prototype keys before values enter state. */
+export const AGGREGATE_MAX_BYTES=4*1024*1024;
+function parseBoundedJson(raw:string,aggregate:boolean):unknown {
+  const label=aggregate?"Aggregate result":"Recipe",max=aggregate?AGGREGATE_MAX_BYTES:RECIPE_MAX_BYTES;
+  if(typeof raw!=="string"||new TextEncoder().encode(raw).length>max)
+    throw new Error(label+(aggregate?" exceeds the 4 MiB input limit.":" exceeds the 8 KiB input limit."));
+  let i=0,nodes=0;
   const ws=()=>{while(i<raw.length&&" \n\r\t".includes(raw[i]))i++;};
+  const numberPattern=/-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
   function string():string {
     ws();if(raw[i]!=='"')throw new Error("Expected a JSON string.");
     const start=i++;let escaped=false;
     while(i<raw.length){
       const c=raw[i++];
-      if(c==='"'&&!escaped){try{return JSON.parse(raw.slice(start,i));}catch{throw new Error("Invalid recipe JSON string.");}}
+      if(c==='"'&&!escaped){
+        if(i-start>4096)throw new Error(label+" string exceeds the allowed length.");
+        try{return JSON.parse(raw.slice(start,i));}catch{throw new Error("Invalid "+label.toLowerCase()+" JSON string.");}
+      }
       if(c==="\\")escaped=!escaped;else escaped=false;
     }
-    throw new Error("Unterminated recipe JSON string.");
+    throw new Error("Unterminated "+label.toLowerCase()+" JSON string.");
+  }
+  function value(depth:number):unknown{
+    if(++nodes>(aggregate?100000:256)||depth>(aggregate?8:3))throw new Error(label+" exceeds the allowed JSON structure.");
+    ws();
+    if(raw[i]==="{")return obj(depth);
+    if(raw[i]==='"')return string();
+    if(aggregate&&raw[i]==="["){
+      const result:unknown[]=[];i++;ws();if(raw[i]==="]"){i++;return result;}
+      for(;;){
+        if(result.length>=2000)throw new Error(label+" array exceeds 2,000 entries.");
+        result.push(value(depth+1));ws();const next=raw[i++];
+        if(next==="]")return result;
+        if(next!==",")throw new Error("Invalid aggregate JSON array.");
+      }
+    }
+    if(aggregate){
+      for(const [token,parsed] of [["true",true],["false",false],["null",null]] as const){
+        if(raw.startsWith(token,i)){i+=token.length;return parsed;}
+      }
+    }
+    numberPattern.lastIndex=i;
+    const match=numberPattern.exec(raw);
+    if(!match)throw new Error(label+" values must be permitted JSON primitives or objects.");
+    const n=Number(match[0]);if(!Number.isFinite(n))throw new Error(label+" contains a nonfinite number.");
+    i+=match[0].length;return n;
   }
   function obj(depth:number):Record<string,unknown>{
-    if(depth>2)throw new Error("Recipe JSON nesting exceeds the allowed structure.");
+    if(depth>(aggregate?8:2))throw new Error(label+" JSON nesting exceeds the allowed structure.");
     ws();if(raw[i++]!=="{")throw new Error("Expected a JSON object.");
     const result:Record<string,unknown>=Object.create(null),seen=new Set<string>();
     ws();if(raw[i]==="}"){i++;return result;}
     for(;;){
       const key=string();
-      if(FORBIDDEN.has(key)||seen.has(key))throw new Error("Recipe contains a duplicate or forbidden key.");
-      seen.add(key);ws();if(raw[i++]!==":")throw new Error("Invalid recipe JSON separator.");
-      ws();
-      if(raw[i]==="{")result[key]=obj(depth+1);
-      else if(raw[i]==='"')result[key]=string();
-      else{
-        const match=raw.slice(i).match(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/);
-        if(!match)throw new Error("Recipe values must be objects, strings or finite numbers.");
-        const value=Number(match[0]);if(!Number.isFinite(value))throw new Error("Recipe contains a nonfinite number.");
-        result[key]=value;i+=match[0].length;
-      }
+      if(FORBIDDEN.has(key)||seen.has(key))throw new Error(label+" contains a duplicate or forbidden key.");
+      if(seen.size>=64)throw new Error(label+" object exceeds 64 keys.");
+      seen.add(key);ws();if(raw[i++]!==":")throw new Error("Invalid "+label.toLowerCase()+" JSON separator.");
+      result[key]=value(depth+1);
       ws();const next=raw[i++];
       if(next==="}")return result;
-      if(next!==",")throw new Error("Invalid recipe JSON object.");
+      if(next!==",")throw new Error("Invalid "+label.toLowerCase()+" JSON object.");
     }
   }
-  ws();const result=obj(0);ws();if(i!==raw.length)throw new Error("Trailing recipe JSON content.");
+  ws();const result=obj(0);ws();if(i!==raw.length)throw new Error("Trailing "+label.toLowerCase()+" JSON content.");
   return result;
 }
-
+export function strictRecipeJson(raw:string):unknown{return parseBoundedJson(raw,false);}
+export function strictAggregateJson(raw:string):unknown{return parseBoundedJson(raw,true);}
 
 /** Concise local workflow for both portable recipe screens. Not a script to execute. */
 export const PORTABLE_RECIPE_GUIDE=[
