@@ -1,0 +1,384 @@
+{
+  "claim_count": 21,
+  "claims": [
+    {
+      "anchors": [
+        {
+          "anchor": "Historical evidence snapshot (December 24, 2026)",
+          "line": 29,
+          "line_sha256": "665acdbef2fbd14d944c1573428e016a2725c27ec99c923a6b942565d91fb7a0"
+        },
+        {
+          "anchor": "Full real-equity and crypto model campaigns have not been rerun",
+          "line": 29,
+          "line_sha256": "665acdbef2fbd14d944c1573428e016a2725c27ec99c923a6b942565d91fb7a0"
+        }
+      ],
+      "evidence_class": "historical_real_snapshot",
+      "id": "historical-real",
+      "limit": "Do not infer current real-market skill from old public JSON.",
+      "source_blob_sha256": "34707666439fb107be2b75ec5fac65321f20a0887f80bcd134bbb78bb417ba55",
+      "source_path": "README.md",
+      "summary": "Real equity and crypto headline tables are historical, not corrected reruns."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "| H1 seed 42 net Sharpe difference",
+          "line": 73,
+          "line_sha256": "959a7f196de653ccc6d78dce4672755fcf98c08a490645c6b993f9fe4f71a639"
+        },
+        {
+          "anchor": "| H2 mean LightGBM random-fold inflation",
+          "line": 75,
+          "line_sha256": "96e06d12253273c3f375c7bf2cdcc4b73ae5dc0a0838d65cc750de9883e736ce"
+        },
+        {
+          "anchor": "| DSR/SPA gate | FAIL | FAIL |",
+          "line": 81,
+          "line_sha256": "be38a2b9c1735a0de8471388e3b3d0040787b68f045851e1b69b5cf88966f6ed"
+        },
+        {
+          "anchor": "Reopened synthetic holdout 2025-07-22",
+          "line": 69,
+          "line_sha256": "5b1e6c5c8b6fa5150cef202f58603ecd3a8f4045a5c3b910c8f7a151b0bb6290"
+        }
+      ],
+      "evidence_class": "corrected_synthetic_reopened",
+      "id": "equity-synthetic-replay",
+      "limit": "Reopened synthetic holdout, not prospective or real-market validation.",
+      "source_blob_sha256": "bc0e0644973d80bbfb199bb06d0835bcfcf5c936d7f601bda5c13ed3cd498060",
+      "source_path": "reports/extension_120_milestones.md",
+      "summary": "Corrected equity synthetic H1 gap -2.01846; H2 inflation +1.80719; DSR/SPA fail."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "| H1 seed 42 LightGBM minus ridge Sharpe",
+          "line": 72,
+          "line_sha256": "603520f437834f76c396f6b1a0a88e7495d43c2454a279504a378447d4f7cb49"
+        },
+        {
+          "anchor": "| H2 mean LightGBM random-fold inflation",
+          "line": 74,
+          "line_sha256": "c692a1df9383340de3deb1f3c506580e7cf406c6544b89ea08c478b15fcf05fc"
+        },
+        {
+          "anchor": "| DSR/SPA gate | FAIL | FAIL |",
+          "line": 80,
+          "line_sha256": "be38a2b9c1735a0de8471388e3b3d0040787b68f045851e1b69b5cf88966f6ed"
+        },
+        {
+          "anchor": "Reopened synthetic holdout: 2025-07-02",
+          "line": 68,
+          "line_sha256": "bbdca437dcb0667f2ea4306c41f5641de75932ea466b195666a5d46057095d89"
+        }
+      ],
+      "evidence_class": "corrected_synthetic_reopened",
+      "id": "crypto-synthetic-replay",
+      "limit": "H1 interval contains zero; not equivalence or new untouched real holdout.",
+      "source_blob_sha256": "379ebc9b23368f3a31b0c4781a1923321cd78fa26c4d5a15d0ba81b79d45b890",
+      "source_path": "reports/extension_240_milestones.md",
+      "summary": "Corrected crypto synthetic H1 gap -.00666; H2 inflation +2.67525; DSR/SPA fail."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "| Pooled 35-49 |",
+          "line": 76,
+          "line_sha256": "96bf6f15f1b679fe495d130cbca1c304de37a5cbf790a9c3eb5630cececa093c"
+        },
+        {
+          "anchor": "| Post-drift 43-49 |",
+          "line": 77,
+          "line_sha256": "588acabf470ab39a5394b7cb26885524583c6240fa00498cb0fe2a6d6a05e947"
+        },
+        {
+          "anchor": "The corrected post-drift result no longer supports rejecting H3.",
+          "line": 79,
+          "line_sha256": "3feb0456238ceef183dc8e410af891896418f2e5ad254410dc7956b0caff5e59"
+        }
+      ],
+      "evidence_class": "corrected_registered_real_replay",
+      "id": "real-graph-corrected",
+      "limit": "Conditional seed variability, anonymous feature timing unresolved and unknown labels excluded; not operational AML.",
+      "source_blob_sha256": "507aee7042c556d708a70ddfc6f8913ba723c58de8c5e1b0dfb0c307de746467",
+      "source_path": "reports/extension_280_milestones.md",
+      "summary": "Complete six-model/five-seed revised real Elliptic H3: neither pooled nor post-drift rejected."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Full strict local offline equity rebuild in 87.81 seconds",
+          "line": 51,
+          "line_sha256": "8f5ff463718f311cd67fd4141b5d5a0d9c6609a17454abfdbbd46a368ffb725c"
+        }
+      ],
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "real-equity-reconstruction",
+      "limit": "A reconstructed price panel is not historical point-in-time truth or model skill.",
+      "source_blob_sha256": "507aee7042c556d708a70ddfc6f8913ba723c58de8c5e1b0dfb0c307de746467",
+      "source_path": "reports/extension_280_milestones.md",
+      "summary": "1,728,300 reconstructed rows and 53 missing price histories; adjustment basis remains unverified."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Actual full Coin Metrics archive completion sensitivity",
+          "line": 58,
+          "line_sha256": "246edfc7a434577e470b72fc05e8ab71ec01606c8880ffca1be8e9e279cb5a2d"
+        }
+      ],
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "real-crypto-clock",
+      "limit": "Asset-wide recorded completion is not metric-specific first publication or immutable historical vintage.",
+      "source_blob_sha256": "f023d5916597570f8bb97c0bd466f2d95a6d37c5cc656c4a9eb6ed664a33af83",
+      "source_path": "reports/extension_560_milestones.md",
+      "summary": "Date-only 4,290 selected asset-months versus zero under strict same-window completion gate and 2,522 with either fixed lag."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Real local reconstruction partial identification:",
+          "line": 50,
+          "line_sha256": "bcb98fc9ba4b16a0f69e73999c5fa79c35323e3c322caa1feaae899212251542"
+        }
+      ],
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "real-equity-missingness",
+      "limit": "Conditional missing-return bounds are not realized returns; no finite upper bound absent explicit cap.",
+      "source_blob_sha256": "449db31b1f59e3c5dbf11c146145a64467ed9ab2f8e1d540d7f116685ba15e01",
+      "source_path": "reports/extension_600_milestones.md",
+      "summary": "2018 17,571 unknown intervals; 2025 4,510; strict provider-declared adjusted basis admits zero known intervals."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Actual local S&P membership archive comparison:",
+          "line": 50,
+          "line_sha256": "bab3f3b3b872e6884baa495d74c25f8afd9d88cddcd1d6d5bd4a5ed1487e0af9"
+        }
+      ],
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "real-membership-vintage",
+      "limit": "Neither source independently verifies historical membership or publication timing.",
+      "source_blob_sha256": "72e1da798bd7c07420b2f4984d1d1bce9682f2d73a2480850653a4d18c5a4d14",
+      "source_path": "reports/extension_640_milestones.md",
+      "summary": "Two archived membership sources differ on 787 of 2,671 common observed sessions."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Retrospective price-restatement footprint:",
+          "line": 50,
+          "line_sha256": "e949db47fa8c5d735cfd4db582ba42cf0ddb69b03721eecf5085798b7153f80f"
+        }
+      ],
+      "evidence_class": "actual_local_metadata_audit",
+      "id": "real-restatement",
+      "limit": "No as-issued prices, true dollar liquidity, corporate-action authenticity or return-performance claim.",
+      "source_blob_sha256": "d21879616240e804a015efe2c36bd94cff3df3d6e5a41ffc04d840ce2d70e192",
+      "source_path": "reports/extension_680_milestones.md",
+      "summary": "Eleven recorded adjustment events affect 3,363 earlier member price levels; $20 has 461 threshold crossings."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Actual local Coin Metrics BTC series:",
+          "line": 53,
+          "line_sha256": "08ec01b98ae4add33347be49bd6139b1bb069c2063102698c65f20d82da1a1d5"
+        }
+      ],
+      "evidence_class": "retrospective_real_sensitivity",
+      "id": "difficulty-retrospective",
+      "limit": "Retrospective complete-month sensitivity; primary H4 unchanged, no prospective difficulty skill.",
+      "source_blob_sha256": "3f71cc02e144eb0dc15a083aa8175096f37132b980dabf40d1917106288f2a20",
+      "source_path": "reports/extension_400_milestones.md",
+      "summary": "189 complete months and 165 OOS months: price lag not supported over naive or drift in the specified comparison."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Finite-sample calibration:",
+          "line": 51,
+          "line_sha256": "7db4013c263c2209d1583a0585e430588e3bbce372f4263a9bfcdaa42e685b39"
+        }
+      ],
+      "evidence_class": "synthetic_methodology",
+      "id": "inference-dependence",
+      "limit": "Per-cell Monte Carlo uncertainty; dependence-aware methods not universally calibrated.",
+      "source_blob_sha256": "a9457908b7a85b58661c64ed7ee5eea0d314a8b88b24309c43e76319f0d6ed85",
+      "source_path": "reports/extension_520_milestones.md",
+      "summary": "Difficult fixed joint-null cell showed 85% naive IID Holm family error and 17% for longer tested block bootstrap."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Controlled adaptive selection:",
+          "line": 50,
+          "line_sha256": "4e16d061a430d4808e79e50089b92181ad424041e1071026eddf59a5fc44f39f"
+        }
+      ],
+      "evidence_class": "synthetic_methodology",
+      "id": "adaptive-selection",
+      "limit": "Descriptive synthetic optimism, not a universal test or market result.",
+      "source_blob_sha256": "f023d5916597570f8bb97c0bd466f2d95a6d37c5cc656c4a9eb6ed664a33af83",
+      "source_path": "reports/extension_560_milestones.md",
+      "summary": "64-candidate synthetic null repeated peek optimism +.72 versus honest tune-locked +.02."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Ragged panel known-truth inference:",
+          "line": 51,
+          "line_sha256": "3f88b826782189706c71958d7f24eb8332bb949b8603047b99af7075bbb01904"
+        }
+      ],
+      "evidence_class": "synthetic_methodology",
+      "id": "ragged-estimand",
+      "limit": "Explicit estimand and simulation cell; dependence can still reduce coverage.",
+      "source_blob_sha256": "449db31b1f59e3c5dbf11c146145a64467ed9ab2f8e1d540d7f116685ba15e01",
+      "source_path": "reports/extension_600_milestones.md",
+      "summary": "Naive row IID intervals covered equal-calendar-date target 6% in one ragged null cell versus date-block4 98%."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Practical equivalence controlled DGP:",
+          "line": 51,
+          "line_sha256": "516b4757194f7489d103d414b835c768dba29a664effaf483b167103db5c581f"
+        }
+      ],
+      "evidence_class": "synthetic_methodology",
+      "id": "practical-equivalence",
+      "limit": "Nonrejection is not equivalence; finite Monte Carlo, fixed synthetic design.",
+      "source_blob_sha256": "72e1da798bd7c07420b2f4984d1d1bce9682f2d73a2480850653a4d18c5a4d14",
+      "source_path": "reports/extension_640_milestones.md",
+      "summary": "IID n64 true-zero simulation ordinary nonrejection 94%, practical equivalence 1% at margin .20."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Sequential inference:",
+          "line": 51,
+          "line_sha256": "4d4379f7d01ed707cf1618d0e59bc813f7a3dbbc92342c42d976663b69646d6a"
+        }
+      ],
+      "evidence_class": "synthetic_methodology",
+      "id": "anytime-evidence",
+      "limit": "Anytime guarantee depends on the conditional null and predictable strategy, not marginal zero.",
+      "source_blob_sha256": "d21879616240e804a015efe2c36bd94cff3df3d6e5a41ffc04d840ce2d70e192",
+      "source_path": "reports/extension_680_milestones.md",
+      "summary": "IID null naive repeated looks 16.4%, fixed-mixture e-process 2.9%; sticky marginal-zero conditional-null violation 39.3%."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Joint A/B unknown-label partial identification:",
+          "line": 53,
+          "line_sha256": "f3d9ed11f053bfd92dbe742ce64f5a4c14065c55c035012765bd1f0797d2e33d"
+        }
+      ],
+      "evidence_class": "synthetic_methodology",
+      "id": "shared-unknown-labels",
+      "limit": "Toy aggregate bounds; not real policy/operational claims.",
+      "source_blob_sha256": "449db31b1f59e3c5dbf11c146145a64467ed9ab2f8e1d540d7f116685ba15e01",
+      "source_path": "reports/extension_600_milestones.md",
+      "summary": "Generated shared-assignment F1 contrast [-.448,+.252], both signs possible."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Conditional dependence ES:",
+          "line": 51,
+          "line_sha256": "8329cb1a4ca34add7c4821fdc8f838f10e8ba999087d6a9fc38bd0f1346598a0"
+        }
+      ],
+      "evidence_class": "hypothetical_execution_study",
+      "id": "dependence-portfolio",
+      "limit": "Conditional finite marginal mathematical witness, not prospective risk protection.",
+      "source_blob_sha256": "f023d5916597570f8bb97c0bd466f2d95a6d37c5cc656c4a9eb6ed664a33af83",
+      "source_path": "reports/extension_560_milestones.md",
+      "summary": "Comonotonic fixed empirical marginals attain the ES upper bound, but held-out empirical marginals can change."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Path-order risk:",
+          "line": 52,
+          "line_sha256": "d19107aaa9494fb602a5c400d3926e273325b69d8f2c3010fd2dfa066b2b065d"
+        }
+      ],
+      "evidence_class": "hypothetical_execution_study",
+      "id": "path-order-risk",
+      "limit": "Reordering fixed returns is not an executable counterfactual trading ledger.",
+      "source_blob_sha256": "449db31b1f59e3c5dbf11c146145a64467ed9ab2f8e1d540d7f116685ba15e01",
+      "source_path": "reports/extension_600_milestones.md",
+      "summary": "Synthetic equal-weight equity path drawdown .055943 to .310207 under worst permutation, terminal wealth unchanged."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Conditional nonlinear fillability:",
+          "line": 54,
+          "line_sha256": "044c0342fa264a051c9166e9441bcdd9896048a756ac82539f70354e6cfedab6"
+        }
+      ],
+      "evidence_class": "hypothetical_execution_study",
+      "id": "nonlinear-fillability",
+      "limit": "Gross fill is not portfolio quality, realized market capacity or investment advice.",
+      "source_blob_sha256": "d21879616240e804a015efe2c36bd94cff3df3d6e5a41ffc04d840ce2d70e192",
+      "source_path": "reports/extension_680_milestones.md",
+      "summary": "72 conditional order brackets reconcile; six feasible conservative candidates increase gross fill over heuristic."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "After final source integration, two additional independent local no-index wheel builds",
+          "line": 65,
+          "line_sha256": "2fe58748bb4874f4d6dce391159b82b8a236b837f4930e7a24e257922f530052"
+        },
+        {
+          "anchor": "All 1,543 local tests passed:",
+          "line": 67,
+          "line_sha256": "6db60e137091cb39fc48ea7260d33addb50b34542ff47b346acc9fc0d9d7c1a6"
+        }
+      ],
+      "evidence_class": "engineering_verification",
+      "id": "portable-release",
+      "limit": "Software verification is not scientific validation, legal permission or universal build reproducibility.",
+      "source_blob_sha256": "d21879616240e804a015efe2c36bd94cff3df3d6e5a41ffc04d840ce2d70e192",
+      "source_path": "reports/extension_680_milestones.md",
+      "summary": "Same-host final Python wheels byte-identical; 1,543 local tests passed with exact selected/reported identity matching."
+    },
+    {
+      "anchors": [
+        {
+          "anchor": "Deterministic declared-lock CycloneDX 1.6-format inventory",
+          "line": 54,
+          "line_sha256": "f040fc76214d1112e6fad8dc86f99afe8dc19abef93c18b968efecf5cc2a91ba"
+        }
+      ],
+      "evidence_class": "engineering_verification",
+      "id": "declared-dependency-inventory",
+      "limit": "Not a complete installed/build SBOM, formal schema certification, vulnerability scan or legal clearance.",
+      "source_blob_sha256": "72e1da798bd7c07420b2f4984d1d1bce9682f2d73a2480850653a4d18c5a4d14",
+      "source_path": "reports/extension_640_milestones.md",
+      "summary": "Declared inventory has 112 Python packages and 122 npm lock entries; exact repository replay verified."
+    }
+  ],
+  "content_sha256": "deb1f44060d19a35614f0486b9434c38c01ac2e8d9b8a5783d2218c907798f57",
+  "evidence_classes": [
+    "actual_local_metadata_audit",
+    "corrected_registered_real_replay",
+    "corrected_synthetic_reopened",
+    "engineering_verification",
+    "historical_real_snapshot",
+    "hypothetical_execution_study",
+    "retrospective_real_sensitivity",
+    "synthetic_methodology"
+  ],
+  "revision": "5b7fc2014c80706a5cd532f3ef6e3a76bdd6352d",
+  "schema": "quantai-research-claim-ledger-v1",
+  "scope": "curated documentary claim ledger; exact source text and revision only, not independent empirical or scientific validation"
+}

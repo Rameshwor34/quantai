@@ -5,3 +5,5 @@ reports/public_artifact_receipt.json text eol=lf
 reports/registered_graph_replay_summary.json text eol=lf
 
 reports/dependency_inventory_cdx.json text eol=lf
+
+reports/research_claim_registry.json text eol=lf

@@ -60,6 +60,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_btcx_budget_robustness.py",
     "scripts/audit_equity_restatement_footprint.py", "scripts/run_anytime_monitoring.py",
     "scripts/audit_fillability_bounds.py", "scripts/audit_mine_breakeven_bounds.py",
+    "scripts/verify_research_claims.py", "scripts/audit_crypto_source_identity_sensitivity.py",
+    "scripts/run_probability_shift.py", "scripts/audit_target_distance_bounds.py",
+    "scripts/audit_mine_availability_alignment.py",
 )
 
 

@@ -24,6 +24,10 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **MineAI Desk** (`/mine`) | Sliders for BTC price, difficulty, tariff and rig; margin/day, break-even tariff, loss probability, halving scenario, readings A–D | `POST /mine/simulate` |
 | **Method & data** (`/method`) | Research question, H1–H4 verdicts, maths, leakage tests, dataset register, holdout, threats, references, legal line | — |
 
+## Research evidence revision
+
+Read [the scientific evidence revision companion](reports/research_evidence_revision.md) and [the source-pinned documentary claim ledger](reports/research_claim_registry.json) before interpreting the historical headline tables. They distinguish corrected real graph evidence, reopened synthetic results, local provenance sensitivities and controlled mathematical/engineering witnesses.
+
 ## Headline results on real data
 
 > **Historical evidence snapshot (December 24, 2026):** the table and graph/mining results below predate the December 25 engineering corrections. Full real-equity and crypto model campaigns have not been rerun. The real graph replay has now completed; corrected aggregate conclusions are separately documented in [the M280 completion report](reports/extension_280_milestones.md#m280-completed-independently-reconciled-registered-real-replay). The corrected synthetic equities and crypto replays are documented separately below. Risk Studio's 24 synthetic snapshots were rebuilt from the committed return panels; see [the 40-milestone register](reports/extension_40_milestones.md) for verification, precise limits and rerun instructions.
@@ -146,6 +150,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M561-M600: uncertainty, conformance and supply-chain evidence](reports/extension_600_milestones.md).
 - [M601-M640: membership-source uncertainty, inference and release hardening](reports/extension_640_milestones.md).
 - [M641-M680: scientific robustness and portable verification](reports/extension_680_milestones.md).
+- [M681-M720: scientific validity and manuscript evidence](reports/extension_720_milestones.md).
 - [Pinned declared-lock CycloneDX dependency inventory](reports/dependency_inventory_cdx.json) (not a complete build SBOM or vulnerability/license clearance).
 
 
