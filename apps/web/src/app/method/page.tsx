@@ -1,5 +1,6 @@
 "use client";
 
+import AnytimeWitness from "@/components/AnytimeWitness";
 import MethodologyEvidence from "@/components/MethodologyEvidence";
 import CorrectedGraphEvidence from "@/components/CorrectedGraphEvidence";
 import { useCallback, useEffect, useState } from "react";
@@ -142,6 +143,7 @@ export default function MethodPage() {
 
       <p className="mb-4 text-xs"><a href="#aggregate-comparison-workbench" className="text-money underline">Compare previously exported aggregate results offline</a></p>
       <MethodologyEvidence/>
+      <AnytimeWitness/>
       <PublicReceiptAudit/>
       <CommandPlanBuilder/>
       <AggregateComparisonWorkbench/>
