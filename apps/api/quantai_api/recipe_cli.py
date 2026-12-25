@@ -5,7 +5,14 @@ import argparse
 import sys
 from pathlib import Path
 
-from quantai_api.contract import canonical_json
+from quantai_api.consumer_contract import (
+    admit_consumer,
+    consumer_inventory,
+    execute_local_declared,
+    recipe_impact,
+    verify_consumer_report,
+)
+from quantai_api.contract import canonical_json, contract_inventory
 from quantai_api.contract_audit import (
     MAX_AUDIT_ENVELOPE,
     audit_contracts,
@@ -79,6 +86,12 @@ def _parser() -> argparse.ArgumentParser:
     for name in ("audit-contracts", "verify-contract-audit"):
         command = commands.add_parser(name, help="static compatibility audit or verify deterministic audit receipt")
         command.add_argument("--input", type=Path, help="bounded prior/current release snapshot envelope; default stdin")
+    commands.add_parser("consumer-inspect", help="inspect admitted response status/model/header rules")
+    for name in ("consumer-execute", "consumer-verify", "recipe-impact"):
+        command = commands.add_parser(name, help="declared response verification or offline recipe drift review")
+        command.add_argument("--input", type=Path, help="bounded JSON from file; default stdin")
+        if name == "consumer-execute":
+            command.add_argument("--execute-local", action="store_true", help="explicit single credential-free local request")
     return p
 
 
@@ -99,7 +112,7 @@ def _print(payload: dict) -> None:
     sys.stdout.write(canonical_json(payload).decode("ascii") + "\n")
 
 
-def _execute(document: dict, contract, attempt: int) -> tuple[dict, int]:
+def _execute(document: dict, contract, attempt: int, *, consumer=None) -> tuple[dict, int]:
     # Explicit source checkout public bundle only. Never use arbitrary environment
     # overrides or perform a request to an external server.
     from fastapi.testclient import TestClient
@@ -116,6 +129,9 @@ def _execute(document: dict, contract, attempt: int) -> tuple[dict, int]:
     app.state.store = WebStore(public)
     try:
         with TestClient(app) as client:
+            if consumer is not None:
+                report = execute_local_declared(client, consumer, recipe)
+                return report, 0 if report["receipt"]["status_code"] in (200, 304) else 3
             verified, _ = execute_local(client, recipe)
     finally:
         if had_store:
@@ -134,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         # Check explicit action before reading input or creating a TestClient.
-        if args.action == "execute" and not args.execute_local:
+        if args.action in ("execute", "consumer-execute") and not args.execute_local:
             raise ClientContractError("execution requires --execute-local")
         if args.action == "capture-contract":
             _print(capture_release(Path(__file__).resolve().parents[3], args.commit))
@@ -147,6 +163,30 @@ def main(argv: list[str] | None = None) -> int:
                 _print(verify_audit(data["prior"], data["current"], data["report"]))
             else:
                 raise ClientContractError("invalid contract audit envelope")
+            return 0
+        if args.action == "recipe-impact":
+            data = _read(args.input, audit=True)
+            if set(data) != {"prior", "current", "document"}:
+                raise ClientContractError("recipe impact requires prior/current snapshots and reviewed document")
+            _print(recipe_impact(data["prior"], data["current"], data["document"]))
+            return 0
+        if args.action in ("consumer-inspect", "consumer-execute", "consumer-verify"):
+            from quantai_api.main import app
+
+            schema = app.openapi()
+            inventory = contract_inventory(schema)
+            consumer = admit_consumer(canonical_json(schema), inventory, expected_sha256=inventory["canonical_schema_sha256"])
+            if args.action == "consumer-inspect":
+                _print(consumer_inventory(consumer))
+                return 0
+            data = _read(args.input, result=args.action == "consumer-verify")
+            if args.action == "consumer-execute":
+                report, status = _execute(data, consumer.admitted, 1, consumer=consumer)
+                _print(report)
+                return status
+            if set(data) != {"document", "report"}:
+                raise ClientContractError("consumer verification requires document and aggregate report")
+            _print(verify_consumer_report(consumer, data["document"], data["report"]))
             return 0
         contract = local_contract()
         if args.action == "response-contract-coverage":
