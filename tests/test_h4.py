@@ -57,3 +57,39 @@ def test_forecasts_use_only_past_data():
 def test_too_short_series_raises():
     with pytest.raises(ValueError):
         h4_test(_series(beta=0.3, n=30), data="toy", data_note="toy")
+
+
+@pytest.mark.parametrize("kind", ["duplicate", "gap"])
+def test_month_calendar_is_not_silently_reindexed(kind):
+    df = _series(beta=0.3)
+    if kind == "duplicate":
+        df.loc[20, "month"] = df.loc[19, "month"] + pd.Timedelta(days=10)
+    else:
+        df = df.drop(index=20)
+    with pytest.raises(ValueError, match="consecutive calendar month"):
+        _forecasts(df)
+
+
+@pytest.mark.parametrize("value", [0.0, -1.0, np.nan, np.inf])
+def test_invalid_difficulty_is_rejected_before_log(value):
+    df = _series(beta=0.3)
+    df.loc[20, "difficulty"] = value
+    with pytest.raises(ValueError, match="positive and finite"):
+        _forecasts(df)
+
+
+def test_only_initial_return_may_be_missing():
+    df = _series(beta=0.3)
+    df.loc[0, "ret_price"] = np.nan
+    assert len(_forecasts(df)) == len(df) - 24
+    df.loc[15, "ret_price"] = np.nan
+    with pytest.raises(ValueError, match="finite price returns"):
+        _forecasts(df)
+
+
+def test_month_parsing_sorts_by_time_and_retains_causal_order():
+    df = _series(beta=0.3)
+    expected = _forecasts(df)
+    shuffled = df.sample(frac=1.0, random_state=9)
+    shuffled["month"] = shuffled["month"].dt.strftime("%Y-%m-%d")
+    pd.testing.assert_frame_equal(expected, _forecasts(shuffled))

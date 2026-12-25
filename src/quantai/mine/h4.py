@@ -28,9 +28,27 @@ OOS_START = 24
 
 
 def _forecasts(df: pd.DataFrame, start: int = OOS_START) -> pd.DataFrame:
+    if isinstance(start, bool) or not isinstance(start, (int, np.integer)) or start <= MIN_TRAIN:
+        raise ValueError("start must be an integer after the minimum training history")
+    required = {"month", "difficulty", "ret_price"}
+    if not required.issubset(df.columns):
+        raise ValueError(f"H4 missing columns: {sorted(required - set(df.columns))}")
+    df = df.copy()
+    df["month"] = pd.to_datetime(df["month"], errors="raise")
     df = df.sort_values("month").reset_index(drop=True)
-    dlog_d = np.diff(np.log(df["difficulty"].to_numpy(dtype=float)), prepend=np.nan)
+    if df["month"].isna().any():
+        raise ValueError("H4 month labels must not be missing")
+    months = df["month"].dt.to_period("M").astype("int64").to_numpy()
+    if len(months) > 1 and np.any(np.diff(months) != 1):
+        raise ValueError("H4 requires exactly one observation per consecutive calendar month")
+    difficulty = df["difficulty"].to_numpy(dtype=float)
     ret = df["ret_price"].to_numpy(dtype=float)
+    if not np.isfinite(difficulty).all() or np.any(difficulty <= 0):
+        raise ValueError("H4 difficulty must be positive and finite")
+    # First price return can be unavailable because no previous month exists.
+    if len(ret) and (np.isinf(ret[0]) or not np.isfinite(ret[1:]).all()):
+        raise ValueError("H4 requires finite price returns after the first month")
+    dlog_d = np.diff(np.log(difficulty), prepend=np.nan)
     r_lag = np.concatenate([[np.nan], ret[:-1]])
     rows = []
     for t in range(start, len(df)):
@@ -79,7 +97,8 @@ def _compare(e_c: np.ndarray, e_b: np.ndarray) -> dict:
 def h4_test(df: pd.DataFrame, *, data: str, data_note: str, start: int = OOS_START) -> dict:
     """Run the pre-registered H4 test and the labelled drift-trend robustness check.
 
-    ``df`` needs columns month, difficulty and ret_price (monthly, one row per month).
+    ``df`` needs columns month, difficulty and ret_price, with exactly one row per
+    consecutive calendar month. Only the initial price return may be missing.
     """
     f = _forecasts(df, start=start)
     if len(f) < 8:

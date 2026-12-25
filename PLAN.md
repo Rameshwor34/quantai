@@ -63,6 +63,7 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
       probability, break-even cost, "Real evidence" page. Fixed a universe leak in the real crypto cells (paper §4.8.2).
 - [x] Website on GitHub Pages (24 Dec 2026): guide at `/quantai/` and the static web app at `/quantai/app/`, published
       with `scripts/publish_site.py`.
+- [x] Statistical input integrity (25 Dec 2026): exact observation pairing, finite inputs, CSCV tie-break, calendar checks for H4, read-only replay CLI and regression tests. See `reports/statistical_input_integrity.md`.
 - [ ] AWS deploy: waits for the owner's AWS account and spend OK (US$5 budget).
 
 ## Current results

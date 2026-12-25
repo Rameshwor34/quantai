@@ -51,6 +51,8 @@ S&P 500 equities (720 point-in-time members, evaluated 2020-09-25 to 2025-06-23)
 | H4 | Price-driven entry forecasts difficulty better than a naive trend | supported (built into the generator) | Diebold–Mariano +4.58, one-sided p 0.000 |
 | Gate | Fully honest cell must pass DSR and SPA | **FAIL** in both markets | SPA consistent p 1.00 equities, 1.00 crypto |
 
+Failure to exclude zero in the H1 Sharpe-gap confidence interval does **not** establish equivalence or prove that the edge vanishes. It means the available paired sample does not distinguish the gap from zero at that confidence level. The legacy bootstrap `p_value` is a resampling tail fraction, not a null-centered test p-value.
+
 _Negative results are reported, not hidden._ See `reports/paper.md` (built by `scripts/build_report.py`).
 
 ## Architecture
@@ -146,6 +148,8 @@ Leakage suite: **truncation** (features unchanged when later rows are deleted), 
 column is caught), **shuffled labels** (skill ≈ 0), **one-bar delay** (a signal trades no earlier than the
 next bar), **cost monotonicity** (higher fees never raise net return), **universe** (no ticker trades outside
 its membership dates).
+
+**Statistical input integrity:** paired methods require equal lengths, finite observations, and identical ordered indices when both inputs are labelled; CSCV never imputes missing returns as zero. Replay existing local trial panels and BTC monthly data with `python scripts/audit_statistical_inputs.py --artifacts-dir artifacts --data-dir data`. It prints aggregates only and never trains or writes data. See [validation record](reports/statistical_input_integrity.md).
 
 Beyond the leakage suite: **property-based tests** (Hypothesis, `tests/test_properties.py`) check the core maths
 on generated inputs (costs non-negative and monotone in fees, purged walk-forward never trains on a label that
