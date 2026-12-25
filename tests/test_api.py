@@ -118,8 +118,8 @@ def test_get_run(client):
     assert r.json()["run_id"] == RUN_ID
     assert r.json()["metrics"]["net_sharpe"] == 1.2
     assert client.get("/runs/does-not-exist").status_code == 404
-    # run_id pattern guard
-    assert client.get("/runs/..%2Findex").status_code == 404
+    # Encoded separator is rejected by the strict pre-route boundary.
+    assert client.get("/runs/..%2Findex").status_code == 400
 
 
 def test_mine_simulate_matches_guide(client):
