@@ -50,7 +50,7 @@ def equity_curve(returns) -> pd.Series:
 
 def drawdown_series(returns) -> pd.Series:
     eq = equity_curve(returns)
-    peak = eq.cummax()
+    peak = eq.cummax().clip(lower=1.0)
     return eq / peak - 1.0
 
 
@@ -60,7 +60,7 @@ def max_drawdown(returns) -> float:
     if len(r) == 0:
         return 0.0
     eq = np.cumprod(1.0 + r)
-    peak = np.maximum.accumulate(eq)
+    peak = np.maximum(np.maximum.accumulate(eq), 1.0)
     dd = eq / peak - 1.0
     return float(max(0.0, -dd.min()))
 
@@ -90,7 +90,10 @@ def turnover(weights: pd.DataFrame) -> float:
     """Average one-way turnover sum_i |dw_i| per rebalance row."""
     if weights is None or weights.empty:
         return 0.0
-    w = weights.fillna(0.0)
+    # All-NaN rows are hold instructions, not liquidation/re-entry.
+    w = weights.dropna(how="all").fillna(0.0)
+    if w.empty:
+        return 0.0
     diffs = w.diff()
     diffs.iloc[0] = w.iloc[0]
     per_row = diffs.abs().sum(axis=1)
@@ -149,8 +152,8 @@ def summarize(
         "var_95": var_historical(r, 0.95),
         "cvar_95": cvar_historical(r, 0.95),
         "turnover": turnover(weights) if weights is not None else 0.0,
-        "skew": float(_skew(r, bias=False)) if n > 2 else 0.0,
-        "kurtosis": float(_kurtosis(r, fisher=False, bias=False)) if n > 3 else 3.0,
+        "skew": float(_skew(r, bias=False)) if n > 2 and sd > 1e-15 else 0.0,
+        "kurtosis": float(_kurtosis(r, fisher=False, bias=False)) if n > 3 and sd > 1e-15 else 3.0,
         "hit_rate": float(np.mean(r > 0)),
         "total_return": float(np.prod(1.0 + r) - 1.0),
         "n_obs": int(n),

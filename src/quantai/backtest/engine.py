@@ -12,6 +12,7 @@ Timeline convention (one-bar delay):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Literal
 
 import numpy as np
 import pandas as pd
@@ -35,6 +36,20 @@ class BacktestResult:
     periods_per_year: float = 252.0
 
 
+def _validate_frame(frame: pd.DataFrame, label: str) -> None:
+    if frame.empty or not frame.index.is_unique or not frame.columns.is_unique:
+        raise ValueError(f'{label} must be nonempty with unique dates and assets')
+    if not frame.index.is_monotonic_increasing or frame.index.hasnans or frame.columns.hasnans:
+        raise ValueError(f'{label} labels must be present and dates must be ordered')
+
+
+def _align_frame(frame: pd.DataFrame, label: str, idx: pd.Index, cols: list) -> pd.DataFrame:
+    _validate_frame(frame, label)
+    if not idx.isin(frame.index).all() or not pd.Index(cols).isin(frame.columns).all():
+        raise ValueError(f'{label} is missing trading dates or assets')
+    return frame.reindex(index=idx, columns=cols).astype(float)
+
+
 def run_backtest(
     weights: pd.DataFrame,
     returns: pd.DataFrame,
@@ -44,21 +59,40 @@ def run_backtest(
     benchmark_returns: pd.Series | None = None,
     periods_per_year: float = 252.0,
     eval_start: pd.Timestamp | str | None = None,
+    *,
+    missing_returns: Literal["zero", "raise_held"] = "zero",
 ) -> BacktestResult:
-    """Run the backtest. ``weights`` index and columns define the trading frame."""
+    """Run the backtest on the weights frame.
+
+    Missing observations are not missing axis labels: absent dates/assets raise.
+    NaN returns use the legacy zero-return assumption by default, but the number
+    of missing held-asset observations is reported. For stricter research runs
+    choose raise_held to reject missing returns on positions actually held.
+    """
     if cost_model is None:
         cost_model = CostModel.zero()
+    _validate_frame(weights, "weights")
+    if not np.isfinite(periods_per_year) or periods_per_year <= 0:
+        raise ValueError("periods_per_year must be positive and finite")
+    if missing_returns not in {"zero", "raise_held"}:
+        raise ValueError("unknown missing_returns policy")
     idx = weights.index
     cols = list(weights.columns)
-    rets = returns.reindex(index=idx, columns=cols).astype(float).fillna(0.0)
-    w = weights.reindex(index=idx, columns=cols).astype(float)
+    raw_returns = _align_frame(returns, "returns", idx, cols)
+    missing = raw_returns.isna().to_numpy()
+    rets = raw_returns.fillna(0.0)
+    w = weights.astype(float)
+    if np.isinf(w.to_numpy()).any() or np.isinf(rets.to_numpy()).any():
+        raise ValueError("weights and returns must not contain infinity")
+    if (rets.to_numpy() < -1.0).any():
+        raise ValueError("asset simple return is below -100%")
     sig_np = (
-        sigma.reindex(index=idx, columns=cols).to_numpy(dtype=float)
+        _align_frame(sigma, "sigma", idx, cols).to_numpy(dtype=float)
         if sigma is not None
         else None
     )
     adv_np = (
-        adv.reindex(index=idx, columns=cols).to_numpy(dtype=float)
+        _align_frame(adv, "adv", idx, cols).to_numpy(dtype=float)
         if adv is not None
         else None
     )
@@ -75,6 +109,7 @@ def run_backtest(
     turns = np.zeros(n)
     eff = np.zeros((n, m))
     first_trade = None
+    missing_held = 0
     for t in range(n):
         tg = t_np[t]
         r_t = r_np[t]
@@ -94,11 +129,16 @@ def run_backtest(
         else:
             costs[t] = 0.0
             turns[t] = 0.0
+        n_missing = int(np.count_nonzero(missing[t] & (holdings != 0.0)))
+        missing_held += n_missing
+        if n_missing and missing_returns == "raise_held":
+            raise ValueError(f"missing return for held asset on {idx[t]}")
         g = float(np.dot(holdings, r_t))
         gross[t] = g
         denom = 1.0 + g
-        if abs(denom) > 1e-12:
-            holdings = holdings * (1.0 + r_t) / denom
+        if not np.isfinite(g) or denom <= 0 or 1.0 + g - costs[t] <= 0:
+            raise ValueError(f"nonpositive portfolio equity on {idx[t]}; backtest insolvent")
+        holdings = holdings * (1.0 + r_t) / denom
         eff[t] = holdings
 
     net = gross - costs
@@ -113,18 +153,26 @@ def run_backtest(
         bench = rets.mean(axis=1)
         bench.name = "benchmark"
     else:
+        if not benchmark_returns.index.is_unique or not idx.isin(benchmark_returns.index).all():
+            raise ValueError("benchmark is missing trading dates or has duplicate dates")
         bench = benchmark_returns.reindex(idx).astype(float).fillna(0.0)
+        if np.isinf(bench.to_numpy()).any() or (bench < -1.0).any():
+            raise ValueError("invalid benchmark simple return")
         bench.name = "benchmark"
     eq_b = (1.0 + bench).cumprod()
 
     start = idx[first_trade] if first_trade is not None else idx[0]
     if eval_start is not None:
         start = pd.Timestamp(eval_start)
+        if pd.isna(start) or not (idx >= start).any():
+            raise ValueError("evaluation window has no observations")
     metrics = summarize(net_s.loc[start:], periods_per_year=periods_per_year)
     metrics["gross_sharpe"] = float(summarize(gross_s.loc[start:], periods_per_year=periods_per_year)["sharpe"])
     metrics["total_cost"] = float(cost_s.loc[start:].sum())
     metrics["avg_turnover"] = float(turn_s.loc[start:].mean())
     metrics["benchmark_sharpe"] = float(summarize(bench.loc[start:], periods_per_year=periods_per_year)["sharpe"])
+    metrics["missing_held_asset_observations"] = missing_held
+    metrics["missing_returns_policy"] = missing_returns
 
     return BacktestResult(
         gross_returns=gross_s,
@@ -152,7 +200,11 @@ def equal_weight_weights(
     active: pd.DataFrame,
     rebalance: str = "ME",
 ) -> pd.DataFrame:
-    """1/N over active assets, rebalanced at the end of each period (weights only on rebalance rows)."""
+    """1/N over active assets on each period's first available bar.
+
+    This preserves the existing calendar convention. An observed row with no
+    active assets is an explicit cash target, not an all-NaN hold instruction.
+    """
     idx = active.index
     dates = pd.Series(idx, index=idx)
     group = dates.dt.to_period("M" if rebalance.upper() in {"M", "ME", "M_END"} else rebalance)
@@ -160,6 +212,6 @@ def equal_weight_weights(
     first_valid = active.notna().any(axis=1)
     is_rebal = is_rebal & first_valid
     counts = active.gt(0).sum(axis=1).replace(0, np.nan)
-    w = active.gt(0).astype(float).div(counts, axis=0)
+    w = active.gt(0).astype(float).div(counts, axis=0).fillna(0.0)
     w.loc[~is_rebal] = np.nan
     return w

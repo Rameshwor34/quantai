@@ -73,6 +73,11 @@ def shapley_values(cell_values: Mapping[frozenset[str], float], factors: Iterabl
     """
     factors = list(factors)
     n = len(factors)
+    if len(set(factors)) != n:
+        raise ValueError("factor names must be unique")
+    expected = {frozenset(s) for r in range(n + 1) for s in combinations(factors, r)}
+    if set(cell_values) != expected or not all(np.isfinite(v) for v in cell_values.values()):
+        raise ValueError("Shapley attribution requires a complete finite factorial")
     if n == 0:
         return {}
     out: dict[str, float] = {}
@@ -95,6 +100,8 @@ def ladder_loss_decomposition(cells: Iterable[LadderCell]) -> dict:
     """Return naive, honest, total loss and Shapley shares for a set of 8 cells."""
     cells = list(cells)
     values = {c.key: c.sharpe for c in cells}
+    if len(values) != len(cells):
+        raise ValueError("duplicate factorial cell")
     phi = shapley_values(values)
     naive = values.get(frozenset(), float("nan"))
     honest = values.get(frozenset(FACTORS), float("nan"))
@@ -113,8 +120,10 @@ def ladder_loss_decomposition(cells: Iterable[LadderCell]) -> dict:
 
 def verdict_gate(dsr_pass: bool, spa_pass: bool, honest_sharpe: float) -> dict:
     """Verdict gate: the fully honest cell must also pass DSR and SPA."""
-    passed = bool(dsr_pass and spa_pass and honest_sharpe > 0)
-    if passed:
+    passed = bool(dsr_pass and spa_pass and np.isfinite(honest_sharpe) and honest_sharpe > 0)
+    if not np.isfinite(honest_sharpe):
+        verdict = "FAIL: invalid honest-cell Sharpe evidence"
+    elif passed:
         verdict = "PASS: the honest cell survives DSR and SPA"
     elif honest_sharpe <= 0:
         verdict = "FAIL: no edge left after the honest safeguards"
