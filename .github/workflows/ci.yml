@@ -32,6 +32,10 @@ jobs:
         run: python scripts/export_dependency_inventory.py verify --file reports/dependency_inventory_cdx.json --expected-sha256 e02996b00f8691a64b61b0a4594db6c6b37a1daf855e137ee3415419cf15dfc0
       - name: Verify source-pinned research claims
         run: python scripts/verify_research_claims.py verify --file reports/research_claim_registry.json --expected-sha256 ab79b8b3932817b0427c29489dd1709545e949f9eb2657ed0eb16e7cd75ff2ae
+      - name: Verify source-pinned reviewer packet
+        run: |
+          python scripts/build_reviewer_packet.py build --revision 5bc6aad0c30eabfcf41c934a78f47fdb72b794a7 --out "$RUNNER_TEMP/quantai-public-reviewer-packet.zip"
+          python scripts/build_reviewer_packet.py verify --file "$RUNNER_TEMP/quantai-public-reviewer-packet.zip" --expected-sha256 44e662fce8138f8a87d41b251e3091f73fd235e4bebd67a4f06b7cf9a0c17d58
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
@@ -103,6 +107,7 @@ jobs:
           node tests/extension-web-v16.cjs
           node tests/extension-web-v17.cjs
           node tests/extension-web-v18.cjs
+          node tests/extension-web-v19.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

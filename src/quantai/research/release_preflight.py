@@ -63,6 +63,9 @@ ADDITIONAL_CLI = (
     "scripts/verify_research_claims.py", "scripts/audit_crypto_source_identity_sensitivity.py",
     "scripts/run_probability_shift.py", "scripts/audit_target_distance_bounds.py",
     "scripts/audit_mine_availability_alignment.py",
+    "scripts/build_reviewer_packet.py", "scripts/audit_crypto_volume_rank_robustness.py",
+    "scripts/run_selective_abstention.py", "scripts/audit_multibar_execution.py",
+    "scripts/audit_btcx_as_issued_graph.py",
 )
 
 

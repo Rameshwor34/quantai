@@ -151,6 +151,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M601-M640: membership-source uncertainty, inference and release hardening](reports/extension_640_milestones.md).
 - [M641-M680: scientific robustness and portable verification](reports/extension_680_milestones.md).
 - [M681-M720: scientific validity and manuscript evidence](reports/extension_720_milestones.md).
+- [M721-M760: robustness, artifact integrity and public reviewer packet](reports/extension_760_milestones.md).
 - [Pinned declared-lock CycloneDX dependency inventory](reports/dependency_inventory_cdx.json) (not a complete build SBOM or vulnerability/license clearance).
 
 
@@ -166,6 +167,17 @@ quantai verify-test-receipt <local-aggregate-receipt.json> --expected-sha256 <in
 ```
 
 The dependency inventory replay requires the pinned source commit in local Git history. The aggregate test receipt verifier cannot reverify absent raw JUnit. No package distribution or commercial license clearance is implied.
+
+### Public reviewer packet
+
+Build the deterministic public reviewer ZIP from the pinned M720 revision (requires local Git history). It contains the scientific companion, curated claims and their exact historical source report bytes, the corrected graph aggregate, and declared dependency inventory/source manifests. It contains no raw market data, model weights, individual transaction predictions, secrets or raw test logs. The packet verifier runs offline without a Git checkout after downloading the verification tool.
+
+```powershell
+python scripts/build_reviewer_packet.py build --revision 5bc6aad0c30eabfcf41c934a78f47fdb72b794a7 --out reviewer-packet.zip
+python scripts/build_reviewer_packet.py verify --file reviewer-packet.zip --expected-sha256 44e662fce8138f8a87d41b251e3091f73fd235e4bebd67a4f06b7cf9a0c17d58
+```
+
+This is a documentary and aggregate arithmetic packet, not an externally replicated empirical result, complete SBOM or legal/market clearance. The current CI also rebuilds the exact source-pinned archive into runner temporary storage.
 
 ## Public artifact release gate
 
