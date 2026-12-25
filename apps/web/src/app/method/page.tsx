@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import EvidenceVersion from "@/components/EvidenceVersion";
 import ResearchAudit from "@/components/ResearchAudit";
+import PublicReceiptAudit from "@/components/PublicReceiptAudit";
 import CommandPlanBuilder from "@/components/CommandPlanBuilder";
 import AggregateComparisonWorkbench from "@/components/AggregateComparisonWorkbench";
 import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel } from "@/components/Ui";
@@ -138,6 +139,7 @@ export default function MethodPage() {
       </PageIntro>
 
       <p className="mb-4 text-xs"><a href="#aggregate-comparison-workbench" className="text-money underline">Compare previously exported aggregate results offline</a></p>
+      <PublicReceiptAudit/>
       <CommandPlanBuilder/>
       <AggregateComparisonWorkbench/>
       <ResearchAudit/>
