@@ -24,6 +24,8 @@ POLICY = {
         NODE_REASON, "optional-node-parity", PLATFORMS),
     ("tests.test_extension_store_content", "test_links_rejected_and_optional_absence"): (
         "local environment does not permit symlinks", "windows-symlink-privilege", {"win32"}),
+    ("tests.test_extension_result_archive", "test_symlink_entry_refused"): (
+        "local symlink creation privilege unavailable", "windows-symlink-privilege", {"win32"}),
 }
 
 

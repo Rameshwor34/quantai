@@ -59,6 +59,7 @@ from quantai_api.recipe_document import (
     parse_document,
     review_document,
 )
+from quantai_api.result_archive import ResultArchive
 from quantai_api.result_document import (
     MAX_RESULT_ENVELOPE_BYTES,
     aggregate_result,
@@ -114,6 +115,15 @@ def _parser() -> argparse.ArgumentParser:
         if name == "proof-bundle":
             command.add_argument("--include-recipe", action="store_true",
                                  help="explicit opt-in to output normalized synthetic request settings")
+    for name in ("result-archive-store", "result-archive-list", "result-archive-get"):
+        command = commands.add_parser(name, help="explicit local content-addressed proof archive")
+        command.add_argument("--directory", type=Path, required=True, help="existing regular local archive directory")
+        if name in ("result-archive-store", "result-archive-get"):
+            command.add_argument("--include-recipe", action="store_true", help="explicit opt-in to synthetic settings")
+        if name == "result-archive-store":
+            command.add_argument("--input", type=Path, help="bounded proof bundle JSON; default stdin")
+        if name == "result-archive-get":
+            command.add_argument("--digest", required=True, help="exact bundle digest")
     runtime = commands.add_parser("runtime-release-compare", help="compare fixed local requests on trusted reviewed local commits")
     runtime.add_argument("--prior", required=True)
     runtime.add_argument("--current", required=True)
@@ -362,6 +372,17 @@ def main(argv: list[str] | None = None) -> int:
             _print(verify_consumer_report(consumer, data["document"], data["report"]))
             return 0
         contract = local_contract()
+        if args.action in ("result-archive-store", "result-archive-list", "result-archive-get"):
+            if args.action == "result-archive-store" and not args.include_recipe:
+                raise ClientContractError("archive persistence requires --include-recipe")
+            archive = ResultArchive(contract, args.directory)
+            if args.action == "result-archive-store":
+                _print(archive.store(_read(args.input, result=True), include_recipe=True))
+            elif args.action == "result-archive-list":
+                _print(archive.inventory())
+            else:
+                _print(archive.get(args.digest, include_recipe=args.include_recipe))
+            return 0
         if args.action == "response-contract-coverage":
             from quantai_api.main import app
             from quantai_api.response_contracts import response_coverage

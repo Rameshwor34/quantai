@@ -126,3 +126,11 @@ def test_resealed_selection_identity_substitution_denied(tmp_path):
     sha = write_json(selection, sealed(altered))
     with pytest.raises(ValueError, match="reconciled selection"):
         run(expected_selection_sha256=sha)
+
+
+def test_new_archive_symlink_skip_only_on_windows(tmp_path):
+    key = ("tests.test_extension_result_archive", "test_symlink_entry_refused")
+    run, *_ = fixture(tmp_path, [approved(key)])
+    assert run("win32")["skip_category_counts"] == {"windows-symlink-privilege": 1}
+    with pytest.raises(ValueError, match="unapproved"):
+        run("linux")
