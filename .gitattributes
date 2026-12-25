@@ -1,0 +1,3 @@
+# Exact public artifact byte receipts must survive Windows/Linux clones.
+apps/web/public/data/** text eol=lf
+reports/public_artifact_receipt.json text eol=lf

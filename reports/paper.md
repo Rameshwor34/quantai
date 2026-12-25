@@ -11,6 +11,8 @@ trading costs and multiple-testing correction? An Alpha Survival Ladder audit
 > `artifacts/` and its `real_*` folders. Legal: Nepal Rastra Bank prohibits cryptocurrency
 > trading and mining; BTC-X and MineAI are analysis and simulation only.
 
+> **Historical snapshot notice (25 December 2026):** this report records the December 24 campaigns. Subsequent data, execution, portfolio and graph corrections have been implemented and tested; the stored backtest and BTC-X model experiments have not been rerun. Do not treat these tables as outputs from the corrected estimators. See [the milestone register](extension_40_milestones.md) for the separate complete-month sensitivity and refreshed synthetic risk results.
+
 ## 1. Question and prior work
 
 How much of a machine-learning trading edge survives point-in-time data, purged validation, trading

@@ -16,7 +16,9 @@ import sys
 import tempfile
 import time
 import urllib.request
-from pathlib import Path
+from html.parser import HTMLParser
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "codex/project-site"
@@ -30,15 +32,42 @@ def git(*args: str, cwd: Path = ROOT) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
+class _StaticAssets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "link"}:
+            self.urls.extend(value for attr, value in attrs if attr in {"src", "href"} and value)
+
+
 def check_app(app: Path) -> None:
-    """Stop if the build is incomplete, uses the wrong address, or holds anything but web files."""
-    bad = [str(f.relative_to(app)) for f in app.rglob("*") if f.is_file() and f.suffix.lower() not in ALLOWED]
-    if bad:
-        raise ValueError(f"file types not allowed on the website: {bad[:5]}")
+    """Reject missing assets, bad base paths, links and non-web files."""
+    if app.is_symlink() or app.is_junction():
+        raise ValueError("linked build root is not allowed")
+    for f in app.rglob("*"):
+        if f.is_symlink() or f.is_junction():
+            raise ValueError(f"linked path not allowed: {f.relative_to(app)}")
+        if f.is_file() and f.suffix.lower() not in ALLOWED:
+            raise ValueError(f"file types not allowed on the website: {f.relative_to(app)}")
+    prefix = f"/{BASE}/_next/"
     for page in PAGES:
         text = (app / page / "index.html").read_text(encoding="utf-8")
-        if f"/{BASE}/_next/" not in text or '"/_next/' in text:
+        if prefix not in text or '"/_next/' in text:
             raise ValueError(f"page '{page or 'home'}' was not built with the base path /{BASE}")
+        parser = _StaticAssets()
+        parser.feed(text)
+        assets = [urlsplit(url).path for url in parser.urls if urlsplit(url).path.startswith(prefix)]
+        if not assets:
+            raise ValueError(f"page '{page or 'home'}' has no Next static asset reference")
+        for url in assets:
+            relative = unquote(url.removeprefix(f"/{BASE}/"))
+            if "\\" in relative or any(part in {"", ".", ".."} for part in relative.split("/")):
+                raise ValueError("invalid Next asset reference")
+            path = app.joinpath(*PurePosixPath(relative).parts)
+            if not path.is_file() or app.resolve() not in path.resolve().parents:
+                raise ValueError(f"missing Next asset: {relative}")
 
 
 def build_app(dest: Path) -> None:
@@ -48,6 +77,9 @@ def build_app(dest: Path) -> None:
     out = ROOT / "apps" / "web" / "out"
     subprocess.run([npm, "run", "build"], cwd=ROOT / "apps" / "web", env={**os.environ, "NEXT_PUBLIC_BASE_PATH": BASE, "NEXT_PUBLIC_API_BASE": ""}, check=True)
     check_app(out)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_public_artifacts.py"),
+                    "--root", str(out / "data"), "--verify-receipt",
+                    str(ROOT / "reports" / "public_artifact_receipt.json"), "--summary"], check=True)
     if dest.exists():
         shutil.rmtree(dest)
     shutil.move(str(out), str(dest))  # moved, so a sub-path build is never left where AWS deploys from

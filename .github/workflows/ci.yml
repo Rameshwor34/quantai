@@ -24,6 +24,8 @@ jobs:
           pip install -e ".[dev]"
       - name: Ruff
         run: ruff check .
+      - name: Public evidence byte and catalogue verification
+        run: python scripts/verify_public_artifacts.py --verify-receipt reports/public_artifact_receipt.json --summary
       - name: Unit tests
         run: pytest -q --ignore=tests/leakage
       - name: Leakage suite (mandatory)
@@ -49,19 +51,30 @@ jobs:
           node-version: "20"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - name: Build static site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and test static site
         working-directory: apps/web
+        env:
+          NEXT_PUBLIC_BASE_PATH: quantai/app
+          NEXT_PUBLIC_API_BASE: ""
         run: |
           npm ci
+          node tests/extension-web.cjs
           npm run build
+      - name: Verify built site and data receipt
+        run: |
+          python -c "from scripts.publish_site import check_app; from pathlib import Path; check_app(Path('apps/web/out'))"
+          python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
       - uses: actions/upload-artifact@v4
         with:
           name: web-out
           path: apps/web/out
 
   deploy:
-    # OIDC only: no long-lived AWS keys. Deploys only on main and only when the role is configured.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+    # OIDC only. Both the role and a separately approved deployment opt-in must be configured.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != '' && vars.QUANTAI_DEPLOY_ENABLED == 'true'
     needs: [lint-and-test, secret-scan, web-build]
     runs-on: ubuntu-latest
     environment: production

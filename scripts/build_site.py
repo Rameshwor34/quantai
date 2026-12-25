@@ -324,6 +324,15 @@ def build(page: str, paper: str, index: dict, ref: str) -> str:
     page = re.sub(r'(<[^>]+>)[-−+][\d.]+(</[^>]+>\s*<[^>]+>)LightGBM honest net Sharpe, (?:real crypto|S&amp;P 500)(?=</[^>]+>(?:</[^>]+>)*\s*</div>\s*<section class="insights")',
                   lambda m: f"{m[1]}{num(lad[4]['path'][3])}{m[2]}LightGBM honest net Sharpe, S&amp;P 500", page, count=1)
     page = sub1(page, r'<div class="cta">.*?</div>', cta())
+    page = re.sub(r'<p id="evidence-version-notice">.*?</p>', "", page, flags=re.S)
+    historical = index.get("evidence_status", {}).get("backtest_and_real_evidence", {})
+    if historical.get("status") == "historical_snapshot":
+        notice = ('<p id="evidence-version-notice"><strong>Historical evidence:</strong> '
+                  'The displayed model results precede the December 25 corrections and have not been rerun. '
+                  'The Risk Studio synthetic snapshots were refreshed separately. '
+                  f'<a href="{REPO}/blob/{ref}/reports/extension_40_milestones.md">Verification and limitations</a>.</p>')
+        page = page.replace(cta(), cta() + notice, 1)
+
     page = page.replace("guarded by tests, but nothing is deployed.</p>", "guarded by tests, but not deployed. "
                         f'The app itself is <a href="{APP}">live on GitHub Pages</a> with precomputed runs.</p>')
     trials = eq["trials"] + cr["trials"] + cr["prior_trials"]

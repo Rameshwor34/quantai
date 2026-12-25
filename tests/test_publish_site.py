@@ -22,6 +22,9 @@ def make_app(root: Path) -> Path:
         f = root / page / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text('<script src="/quantai/app/_next/x.js"></script>', encoding="utf-8")
+    asset = root / "_next" / "x.js"
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    asset.write_text("/* fixture */", encoding="utf-8")
     return root
 
 
@@ -48,3 +51,16 @@ def test_readme_and_guide_link_to_the_website_and_app():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"]({site.SITE})" in readme and f"]({site.APP})" in readme
     assert f'href="{site.APP}"' in site.cta()
+
+def test_missing_referenced_next_asset_stops_publish(tmp_path):
+    app = make_app(tmp_path)
+    (app / "_next" / "x.js").unlink()
+    with pytest.raises(ValueError, match="missing Next asset"):
+        load("publish_site").check_app(app)
+
+
+def test_encoded_traversal_in_asset_url_stops_publish(tmp_path):
+    app = make_app(tmp_path)
+    (app / "index.html").write_text('<script src="/quantai/app/_next/%2e%2e/x.js"></script>', encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid Next asset"):
+        load("publish_site").check_app(app)

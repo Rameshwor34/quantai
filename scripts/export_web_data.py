@@ -82,7 +82,7 @@ def native(obj):
 
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(native(obj), fh, indent=1, allow_nan=False)
 
 

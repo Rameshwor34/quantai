@@ -26,6 +26,8 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 
 ## Headline results on real data
 
+> **Historical evidence snapshot (December 24, 2026):** the table and graph/mining results below predate the December 25 engineering corrections. Model campaigns have not been rerun. Risk Studio's 24 synthetic snapshots were rebuilt from the committed return panels; see [the 40-milestone register](reports/extension_40_milestones.md) for verification, precise limits and rerun instructions.
+
 S&P 500 equities (720 point-in-time members, evaluated 2020-09-25 to 2025-06-23) and the monthly top-40 crypto assets. Net Sharpe ratios.
 
 | | S&P 500 equities | Crypto top 40 |
@@ -135,6 +137,10 @@ Real data also gets an identity check: where two vendors overlap, their returns 
 
 The cross-source audit needs two vendors for the same tickers and dates, so it does not run on the synthetic
 demo (one source per market). With real data: `python scripts/audit_data.py --compare vendor_a.parquet vendor_b.parquet`.
+
+## Public artifact release gate
+
+Verify the exact committed synthetic/aggregate release with `python scripts/verify_public_artifacts.py --verify-receipt reports/public_artifact_receipt.json --summary`. After a reviewed regeneration of public outputs, rebuild the byte receipt using `python scripts/verify_public_artifacts.py --write-receipt`. This validates catalogue identity and the published bytes, not scientific truth. AWS deployment additionally requires the explicit `QUANTAI_DEPLOY_ENABLED=true` repository variable and an already authorized role; the variable is not enabled here.
 
 ## Tests
 

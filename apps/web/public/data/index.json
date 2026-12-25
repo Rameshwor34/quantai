@@ -7385,5 +7385,27 @@
   }
  },
  "has_btcx": true,
- "has_readings": true
+ "has_readings": true,
+ "evidence_status": {
+  "backtest_and_real_evidence": {
+   "status": "historical_snapshot",
+   "note": "Stored campaigns precede the Dec 25 data/engine corrections. They have not been rerun under the corrected implementation."
+  },
+  "btcx": {
+   "status": "historical_snapshot",
+   "note": "Stored graph scores precede causal-graph-v2; full five-seed benchmark pending."
+  },
+  "mine": {
+   "status": "historical_snapshot",
+   "note": "Stored mining scenarios precede lagged-difficulty-v2; freshly simulated API scenarios use the corrected model."
+  },
+  "risk": {
+   "status": "recomputed_synthetic_snapshot",
+   "note": "All 24 Risk Studio configurations rebuilt Dec 25 from the same three committed synthetic returns panels using corrected risk code."
+  },
+  "h4": {
+   "status": "historical_with_sensitivity",
+   "note": "The read-only complete-month source replay changed the one-sided DM p from 0.363245 to 0.325270, still not supporting H4; stored historical forecast series remains unchanged."
+  }
+ }
 }
