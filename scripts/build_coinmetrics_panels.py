@@ -28,6 +28,7 @@ Non-commercial licence: do not republish the rows; publish aggregate results wit
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import sys
@@ -40,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantai.config import ARTIFACTS_DIR, DATA_DIR  # noqa: E402
+from quantai.data.audit import membership_check, schema_check  # noqa: E402
 from quantai.data.coinmetrics import (  # noqa: E402
     LICENCE,
     SOURCE,
@@ -47,7 +49,7 @@ from quantai.data.coinmetrics import (  # noqa: E402
     build_crypto_panel,
     read_btc_daily,
 )
-from quantai.data.manifest import load_manifest, register_dataset, save_manifest  # noqa: E402
+from quantai.data.manifest import load_manifest, register_dataset, save_manifest, sha256_file  # noqa: E402
 
 BTC_URL = "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv"
 
@@ -68,9 +70,13 @@ def main() -> int:
     ap.add_argument("--cm-dir", type=Path, default=None, help="local Coin Metrics csv/ directory (for the crypto panel)")
     ap.add_argument("--top-n", type=int, default=40)
     ap.add_argument("--start", default="2017-01-01")
+    ap.add_argument("--end", default=None, help="explicit final observation date")
+    ap.add_argument("--offline", action="store_true", help="fail rather than download missing local BTC source")
     ap.add_argument("--skip-panel", action="store_true", help="only build the BTC monthly series for H4")
     args = ap.parse_args()
 
+    if not args.skip_panel and (not args.cm_dir or not args.cm_dir.is_dir()):
+        raise SystemExit("--cm-dir is required for the crypto panel")
     raw_cm = DATA_DIR / "raw" / "coinmetrics"
     out = DATA_DIR / "raw" / "real_cm"
     out.mkdir(parents=True, exist_ok=True)
@@ -80,25 +86,37 @@ def main() -> int:
     btc_csv = raw_cm / "btc.csv"
     if args.cm_dir and (args.cm_dir / "btc.csv").exists():
         raw_cm.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(args.cm_dir / "btc.csv", btc_csv)
+        if (args.cm_dir / "btc.csv").resolve() != btc_csv.resolve():
+            shutil.copyfile(args.cm_dir / "btc.csv", btc_csv)
     elif not btc_csv.exists():
+        if args.offline:
+            raise SystemExit("offline mode: BTC source missing")
         print(f"[cm] downloading {BTC_URL}", flush=True)
         fetch(BTC_URL, btc_csv)
 
+    btc_sha = sha256_file(btc_csv)
     daily = read_btc_daily(btc_csv)
+    if sha256_file(btc_csv) != btc_sha:
+        raise RuntimeError("BTC source changed during read")
+    if args.end is not None:
+        import pandas as pd
+        daily = daily[daily["date"] <= pd.Timestamp(args.end)]
     monthly = btc_monthly_from_daily(daily)
+    if monthly.empty:
+        raise ValueError("no complete BTC months within the requested window")
     monthly.to_parquet(out / "btc_monthly.parquet", index=False)
     print(f"[cm] btc monthly: {len(monthly)} months {monthly['month'].min().date()}..{monthly['month'].max().date()}")
 
-    manifest = load_manifest()
+    manifest = load_manifest(DATA_DIR / "manifest.yaml")
     register_dataset(
         manifest,
         "coinmetrics_btc_daily",
         source=SOURCE + " (btc.csv)",
         licence=LICENCE,
         path="raw/coinmetrics/btc.csv",
-        rows=int(len(daily)),
-        coverage={"start": daily["date"].min().date().isoformat(), "end": daily["date"].max().date().isoformat()},
+        rows=None,
+        base_dir=DATA_DIR,
+        coverage={"start": daily["date"].min().date().isoformat(), "end": daily["date"].max().date().isoformat(), "admitted_daily_rows": len(daily)},
         notes="Real data. Difficulty recovered as HashRate*1e12*86400/(BlkCnt*2^32). Non-commercial: do not republish rows.",
     )
     register_dataset(
@@ -107,7 +125,7 @@ def main() -> int:
         source="QuantAI monthly aggregate of coinmetrics_btc_daily",
         licence=LICENCE,
         path="raw/real_cm/btc_monthly.parquet",
-        rows=int(len(monthly)),
+        rows=int(len(monthly)), base_dir=DATA_DIR,
         coverage={"start": monthly["month"].min().date().isoformat(), "end": monthly["month"].max().date().isoformat()},
         notes="Month-end price, block-weighted mean difficulty, monthly price return. Complete months only.",
     )
@@ -121,19 +139,47 @@ def main() -> int:
     if not args.skip_panel:
         if not args.cm_dir or not args.cm_dir.is_dir():
             raise SystemExit("--cm-dir is required for the crypto panel (a checkout of github.com/coinmetrics/data, csv/ folder)")
-        built = build_crypto_panel(args.cm_dir, start=args.start, top_n=args.top_n)
+        built = build_crypto_panel(args.cm_dir, start=args.start, end=args.end, top_n=args.top_n)
         panel, mem = built["panel"], built["membership"]
+        lineage, selection = built["lineage"], built["selection"]
+        rep = built["report"]
+        for quality in (schema_check(panel), membership_check(mem, panel)):
+            if not quality["passed"]:
+                raise ValueError(f"crypto panel validation failed: {quality['issues']}")
+        if not panel.equals(lineage[panel.columns]) or lineage["source_sha256"].isna().any():
+            raise ValueError("crypto lineage mismatch")
         panel.to_parquet(out / "crypto_panel.parquet", index=False)
         mem.to_parquet(out / "crypto_membership.parquet", index=False)
-        rep = built["report"]
+        lineage.to_parquet(out / "crypto_provenance.parquet", index=False)
+        selection.to_parquet(out / "crypto_selection.parquet", index=False)
+        metadata = {"schema_version": 1, "licence": LICENCE, "source": SOURCE,
+                    "settings": {"start": args.start, "end": args.end, "top_n": args.top_n},
+                    "input_fingerprints": rep.pop("input_fingerprints"),
+                    "btc_input_sha256": btc_sha,
+                    "output_sha256": {name: sha256_file(out / name) for name in (
+                        "btc_monthly.parquet", "crypto_panel.parquet", "crypto_membership.parquet",
+                        "crypto_provenance.parquet", "crypto_selection.parquet")}}
+        metadata["metadata_sha256"] = hashlib.sha256(json.dumps(metadata, sort_keys=True, separators=(",", ":"),
+                                                              allow_nan=False).encode()).hexdigest()
+        (out / "crypto_provenance.json").write_text(json.dumps(metadata, sort_keys=True, indent=2), encoding="utf-8")
+        rep["provenance_metadata_sha256"] = metadata["metadata_sha256"]
         report["crypto_panel"] = rep
+        for name, filename, count in (
+            ("real_cm_crypto_provenance", "crypto_provenance.parquet", len(lineage)),
+            ("real_cm_crypto_selection", "crypto_selection.parquet", len(selection)),
+            ("real_cm_crypto_provenance_metadata", "crypto_provenance.json", None),
+        ):
+            register_dataset(manifest, name, source="QuantAI derived local Coin Metrics lineage or ex-ante selection",
+                             licence=LICENCE, path=f"raw/real_cm/{filename}", rows=count, base_dir=DATA_DIR,
+                             coverage={"start": rep["start"], "end": rep["end"]},
+                             notes="Non-commercial local-only. Selection records are distinct from observed availability.")
         register_dataset(
             manifest,
             "real_cm_crypto_panel",
             source=SOURCE,
             licence=LICENCE,
             path="raw/real_cm/crypto_panel.parquet",
-            rows=int(len(panel)),
+            rows=int(len(panel)), base_dir=DATA_DIR,
             coverage={
                 "start": rep["start"],
                 "end": rep["end"],
@@ -150,16 +196,16 @@ def main() -> int:
             source="QuantAI point-in-time membership from real_cm_crypto_panel volume ranks",
             licence=LICENCE,
             path="raw/real_cm/crypto_membership.parquet",
-            rows=int(len(mem)),
+            rows=int(len(mem)), base_dir=DATA_DIR,
             coverage={"start": rep["start"], "end": rep["end"], "n_assets": rep["n_ever_members"]},
-            notes="Intervals per asset; an asset leaves when it drops out of the top-N or its data ends.",
+            notes="Retrospective observed availability intersected with planned selection; not true delisting or ex-ante trade decisions.",
         )
         print(
             f"[cm] crypto panel: {rep['rows']} rows, {rep['n_ever_members']} assets ever in the top-{rep['top_n']}, "
             f"{rep['n_members_last_date']} at the end, {len(rep['ended_before_last_date'])} ended early",
             flush=True,
         )
-    save_manifest(manifest)
+    save_manifest(manifest, DATA_DIR / "manifest.yaml")
     (report_dir / "data_report.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
     return 0
 
