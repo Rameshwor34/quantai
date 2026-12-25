@@ -17,6 +17,15 @@ from quantai_api.recipe_document import (
     parse_document,
     review_document,
 )
+from quantai_api.result_document import (
+    MAX_RESULT_ENVELOPE_BYTES,
+    aggregate_result,
+    compare_results,
+    parse_result_envelope,
+    proof_bundle,
+    verify_proof_bundle,
+    verify_result,
+)
 
 
 class _Parser(argparse.ArgumentParser):
@@ -46,11 +55,22 @@ def _parser() -> argparse.ArgumentParser:
                                  help="authorize one local ASGI request; never contacts network")
             command.add_argument("--attempt", type=int, choices=(1, 2), default=1,
                                  help="label one explicit attempt; no automatic retries")
+    for name, description in (
+        ("result", "build aggregate result from document and receipt; conditional success needs prior result"),
+        ("verify-result", "verify an aggregate result entry or opt-in proof bundle without execution"),
+        ("compare-results", "compare two compatible aggregate result entries; metadata only"),
+        ("proof-bundle", "explicitly bundle reviewed synthetic settings and aggregate result, no raw response"),
+    ):
+        command = commands.add_parser(name, help=description)
+        command.add_argument("--input", type=Path, help="read bounded JSON from file; default stdin")
+        if name == "proof-bundle":
+            command.add_argument("--include-recipe", action="store_true",
+                                 help="explicit opt-in to output normalized synthetic request settings")
     return p
 
 
-def _read(path: Path | None, *, envelope: bool = False) -> dict:
-    limit = MAX_ENVELOPE_BYTES if envelope else MAX_DOCUMENT_BYTES
+def _read(path: Path | None, *, envelope: bool = False, result: bool = False) -> dict:
+    limit = MAX_RESULT_ENVELOPE_BYTES if result else MAX_ENVELOPE_BYTES if envelope else MAX_DOCUMENT_BYTES
     try:
         if path is None:
             raw = sys.stdin.buffer.read(limit + 1)
@@ -59,7 +79,7 @@ def _read(path: Path | None, *, envelope: bool = False) -> dict:
                 raw = source.read(limit + 1)
     except OSError:
         raise ClientContractError("recipe input unavailable") from None
-    return parse_document(raw, envelope=envelope)
+    return parse_result_envelope(raw) if result else parse_document(raw, envelope=envelope)
 
 
 def _print(payload: dict) -> None:
@@ -110,6 +130,31 @@ def main(argv: list[str] | None = None) -> int:
                 "admitted_operation_count": len(contract.operation_ids),
                 "scope": "Installed local contract; digest is not a signature.",
             })
+            return 0
+        if args.action in ("result", "verify-result", "compare-results", "proof-bundle"):
+            if args.action == "proof-bundle" and not args.include_recipe:
+                raise ClientContractError("proof bundle requires explicit --include-recipe")
+            data = _read(args.input, result=True)
+            if args.action == "result":
+                if set(data) not in ({"document", "receipt"}, {"document", "receipt", "parent_document", "parent_result"}):
+                    raise ClientContractError("result input requires document and aggregate receipt")
+                output = aggregate_result(contract, data["document"], data["receipt"],
+                                          parent_document=data.get("parent_document"), parent_result=data.get("parent_result"))
+            elif args.action == "verify-result":
+                if "bundle_sha256" in data:
+                    output = verify_proof_bundle(contract, data)
+                else:
+                    if set(data) not in ({"document", "result"}, {"document", "result", "parent_document", "parent_result"}):
+                        raise ClientContractError("verification requires result and reviewed recipe")
+                    output = verify_result(contract, data["document"], data["result"],
+                                           parent_document=data.get("parent_document"), parent_result=data.get("parent_result"))
+            elif args.action == "compare-results":
+                if set(data) != {"left", "right"}:
+                    raise ClientContractError("comparison requires two result entries")
+                output = compare_results(contract, data["left"], data["right"])
+            else:
+                output = proof_bundle(contract, data)
+            _print(output)
             return 0
         data = _read(args.input, envelope=args.action == "conditional")
         if args.action == "draft":
