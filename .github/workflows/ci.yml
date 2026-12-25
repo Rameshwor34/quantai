@@ -36,6 +36,8 @@ jobs:
         run: |
           python scripts/build_reviewer_packet.py build --revision 5bc6aad0c30eabfcf41c934a78f47fdb72b794a7 --out "$RUNNER_TEMP/quantai-public-reviewer-packet.zip"
           python scripts/build_reviewer_packet.py verify --file "$RUNNER_TEMP/quantai-public-reviewer-packet.zip" --expected-sha256 44e662fce8138f8a87d41b251e3091f73fd235e4bebd67a4f06b7cf9a0c17d58
+      - name: Verify exact public synthetic witness annex
+        run: python scripts/build_synthetic_annex.py verify --file reports/synthetic_witness_annex.json --expected-sha256 94f13b36b86bcd81b633cdc1c909637d4cd293cca9de009bd0eb258953cdb378
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
@@ -119,6 +121,7 @@ jobs:
           node tests/extension-web-v18.cjs
           node tests/extension-web-v19.cjs
           node tests/extension-web-v20.cjs
+          node tests/extension-web-v21.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |
