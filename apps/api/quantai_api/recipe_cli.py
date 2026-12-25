@@ -38,7 +38,13 @@ from quantai_api.contract_audit import (
     parse_audit_input,
     verify_audit,
 )
-from quantai_api.offline_client import ClientContractError, execute_local, response_receipt, retry_advice
+from quantai_api.offline_client import (
+    ClientContractError,
+    _parse_json,
+    execute_local,
+    response_receipt,
+    retry_advice,
+)
 from quantai_api.recipe_document import (
     MAX_DOCUMENT_BYTES,
     MAX_ENVELOPE_BYTES,
@@ -58,6 +64,7 @@ from quantai_api.result_document import (
     verify_proof_bundle,
     verify_result,
 )
+from quantai_api.runtime_compatibility import MAX_REPORT_BYTES, compare_releases, verify_runtime_report
 
 
 class _Parser(argparse.ArgumentParser):
@@ -99,6 +106,12 @@ def _parser() -> argparse.ArgumentParser:
         if name == "proof-bundle":
             command.add_argument("--include-recipe", action="store_true",
                                  help="explicit opt-in to output normalized synthetic request settings")
+    runtime = commands.add_parser("runtime-release-compare", help="compare fixed local requests on trusted reviewed local commits")
+    runtime.add_argument("--prior", required=True)
+    runtime.add_argument("--current", required=True)
+    runtime.add_argument("--execute-local", action="store_true", help="explicitly execute both trusted local sources")
+    verify_runtime = commands.add_parser("runtime-release-verify", help="verify aggregate report metadata only")
+    verify_runtime.add_argument("--input", type=Path, help="bounded JSON report; default stdin")
     capture = commands.add_parser("capture-contract", help="capture exact tracked local Git release OpenAPI without HTTP")
     capture.add_argument("--commit", required=True, help="local hexadecimal Git revision")
     for name in ("audit-contracts", "verify-contract-audit"):
@@ -212,6 +225,20 @@ def main(argv: list[str] | None = None) -> int:
         # Check explicit action before reading input or creating a TestClient.
         if args.action in ("execute", "consumer-execute", "batch-execute", "conformance-execute") and not args.execute_local:
             raise ClientContractError("execution requires --execute-local")
+        if args.action == "runtime-release-compare":
+            if not args.execute_local:
+                raise ClientContractError("execution requires --execute-local")
+            report = compare_releases(Path(__file__).resolve().parents[3], args.prior, args.current)
+            _print(report)
+            return 0 if report["all_expected_statuses_met"] and report["counts"]["unchanged"] == 5 else 3
+        if args.action == "runtime-release-verify":
+            if args.input is None:
+                raw = sys.stdin.buffer.read(MAX_REPORT_BYTES + 1)
+            else:
+                with args.input.open("rb") as source:
+                    raw = source.read(MAX_REPORT_BYTES + 1)
+            _print(verify_runtime_report(_parse_json(raw, max_bytes=MAX_REPORT_BYTES)))
+            return 0
         if args.action == "capture-contract":
             _print(capture_release(Path(__file__).resolve().parents[3], args.commit))
             return 0
