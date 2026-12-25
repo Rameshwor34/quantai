@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parents[1] / "apps/web/src"
 def test_pinned_matrix_and_reproducible_state_disclosure():
     model = (ROOT / "lib/evidenceAudit.ts").read_text(encoding="utf-8")
     page = (ROOT / "components/ResearchAudit.tsx").read_text(encoding="utf-8")
-    assert "31526050dd2643fe6780f1ef384964464991fe47" in model
-    assert "400 milestone registers" in page
+    assert "ec4935e4669810d223c974dbe6b530d330e93031" in model
+    assert "520 milestone registers" in page
     assert "DOCS.slice(0,REGISTER_COUNT)" in page
     assert "ZERO strict verified-declared adjusted-basis" in model
-    assert "20/30 pairs" in model and "No verdict" in model
+    assert "20/30 and 25/30 pairs had no verdict" in model and "30/30 with independent reconciliation" in model
     assert "Primary H4 unchanged" in model
     assert "strict-prior arcs 0" in model
     assert "81 exact, 12 drift" in model

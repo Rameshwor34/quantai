@@ -1,5 +1,5 @@
 /** Pinned, transcribed aggregate evidence. Source documents are the authority; no public JSON is rewritten. */
-export const AUDIT_REVISION="31526050dd2643fe6780f1ef384964464991fe47";
+export const AUDIT_REVISION="ec4935e4669810d223c974dbe6b530d330e93031";
 export const REPLAY_REVISION="0963a38233560b85348a9548a93c924a64b7d9aa";
 export const CRYPTO_REPLAY_REVISION="c604ac54767d14fc8a225228a39ef8fad8f33f79";
 export const CRYPTO_REPLAY_RECEIPT="4c14f1149e0ea349925e202f23b4e87bb4f749e2e3dd5ed729d053c7aec9ed8c";
@@ -12,10 +12,13 @@ export const DOCS=[
   {path:"reports/extension_160_milestones.md",title:"M121–M160"},
   {path:"reports/extension_200_milestones.md",title:"M161–M200"},
   {path:"reports/extension_240_milestones.md",title:"M201–M240 (completed crypto replay)"},
-  {path:"reports/extension_280_milestones.md",title:"M241-M280 (graph replay pending)"},
+  {path:"reports/extension_280_milestones.md",title:"M241-M280 (graph replay completed)"},
   {path:"reports/extension_320_milestones.md",title:"M281-M320"},
   {path:"reports/extension_360_milestones.md",title:"M321-M360"},
   {path:"reports/extension_400_milestones.md",title:"M361-M400"},
+  {path:"reports/extension_440_milestones.md",title:"M401-M440"},
+  {path:"reports/extension_480_milestones.md",title:"M441-M480 (graph completion update)"},
+  {path:"reports/extension_520_milestones.md",title:"M481-M520"},
   {path:"reports/preregistration.md",title:"Pre-registration"},
   {path:"reports/paper.md",title:"Research report"},
   {path:"reports/statistical_input_integrity.md",title:"Statistical input integrity"},
@@ -39,7 +42,7 @@ export const DOCS=[
   {path:"scripts/audit_dependencies.py",title:"Installed lock discrepancy report"},
   {path:"scripts/build_local_package.py",title:"Offline package builder and verifier"},
 ] as const;
-export const REGISTER_COUNT=10;
+export const REGISTER_COUNT=13;
 export type AuditPath=typeof DOCS[number]["path"];
 export function auditUrl(path:AuditPath) {
   if(!DOCS.some(d=>d.path===path))throw new Error("Unlisted audit document.");
@@ -112,7 +115,7 @@ export const ENTRIES:EvidenceEntry[]=[
       "No claim of corrected real-trading benchmark or new skill; distinct from M240 synthetic campaign."],source:"reports/extension_240_milestones.md"},
   {id:"unvalidated",category:"prospective",title:"Corrected real campaigns and operational deployment",status:"Not independently validated",
     summary:"The pinned report register does not establish independently prospective trading performance, operational AML, or profitable mining.",
-    details:["M120 and M240 are corrected synthetic campaigns. The pinned tenth register does not include completed corrected full real-market campaigns or a completed full registered graph replay; neither retrospective nor prospective validation is implied.",
+    details:["M120 and M240 are corrected synthetic campaigns. The pinned M280 report documents completed corrected real graph replay, separately from unchanged historical public JSON. Corrected full real-market trading campaigns and prospective operational validation remain unestablished.",
       "Historical equity provenance includes a one-day price/membership endpoint discrepancy. No delisting returns; 53 of 773 historical members have no usable prices, vendor conflicts and missing coverage remain.",
       "A bounded local crypto rebuild used 2,258 existing files, 241,913 canonical rows and 110 candidates. Insufficient pre-study observations meant the frozen stablecoin filter dropped zero stablecoins; publication/revision latency unverified. No claim of new trading skill.",
       "No market order, broker, mining rig or personal AML classification. Future work needs licensed sources, frozen point-in-time windows, untouched evaluation and independent reproduction."],source:"reports/extension_240_milestones.md"},
@@ -173,7 +176,7 @@ export function reproductionText(){
     ...STEPS.flatMap(s=>["",s.title,s.note,s.command,"Source: "+auditUrl(s.source)]),
     "", "Research-readiness matrix (as of pinned register only):",
     ...READINESS.flatMap(r=>[r.area+" | "+r.state+": "+r.evidence,"Next prerequisite: "+r.prerequisite,"Source: "+auditUrl(r.source)]),
-    "", "Pinned milestone documents (400 milestones):",...DOCS.map(d=>d.title+": "+auditUrl(d.path))].join("\n");
+    "", "Pinned milestone documents (520 milestones):",...DOCS.map(d=>d.title+": "+auditUrl(d.path))].join("\n");
 }
 
 export type ReadinessState="evidence"|"blocked"|"prerequisite";
@@ -187,7 +190,7 @@ export const READINESS:ReadinessRow[]=[
   {area:"Real equity adjusted-price basis",state:"blocked",evidence:"ZERO strict verified-declared adjusted-basis eligible rows, assets, sessions and member-slots. All 1,728,300 rows unverified; legacy coverage is 720/773 priced candidates. Price agreement cannot authenticate adjustments.",prerequisite:"Original provider responses, explicit adjusted-close lineage, corporate-action and vintage validation, no missing-session bridges.",source:"reports/extension_320_milestones.md"},
   {area:"Real crypto eligibility",state:"evidence",evidence:"2,258 local CSVs, 12,430 candidate-months: 858 peg, 7,212 nonpeg, 285 ambiguous, 4,075 unknown. Selected asset-months 4,290 unrestricted, 4,279 excluding peg proxy, 4,242 conservative supported nonpeg. No issuer taxonomy or skill claim.",prerequisite:"Source-vintage validation and independently verified issuer eligibility; rerun registered real campaign only on admissible data.",source:"reports/extension_240_milestones.md"},
   {area:"BTC price/difficulty H4 sensitivity",state:"evidence",evidence:"189 complete months; 165 retrospective OOS months. Naive/drift/price-lag/AR1 MSE .039443/.034735/.035669/.008222. Holm did not reject price versus naive or drift; AR1 beats drift on both losses and price on MAE only. Primary H4 unchanged.",prerequisite:"Separately preregister independent future observations and forecast semantics; nested-model and finite-sample caveats remain.",source:"reports/extension_400_milestones.md"},
-  {area:"M280 registered real graph replay",state:"blocked",evidence:"Initial run timed out after 2,700.031 seconds (receipt failed); frozen recovery checkpoint independently audited at 20/30 pairs, source/input hashes matched, no H3/leaderboard. Pending at pinned revision, not live progress. No verdict.",prerequisite:"Complete and independently reconcile all 30 eligible pairs, then report the final result with pinned receipt.",source:"reports/extension_400_milestones.md"},
+  {area:"M280 registered real graph replay",state:"evidence",evidence:"Initial run timed out after 2,700.031 seconds; earlier 20/30 and 25/30 pairs had no verdict. Frozen recovery completed 30/30 with independent reconciliation. Both pooled and post-drift H3 not rejected; corrected post gap +0.000080, interval [-0.006939, +0.007099]. Historical public JSON unchanged.",prerequisite:"Independent prospective decision-time data, source-feature timing and label-observation validation; no equivalence or operational AML claim.",source:"reports/extension_280_milestones.md"},
   {area:"Real graph structural/timing evidence",state:"evidence",evidence:"203,769 nodes, 234,355 same-step edges, 157,205 unknown labels; strict-prior arcs 0 vs snapshot 468,710. Coverage 26.396% pre / 22.527% post; true prevalence change unidentified [-.75451,+.75625]. Neighbor features may not be available at issue time. No causal onset or operational AML claim.",prerequisite:"Independent label-observation mechanism, decision-time feature provenance and real prospective evaluation.",source:"reports/extension_400_milestones.md"},
   {area:"Installed environment",state:"blocked",evidence:"Windows Python 3.12.10: 93 active pins, 81 exact, 12 drift; 19 inactive platform packages. No missing/unsatisfied metadata edges; pip check clean is not exact reproduction. Torch lock 2.16.0 vs installed 2.15.0+cpu.",prerequisite:"Reproduce clean locked environment with correct platform builds and wheel/ABI integrity checks.",source:"reports/extension_320_milestones.md"},
   {area:"Local package reproducibility",state:"evidence",evidence:"M360 two byte-identical same-host wheels; M400 offline wheel 84 modules, 89 entries, 269,492 bytes, SHA-256 c660e0f9faa1aeb27a0efbb74bd1877c0b6300b8aaf17a981667968b377643c5. Exact Git module parity and installed doctor passed; not clean cold install or universal platform guarantee.",prerequisite:"Independent locked installations across intended platforms, explicit code/data licensing and vulnerability review.",source:"reports/extension_400_milestones.md"},

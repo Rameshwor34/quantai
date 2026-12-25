@@ -1,5 +1,6 @@
 "use client";
 
+import CorrectedGraphEvidence from "@/components/CorrectedGraphEvidence";
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { EChartsCoreOption } from "echarts/core";
@@ -242,7 +243,8 @@ export default function EvidencePage() {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <PageIntro eyebrow="Real evidence" title="Historical real evidence"/>
         <ErrorPanel message={error || "This build has no real-data results."} onRetry={()=>setAttempt(n=>n+1)} />
-        <ResearchAudit/>
+        <CorrectedGraphEvidence/>
+      <ResearchAudit/>
       </main>
     );
 
@@ -266,8 +268,9 @@ export default function EvidencePage() {
       >
         The historical real-data studies report stored aggregates. The audit separately identifies corrected synthetic and bounded graph work. Only aggregates are published; no raw price, coin or transaction rows.
       </PageIntro>
-      <SnapshotNotice>These historical real-data aggregates predate milestones M01-M40 and have not been rerun using the corrected research code. They are not validation of the latest implementation.</SnapshotNotice>
+      <SnapshotNotice>These historical real-data aggregates predate milestones M01-M40 and have not been rerun to produce new public JSON using the corrected research code. They are not validation of the latest implementation. The separate corrected real M280 report below does not replace these historical JSON values.</SnapshotNotice>
 
+      <CorrectedGraphEvidence/>
       <ResearchAudit/>
 
       <Panel title="Historical pre-registered hypotheses" bodyClassName="px-4 py-1 sm:px-5">
@@ -320,7 +323,7 @@ export default function EvidencePage() {
               ))}
             </div>
             <div className="grid gap-x-6 gap-y-2 py-3 lg:grid-cols-[minmax(0,1.1fr)_1fr_1fr] lg:items-center">
-              <div className="text-[13px] text-mist">H3 · Graph models do not beat trees after the drift</div>
+              <div className="text-[13px] text-mist">Historical real H3 · Graph models do not beat trees after the drift</div>
               <div className="lg:col-span-2">
                 {ell?.H3 ? (
                   <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -493,12 +496,12 @@ export default function EvidencePage() {
           </Panel>
         ) : null}
         {elliptic && ell ? (
-          <Panel title="Illicit transactions after the drift" subtitle="Illicit-class F1 per step: best tabular model and best graph model, 5 seeds">
+          <Panel title="Historical real illicit transactions after the drift" subtitle="Illicit-class F1 per step: best tabular model and best graph model, 5 seeds">
             <EChart label="Line chart of illicit F1 per step for the best tabular and best graph model" option={elliptic} height={280} />
             <Note>
               The registered rule names steps 35–49, where graph models trail trees by{" "}
               {fmtNum(Math.abs(ell.H3?.pooled?.gap_mean ?? 0), 2)} F1. The hypothesis says &ldquo;after the shift&rdquo;, and on steps 43–49
-              graph models lead by {fmtNum(ell.H3?.post_drift?.gap_mean, 3)}, but no model is usable there. Both readings are reported.
+              graph models lead by {fmtNum(ell.H3?.post_drift?.gap_mean, 3)}, but no model is usable there. Both historical readings are reported; the separate corrected real replay no longer rejects either window.
             </Note>
           </Panel>
         ) : null}

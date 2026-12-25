@@ -7,20 +7,20 @@ const js=ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{modul
 const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(js,file);
 const audit=m.exports;
 const show=p=>execFileSync("git",["show",audit.AUDIT_REVISION+":"+p],{cwd:root,encoding:"utf8",windowsHide:true});
-assert.equal(audit.AUDIT_REVISION,"31526050dd2643fe6780f1ef384964464991fe47");
+assert.equal(audit.AUDIT_REVISION,"ec4935e4669810d223c974dbe6b530d330e93031");
 const ids=audit.DOCS.slice(0,audit.REGISTER_COUNT).flatMap(d=>[...show(d.path).matchAll(/^\|\s*M(\d+)\s*\|/gm)].map(v=>Number(v[1])));
-assert.deepEqual(ids,Array.from({length:400},(_,i)=>i+1));
+assert.deepEqual(ids,Array.from({length:520},(_,i)=>i+1));
 const r400=show("reports/extension_400_milestones.md"),r320=show("reports/extension_320_milestones.md"),r280=show("reports/extension_280_milestones.md");
 for(const token of ["20/30 completed pairs","No H3/leaderboard","189 complete months","165 OOS months",".039443/.034735/.035669/.008222","203,769 nodes","234,355 edges","157,205 unknown","[-.75451,+.75625]","c660e0f9faa1aeb27a0efbb74bd1877c0b6300b8aaf17a981667968b377643c5"])assert(r400.includes(token),token);
 for(const token of ["zero rows, assets, sessions and member-slots","1,728,300 rows unverified","93 pins, 81 exact, 12 version drift","2.15.0+cpu"])assert(r320.includes(token),token);
 assert(r280.includes("2,700.031 seconds"));
 assert.equal(audit.filterReadiness("all").length,9);
-assert.equal(audit.filterReadiness("blocked").length,3);
+assert.equal(audit.filterReadiness("blocked").length,2);
 assert.equal(audit.filterReadiness("prerequisite").length,1);
 assert.throws(()=>audit.filterReadiness("ready"),/Unknown/);
 for(const row of audit.READINESS){assert(row.evidence&&row.prerequisite&&show(row.source));assert(audit.reproductionText().includes(row.evidence));}
 const plan=audit.reproductionText();assert(plan.includes("quantai doctor")&&plan.includes("--require-exact")&&plan.includes("--expected-sha256 CHECKPOINT_DIGEST"));
-console.log("400 immutable milestone rows, exact source values, bounded state categories and deterministic offline plan verified.");
+console.log("520 immutable milestone rows, exact source values, bounded state categories and deterministic offline plan verified.");
 // Optional end-to-end smoke test against the freshly exported static site.
 // Requires locally installed Chrome (or QUANTAI_CHROME_PATH); no external services.
 async function browserSmoke() {
@@ -87,7 +87,7 @@ async function browserSmoke() {
     await call("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
     await until(()=>evaluate(block+'.querySelector("[data-readiness-state] details").open'),"keyboard prerequisite expansion");
     await evaluate(`(()=>{const select=${block}.querySelectorAll("select")[1];select.value="blocked";select.dispatchEvent(new Event("change",{bubbles:true}));})()`);
-    await until(()=>evaluate(block+'.querySelectorAll("[data-readiness-state]").length===3 && '+block+'.innerText.includes("ZERO strict") && '+block+'.innerText.includes("20/30 pairs")'),"blocked states offline");
+    await until(()=>evaluate(block+'.querySelectorAll("[data-readiness-state]").length===2 && '+block+'.innerText.includes("ZERO strict") && '+block+'.innerText.includes("12 drift")'),"blocked states offline");
     await evaluate(`(()=>{const select=${block}.querySelector("select");select.value="bounded_real_graph";select.dispatchEvent(new Event("change",{bubbles:true}));})()`);
     await until(()=>evaluate(block+'.querySelectorAll("[data-evidence-class]").length === 1 && '+block+'.querySelector("[data-evidence-class]").dataset.evidenceClass === "bounded_real_graph"'),"offline class filter");
     await evaluate(block+'.querySelector("[data-evidence-class] summary").focus()');

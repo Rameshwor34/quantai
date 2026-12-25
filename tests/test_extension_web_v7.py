@@ -15,7 +15,7 @@ def test_both_replays_are_reported_as_synthetic_with_separate_heuristic_class():
     assert "CRYPTO_REPLAY_ROWS" in audit
     assert 'category:"real_heuristic"' in audit
     assert "--markets crypto --prior-trials 648" in audit
-    assert "400 milestone registers" in component
+    assert "520 milestone registers" in component
     assert "Crypto corrected" in component
     assert "Neither is a new untouched or real-market validation" in component
 

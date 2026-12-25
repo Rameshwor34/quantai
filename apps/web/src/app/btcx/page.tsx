@@ -1,5 +1,6 @@
 "use client";
 
+import CorrectedGraphEvidence from "@/components/CorrectedGraphEvidence";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import type { EChartsCoreOption } from "echarts/core";
@@ -169,7 +170,9 @@ export default function BtcxPage() {
         five seeds, with a drift marker at t = {driftStep}. H3 asks whether GNN models keep a higher illicit F1 than
         tree models after the drift.
       </PageIntro>
-      <SnapshotNotice>Stored graph benchmarks and example graph predate milestones M01-M40. The corrected graph evaluation has not been rerun to produce these results.</SnapshotNotice>
+      <SnapshotNotice>Stored graph benchmarks and example graph predate milestones M01-M40. These historical synthetic public snapshots have not been rerun to produce new JSON; they are not the separate completed corrected real M280 results.</SnapshotNotice>
+
+      <CorrectedGraphEvidence/>
 
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/export_web_data.py after scripts/run_btcx.py." /> : null}
 
@@ -256,7 +259,7 @@ export default function BtcxPage() {
           <div className="grid gap-4 xl:grid-cols-3">
             {/* leaderboard */}
             <Panel
-              title="Leaderboard"
+              title="Historical synthetic leaderboard"
               subtitle="Mean ± std over seeds · test period t 35–49"
               className="xl:col-span-2"
               right={<Badge tone="muted">{metrics.leaderboard.length} models</Badge>}
@@ -311,13 +314,13 @@ export default function BtcxPage() {
 
             {/* H3 card */}
             <Panel
-              title="H3 · Post-drift degradation"
+              title="Historical synthetic H3 · Post-drift degradation"
               right={<Badge tone={typeof h3?.rejected !== "boolean" ? "muted" : h3.rejected ? "red" : "teal"}>{typeof h3?.rejected !== "boolean" ? "not run" : h3.rejected ? "rejected" : "not rejected"}</Badge>}
             >
               <p className="text-[13px] leading-relaxed text-mist">
                 {typeof h3?.rejected !== "boolean" ? "No H3 decision was supplied."
-                  : h3.rejected ? "H3 rejected: GNN models keep a significantly higher illicit F1 than tree models after the drift (gap CI above 0)."
-                  : "H3 not rejected: the post-drift GNN − tree illicit F1 gap is not significantly above zero."}
+                  : h3.rejected ? "Historical synthetic H3 rejected: GNN models keep a significantly higher illicit F1 than tree models after the drift (gap CI above 0)."
+                  : "Historical synthetic H3 not rejected: the post-drift GNN − tree illicit F1 gap is not significantly above zero."}
               </p>
               {h3 ? (
                 <div className="mt-3 space-y-2.5 text-[12px] text-muted">

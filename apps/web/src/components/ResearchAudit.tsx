@@ -76,7 +76,7 @@ export default function ResearchAudit(){
       <p className="mt-3 text-xs text-muted">Review current source terms and obtain suitable licences before commercial use of data, data-dependent outputs or models. Synthetic results, incomplete membership, vendor gaps, unknown graph labels, model selection and prior holdout reopening limit interpretation. No live trading, live mining, investment advice or AML alerting.</p>
       <p className="mt-3 text-xs"><SourceLink path="DATASETS.md">Pinned dataset and licence register</SourceLink></p>
     </Panel>
-    <Panel title="400 milestone registers and reproduction sources" subtitle="Ten consecutive 40-milestone registers at a fixed Git commit; links require network when opened.">
+    <Panel title="520 milestone registers and reproduction sources" subtitle="Thirteen consecutive 40-milestone registers at a fixed Git commit; links require network when opened.">
       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{DOCS.slice(0,REGISTER_COUNT).map(doc=><li key={doc.path} className="rounded border border-white/10 p-3 text-sm"><SourceLink path={doc.path}>{doc.title}</SourceLink></li>)}</ul>
       <details className="mt-3 rounded border border-white/10 p-3"><summary className="cursor-pointer text-xs text-money">Additional source reports and scripts</summary>
         <ul className="mt-3 space-y-2 text-xs">{DOCS.slice(REGISTER_COUNT).map(doc=><li key={doc.path}><SourceLink path={doc.path}>{doc.title}</SourceLink></li>)}</ul>

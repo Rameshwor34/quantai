@@ -1,5 +1,6 @@
 "use client";
 
+import CorrectedGraphEvidence from "@/components/CorrectedGraphEvidence";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import EvidenceVersion from "@/components/EvidenceVersion";
@@ -142,6 +143,7 @@ export default function MethodPage() {
       <PublicReceiptAudit/>
       <CommandPlanBuilder/>
       <AggregateComparisonWorkbench/>
+      <CorrectedGraphEvidence/>
       <ResearchAudit/>
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/export_web_data.py to build the public data." /> : null}
 
@@ -291,7 +293,7 @@ export default function MethodPage() {
               <div className="rounded-lg border border-white/[0.07] bg-ink-900/60 p-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-[10px] uppercase tracking-[0.14em] text-money/80">H3</div>
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-money/80">Historical synthetic H3</div>
                     <h3 className="mt-0.5 text-[13px] font-medium text-mist">
                       Graph models do not beat tree models on BTC-X after the regime shift
                     </h3>
