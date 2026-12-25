@@ -13,13 +13,26 @@ from quantai.portfolio.cvar import (
     shrunk_covariance,
     stress_windows,
 )
+from quantai.portfolio.forecast import (
+    bootstrap_forecast_diagnostics,
+    coverage_diagnostics,
+    drawdown_episodes,
+    forecast_diagnostics,
+    historical_loss_tail,
+    rolling_loss_forecasts,
+)
 from quantai.portfolio.hrp import hrp_weights
 from quantai.portfolio.risk import risk_analysis, rolling_weights_heatmap
 
 __all__ = [
+    "bootstrap_forecast_diagnostics",
+    "coverage_diagnostics",
+    "drawdown_episodes",
     "efficient_frontier",
     "empirical_var_cvar",
     "equal_weight_weights",
+    "forecast_diagnostics",
+    "historical_loss_tail",
     "hrp_weights",
     "mean_variance_weights",
     "min_cvar_weights",
@@ -27,6 +40,7 @@ __all__ = [
     "optimise_portfolio",
     "portfolio_metrics",
     "risk_analysis",
+    "rolling_loss_forecasts",
     "rolling_var_cvar",
     "rolling_weights_heatmap",
     "shrunk_covariance",
