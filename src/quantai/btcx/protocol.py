@@ -200,7 +200,6 @@ def run_btcx_benchmark(
     if not np.isfinite(threshold) or not 0 <= threshold <= 1:
         raise ValueError("threshold must be finite and in [0, 1]")
     per_model_seed: dict[str, dict[int, dict]] = {m: {} for m in models}
-    per_step_f1: dict[str, dict[str, list[float]]] = {m: {} for m in models}
     for m in models:
         for s in seeds:
             if progress:
@@ -208,9 +207,20 @@ def run_btcx_benchmark(
             test_idx, prob = train_and_score(m, graph, seed=s, **train_kwargs)
             ev = evaluate_test_predictions(graph, test_idx, prob, threshold=threshold)
             per_model_seed[m][s] = ev
-            for st, mets in ev["per_step"].items():
-                per_step_f1[m].setdefault(st, []).append(float(mets["f1_illicit"]))
+    return consolidate_btcx_benchmark(graph, models=models, seeds=seeds, threshold=threshold,
+                                      per_model_seed=per_model_seed, train_kwargs=train_kwargs)
 
+
+def consolidate_btcx_benchmark(graph: BtcxGraph, *, models: list[str], seeds: list[int], threshold: float,
+                               per_model_seed: dict[str, dict[int, dict]], train_kwargs: dict | None = None) -> dict:
+    """Pure aggregate consolidation shared by uninterrupted and resumable executions."""
+    if set(per_model_seed) != set(models) or any(set(per_model_seed[m]) != set(seeds) for m in models):
+        raise ValueError("consolidation requires exact complete requested model/seed grid")
+    per_step_f1: dict[str, dict[str, list[float]]] = {m: {} for m in models}
+    for m in models:
+        for s in seeds:
+            for st, mets in per_model_seed[m][s]["per_step"].items():
+                per_step_f1[m].setdefault(st, []).append(float(mets["f1_illicit"]))
     leaderboard: list[dict] = []
     for m in models:
         pooled_f1 = [per_model_seed[m][s]["pooled"]["f1_illicit"] for s in seeds]
