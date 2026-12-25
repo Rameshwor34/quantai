@@ -5,6 +5,7 @@ The process-local admission cap avoids unbounded simultaneous calculations.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import math
@@ -27,9 +28,16 @@ MAX_JSON_NODES = 2048
 MAX_JSON_STRING = 1024
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_CONCURRENT_POSTS = 4
+MAX_REQUEST_FRAMES = 256
+MAX_RESPONSE_FRAMES = 4096
+BODY_READ_SECONDS = 15.0
 
 logger = logging.getLogger(__name__)
 _ADMISSION = threading.BoundedSemaphore(MAX_CONCURRENT_POSTS)
+
+
+class InvalidResponse(RuntimeError):
+    pass
 
 
 class ResponseLimitExceeded(RuntimeError):
@@ -125,37 +133,68 @@ class ResilienceMiddleware:
         start: Message | None = None
         output = bytearray()
         done = False
+        transport_started = False
+        frame_count = 0
 
         async def guarded_send(event: Message) -> None:
-            nonlocal start, done, sent_status, sent_bytes
+            nonlocal start, done, frame_count
+            frame_count += 1
+            if frame_count > MAX_RESPONSE_FRAMES:
+                raise ResponseLimitExceeded("response exceeds configured frame limit")
             if done:
-                return
+                raise InvalidResponse("unexpected frame after response completion")
             if event["type"] == "http.response.start":
-                start = event
-                # Prevent an already oversized representation from escaping.
-                length = next((v for k, v in event.get("headers", []) if k.lower() == b"content-length"), b"")
-                if length.isdigit() and int(length) > MAX_RESPONSE_BYTES:
-                    start = None
+                if start is not None or type(event.get("status")) is not int or not 200 <= event["status"] <= 599:
+                    raise InvalidResponse("invalid response start")
+                if event.get("trailers", False):
+                    raise InvalidResponse("response trailers unsupported")
+                headers = event.get("headers", [])
+                if not isinstance(headers, (list, tuple)) or any(
+                    not isinstance(pair, (tuple, list)) or len(pair) != 2
+                    or any(type(value) is not bytes for value in pair) for pair in headers
+                ):
+                    raise InvalidResponse("invalid response headers")
+                lengths = [v for k, v in headers if k.lower() == b"content-length"]
+                if lengths and (len(lengths) != 1 or len(lengths[0]) > 20 or not lengths[0].isdigit()):
+                    raise InvalidResponse("invalid response length")
+                if lengths and int(lengths[0]) > MAX_RESPONSE_BYTES and method != "HEAD" and event["status"] != 304:
                     raise ResponseLimitExceeded("response exceeds configured limit")
+                start = {**event, "headers": list(headers)}
                 return
             if event["type"] != "http.response.body" or start is None:
-                raise RuntimeError("unexpected response framing")
+                raise InvalidResponse("unexpected response framing")
             chunk = event.get("body", b"")
+            more = event.get("more_body", False)
+            if type(chunk) is not bytes or type(more) is not bool:
+                raise InvalidResponse("invalid response body frame")
             if len(chunk) > MAX_RESPONSE_BYTES - len(output):
-                output.clear()
-                start = None
                 raise ResponseLimitExceeded("response exceeds configured limit")
             output.extend(chunk)
-            if event.get("more_body", False):
+            if more:
                 return
             status = start["status"]
-            original = start.get("headers", [])
+            length = next((v for k, v in start["headers"] if k.lower() == b"content-length"), None)
+            if status in (204, 304):
+                if output or (status == 204 and length is not None):
+                    raise InvalidResponse("bodyless response has forbidden content")
+            elif method != "HEAD" and length is not None and int(length) != len(output):
+                raise InvalidResponse("response body length mismatch")
+            elif method == "HEAD" and output and length is not None and int(length) != len(output):
+                raise InvalidResponse("HEAD representation length mismatch")
+            done = True
+
+        # Delay transmission until a complete application return, so a late frame
+        # or failure cannot turn a buffered success into a partially exposed response.
+        async def flush() -> None:
+            nonlocal transport_started, sent_status, sent_bytes
+            if not done or start is None:
+                raise InvalidResponse("application did not complete response")
+            status = start["status"]
+            original = start["headers"]
             allow_public = (method == "GET" and status in (200, 304)
                             and any(k.lower() == b"etag" for k, _ in original)
                             and any(k.lower() == b"cache-control" and v == b"public, no-cache" for k, v in original)
                             and path not in ("/health", "/api/health"))
-            # Preserve explicit public snapshot validators; never share POSTs, errors,
-            # health or accidental header-bearing private responses.
             headers = [(k, v) for k, v in original if k.lower() not in {
                 b"cache-control", b"x-content-type-options", b"x-quantai-api-version", b"x-quantai-error-code",
                 b"x-request-id", b"x-quantai-contract-version",
@@ -169,16 +208,19 @@ class ResilienceMiddleware:
             ])
             if status >= 400:
                 headers.append((b"x-quantai-error-code", _error_code(status)))
-            done = True
+            transmitted = b"" if method == "HEAD" else bytes(output)
+            # Once send is attempted, even an exception may mean the peer saw headers.
+            transport_started = True
             await send({**start, "headers": headers})
-            await send({"type": "http.response.body", "body": bytes(output), "more_body": False})
-            sent_status, sent_bytes = status, len(output)
+            await send({"type": "http.response.body", "body": transmitted, "more_body": False})
+            sent_status, sent_bytes = status, len(transmitted)
 
         async def reject(status: int, detail, headers=None):
-            nonlocal start
-            start = None
+            nonlocal start, done, frame_count
+            start, done, frame_count = None, False, 0
             output.clear()
             await JSONResponse({"detail": detail}, status_code=status, headers=headers)(scope, receive, guarded_send)
+            await flush()
 
         acquired = False
         try:
@@ -198,6 +240,7 @@ class ResilienceMiddleware:
                     return
             if method != "POST":
                 await self.app(scope, receive, guarded_send)
+                await flush()
                 return
             headers = scope.get("headers", [])
             lengths = [v for k, v in headers if k.lower() == b"content-length"]
@@ -208,25 +251,6 @@ class ResilienceMiddleware:
                 if int(lengths[0]) > MAX_REQUEST_BYTES:
                     await reject(413, "request body too large")
                     return
-            body = bytearray()
-            while True:
-                event = await receive()
-                if event["type"] == "http.disconnect":
-                    return
-                if event["type"] != "http.request":
-                    await reject(400, "invalid request framing")
-                    return
-                chunk = event.get("body", b"")
-                consumed_bytes += len(chunk)
-                if len(chunk) > MAX_REQUEST_BYTES - len(body):
-                    await reject(413, "request body too large")
-                    return
-                body.extend(chunk)
-                if not event.get("more_body", False):
-                    break
-            if lengths and int(lengths[0]) != len(body):
-                await reject(400, "content length does not match body")
-                return
             if lengths and any(k.lower() == b"transfer-encoding" for k, _ in headers):
                 await reject(400, "conflicting request framing")
                 return
@@ -249,6 +273,41 @@ class ResilienceMiddleware:
                 if mime != b"application/json" and not (mime.startswith(b"application/") and mime.endswith(b"+json")):
                     await reject(415, "request content type must be application/json")
                     return
+            body = bytearray()
+            frames = 0
+            # Local receive deadline only; no claim of upstream socket/worker timeouts.
+            # 400 is the already declared malformed-request contract (not a new status).
+            deadline = asyncio.get_running_loop().time() + BODY_READ_SECONDS
+            while True:
+                remaining = deadline - asyncio.get_running_loop().time()
+                if remaining <= 0:
+                    await reject(400, "request body read deadline exceeded")
+                    return
+                try:
+                    event = await asyncio.wait_for(receive(), timeout=remaining)
+                except TimeoutError:
+                    await reject(400, "request body read deadline exceeded")
+                    return
+                if isinstance(event, dict) and event.get("type") == "http.disconnect":
+                    return
+                if not isinstance(event, dict) or event.get("type") != "http.request":
+                    await reject(400, "invalid request framing")
+                    return
+                chunk, more = event.get("body", b""), event.get("more_body", False)
+                if type(chunk) is not bytes or type(more) is not bool:
+                    await reject(400, "invalid request framing")
+                    return
+                frames += 1
+                consumed_bytes += len(chunk)
+                if frames > MAX_REQUEST_FRAMES or len(chunk) > MAX_REQUEST_BYTES - len(body):
+                    await reject(413, "request body too large")
+                    return
+                body.extend(chunk)
+                if not more:
+                    break
+            if lengths and int(lengths[0]) != len(body):
+                await reject(400, "content length does not match body")
+                return
             # Existing JSON clients without a declared Content-Type still work.
             try:
                 _strict_json(bytes(body))
@@ -273,12 +332,13 @@ class ResilienceMiddleware:
                 return await receive()
 
             await self.app(scope, replay, guarded_send)
+            await flush()
         except ResponseLimitExceeded:
-            if done:
+            if transport_started:
                 raise
             await reject(503, "response exceeds service limit")
         except Exception as exc:
-            if done:
+            if transport_started:
                 raise
             # Do not log raw exception strings, user inputs, local paths or artifacts.
             logger.error("API request failed before completion (%s), request_id=%s", type(exc).__name__, request_id.decode("ascii"))
