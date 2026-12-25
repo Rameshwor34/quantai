@@ -61,3 +61,7 @@ Scope: causal synthetic dataset admission, safe local research orchestration, in
 ## Integrated verification
 
 1,201 local tests passed: 1,175 unit/integration tests (18 dependency/runtime warnings) and all 26 mandatory leakage tests, zero failures or skips. Ruff, 12 Node contracts, TypeScript, all ten static pages, hidden mobile Chrome and exact built public receipt/base-path checks passed. Actual registered graph recovery remains separately checkpointed; no partial family verdict is published. The clean Git release preflight and aggregate full-local JUnit receipt are required before fast-forward publication.
+
+## Completed real registered graph recovery
+
+After the partial checkpoint audit described above, all 30/30 runs finished and the independent aggregate and family-sensitivity audits reconciled the final result. See [M280 completion](extension_280_milestones.md#m280-completed-independently-reconciled-registered-real-replay). Both pooled and post-drift H3 are not rejected. All 480 milestone rows are now documented. The 46-entrypoint clean CLI smoke passed on c2c400d; aggregate full-local 1,201-test JUnit receipt SHA-256 7dbc54a25c46f71f95b0cce5894e29ca79c5f8ad052686d1054fe22f7019b594 (source code identical to the documentation-only update). No public JSON bytes changed.

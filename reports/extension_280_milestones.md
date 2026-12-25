@@ -44,7 +44,7 @@ Scope: controlled data reconstruction, causal evaluation, known-ground-truth syn
 | M277 | Build a local offline wheel from exact pinned source archive | Demonstrates build/installability without cloud services |
 | M278 | Verify package RECORD hashes, path/scope and dependency metadata | Detects packaging tamper or raw dataset/model leakage |
 | M279 | Isolated wheel import and numerical/research-profile smoke | Tests actual packaged library rather than working-tree imports |
-| M280 | Full corrected real Elliptic registered graph replay | **In progress at this checkpoint**; aggregate-only and independently reconciled upon completion |
+| M280 | Full corrected real Elliptic registered graph replay | Reconciled all 30 model-seed pairs; corrected post-drift H3 inference |
 
 ## Actual controlled and data-reconstruction evidence
 
@@ -66,3 +66,18 @@ Scope: controlled data reconstruction, causal evaluation, known-ground-truth syn
 ## M280 recovery update
 
 The initial full registered real Elliptic replay on fc5dd11f95d67f8464f123e98f2dda0d04ae0962 timed out at 2,700.031 seconds while executing final EvolveGCN seed 4. Failed receipt SHA-256 7e308d0e5fde8315da2ee4a9b44a73645bf4af489db8db9053e8db967c10ed59. Only the plan and log were emitted; no complete benchmark aggregate, and no H3 result is inferred. See [M339–M344](extension_360_milestones.md) for the exact aggregate recovery runner subsequently added. Full registered recovery is restarted on frozen fc6c9ae7f56e6997e812358a7307bef104fe29dd. Completed checkpoints retain aggregate per-model/seed/per-step metrics. They have no H3 verdict until all 30 eligible work units finish and independently reconcile. The initial 15 logistic/tree pairs have been preserved, and the next GCN group is running. M280 remains pending.
+
+## M280 completed: independently reconciled registered real replay
+
+The frozen recovery on `fc6c9ae7f56e6997e812358a7307bef104fe29dd` completed all 30 planned model-seed combinations, six models and five seeds, fixed threshold .5, train steps 1-34 and test steps 35-49 with drift at 43. The runner returned `complete=true` and `decision_valid=true`; independent source, input byte, model/seed support, probability calibration bin accounting and exact consolidated result checks all passed. Known test support 16,670 (1,083 illicit), pre-drift 9,983 (914 illicit), post-drift 6,687 (169 illicit). Full graph 203,769 nodes, 234,355 edges, 165 supplied features; 157,205 unknown labels (77.15%). Causal edge handling and degrees do not independently establish temporal provenance of anonymous supplied features.
+
+| Registered window | Historical mean GNN - tree F1 | Corrected mean | Corrected 95% paired-seed t interval | Corrected H3 decision |
+|---|---:|---:|---:|---|
+| Pooled 35-49 | -0.308565 | -0.299000 | [-0.318116, -0.279884] | Not rejected |
+| Post-drift 43-49 | +0.006205 | +0.000080 | [-0.006939, +0.007099] | Not rejected |
+
+The corrected post-drift result no longer supports rejecting H3. A failure to reject is not equivalence. LightGBM still ranks first pooled F1 .772699; random forest .770985; GraphSAGE .613447; GCN .569649; logistic .306677; EvolveGCN .235430. Post-drift F1 is very low (logistic .105360; best GNN EvolveGCN .048453). Seed-paired intervals are conditional model-training variability, not independent time-period or population uncertainty. No operational AML inference or prospective holdout claim.
+
+Post-hoc influence: leaving out GCN shifts post-drift gap to +.009474, leaving out EvolveGCN shifts it to -.010275; the registered family is unchanged. Post-drift macro-step gap .013051, known-count-weighted .005056 and positive-weighted .025669 are distinct from pooled F1. Removing contiguous steps 47-48 or 48-49 changes unweighted macro gap sign. Historical comparison matches graph, seeds, threshold and pooled/post support; changes cannot be attributed to a single correction. Do not select a post-hoc family as an alternative registered conclusion.
+
+Aggregate-only exact file SHA-256: checkpoint `10a72ecf10dc5100309c0c2fc6a01d9ff396eba7066a03e8dbbd5e32d989e59a`; final runner report `4fc5f715a2cd408e4bc33b7d0b4ca1760431fde23894aeb152660c439912e80d`; independent aggregate audit `8cd88ec8cda82ad47ecf10a505fa1d4661a4375a1f06dd7929526a3a12f1139c`; complete-family audit `04a92550f90df11fd13ca7445b97ffd2561177606aebb25d6f44f4bdd220686b`. Full checkpoint and raw data remain local, never published. The prior 323-file public snapshot remains historical and byte-identical; this report is the corrected aggregate result.

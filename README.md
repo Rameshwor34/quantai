@@ -26,7 +26,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 
 ## Headline results on real data
 
-> **Historical evidence snapshot (December 24, 2026):** the table and graph/mining results below predate the December 25 engineering corrections. Full real-data model campaigns have not been rerun. The corrected synthetic equities and crypto replays are documented separately below. Risk Studio's 24 synthetic snapshots were rebuilt from the committed return panels; see [the 40-milestone register](reports/extension_40_milestones.md) for verification, precise limits and rerun instructions.
+> **Historical evidence snapshot (December 24, 2026):** the table and graph/mining results below predate the December 25 engineering corrections. Full real-equity and crypto model campaigns have not been rerun. The real graph replay has now completed; corrected aggregate conclusions are separately documented in [the M280 completion report](reports/extension_280_milestones.md#m280-completed-independently-reconciled-registered-real-replay). The corrected synthetic equities and crypto replays are documented separately below. Risk Studio's 24 synthetic snapshots were rebuilt from the committed return panels; see [the 40-milestone register](reports/extension_40_milestones.md) for verification, precise limits and rerun instructions.
 
 S&P 500 equities (720 point-in-time members, evaluated 2020-09-25 to 2025-06-23) and the monthly top-40 crypto assets. Net Sharpe ratios.
 
