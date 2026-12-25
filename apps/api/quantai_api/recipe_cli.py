@@ -6,6 +6,13 @@ import sys
 from pathlib import Path
 
 from quantai_api.contract import canonical_json
+from quantai_api.contract_audit import (
+    MAX_AUDIT_ENVELOPE,
+    audit_contracts,
+    capture_release,
+    parse_audit_input,
+    verify_audit,
+)
 from quantai_api.offline_client import ClientContractError, execute_local, response_receipt, retry_advice
 from quantai_api.recipe_document import (
     MAX_DOCUMENT_BYTES,
@@ -66,11 +73,16 @@ def _parser() -> argparse.ArgumentParser:
         if name == "proof-bundle":
             command.add_argument("--include-recipe", action="store_true",
                                  help="explicit opt-in to output normalized synthetic request settings")
+    capture = commands.add_parser("capture-contract", help="capture exact tracked local Git release OpenAPI without HTTP")
+    capture.add_argument("--commit", required=True, help="local hexadecimal Git revision")
+    for name in ("audit-contracts", "verify-contract-audit"):
+        command = commands.add_parser(name, help="static compatibility audit or verify deterministic audit receipt")
+        command.add_argument("--input", type=Path, help="bounded prior/current release snapshot envelope; default stdin")
     return p
 
 
-def _read(path: Path | None, *, envelope: bool = False, result: bool = False) -> dict:
-    limit = MAX_RESULT_ENVELOPE_BYTES if result else MAX_ENVELOPE_BYTES if envelope else MAX_DOCUMENT_BYTES
+def _read(path: Path | None, *, envelope: bool = False, result: bool = False, audit: bool = False) -> dict:
+    limit = MAX_AUDIT_ENVELOPE if audit else MAX_RESULT_ENVELOPE_BYTES if result else MAX_ENVELOPE_BYTES if envelope else MAX_DOCUMENT_BYTES
     try:
         if path is None:
             raw = sys.stdin.buffer.read(limit + 1)
@@ -79,7 +91,7 @@ def _read(path: Path | None, *, envelope: bool = False, result: bool = False) ->
                 raw = source.read(limit + 1)
     except OSError:
         raise ClientContractError("recipe input unavailable") from None
-    return parse_result_envelope(raw) if result else parse_document(raw, envelope=envelope)
+    return parse_audit_input(raw) if audit else parse_result_envelope(raw) if result else parse_document(raw, envelope=envelope)
 
 
 def _print(payload: dict) -> None:
@@ -123,6 +135,18 @@ def main(argv: list[str] | None = None) -> int:
         # Check explicit action before reading input or creating a TestClient.
         if args.action == "execute" and not args.execute_local:
             raise ClientContractError("execution requires --execute-local")
+        if args.action == "capture-contract":
+            _print(capture_release(Path(__file__).resolve().parents[3], args.commit))
+            return 0
+        if args.action in ("audit-contracts", "verify-contract-audit"):
+            data = _read(args.input, audit=True)
+            if args.action == "audit-contracts" and set(data) == {"prior", "current"}:
+                _print(audit_contracts(data["prior"], data["current"]))
+            elif args.action == "verify-contract-audit" and set(data) == {"prior", "current", "report"}:
+                _print(verify_audit(data["prior"], data["current"], data["report"]))
+            else:
+                raise ClientContractError("invalid contract audit envelope")
+            return 0
         contract = local_contract()
         if args.action == "contract":
             _print({
