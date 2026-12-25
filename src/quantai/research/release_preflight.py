@@ -31,6 +31,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_equity_reconstruction.py", "scripts/run_econometric_control.py",
     "scripts/audit_allocator_execution.py", "scripts/audit_btcx_controlled_drift.py",
     "scripts/audit_graph_aggregate.py", "scripts/build_local_package.py",
+    "scripts/audit_equity_basis_sensitivity.py", "scripts/audit_posthoc_robustness.py",
+    "scripts/audit_robust_allocation.py", "scripts/audit_btcx_feature_provenance.py",
+    "scripts/audit_dependencies.py",
 )
 
 

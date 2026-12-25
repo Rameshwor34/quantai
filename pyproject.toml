@@ -29,6 +29,7 @@ dependencies = [
   "mangum>=0.17",
   "uvicorn>=0.29",
   "requests>=2.31",
+  "packaging>=24",
 ]
 
 [project.optional-dependencies]
