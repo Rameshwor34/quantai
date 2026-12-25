@@ -156,25 +156,42 @@ export interface SimResult {
   lossProbability: number;
   probLossFirstMonth: number;
   probLossFinalMonth: number;
-  endingBreakeven: number;
+  probAnyMonthLoss: number;
 }
 
-/** Monte Carlo miner margin with the same equations as scripts/run_mine.py (browser-side, seeded). */
+/** Browser simulation: lagged-difficulty-v2 recurrence, browser-specific seeded PRNG; not Python RNG parity. */
 export function simulate(
   price: number,
   difficulty: number,
   tariff: number,
   rig: Rig,
-  opts: { nPaths?: number; horizonMonths?: number; seed?: number; halvingMonth?: number } = {},
+  opts: { nPaths?: number; horizonMonths?: number; seed?: number; halvingMonth?: number;
+    subsidy?: number; feeShare?: number; poolFee?: number; uptime?: number; auxiliaryPowerFraction?: number;
+    fixedCostUsdDay?: number; volatility?: number; drift?: number; diffTrend?: number;
+    diffPriceBeta?: number; diffShockVol?: number; halvingDiffDrop?: number; initialPriceLogReturn?: number } = {},
 ): SimResult {
   const nPaths = opts.nPaths ?? 1200;
-  const h = Math.max(1, opts.horizonMonths ?? DEFAULTS.horizonMonths);
+  const h = opts.horizonMonths ?? DEFAULTS.horizonMonths;
   const seed = opts.seed ?? 42;
   const halvingMonth = opts.halvingMonth ?? DEFAULTS.halvingMonth;
+  const subsidy = opts.subsidy ?? DEFAULTS.subsidy, feeShare = opts.feeShare ?? DEFAULTS.feeShare;
+  const poolFee = opts.poolFee ?? DEFAULTS.poolFee, uptime = opts.uptime ?? 1;
+  const auxiliary = opts.auxiliaryPowerFraction ?? 0, fixed = opts.fixedCostUsdDay ?? 0;
+  const volatility = opts.volatility ?? DEFAULTS.volatility, drift = opts.drift ?? DEFAULTS.drift;
+  const diffTrend = opts.diffTrend ?? DEFAULTS.diffTrend, beta = opts.diffPriceBeta ?? DEFAULTS.diffPriceBeta;
+  const diffShock = opts.diffShockVol ?? DEFAULTS.diffShockVol, drop = opts.halvingDiffDrop ?? DEFAULTS.halvingDiffDrop;
+  const initialReturn = opts.initialPriceLogReturn ?? 0;
+  if (![nPaths,h,halvingMonth,seed].every(Number.isSafeInteger) || nPaths<1 || h<1 || halvingMonth<1 ||
+    seed<0 || seed>0xffffffff || h*nPaths>2_000_000) throw new Error("Invalid Monte Carlo size or seed");
+  if (![price,difficulty,tariff,subsidy,feeShare,poolFee,uptime,auxiliary,fixed,volatility,drift,
+    diffTrend,beta,diffShock,drop,initialReturn,rig.hashrate_ths,rig.efficiency_j_th].every(Number.isFinite) ||
+    price<=0 || difficulty<=0 || tariff<0 || subsidy<0 || feeShare<0 || poolFee<0 || poolFee>1 ||
+    uptime<0 || uptime>1 || auxiliary<0 || fixed<0 || volatility<0 || diffShock<0 ||
+    drop<=-1 || drop>0 || rig.hashrate_ths<=0 || rig.efficiency_j_th<=0) throw new Error("Invalid Monte Carlo assumptions");
   const rand = mulberry32(seed * 7919 + 13);
   const norm = makeNormal(rand);
-  const sigmaM = DEFAULTS.volatility / Math.sqrt(12);
-  const muM = DEFAULTS.drift - 0.5 * sigmaM * sigmaM;
+  const sigmaM = volatility / Math.sqrt(12);
+  const muM = drift - 0.5 * sigmaM * sigmaM;
   const kwhDay = rig.hashrate_ths * kwhPerThsDay(rig.efficiency_j_th);
 
   const margins: Float64Array[] = Array.from({ length: h }, () => new Float64Array(nPaths));
@@ -183,16 +200,18 @@ export function simulate(
   const drawS = new Float64Array(nPaths);
   const logP = new Float64Array(nPaths).fill(Math.log(price));
   const logD = new Float64Array(nPaths).fill(Math.log(difficulty));
-  const subs = new Float64Array(nPaths).fill(DEFAULTS.subsidy);
+  const subs = new Float64Array(nPaths).fill(subsidy);
+  const previousReturns = new Float64Array(nPaths).fill(initialReturn);
 
   for (let m = 0; m < h; m++) {
     const isHalving = m + 1 === halvingMonth;
     for (let p = 0; p < nPaths; p++) {
       const r = muM + sigmaM * norm();
       logP[p] += r;
-      const dlog = DEFAULTS.diffTrend + DEFAULTS.diffPriceBeta * r + DEFAULTS.diffShockVol * norm() + (isHalving ? DEFAULTS.halvingDiffDrop : 0);
+      const dlog = diffTrend + beta * previousReturns[p] + diffShock * norm() + (isHalving ? Math.log1p(drop) : 0);
+      previousReturns[p] = r;
       logD[p] += dlog;
-      if (isHalving) subs[p] = DEFAULTS.subsidy / 2;
+      if (isHalving) subs[p] = subsidy / 2;
       drawP[p] = Math.exp(logP[p]);
       drawZ[p] = Math.exp(logD[p]);
       drawS[p] = subs[p];
@@ -200,11 +219,13 @@ export function simulate(
     const revThsArr = new Float64Array(nPaths);
     for (let p = 0; p < nPaths; p++) {
       const s = drawS[p];
-      const fees = DEFAULTS.feeShare * s;
+      const fees = feeShare * s;
       revThsArr[p] =
-        (SECONDS_PER_DAY * HASHES_PER_TH * (s + fees) * drawP[p] * (1 - DEFAULTS.poolFee)) /
+        (SECONDS_PER_DAY * HASHES_PER_TH * (s + fees) * drawP[p] * (1 - poolFee)) /
         (drawZ[p] * TWO_POW_32);
-      margins[m][p] = rig.hashrate_ths * revThsArr[p] - kwhDay * tariff;
+      margins[m][p] = rig.hashrate_ths * revThsArr[p] * uptime - kwhDay * uptime * (1 + auxiliary) * tariff - fixed;
+      if (!Number.isFinite(margins[m][p]) || !Number.isFinite(drawP[p]) || !Number.isFinite(drawZ[p]) ||
+        drawP[p]<=0 || drawZ[p]<=0) throw new Error("Simulation generated unrepresentable paths");
     }
   }
 
@@ -230,9 +251,11 @@ export function simulate(
   }
   let lossFirst = 0;
   let lossFinal = 0;
+  let anyLoss = 0;
   for (let p = 0; p < nPaths; p++) {
     if (margins[0][p] < 0) lossFirst++;
     if (margins[h - 1][p] < 0) lossFinal++;
+    if (margins.some(month => month[p] < 0)) anyLoss++;
   }
   const months = Array.from({ length: h }, (_, i) => i + 1);
   return {
@@ -243,7 +266,7 @@ export function simulate(
     lossProbability: losses / (nPaths * h),
     probLossFirstMonth: lossFirst / nPaths,
     probLossFinalMonth: lossFinal / nPaths,
-    endingBreakeven: 0,
+    probAnyMonthLoss: anyLoss / nPaths,
   };
 }
 

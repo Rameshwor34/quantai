@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
+import MineScenarioComparison from "@/components/MineScenarioComparison";
 import {
   Badge,
   Button,
@@ -164,7 +165,7 @@ export default function MinePage() {
       series: tariffCurve.series.map((s) => ({
         name: s.rig.name,
         type: "line",
-        data: s.values,
+        data: s.values.map((value,i)=>[tariffCurve.ts[i],value]),
         showSymbol: false,
         smooth: false,
         lineStyle: {
@@ -380,6 +381,7 @@ export default function MinePage() {
       </PageIntro>
       <SnapshotNotice>Stored mining readings and H4 results predate milestones M01-M40 and have not been rerun using corrected research code. Interactive browser scenarios remain hypothetical calculations, not live forecasts.</SnapshotNotice>
 
+      <p className="mb-4 text-xs"><a href="#mine-scenario-comparison" className="text-money underline">Compare operating costs and common-seed scenarios</a></p>
       {error ? <ErrorPanel message={error} onRetry={retry} hint="Run scripts/run_mine.py and scripts/export_web_data.py." /> : null}
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-12">
@@ -473,10 +475,10 @@ export default function MinePage() {
               hint={`${fmtUsd(margin.revenueUsdDay, 2)} / day for ${rig.hashrate_ths} TH/s`}
             />
             <StatTile
-              label="Loss probability"
+              label="Negative-margin path-months"
               value={fmtPct(sim.lossProbability, 1)}
               tone={sim.lossProbability > 0.2 ? "red" : "teal"}
-              hint={`any month in ${DEFAULTS.horizonMonths} · final month ${fmtPct(sim.probLossFinalMonth, 1)} · 1,200 paths`}
+              hint={`paths with any loss ${fmtPct(sim.probAnyMonthLoss,1)} · final month ${fmtPct(sim.probLossFinalMonth, 1)} · 1,200 paths`}
             />
           </div>
 
@@ -517,11 +519,11 @@ export default function MinePage() {
           <Panel
             title="24-month margin fan chart"
             subtitle={`${rig.name} · Monte Carlo 1,200 paths · seed 42 · monthly lognormal BTC price (55% vol), difficulty +1%/mo + 0.35 × price return + N(0, 3%), halving at month ${DEFAULTS.halvingMonth} (subsidy halves, −10% difficulty)`}
-            right={<Badge tone={sim.lossProbability > 0.2 ? "red" : "teal"}>loss probability {fmtPct(sim.lossProbability, 1)}</Badge>}
+            right={<Badge tone={sim.lossProbability > 0.2 ? "red" : "teal"}>negative path-months {fmtPct(sim.lossProbability, 1)}</Badge>}
           >
             <EChart label="Fan chart of simulated miner margin over 24 months" option={fanOption as EChartsCoreOption} height={300} />
             <p className="mt-2 text-[10px] text-faint">
-              All values are simulated. This is a scenario tool, not a forecast. Research and education only. Not financial
+              Fresh browser calculations use the lagged-difficulty-v2 recurrence, including an exact fractional difficulty reduction, with a browser-specific seeded PRNG. All values are simulated. This is a scenario tool, not a forecast. Research and education only. Not financial
               advice. No live trading or mining.
             </p>
           </Panel>
@@ -710,6 +712,7 @@ export default function MinePage() {
           </div>
         </div>
       </div>
+      <div className="mt-4"><MineScenarioComparison/></div>
     </main>
   );
 }
