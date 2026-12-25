@@ -221,8 +221,11 @@ def prepare_market(market: str, data_source: str = "synthetic") -> dict:
         min_train_frac=0.5,
     )
     n_dev = T - len(holdout_idx)
+    n_dev_eligible = n_dev - LABEL_HORIZON
     E0 = int(dev_folds[0].test[0])
-    eval_idx = close_all.index[E0:n_dev]
+    # Both splitters must score the same label-safe development window.
+    # The final starts whose forward labels reach the frozen holdout are excluded.
+    eval_idx = close_all.index[E0:n_dev_eligible]
     hold_dates = close_all.index[n_dev:]
 
     surv = pit.survivors_only(close_all.index)
@@ -258,6 +261,7 @@ def prepare_market(market: str, data_source: str = "synthetic") -> dict:
         "ppy": ppy,
         "T": T,
         "n_dev": n_dev,
+        "n_dev_eligible": n_dev_eligible,
         "E0": E0,
         "eval_idx": eval_idx,
         "hold_dates": hold_dates,
@@ -334,17 +338,29 @@ def _backtest(U: dict, weights: pd.DataFrame, eval_idx: pd.DatetimeIndex, cost_m
     }
 
 
+def development_folds(prep: dict, seed: int) -> dict[str, list[Fold]]:
+    """Both split families use the same label-safe development sample."""
+    end = prep["n_dev_eligible"]
+    holdout_start = prep["n_dev"]
+    if end + LABEL_HORIZON != holdout_start:
+        raise ValueError("development boundary does not reserve the label horizon")
+    folds = {"pwf": prep["dev_folds"], "kfold": RandomKFoldSplitter(n_folds=4, seed=seed).split(end)}
+    for family in folds.values():
+        for f in family:
+            if np.max(f.train) + LABEL_HORIZON >= holdout_start or np.max(f.test) + LABEL_HORIZON >= holdout_start:
+                raise ValueError("development label crosses the held-out boundary")
+    return folds
+
+
 def run_market(prep: dict, log: TrialLog, cmodel: dict[int, CostModel]) -> dict:
     market = prep["market"]
     ppy = prep["ppy"]
     eval_idx = prep["eval_idx"]
-    n_dev = prep["n_dev"]
     results: dict[tuple, dict] = {}
     t_start = time.time()
 
     for seed in SEEDS:
-        kfold = RandomKFoldSplitter(n_folds=4, seed=seed).split(n_dev)
-        folds_by = {"pwf": prep["dev_folds"], "kfold": kfold}
+        folds_by = development_folds(prep, seed)
         for ukind in ("pit", "surv"):
             U = prep["universes"][ukind]
             for model in MODEL_NAMES:
@@ -991,6 +1007,8 @@ def main() -> None:
             "n_folds": 4,
             "min_train_frac": 0.5,
             "holdout_months": HOLDOUT_MONTHS,
+            "campaign_version": "label-safe-development-v2",
+            "development_tail_excluded": LABEL_HORIZON,
             "lab_cost_bps": LAB_COSTS,
             "honest_cost_bps": HONEST_COST_BPS,
             "honest_cost_model": cmodel[HONEST_COST_BPS].to_dict(),
@@ -1009,6 +1027,8 @@ def main() -> None:
                 "eval_start": prep["eval_idx"][0].date().isoformat(),
                 "eval_end": prep["eval_idx"][-1].date().isoformat(),
                 "eval_days": int(len(prep["eval_idx"])),
+                "development_label_safe_days": prep["n_dev_eligible"],
+                "excluded_boundary_starts": LABEL_HORIZON,
                 "holdout_start": prep["hold_dates"][0].date().isoformat(),
                 "holdout_end": prep["hold_dates"][-1].date().isoformat(),
                 "holdout_days": int(len(prep["hold_dates"])),

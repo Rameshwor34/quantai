@@ -30,6 +30,10 @@ def _as_series(returns: pd.Series | np.ndarray, index: pd.Index | None = None) -
         s = pd.Series(np.asarray(returns, dtype=float), index=index)
     if not isinstance(s.index, pd.DatetimeIndex):
         s.index = pd.to_datetime(s.index)
+    if not s.index.is_unique or s.index.hasnans:
+        raise ValueError("regime series requires unique valid dates")
+    if np.isinf(s.to_numpy()).any():
+        raise ValueError("observed returns must be finite")
     return s.sort_index()
 
 
@@ -114,6 +118,10 @@ def regime_breakdown(
 ) -> dict[str, Any]:
     """Statistics of the strategy inside each volatility regime, plus the high - low Sharpe gap."""
     s = _as_series(strategy_returns)
+    if not regimes.index.is_unique:
+        raise ValueError("duplicate regime labels")
+    if not regimes.dropna().isin([HIGH, LOW, WARMUP]).all():
+        raise ValueError("unknown regime label")
     lab = regimes.reindex(s.index)
     out: dict[str, Any] = {}
     for name in (HIGH, LOW):
@@ -136,7 +144,7 @@ def regime_report(
 ) -> dict[str, Any]:
     """Yearly breakdown + volatility-regime breakdown for one net return series."""
     s = _as_series(strategy_returns).dropna()
-    m = _as_series(market_returns).reindex(s.index)
+    m = _as_series(market_returns)
     years = yearly_breakdown(s, periods_per_year)
     regimes = volatility_regimes(m, window=window, min_history=min_history)
     full_years = [y for y in years if not y["too_short"]]

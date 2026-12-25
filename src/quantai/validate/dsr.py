@@ -49,6 +49,8 @@ class DSRResult:
 
 def _clean_returns(returns: np.ndarray) -> np.ndarray:
     r = np.asarray(returns, dtype=float).ravel()
+    if np.isinf(r).any():
+        raise ValueError("infinite return evidence")
     return r[np.isfinite(r)]
 
 
@@ -64,11 +66,15 @@ def per_period_sharpe(returns: np.ndarray) -> float:
 
 def expected_max_sharpe(sr_std: float, n_trials: int) -> float:
     """SR* = sigma_SR * [(1-gamma)*Phi^-1(1-1/N) + gamma*Phi^-1(1-1/(N*e))]."""
+    if isinstance(n_trials, bool) or not isinstance(n_trials, (int, np.integer)) or n_trials < 1:
+        raise ValueError("n_trials must be a positive integer")
+    if not np.isfinite(sr_std) or sr_std < 0:
+        raise ValueError("sr_std must be finite and nonnegative")
     n = int(n_trials)
     if n <= 1:
         return 0.0
-    a = (1.0 - EULER_GAMMA) * norm.ppf(1.0 - 1.0 / n)
-    b = EULER_GAMMA * norm.ppf(1.0 - 1.0 / (n * np.e))
+    a = (1.0 - EULER_GAMMA) * norm.isf(1.0 / n)
+    b = EULER_GAMMA * norm.isf(1.0 / (n * np.e))
     return float(sr_std * (a + b))
 
 
@@ -80,7 +86,9 @@ def probabilistic_sharpe_ratio(
     """P(SR > sr_benchmark) (per-period SR), Bailey & Lopez de Prado (2012/2014)."""
     r = _clean_returns(returns)
     t = len(r)
-    if t < 4:
+    if not np.isfinite(sr_benchmark) or not np.isfinite(periods_per_year) or periods_per_year <= 0:
+        raise ValueError("invalid PSR inputs")
+    if t < 4 or r.std(ddof=1) <= 1e-15:
         return float("nan")
     sr = per_period_sharpe(r)
     if not np.isfinite(sr):
@@ -110,8 +118,15 @@ def deflated_sharpe_ratio(
     """
     r = _clean_returns(returns)
     t = len(r)
-    n = max(1, int(n_trials))
-    if t < 4:
+    expected_max_sharpe(0.0, n_trials)
+    n = int(n_trials)
+    if not np.isfinite(periods_per_year) or periods_per_year <= 0:
+        raise ValueError("invalid annualization")
+    if sr_std is not None and (not np.isfinite(sr_std) or sr_std < 0):
+        raise ValueError("invalid cross-trial Sharpe standard deviation")
+    if trial_srs is not None and (np.asarray(trial_srs).ndim != 1 or not np.isfinite(np.asarray(trial_srs, dtype=float)).all()):
+        raise ValueError("trial Sharpe evidence must be a finite vector")
+    if t < 4 or r.std(ddof=1) <= 1e-15:
         nan = float("nan")
         return DSRResult(nan, nan, nan, nan, nan, nan, n, t, nan, nan, periods_per_year)
     sr = per_period_sharpe(r)

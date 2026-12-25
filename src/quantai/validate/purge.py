@@ -46,6 +46,8 @@ class PurgedWalkForward:
     ) -> None:
         if n_folds < 1:
             raise ValueError("n_folds must be >= 1")
+        if not 0 <= embargo_frac < 1 or not 0 < min_train_frac < 1:
+            raise ValueError("invalid embargo or training fraction")
         if label_horizon < 0:
             raise ValueError("label_horizon must be >= 0")
         self.n_folds = int(n_folds)
@@ -178,7 +180,10 @@ def inner_purged_splits(
     ``indices`` are positional row numbers in time order. Returns (train, test)
     positional-index arrays that refer to the full sample.
     """
-    idx = np.sort(np.asarray(indices, dtype=int))
+    raw = np.asarray(indices)
+    if raw.ndim != 1 or not np.issubdtype(raw.dtype, np.integer) or (raw < 0).any() or len(np.unique(raw)) != len(raw):
+        raise ValueError("inner positions must be unique nonnegative integers")
+    idx = np.sort(raw)
     if len(idx) < 12:
         return []
     splitter = PurgedWalkForward(
@@ -205,6 +210,8 @@ def freeze_holdout(
 ) -> tuple[np.ndarray, np.ndarray, PurgedWalkForward]:
     """Freeze the last 18 months as a holdout and fit walk-forward folds on the rest.
 
+    The last `label_horizon` development start rows are excluded so that
+    forward labels used in selection cannot access the frozen holdout.
     Returns ``(dev_folds, holdout_idx, splitter)`` where ``dev_folds`` are Fold objects
     whose indices refer to the full sample and never touch the holdout.
     """
@@ -218,6 +225,6 @@ def freeze_holdout(
         label_horizon=label_horizon,
         min_train_frac=min_train_frac,
     )
-    dev_folds = splitter.split(n_dev)
+    dev_folds = splitter.split(n_dev - label_horizon)
     holdout_idx = np.arange(n_dev, n)
     return dev_folds, holdout_idx, splitter

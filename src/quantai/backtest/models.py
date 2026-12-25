@@ -49,8 +49,28 @@ PARAM_GRIDS: dict[str, list[dict]] = {
 # Features and labels (wide frames)
 # ---------------------------------------------------------------------------
 
+def _validate_panel(close: pd.DataFrame) -> None:
+    if not isinstance(close.index, pd.DatetimeIndex) or close.index.hasnans:
+        raise ValueError("price index must contain valid dates")
+    if not close.index.is_unique or not close.index.is_monotonic_increasing or not close.columns.is_unique:
+        raise ValueError("panel requires unique chronological dates and unique assets")
+    values = close.to_numpy(dtype=float)
+    if np.isinf(values).any() or (values <= 0).any():
+        raise ValueError("observed prices must be finite and positive")
+
+
+def _membership(member: pd.DataFrame, frame: pd.DataFrame) -> np.ndarray:
+    if not member.index.is_unique or not member.columns.is_unique:
+        raise ValueError("membership labels must be unique")
+    aligned = member.reindex_like(frame)
+    if not aligned.isin([True, False]).to_numpy().all():
+        raise ValueError("membership must explicitly identify each date and asset")
+    return aligned.to_numpy(dtype=bool)
+
+
 def compute_features(close: pd.DataFrame, volume: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
     """Causal feature frames. Row t uses close/volume data up to and including t."""
+    _validate_panel(close)
     close = close.astype(float)
     ret = close.pct_change(fill_method=None)
     feats: dict[str, pd.DataFrame] = {
@@ -80,7 +100,7 @@ def cross_sectional_z(frame: pd.DataFrame, member: pd.DataFrame | None = None) -
     members only, so a stock outside the universe never influences a member's feature.
     """
     values = frame.to_numpy(dtype=float)
-    arr = values if member is None else np.where(member.reindex_like(frame).to_numpy(dtype=bool), values, np.nan)
+    arr = values if member is None else np.where(_membership(member, frame), values, np.nan)
     with np.errstate(invalid="ignore"), warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         mu = np.nanmean(arr, axis=1, keepdims=True)
@@ -91,6 +111,9 @@ def cross_sectional_z(frame: pd.DataFrame, member: pd.DataFrame | None = None) -
 
 def compute_labels(close: pd.DataFrame, horizon: int = 1) -> pd.DataFrame:
     """Forward return over [t, t+horizon]: close[t+horizon] / close[t] - 1."""
+    _validate_panel(close)
+    if isinstance(horizon, bool) or not isinstance(horizon, (int, np.integer)) or horizon < 1:
+        raise ValueError("horizon must be a positive integer")
     return close.shift(-horizon) / close - 1.0
 
 
@@ -133,7 +156,7 @@ def make_long_frame(
         "time_idx": np.repeat(np.arange(t_len), m_len),
     }
     # Features are standardised across assets each day (no time-series information is used).
-    inside = None if member is None else member.reindex(index=close.index, columns=close.columns).to_numpy(dtype=bool)
+    inside = None if member is None else _membership(member, close)
     for col in FEATURE_COLUMNS:
         z = cross_sectional_z(feats[col], member).to_numpy(dtype=float)
         data[col] = (z if inside is None else np.where(inside, z, np.nan)).ravel()
@@ -163,6 +186,12 @@ def scores_to_weights(
     Long the top `quantile` and short the bottom `quantile` (if long_short), equal
     weight inside each leg, gross exposure `gross`, net zero for long-short.
     """
+    if not np.isfinite(quantile) or not 0 < quantile <= 1 or not np.isfinite(gross) or gross < 0:
+        raise ValueError("invalid quantile or gross exposure")
+    if not isinstance(min_assets, (int, np.integer)) or min_assets < 1:
+        raise ValueError("min_assets must be a positive integer")
+    if not scores.index.is_unique or not scores.columns.is_unique or np.isinf(scores.to_numpy(dtype=float)).any():
+        raise ValueError("scores require unique labels and finite observed values")
     w = pd.DataFrame(0.0, index=scores.index, columns=scores.columns)
     for dt in scores.index:
         row = scores.loc[dt].dropna()
@@ -201,8 +230,9 @@ def mask_to_rebalance(weights: pd.DataFrame, freq: str = "W-FRI", start_row: int
     is_rebal = period != period.shift(-1)  # last observation of each period
     out = weights.astype(float).copy()
     out.loc[~is_rebal.to_numpy()] = np.nan
-    if start_row > 0 and start_row < len(out):
-        out.iloc[:start_row] = np.nan
+    if not isinstance(start_row, (int, np.integer)) or start_row < 0:
+        raise ValueError("start_row must be a nonnegative integer")
+    out.iloc[:start_row] = np.nan
     return out
 
 
@@ -416,6 +446,26 @@ def run_ml_oof(
     Returns a long frame (date, ticker, time_idx, score, fold) for rows in test folds.
     """
     feature_cols = feature_cols or FEATURE_COLUMNS
+    if long_df.duplicated(["date", "ticker"]).any():
+        raise ValueError("duplicate model observations")
+    if not isinstance(label_horizon, (int, np.integer)) or label_horizon < 1:
+        raise ValueError("label_horizon must be positive")
+    time = long_df["time_idx"]
+    if not pd.api.types.is_integer_dtype(time) or time.isna().any() or (time < 0).any():
+        raise ValueError("model time_idx must contain nonnegative integers")
+    mapping = long_df[["time_idx", "date"]].drop_duplicates().sort_values("time_idx")
+    if not mapping["time_idx"].is_unique or not mapping["date"].is_unique or not mapping["date"].is_monotonic_increasing:
+        raise ValueError("model index must map uniquely to chronological dates")
+    folds = list(folds)
+    seen = set()
+    for fold in folds:
+        tr, te = np.asarray(fold.train), np.asarray(fold.test)
+        for ids in (tr, te):
+            if ids.ndim != 1 or not np.issubdtype(ids.dtype, np.integer) or len(np.unique(ids)) != len(ids) or (ids < 0).any() or (ids > time.max()).any():
+                raise ValueError("invalid fold indices")
+        if np.intersect1d(tr, te).size or seen.intersection(te.tolist()):
+            raise ValueError("overlapping training or duplicate test observations")
+        seen.update(te.tolist())
     if model_name == "lstm":
         if close is None:
             raise ValueError("LSTM needs the wide close frame")
@@ -472,7 +522,7 @@ def _run_lstm_oof(
     m_all = long_df["ticker"].map(tk_index).to_numpy(dtype=int)
     feat_ok = np.isfinite(f_arr).all(axis=-1)  # (T, M)
     if member is not None:  # train on and score members only
-        feat_ok &= member.reindex(index=close.index, columns=close.columns).to_numpy(dtype=bool)
+        feat_ok &= _membership(member, close)
     rng = np.random.default_rng(seed)
     parts: list[pd.DataFrame] = []
     chosen: list[dict] = []
@@ -480,7 +530,9 @@ def _run_lstm_oof(
     for fold in folds:
         train_times = np.asarray(fold.train, dtype=int)
         test_times = np.asarray(fold.test, dtype=int)
-        hist = f_arr[train_times]
+        hist = f_arr[train_times].copy()
+        if member is not None:
+            hist = np.where(_membership(member, close)[train_times, :, None], hist, np.nan)
         with np.errstate(invalid="ignore"):
             mu = np.nanmean(hist.reshape(-1, n_f), axis=0)
             sd = np.nanstd(hist.reshape(-1, n_f), axis=0)
@@ -537,6 +589,8 @@ def oof_to_scores_wide(oof: pd.DataFrame, close: pd.DataFrame) -> pd.DataFrame:
     """Pivot OOF predictions to a wide date x ticker score frame on the close calendar."""
     if oof.empty:
         return pd.DataFrame(np.nan, index=close.index, columns=close.columns)
-    wide = oof.pivot_table(index="date", columns="ticker", values="score", aggfunc="mean")
+    if oof.duplicated(["date", "ticker"]).any():
+        raise ValueError("duplicate OOF forecasts cannot be averaged silently")
+    wide = oof.pivot(index="date", columns="ticker", values="score")
     wide.index = pd.to_datetime(wide.index)
     return wide.reindex(index=close.index, columns=close.columns)
