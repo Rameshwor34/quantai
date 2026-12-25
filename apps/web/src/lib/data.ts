@@ -137,6 +137,7 @@ export async function loadExampleGraph(): Promise<ExampleGraph> {
 export interface IndexData {
   generated_at: string;
   git_commit?: string | null;
+  evidence_status?: Record<string, {status: string; note: string}>;
   disclaimer: string;
   data_note: string;
   protocol: Record<string, unknown>;

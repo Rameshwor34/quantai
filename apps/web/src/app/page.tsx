@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
+import SavedComparison from "@/components/SavedComparison";
+import EvidenceVersion from "@/components/EvidenceVersion";
 import {
   Badge,
   Button,
@@ -321,6 +323,7 @@ export default function BacktestLabPage() {
       </PageIntro>
       <SnapshotNotice>Stored campaign snapshots predate milestones M01-M40 and have not been rerun using the corrected research code. API-served precomputed runs remain historical snapshots.</SnapshotNotice>
 
+      {index ? <p className="mb-4 text-xs"><a href="#saved-run-comparison" className="text-money underline">Compare saved configurations and export evidence</a></p> : null}
       {indexError ? (
         <div className="mb-4">
           <ErrorPanel message={indexError} onRetry={loadIndexOnce} hint="The static demo data was not found. Run scripts/export_web_data.py." />
@@ -663,6 +666,7 @@ export default function BacktestLabPage() {
           ) : null}
         </div>
       </div>
+      {index ? <div className="mt-4 space-y-4"><SavedComparison index={index}/><EvidenceVersion index={index} section="backtest_and_real_evidence"/></div> : null}
     </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import EvidenceVersion from "@/components/EvidenceVersion";
 import { Badge, ErrorPanel, LoadingBlock, PageIntro, Panel } from "@/components/Ui";
 import { dataUrl, fetchJson, loadIndex } from "@/lib/data";
 import type { IndexData, ReadingsData } from "@/lib/data";
@@ -143,6 +144,7 @@ export default function MethodPage() {
 
       {index ? (
         <div className="space-y-4">
+          <EvidenceVersion index={index}/>
           {/* 1. research question + verdict gate */}
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel title="Research question" className="lg:col-span-2">
