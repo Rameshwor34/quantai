@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from quantai_api import schemas
 from quantai_api.consumer_contract import ConsumerContract, execute_local_declared, verify_consumer_report
 from quantai_api.contract import canonical_json
-from quantai_api.offline_client import ClientContractError, RequestRecipe, _parse_json
+from quantai_api.offline_client import ClientContractError, RequestRecipe, _parse_json, _validate_local_client
 from quantai_api.recipe_document import conditional_document, import_document
 from quantai_api.result_document import aggregate_result, compare_results, verify_result
 
@@ -184,15 +184,6 @@ def _batch_report(manifest: dict, outcomes: list[dict]) -> dict:
         "scope": _SCOPE,
     }
     return value | {"batch_report_sha256": _sha(value)}
-
-
-def _validate_local_client(client) -> None:
-    from fastapi.testclient import TestClient
-
-    if (not isinstance(client, TestClient) or client.base_url.host not in {"testserver", "localhost", "127.0.0.1", "::1"}
-            or client.auth is not None or client.cookies or any(k.lower() in {"authorization", "cookie", "proxy-authorization"}
-                                                               for k in client.headers)):
-        raise ClientContractError("batch execution requires credential-free local TestClient")
 
 
 def execute_batch(client, consumer: ConsumerContract, manifest: dict) -> dict:

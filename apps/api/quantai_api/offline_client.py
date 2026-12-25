@@ -18,6 +18,7 @@ from pydantic import Field, StrictInt, ValidationError
 
 from quantai_api import __version__, schemas
 from quantai_api.contract import CONTRACT_VERSION, canonical_json, contract_inventory
+from quantai_api.local_transport import LocalTransportError, admit_local_client, send_local
 from quantai_api.resilience import (
     MAX_QUERY_BYTES,
     MAX_REQUEST_BYTES,
@@ -462,19 +463,25 @@ def response_receipt(recipe: RequestRecipe, response: VerifiedResponse) -> dict:
     }
 
 
+def _validate_local_client(client) -> None:
+    try:
+        admit_local_client(client)
+    except LocalTransportError:
+        raise ClientContractError("execution requires default credential-free local TestClient") from None
+
+
+def _send_local(client, method: str, target: str, body: bytes, headers: dict) -> tuple[int, bytes, dict]:
+    try:
+        return send_local(client, method, target, body, headers)
+    except LocalTransportError:
+        raise ClientContractError("exact local transport verification failed") from None
+
+
 def _execute_local_response(client, recipe: RequestRecipe) -> tuple[VerifiedResponse, bytes, dict]:
     """Explicit local ASGI TestClient witness; never creates a network client."""
-    from fastapi.testclient import TestClient
-
-    if (not isinstance(client, TestClient) or client.base_url.host not in {"testserver", "localhost", "127.0.0.1", "::1"}
-            or client.auth is not None or client.cookies or any(k.lower() in {"authorization", "cookie", "proxy-authorization"}
-                                                               for k in client.headers)):
-        raise ClientContractError("execution requires credential-free local TestClient")
     _assert_recipe(recipe)
-    result = client.request(recipe.method, recipe.target, content=recipe.body or None,
-                            headers=recipe.headers, follow_redirects=False)
-    headers = dict(result.headers)
-    return validate_response(recipe, status=result.status_code, headers=headers, body=result.content), result.content, headers
+    status, body, headers = _send_local(client, recipe.method, recipe.target, recipe.body, recipe.headers)
+    return validate_response(recipe, status=status, headers=headers, body=body), body, headers
 
 
 def execute_local(client, recipe: RequestRecipe) -> tuple[VerifiedResponse, bytes]:

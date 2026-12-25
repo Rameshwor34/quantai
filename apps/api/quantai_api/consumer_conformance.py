@@ -20,6 +20,8 @@ from quantai_api.offline_client import (
     RunQuery,
     _assert_recipe,
     _parse_json,
+    _send_local,
+    _validate_local_client,
     build_recipe,
 )
 from quantai_api.recipe_document import import_document
@@ -224,15 +226,6 @@ def review_plan(consumer: ConsumerContract, plan: dict) -> dict:
             "executed": False, "scope": "Preflight only; variants are semantically validated, not yet executed."}
 
 
-def _local_client(client):
-    from fastapi.testclient import TestClient
-
-    if (not isinstance(client, TestClient) or client.base_url.host not in {"testserver", "localhost", "127.0.0.1", "::1"}
-            or client.auth is not None or client.cookies or any(k.lower() in {"authorization", "cookie", "proxy-authorization"}
-                                                               for k in client.headers)):
-        raise ClientContractError("conformance requires credential-free local TestClient")
-
-
 def _outcome(meta: dict, state: str, report: dict | None = None) -> dict:
     return {"wire": meta, "state": state, "consumer_report": report,
             "failure_code": "local_verification_failed" if state == "verification_failure" else None}
@@ -275,22 +268,20 @@ def _report(plan: dict, outcomes: list[list[dict]]) -> dict:
 
 def execute_conformance(client, consumer: ConsumerContract, plan: dict) -> dict:
     prepared = verify_plan(consumer, plan)
-    _local_client(client)
+    _validate_local_client(client)
     all_outcomes = []
     for _, recipe, _, variants, metas in prepared:
         outcomes = []
         for wire, meta in zip(variants, metas, strict=True):
             try:
-                _local_client(client)
+                _validate_local_client(client)
                 assert_equivalent(consumer, recipe, wire)
                 headers = {"Accept": "application/json"}
                 if wire.media_type is not None:
                     headers["Content-Type"] = wire.media_type
-                response = client.request(wire.method, wire.target, content=wire.body or None, headers=headers,
-                                          follow_redirects=False)
-                report = verify_declared_response(consumer, recipe, status=response.status_code,
-                                                  headers=dict(response.headers), body=response.content)
-                state = "verified_success" if response.status_code == 200 else "verified_error"
+                status, body, actual_headers = _send_local(client, wire.method, wire.target, wire.body, headers)
+                report = verify_declared_response(consumer, recipe, status=status, headers=actual_headers, body=body)
+                state = "verified_success" if status == 200 else "verified_error"
                 outcomes.append(_outcome(meta, state, report))
             except Exception:
                 # A failed verification is not retried and does not retain the raw response or error.
