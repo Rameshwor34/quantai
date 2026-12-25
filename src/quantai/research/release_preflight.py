@@ -52,6 +52,9 @@ ADDITIONAL_CLI = (
     "scripts/verify_registered_graph_summary.py", "scripts/audit_crypto_completion_sensitivity.py",
     "scripts/run_selection_optimism.py", "scripts/audit_dependence_bounds.py",
     "scripts/audit_btcx_unknown_calibration.py",
+    "scripts/audit_npm_lock.py", "scripts/audit_equity_missingness_bounds.py",
+    "scripts/run_panel_estimands.py", "scripts/audit_path_order_risk.py",
+    "scripts/audit_btcx_paired_threshold_bounds.py",
 )
 
 
