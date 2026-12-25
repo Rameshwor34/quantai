@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import {useState,type ReactNode} from "react";
 
 export function Panel({
   title,
@@ -261,18 +261,28 @@ export function EvidenceTable({ title, columns, rows }: {
   columns: string[];
   rows: (string | number)[][];
 }) {
+  const [expanded,setExpanded]=useState(false),[page,setPage]=useState(0);
+  const size=100,pages=Math.max(1,Math.ceil(rows.length/size)),current=Math.min(page,pages-1);
+  const start=current*size,end=Math.min(start+size,rows.length);
   return (
-    <details className="mt-3 rounded-lg border border-white/[0.07] bg-ink-900/50">
+    <details onToggle={e=>setExpanded(e.currentTarget.open)} className="mt-3 min-w-0 rounded-lg border border-white/[0.07] bg-ink-900/50">
       <summary className="cursor-pointer px-3 py-2 text-xs text-muted">View {title} ({rows.length} rows)</summary>
-      <div className="overflow-x-auto px-3 pb-3">
-        <table className="data">
-          <caption className="sr-only">{title}</caption>
-          <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-          <tbody>{rows.map((row, index) => (
-            <tr key={index}>{row.map((cell, col) => <td key={col} className={col ? "num" : ""}>{cell}</td>)}</tr>
-          ))}</tbody>
-        </table>
-      </div>
+      {expanded ? <>
+        {pages>1 ? <div className="flex flex-wrap items-center gap-2 px-3 py-2">
+          <Button variant="ghost" disabled={current===0} onClick={()=>setPage(current-1)}>Previous rows</Button>
+          <span role="status" className="num text-xs text-muted">Rows {start+1}–{end} of {rows.length}</span>
+          <Button variant="ghost" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Next rows</Button>
+        </div> : null}
+        <div tabIndex={0} role="region" aria-label={title+" scrollable table"} className="overflow-x-auto px-3 pb-3">
+          <table className="data">
+            <caption className="sr-only">{title}</caption>
+            <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+            <tbody>{rows.slice(start,end).map((row, index) => (
+              <tr key={start+index}>{row.map((cell, col) => <td key={col} className={col ? "num" : ""}>{cell}</td>)}</tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </> : null}
     </details>
   );
 }

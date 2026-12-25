@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {EvidenceTable} from "@/components/Ui";
+import {chartValueRows} from "@/lib/chartData";
 import * as echarts from "echarts/core";
 import { BarChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
 import {
@@ -53,31 +55,47 @@ export default function EChart({
   const ref = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
   const eventsRef = useRef(onEvents);
+  const [renderError,setRenderError]=useState(false);
+  const plottedRows=useMemo(()=>chartValueRows(option),[option]);
   eventsRef.current = onEvents;
 
   useEffect(() => {
     if (!ref.current) return;
-    const chart = echarts.init(ref.current, undefined, { renderer: "canvas" });
-    chartRef.current = chart;
+    let chart:echarts.ECharts;
+    try { chart=echarts.init(ref.current,undefined,{renderer:"canvas"}); }
+    catch {setRenderError(true);return;}
+    chartRef.current=chart;
+    setRenderError(false);
     const handlers: Record<string, (params: unknown) => void> = {};
     for (const key of Object.keys(eventsRef.current || {})) {
       handlers[key] = (params: unknown) => eventsRef.current?.[key]?.(params);
       chart.on(key, handlers[key]);
     }
-    const ro = new ResizeObserver(() => {
-      chart.resize();
-    });
-    ro.observe(ref.current);
+    const resize=()=>{try{chart.resize();}catch{setRenderError(true);}};
+    const ro=typeof ResizeObserver==="function"?new ResizeObserver(resize):null;
+    if(ro)ro.observe(ref.current);
+    else window.addEventListener("resize",resize);
     return () => {
-      ro.disconnect();
+      ro?.disconnect();
+      if(!ro)window.removeEventListener("resize",resize);
       chart.dispose();
       chartRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    chartRef.current?.setOption(option, true);
+    if(!chartRef.current)return;
+    try{
+      const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      chartRef.current.setOption(reduced?{...option,animation:false}:option,true);
+      setRenderError(false);
+    }catch{setRenderError(true);}
   }, [option]);
 
-  return <div ref={ref} role="img" aria-label={label} className={className} style={{ width: "100%", height }} />;
+  return <div className={`min-w-0 ${className}`}>
+    <div ref={ref} role="img" aria-label={label} aria-hidden={renderError||undefined}
+      style={{width:"100%",height:renderError?0:height,visibility:renderError?"hidden":"visible"}}/>
+    {renderError?<p role="status" className="rounded border border-white/10 p-3 text-sm text-muted">Chart renderer is unavailable. Plotted values remain available in the table below when present.</p>:null}
+    {plottedRows.length?<EvidenceTable title={label+" — raw plotted values"} columns={["Series","Category / row","Plotted value or coordinate tuple"]} rows={plottedRows}/>:null}
+  </div>;
 }

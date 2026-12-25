@@ -192,18 +192,23 @@ export default function EvidencePage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [market, setMarket] = useState("equities");
+  const [attempt,setAttempt]=useState(0);
 
   useEffect(() => {
-    loadIndex()
+    const controller=new AbortController();let alive=true;
+    setLoading(true);setError(null);setReal(null);
+    loadIndex({signal:controller.signal})
       .then((d) => {
+        if(!alive)return;
         const r = (d.real_data as AnyRec) || null;
         setReal(r);
         const available = Object.keys(r?.markets || {});
         if (available.length && !available.includes("equities")) setMarket(available[0]);
       })
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
-      .finally(() => setLoading(false));
-  }, []);
+      .catch((e: unknown) => {if(alive)setError(e instanceof Error ? e.message : String(e));})
+      .finally(() => {if(alive)setLoading(false);});
+    return ()=>{alive=false;controller.abort();};
+  }, [attempt]);
 
   const markets: AnyRec = real?.markets || {};
   const m: AnyRec | undefined = markets[market];
@@ -228,13 +233,15 @@ export default function EvidencePage() {
   if (loading)
     return (
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <PageIntro eyebrow="Real evidence" title="Historical real evidence"/>
         <LoadingBlock lines={8} />
       </main>
     );
   if (error || !real)
     return (
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <ErrorPanel message={error || "This build has no real-data results."} />
+        <PageIntro eyebrow="Real evidence" title="Historical real evidence"/>
+        <ErrorPanel message={error || "This build has no real-data results."} onRetry={()=>setAttempt(n=>n+1)} />
         <ResearchAudit/>
       </main>
     );

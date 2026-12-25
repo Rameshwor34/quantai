@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const NAV = [
   { href: "/", label: "Backtest Lab", short: "Backtest" },
@@ -21,14 +21,30 @@ function norm(path: string): string {
 export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuButton=useRef<HTMLButtonElement>(null),focusContent=useRef(false);
   const current = norm(pathname || "/");
 
   useEffect(() => {
     setOpen(false);
+    // Preserve a keyboard navigation intent through client routing or a static-host full page load.
+    let saved="";
+    try{saved=sessionStorage.getItem("quantai-focus-content")||"";}catch{/* storage may be blocked */}
+    if(focusContent.current||saved===norm(pathname||"/")){
+      focusContent.current=false;
+      try{sessionStorage.removeItem("quantai-focus-content");}catch{/* optional enhancement */}
+      const restore=()=>{
+        const focused=document.activeElement;
+        if(focused===document.body||focused===document.documentElement||focused===menuButton.current||
+          document.getElementById("mobile-navigation")?.contains(focused))document.getElementById("content")?.focus();
+      };
+      const frame=requestAnimationFrame(restore);
+      const timer=window.setTimeout(restore,120);
+      return ()=>{cancelAnimationFrame(frame);window.clearTimeout(timer);};
+    }
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-md">
+    <header onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();setOpen(false);menuButton.current?.focus();}}} className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5">
           <span className="relative flex h-7 w-7 items-center justify-center rounded-md border border-money/40 bg-money/10">
@@ -66,11 +82,13 @@ export default function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 lg:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
             <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/evidence/" ? "real data" : "synthetic demo"}
+            {current === "/evidence/" ? "historical real data" : "synthetic demo"}
           </span>
           <button
             type="button"
+            ref={menuButton}
             aria-label="Toggle navigation"
+            aria-controls="mobile-navigation"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-mist lg:hidden"
@@ -87,14 +105,14 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {open ? (
-        <nav aria-label="Main" className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 lg:hidden">
+      <nav id="mobile-navigation" aria-label="Main" hidden={!open} className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 lg:hidden">
           {NAV.map((item) => {
             const active = current === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){if(active){setOpen(false);document.getElementById("content")?.focus();}else {focusContent.current=true;try{sessionStorage.setItem("quantai-focus-content",item.href);}catch{/* optional */}}}}}
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm ${
                   active ? "bg-money/10 text-money" : "text-muted hover:bg-white/[0.03] hover:text-mist"
@@ -106,7 +124,6 @@ export default function SiteHeader() {
             );
           })}
         </nav>
-      ) : null}
     </header>
   );
 }

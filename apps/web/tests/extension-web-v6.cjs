@@ -10,16 +10,16 @@ const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",windowsHi
 const show=p=>git("show",audit.AUDIT_REVISION+":"+p);
 assert.match(audit.AUDIT_REVISION,/^[a-f0-9]{40}$/);
 assert.equal(git("rev-parse",audit.AUDIT_REVISION).trim(),audit.AUDIT_REVISION);
-assert.equal(audit.DOCS.length,19);
+assert.equal(audit.DOCS.length,22);
 const ids=[];
 for(const [i,doc] of audit.DOCS.entries()){
  const url=new URL(audit.auditUrl(doc.path));
  assert.equal(url.origin,"https://github.com");
  assert.equal(url.pathname,"/Rameshwor34/quantai/blob/"+audit.AUDIT_REVISION+"/"+doc.path);
  const content=show(doc.path);assert(content.length>0);
- if(i<5)ids.push(...[...content.matchAll(/^\|\s*M(\d+)\s*\|/gm)].map(v=>Number(v[1])));
+ if(i<6)ids.push(...[...content.matchAll(/^\|\s*M(\d+)\s*\|/gm)].map(v=>Number(v[1])));
 }
-assert.deepEqual(ids,Array.from({length:200},(_,i)=>i+1));
+assert.deepEqual(ids,Array.from({length:240},(_,i)=>i+1));
 assert.throws(()=>audit.auditUrl("../unlisted"),/Unlisted/);
 const m120=show("reports/extension_120_milestones.md");
 for(const row of audit.REPLAY_ROWS)assert(m120.includes("| "+row.join(" | ")+" |"),"Mismatch: "+row[0]);
@@ -28,7 +28,7 @@ const publicReceipt=JSON.parse(show("reports/public_artifact_receipt.json"));
 assert.equal(publicReceipt.snapshot_sha256,audit.PUBLIC_RECEIPT);
 assert.equal(publicReceipt.file_count,323);
 const evidence=audit.filterAudit("all");
-assert.equal(evidence.length,5);
+assert.equal(evidence.length,7);
 for(const category of audit.CLASS_OPTIONS.slice(1)){
  const entries=audit.filterAudit(category.value);
  assert(entries.length>0&&entries.every(e=>e.category===category.value));
@@ -45,7 +45,7 @@ for(const step of audit.STEPS){
  for(const script of [...step.command.matchAll(/scripts\/([a-z_]+\.py)/g)])assert(show("scripts/"+script[1]).length>0);
  assert(plan.includes(step.command));
 }
-console.log("Verified all 19 pinned Git paths, consecutive 200 milestones, exact M120 metrics and receipts, evidence classes, licensing source text and deterministic reproduction plan.");
+console.log("Verified all 22 pinned Git paths, consecutive 240 milestones, exact M120 metrics and receipts, evidence classes, licensing source text and deterministic reproduction plan.");
 
 // Optional end-to-end smoke test against the freshly exported static site.
 // Requires locally installed Chrome (or QUANTAI_CHROME_PATH); no external services.
@@ -113,7 +113,7 @@ async function browserSmoke() {
     await until(()=>evaluate(block+'.querySelector("[data-evidence-class] details").open'),"keyboard evidence expansion");
     assert(await evaluate(block+'.innerText.includes("Unknown reviews cannot establish true-positive yield")'));
     await evaluate(`(()=>{const select=${block}.querySelector("select");select.value="corrected_synthetic";select.dispatchEvent(new Event("change",{bubbles:true}));})()`);
-    await until(()=>evaluate(block+'.querySelectorAll("[data-evidence-class]").length===2 && '+block+'.innerText.includes("-2.01846")'),"exact corrected table restored");
+    await until(()=>evaluate(block+'.querySelectorAll("[data-evidence-class]").length===3 && '+block+'.innerText.includes("-2.01846")'),"exact corrected table restored");
     await evaluate('Array.from('+block+'.querySelectorAll("summary")).find(s=>s.textContent.includes("Full selectable")).click()');
     await evaluate(block+'.querySelector("textarea").focus()');
     assert(await evaluate(block+'.querySelector("textarea").selectionEnd === '+block+'.querySelector("textarea").value.length'));

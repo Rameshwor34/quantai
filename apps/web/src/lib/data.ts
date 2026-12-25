@@ -56,16 +56,27 @@ export function sameRunConfig(a: RunConfig | undefined, b: RunConfig): boolean {
     a.splitter === b.splitter && a.cost_bps === b.cost_bps && a.seed === b.seed);
 }
 
+const orderedDates=(dates:unknown):dates is string[]=>Array.isArray(dates)&&dates.length>0&&dates.every((d,i)=>
+  typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&(i===0||dates[i-1]<d));
+const finiteFields=(row:unknown,keys:string[])=>row!==null&&typeof row==="object"&&keys.every(k=>Number.isFinite((row as Record<string,unknown>)[k]));
+
 export function validateRunResponse(run: RunRecord, cfg: RunConfig, runId: string): RunRecord {
   if (run.run_id !== runId || !sameRunConfig(run.config, cfg) || !run.meta || !run.metrics || !run.dsr || !run.ladder) {
     throw new Error("Run response does not match the requested configuration.");
   }
   const aligned = (dates: string[] | undefined, ...series: (number[] | undefined)[]) =>
-    Array.isArray(dates) && dates.length > 0 && series.every((values) =>
+    orderedDates(dates) && series.every((values) =>
       Array.isArray(values) && values.length === dates.length && values.every(Number.isFinite));
   if (!aligned(run.equity?.dates, run.equity?.gross, run.equity?.net, run.equity?.benchmark) ||
       !aligned(run.drawdown?.dates, run.drawdown?.net)) {
     throw new Error("Run response has incomplete or invalid chart observations.");
+  }
+  if (!Array.isArray(run.ladder.cells)||!run.ladder.cells.length||!Array.isArray(run.ladder.path)||
+      !run.ladder.path.length||!run.ladder.decomposition?.shapley||
+      !run.ladder.cells.every(c=>finiteFields(c,["sharpe"]))||
+      !run.ladder.path.every(c=>finiteFields(c,["sharpe"]))||
+      !finiteFields(run.ladder.decomposition.shapley,["split","universe","costs"])) {
+    throw new Error("Run response has invalid ladder observations.");
   }
   return run;
 }
@@ -81,11 +92,45 @@ export function validateRiskResponse(payload: RiskPayload, setId: string, method
       Math.abs(weights.reduce((total, v) => total + v, 0) - 1) > 1e-5) {
     throw new Error("Risk response has invalid portfolio weights.");
   }
+  if(!Array.isArray(payload.frontier)||!payload.frontier.every(p=>finiteFields(p,["target_return","volatility","sharpe"]))||
+     !payload.markers||typeof payload.markers!=="object"||!Object.values(payload.markers).every(p=>finiteFields(p,["ann_return","ann_vol","sharpe"]))||
+     !Array.isArray(payload.rolling)||!payload.rolling.every(r=>finiteFields(r,["var","cvar"])&&typeof r.date==="string")||
+     !Array.isArray(payload.stress)||!payload.heatmap||!Array.isArray(payload.heatmap.dates)||
+     !Array.isArray(payload.heatmap.assets)||!Array.isArray(payload.heatmap.values)||
+     payload.heatmap.dates.length!==payload.heatmap.values.length||
+     !payload.heatmap.values.every(row=>Array.isArray(row)&&row.length===payload.heatmap.assets.length&&row.every(Number.isFinite))) {
+    throw new Error("Risk response has invalid chart observations.");
+  }
   return payload;
 }
 
-export function loadIndex(): Promise<IndexData> {
-  return fetchJson<IndexData>(dataUrl("index.json"));
+export function validateIndex(index:IndexData):IndexData{
+  if(!Array.isArray(index.runs)||!index.runs.length||index.n_runs!==index.runs.length||
+    !Array.isArray(index.leakage_tests)||!index.markets||typeof index.markets!=="object"||
+    !index.risk||!Array.isArray(index.risk.sets)||!index.risk.sets.length||!Array.isArray(index.risk.methods)||
+    !index.risk.methods.every(m=>typeof m==="string")||!Array.isArray(index.risk.alphas)||!index.risk.alphas.every(Number.isFinite))
+    throw new Error("Public catalog is incomplete or invalid.");
+  const ids=new Set<string>();
+  for(const row of index.runs){
+    const c=row?.config;
+    if(!c||!["equities","crypto"].includes(c.universe)||typeof c.model!=="string"||
+      !["pwf","kfold"].includes(c.splitter)||!Number.isFinite(c.cost_bps)||!Number.isInteger(c.seed)||
+      !/^[a-zA-Z0-9_-]+$/.test(row.run_id)||row.run_id!==makeRunId(c.universe,c.model,c.splitter,c.cost_bps,c.seed)||ids.has(row.run_id))
+      throw new Error("Public catalog has invalid or duplicate run identities.");
+    ids.add(row.run_id);
+  }
+  const sets=new Set<string>();
+  for(const set of index.risk.sets){
+    if(!set||!["equity_sectors","crypto_majors","multi_asset"].includes(set.id)||sets.has(set.id)||
+      !Array.isArray(set.assets)||!set.assets.length||new Set(set.assets).size!==set.assets.length||
+      !set.assets.every(a=>typeof a==="string"&&a.length>0)||!Number.isInteger(set.n_obs)||set.n_obs<1)
+      throw new Error("Public catalog has invalid return-set identity.");
+    sets.add(set.id);
+  }
+  return index;
+}
+export async function loadIndex(init?:RequestInit):Promise<IndexData>{
+  return validateIndex(await fetchJson<IndexData>(dataUrl("index.json"),init));
 }
 
 export function makeRunId(universe: string, model: string, splitter: string, costBps: number, seed: number): string {
@@ -126,8 +171,32 @@ export async function loadRisk(setId: string, method: string, alpha: number): Pr
   return validateRiskResponse(payload, setId, method, alpha);
 }
 
+export function validateExampleGraph(graph:ExampleGraph):ExampleGraph{
+  if(graph.meta?.synthetic!==true||!Array.isArray(graph.nodes)||!Array.isArray(graph.edges)||
+     graph.nodes.length!==graph.meta.n_nodes||graph.edges.length!==graph.meta.n_edges||
+     !graph.nodes.every(n=>n&&typeof n.key==="string"&&["licit","illicit","unknown"].includes(n.label)&&finiteFields(n,["step","degree","x","y","size"])))
+    throw new Error("Synthetic graph catalog is malformed.");
+  const ids=new Set(graph.nodes.map(n=>n.key));
+  if(ids.size!==graph.nodes.length||!graph.edges.every(edge=>edge&&ids.has(edge.source)&&ids.has(edge.target)))
+    throw new Error("Synthetic graph has invalid node or edge identities.");
+  return graph;
+}
 export async function loadExampleGraph(): Promise<ExampleGraph> {
-  return fetchJson<ExampleGraph>(dataUrl("example_graph.json"));
+  return validateExampleGraph(await fetchJson<ExampleGraph>(dataUrl("example_graph.json")));
+}
+
+export function validateBtcxMetrics(metrics:BtcxMetrics):BtcxMetrics{
+  const ps=metrics.per_step;
+  if(!ps||!Array.isArray(ps.steps)||!ps.steps.length||ps.steps.some((s,i)=>!Number.isInteger(s)||(i>0&&s<=ps.steps[i-1]))||
+    !ps.models||!Object.keys(ps.models).length||!Array.isArray(metrics.leaderboard)||
+    !Object.values(ps.models).every(model=>[model.f1_mean,model.f1_std,model.pr_auc_mean].every(
+      vs=>Array.isArray(vs)&&vs.length===ps.steps.length&&vs.every(Number.isFinite)))||
+    !metrics.leaderboard.every(row=>row&&typeof row.model==="string"&&finiteFields(row,["f1_illicit","pr_auc_illicit","recall_at_top_k"])))
+    throw new Error("Graph benchmark observations are incomplete or invalid.");
+  return metrics;
+}
+export async function loadBtcxMetrics():Promise<BtcxMetrics>{
+  return validateBtcxMetrics(await fetchJson<BtcxMetrics>(dataUrl("btcx_metrics.json")));
 }
 
 // ---------------------------------------------------------------------------

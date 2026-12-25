@@ -15,7 +15,7 @@ import {
   StatTile,
   SnapshotNotice,
 } from "@/components/Ui";
-import { dataUrl, fetchJson, loadExampleGraph } from "@/lib/data";
+import { loadBtcxMetrics, loadExampleGraph } from "@/lib/data";
 import type { BtcxMetrics, ExampleGraph, LeaderboardRow } from "@/lib/data";
 import { COLORS, PALETTE, TOOLTIP, axisLabel, baseGrid, baseLegend, yValue } from "@/lib/charts";
 import { FAMILY_LABELS, fmtNum } from "@/lib/format";
@@ -56,7 +56,8 @@ export default function BtcxPage() {
     let alive = true;
     setLoading(true);
     setError(null);
-    Promise.all([fetchJson<BtcxMetrics>(dataUrl("btcx_metrics.json")), loadExampleGraph()])
+    setMetrics(null);setGraphData(null);
+    Promise.all([loadBtcxMetrics(), loadExampleGraph()])
       .then(([m, g]) => {
         if (!alive) return;
         setMetrics(m);
