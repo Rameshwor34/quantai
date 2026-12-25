@@ -44,7 +44,7 @@ Engineering evidence, controlled historical reconstructions and synthetic experi
 | M117 | Independent campaign grid, alias and hash-chain reconciliation | Detects hidden trial-grid inconsistencies |
 | M118 | Recompute logged metrics and trade-cost identities from return matrices | Separates reported arithmetic from scientific validity |
 | M119 | Cross-file holdout/protocol/count and replay receipt verification | Detects metadata inconsistencies before release |
-| M120 | Full corrected synthetic equities replay | **In progress at this checkpoint**; tests whether historical rankings change after label-safe correction |
+| M120 | Full corrected synthetic equities replay, receipted and independently reconciled | Tests whether historical rankings change after label-safe correction without claiming a new untouched holdout |
 
 ## Evidence and limits
 
@@ -54,8 +54,32 @@ Engineering evidence, controlled historical reconstructions and synthetic experi
 - Exploratory graph witness: 4,900 sampled synthetic nodes, 125 induced edges, 628 known training nodes, 150 development and 330 test nodes. One logistic and one one-epoch GCN run resumed successfully without repeating completed pairs. Logistic development-selected threshold 0.8, pooled F1 0.4746; GCN threshold 0.5, pooled F1 0.2210. Small induced graph only; no full Elliptic or registered H3 claim.
 - New portfolio API endpoints pin exact canonical synthetic panel SHA-256 digests. Python/TypeScript agreement and an actual browser control/dataset switch/JSON download were verified. No new public market data or live transactions were added.
 - Historical campaign audit: synthetic equities and crypto 432 logged trials, 576 saved configurations; real equity and real CryptoCompare crypto each 216 logged, 288 saved configurations. Maximum recomputed metric errors below 5.2e-8; historical drawdown is diagnostic only. These results remain historical, not revalidated model skill.
-- M120 is a separate frozen-revision full synthetic equities campaign (0963a38), with a reopened synthetic holdout and corrected label-safe development bounds. Its output is deliberately excluded from published results until complete, receipted and audited; the frozen runner has a legacy misleading holdout note that is corrected in this extension's source, not silently rewritten in its historical replay.
+- M120 completed on the frozen revision 0963a38 with a reopened synthetic holdout and corrected label-safe development bounds. The raw replay remains local with its original bytes: the frozen runner has a legacy misleading holdout note that is corrected in the subsequent source, not silently rewritten. See the audit below; no historical public snapshot has been overwritten.
 
 ## Integrated verification
 
 554 local tests passed (8 dependency/runtime warnings); Ruff passed. Three Node runtime contracts, Python/TypeScript parity, browser smoke, 10 static pages and the base-path asset gate passed. Both source and built public data receipts match all 323 committed JSON files (288 runs, 24 risk records, three panels; unchanged digest ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418). Hosted CI is separately checked after publishing.
+
+## M120 completed full synthetic equities replay
+
+Pinned revision 0963a38233560b85348a9548a93c924a64b7d9aa. Runtime 1,331.094 seconds, return code 0.
+Receipt SHA-256 97c23455ac26dce7a9755f90ae40d3ac3b6010b03ebdddd0b68793a6e1453f2f;
+154 output files verified, and current input bytes match the recorded plan. It is a legacy v1 receipt, not a post-run source-check v2 receipt.
+216 new logged trials (648 penalized including 432 previous trials), 288 saved configurations, 144 lab runs, 1,158 evaluation days, exact baseline aliases and independently recomputed arithmetic with maximum absolute errors below 3.8e-8. Trial chain head 20dd9afab8aef66891d5a8c5a2b95e116cd507c955c86ba4e986943f98922ddc.
+Five development label starts at the holdout boundary were excluded; development evaluation dates 2021-02-04 through 2025-07-14. Reopened synthetic holdout 2025-07-22 through 2026-12-31, not a previously untouched real-world holdout. The futuristic endpoint is synthetic, not observed future market returns.
+
+| Reading | Historical synthetic | Corrected synthetic |
+|---|---:|---:|
+| H1 seed 42 net Sharpe difference (LightGBM minus ridge) | -2.03644 | -2.01846 |
+| H1 95% paired interval | [-2.96512, -1.15539] | [-2.93207, -1.14734] |
+| H2 mean LightGBM random-fold inflation | +2.09245 | +1.80719 |
+| H2 across-seed interval | [1.52473, 2.66017] | [1.09821, 2.51617] |
+| Best honest model | Momentum | Momentum |
+| Best honest mean net Sharpe | 1.57157 | 1.55896 |
+| SPA consistent p | 1.0 | 1.0 |
+| DSR | 6.38478e-13 | 4.25837e-24 |
+| DSR/SPA gate | FAIL | FAIL |
+
+Matched-calendar descriptive comparison: 1,156 dates (2021-02-08 through 2025-07-14), 216 distinct configurations, 72 duplicate baseline aliases omitted; largest absolute matched Sharpe change +0.72181 for LSTM survivor-universe random-fold zero-cost seed 44. The corrected synthetic decision directions and best-honest model are unchanged for H1/H2 and the gate. This is not a causal explanation because both training boundaries and fitted models differ. The reported legacy bootstrap tail fraction is not a null-centered p-value.
+
+The audit found the frozen runner's known misleading "real-data" holdout note. The campaign summary and both input receipts explicitly identify synthetic data; a subsequent source fix corrects this note. The original receipted output is retained unchanged and is not being published as new real data or used to replace the old public results. Full corrected real-equity and crypto benchmark and registered full graph replays remain future research.
