@@ -9,13 +9,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantai.backtest.execution_study import run_execution_study  # noqa: E402
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--panel-root", type=Path, default=ROOT / "apps/web/public/data/returns")
     args = parser.parse_args()
+    # Import calculation dependencies only after successful argument admission.
+    from quantai.backtest.execution_study import run_execution_study
     print(json.dumps(run_execution_study(args.panel_root), sort_keys=True, indent=2, allow_nan=False))
     return 0
 

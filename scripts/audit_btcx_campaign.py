@@ -10,9 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantai.btcx.data import load_btcx  # noqa: E402
-from quantai.btcx.policy_campaign import run_policy_campaign  # noqa: E402
-from quantai.config import DATA_DIR  # noqa: E402
 
 
 def main():
@@ -21,6 +18,10 @@ def main():
     ap.add_argument("--max-nodes-per-step",type=int,default=100)
     ap.add_argument("--budget",type=int,default=10)
     args=ap.parse_args()
+    # Import calculation dependencies only after successful argument admission.
+    from quantai.btcx.data import load_btcx
+    from quantai.btcx.policy_campaign import run_policy_campaign
+    from quantai.config import DATA_DIR
     result={}
     selected=["synthetic","elliptic"] if args.dataset=="both" else [args.dataset]
     for name in selected:

@@ -73,6 +73,9 @@ ADDITIONAL_CLI = (
     "scripts/build_synthetic_annex.py", "scripts/compare_synthetic_annexes.py",
     "scripts/audit_equity_vendor_notional_compatibility.py", "scripts/run_rank_reliability.py",
     "scripts/audit_missing_tail_bounds.py", "scripts/audit_btcx_cluster_selection.py",
+    "scripts/audit_equity_supervised_cohort_coverage.py", "scripts/run_conditional_forecast_ability.py",
+    "scripts/audit_es_attribution.py", "scripts/audit_btcx_community_transfer.py",
+    "scripts/audit_cli_startup.py",
 )
 
 

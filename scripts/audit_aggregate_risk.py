@@ -9,13 +9,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantai.portfolio.aggregate_benchmark import aggregate_risk_benchmark  # noqa: E402
 
 
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--panel-root",type=Path,default=ROOT/"apps/web/public/data/returns")
     args=parser.parse_args()
+    # Import calculation dependencies only after successful argument admission.
+    from quantai.portfolio.aggregate_benchmark import aggregate_risk_benchmark
     print(json.dumps(aggregate_risk_benchmark(args.panel_root),sort_keys=True,allow_nan=False,indent=2))
 
 

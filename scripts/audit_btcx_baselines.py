@@ -10,9 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantai.btcx.baseline_comparison import run_baseline_comparison  # noqa: E402
-from quantai.btcx.data import load_btcx  # noqa: E402
-from quantai.config import DATA_DIR  # noqa: E402
 
 
 def main():
@@ -20,6 +17,10 @@ def main():
     parser.add_argument("--dataset",choices=("synthetic","elliptic","both"),default="both")
     parser.add_argument("--cap",type=int,default=100)
     args=parser.parse_args()
+    # Import calculation dependencies only after successful argument admission.
+    from quantai.btcx.baseline_comparison import run_baseline_comparison
+    from quantai.btcx.data import load_btcx
+    from quantai.config import DATA_DIR
     output={}
     for name in ("synthetic","elliptic") if args.dataset=="both" else (args.dataset,):
         if name=="elliptic":

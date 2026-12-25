@@ -133,6 +133,7 @@ jobs:
           node tests/extension-web-v20.cjs
           node tests/extension-web-v21.cjs
           node tests/extension-web-v22.cjs
+          node tests/extension-web-v23.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |
