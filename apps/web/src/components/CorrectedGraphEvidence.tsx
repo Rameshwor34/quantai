@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import RegisteredGraphSummaryVerifier from "@/components/RegisteredGraphSummaryVerifier";
 import {Badge,Button,Panel,Select} from "@/components/Ui";
 import {GRAPH_REPORT_REVISION,GRAPH_REPORT_URL,GRAPH_REGISTER_URL,GRAPH_RUNNER_REVISION,GRAPH_RECEIPTS,WINDOWS,SUPPORT,INFLUENCE,LIMITS,signed6,modelValueRows,correctedGraphText} from "@/lib/correctedGraphEvidence";
 
@@ -33,6 +34,7 @@ export default function CorrectedGraphEvidence(){
         <dl className="mt-2 space-y-2 text-xs text-muted">{Object.entries(GRAPH_RECEIPTS).map(([key,value])=><div key={key}><dt>{key.replace(/_/g," ")} SHA-256 (reported local file)</dt><dd className="num break-all">{value}</dd></div>)}</dl>
       </details>
       <div className="mt-3 flex flex-wrap gap-2"><Button onClick={download}>Download corrected graph report excerpt</Button></div><p className="mt-2 text-xs text-muted">The excerpt is source-transcribed aggregate evidence, not new artifact JSON, no raw graph rows or local checkpoint files.</p>
+      <RegisteredGraphSummaryVerifier/>
     </Panel>
   </section>;
 }
