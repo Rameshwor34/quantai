@@ -158,12 +158,17 @@ def _pick_target(captures, ticker, start, end, cutoff):
     return matches[0], "provider_claim_only"
 
 
-def build_targets(input_root: Path, *, scope: str, horizon: int, evaluation_cutoff: str) -> tuple[pd.DataFrame, dict]:
+def build_targets(input_root: Path, *, scope: str, horizon: int, evaluation_cutoff: str,
+                  decision_ids: set[str] | None = None) -> tuple[pd.DataFrame, dict]:
     """Independent later target evaluation; no feature data or feature snapshot is consumed."""
     _positive_int(horizon, "horizon")
     root = Path(input_root).resolve()
     cutoff = _time(evaluation_cutoff)
     inventory, calendar, universe, identities, decisions = _load(root, scope)
+    if decision_ids is not None:
+        if not decision_ids or not decision_ids.issubset(set(decisions["decision_id"])):
+            raise ValueError("target replay decision subset must be nonempty and known")
+        decisions = decisions[decisions["decision_id"].isin(decision_ids)].copy()
     captures = _captures_before(_capture_headers(root, scope), cutoff, calendar, identities, {})
     rows = []
     for decision in decisions.itertuples(index=False):
