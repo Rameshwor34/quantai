@@ -1,4 +1,5 @@
 import {dataUrl} from "./data";
+import {exactKeys,strictRecipeJson} from "./recipeJson";
 import {CAPACITY_FIELDS,validateSettings,type CapacitySettings} from "./executionCapacity";
 import type {ReturnPanel} from "./riskForecast";
 
@@ -9,7 +10,7 @@ export const PANEL_PINS={
   multi_asset:{bytes:151474,sha256:"9dfc09efc7759e42fec3b4a77ff336715d6dc1b23e56ffd1ced1d6ba7efac70c"},
 } as const;
 export const RECIPE_SCHEMA="quantai.execution-recipe.v1";
-export const RECIPE_MAX_BYTES=8192;
+export {RECIPE_MAX_BYTES} from "./recipeJson";
 export const RECIPE_PROTOCOL={
   version:"cash-funded-long-only-1bar-v1",
   engine_source:"apps/web/src/lib/executionCapacity.ts at e9c2ca3e89215822c20244c117201de2eb1e3e2d",
@@ -67,15 +68,6 @@ export async function fetchVerifiedReturnPanel(id:string,signal?:AbortSignal):Pr
 }
 
 const SETTINGS_KEYS=[...CAPACITY_FIELDS.map(f=>f.key),"rebalance_every"] as (keyof CapacitySettings)[];
-const FORBIDDEN=new Set(["__proto__","prototype","constructor"]);
-function exactKeys(raw:unknown,expected:readonly string[],name:string):Record<string,unknown>{
-  if(raw===null||typeof raw!=="object"||Array.isArray(raw))throw new Error(name+" must be a JSON object.");
-  const proto=Object.getPrototypeOf(raw);
-  if(proto!==Object.prototype&&proto!==null)throw new Error(name+" has an invalid prototype.");
-  const keys=Object.keys(raw);
-  if(keys.length!==expected.length||keys.some(k=>FORBIDDEN.has(k)||!expected.includes(k)))throw new Error(name+" has missing or unknown fields.");
-  return raw as Record<string,unknown>;
-}
 function canonicalSettings(raw:unknown):CapacitySettings{
   const obj=exactKeys(raw,SETTINGS_KEYS,"Recipe settings");
   const result={} as CapacitySettings;
@@ -86,48 +78,6 @@ function canonicalSettings(raw:unknown):CapacitySettings{
   }
   return validateSettings(result);
 }
-/** Restricted JSON object grammar, with escaped key normalisation and duplicate-key rejection. */
-function strictRecipeJson(raw:string):unknown {
-  if(typeof raw!=="string"||new TextEncoder().encode(raw).length>RECIPE_MAX_BYTES)throw new Error("Recipe exceeds the 8 KiB input limit.");
-  let i=0;
-  const ws=()=>{while(i<raw.length&&" \n\r\t".includes(raw[i]))i++;};
-  function string():string {
-    ws();if(raw[i]!=='"')throw new Error("Expected a JSON string.");
-    const start=i++;let escaped=false;
-    while(i<raw.length){
-      const c=raw[i++];
-      if(c==='"'&&!escaped){try{return JSON.parse(raw.slice(start,i));}catch{throw new Error("Invalid recipe JSON string.");}}
-      if(c==="\\")escaped=!escaped;else escaped=false;
-    }
-    throw new Error("Unterminated recipe JSON string.");
-  }
-  function obj(depth:number):Record<string,unknown>{
-    if(depth>2)throw new Error("Recipe JSON nesting exceeds the allowed structure.");
-    ws();if(raw[i++]!=="{")throw new Error("Expected a JSON object.");
-    const result:Record<string,unknown>=Object.create(null),seen=new Set<string>();
-    ws();if(raw[i]==="}"){i++;return result;}
-    for(;;){
-      const key=string();
-      if(FORBIDDEN.has(key)||seen.has(key))throw new Error("Recipe contains a duplicate or forbidden key.");
-      seen.add(key);ws();if(raw[i++]!==":")throw new Error("Invalid recipe JSON separator.");
-      ws();
-      if(raw[i]==="{")result[key]=obj(depth+1);
-      else if(raw[i]==='"')result[key]=string();
-      else{
-        const match=raw.slice(i).match(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/);
-        if(!match)throw new Error("Recipe values must be objects, strings or finite numbers.");
-        const value=Number(match[0]);if(!Number.isFinite(value))throw new Error("Recipe contains a nonfinite number.");
-        result[key]=value;i+=match[0].length;
-      }
-      ws();const next=raw[i++];
-      if(next==="}")return result;
-      if(next!==",")throw new Error("Invalid recipe JSON object.");
-    }
-  }
-  ws();const result=obj(0);ws();if(i!==raw.length)throw new Error("Trailing recipe JSON content.");
-  return result;
-}
-
 export function createRecipe(id:string,settings:CapacitySettings):ExecutionRecipe{
   return {schema:RECIPE_SCHEMA,panel:panelPin(id),protocol:{...RECIPE_PROTOCOL},settings:canonicalSettings(settings)};
 }

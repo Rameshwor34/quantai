@@ -2,6 +2,8 @@
 import {useMemo,useState} from "react";
 import {Button,Panel,Select,EvidenceTable,ErrorPanel,Badge} from "@/components/Ui";
 import EChart from "@/components/EChart";
+import MineRecipeControls from "@/components/MineRecipeControls";
+import {createMineRecipe} from "@/lib/mineRecipe";
 import {COLORS,baseGrid,baseLegend,TOOLTIP,yValue,axisLabel} from "@/lib/charts";
 import {fmtUsd,fmtNum,fmtPct} from "@/lib/format";
 import {RIGS} from "@/lib/mine";
@@ -23,16 +25,17 @@ function sameDraft(a:Draft,b:Draft){return Object.keys(a).every(k=>a[k as keyof 
 export default function MineScenarioComparison(){
   const [a,setA]=useState(()=>toDraft(BASELINE)),[b,setB]=useState(()=>toDraft(STRESS));
   const [applied,setApplied]=useState({a:BASELINE,b:STRESS}),[error,setError]=useState<string|null>(null);
+  const [resetVersion,setResetVersion]=useState(0);
   const report=useMemo(()=>compareScenarios(applied.a,applied.b),[applied]);
   const stale=!sameDraft(a,toDraft(applied.a))||!sameDraft(b,toDraft(applied.b));
   function apply(){
     try{const next={a:parseDraft(a),b:parseDraft(b)};setApplied(next);setA(toDraft(next.a));setB(toDraft(next.b));setError(null);}
     catch(e){setError(e instanceof Error?e.message:"Invalid scenario.");}
   }
-  function reset(){setA(toDraft(BASELINE));setB(toDraft(STRESS));setApplied({a:BASELINE,b:STRESS});setError(null);}
+  function reset(){setA(toDraft(BASELINE));setB(toDraft(STRESS));setApplied({a:BASELINE,b:STRESS});setError(null);setResetVersion(n=>n+1);}
   function download(){
     if(stale)return;
-    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({...report,recipe:createMineRecipe(applied.a,applied.b)},null,2)],{type:"application/json"}));
     const link=document.createElement("a");link.href=url;link.download="quantai-mine-scenarios.json";link.click();
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
@@ -55,6 +58,7 @@ export default function MineScenarioComparison(){
       {stale?<p role="status" className="mt-3 text-xs text-money">Results below are the last applied scenarios. Apply valid edited inputs to refresh or export.</p>:null}
       <p className="mt-3 text-xs text-muted">Price in USD/BTC; difficulty in trillions (converted to network difficulty); tariff in USD/kWh. Active rig energy = hashrate (TH/s) × efficiency (J/TH) × 0.024 × uptime; auxiliary energy scales active rig energy. Idle rig draws zero power. Revenue scales uptime; fixed costs accrue even during downtime. Excludes hardware purchase, taxes, depreciation and idle power; no market or investment claim.</p>
     </Panel>
+    <MineRecipeControls applied={applied} stale={stale} resetVersion={resetVersion} onApply={(a,b)=>{setApplied({a,b});setA(toDraft(a));setB(toDraft(b));setError(null);}}/>
     <Panel title="Daily operating reconciliation" subtitle="Amounts for one rig per day, on the applied scenarios. Positive contributions improve B relative to A.">
       <EvidenceTable title="operating component ledger" columns={["Component","A","B"]}
         rows={[

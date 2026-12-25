@@ -15,7 +15,7 @@ def test_recipe_is_allowlisted_and_binds_exact_static_bytes():
     assert 'crypto.subtle.digest("SHA-256"' in source
     assert 'credentials:"omit",redirect:"error"' in source
     assert "exceeds pinned byte count" in source
-    assert "duplicate or forbidden key" in source
+    assert "duplicate or forbidden key" in read("lib/recipeJson.ts")
     assert "canonicalSettings(root.settings)" in source
     assert "Unsupported research recipe schema" in source
 

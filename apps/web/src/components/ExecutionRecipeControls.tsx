@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
+import {downloadPortableRecipeGuide} from "@/lib/recipeJson";
 import {Badge,Button,ErrorPanel,Panel} from "@/components/Ui";
 import {CAPACITY_FIELDS,type CapacitySettings} from "@/lib/executionCapacity";
 import {createRecipe,panelPin,parseRecipe,recipeDifferences,recipeText,requireMatchingPanel,RECIPE_MAX_BYTES,RECIPE_SCHEMA,type ExecutionRecipe} from "@/lib/executionRecipe";
@@ -76,6 +77,7 @@ export default function ExecutionRecipeControls({panelId,verified,settings,stale
     <div className="mt-3 flex flex-wrap gap-2">
       <Button disabled={!current} onClick={download}>Download execution recipe</Button>
       <Button disabled={!current} variant="ghost" onClick={copy}>Copy execution recipe</Button>
+      <Button variant="ghost" onClick={downloadPortableRecipeGuide}>Download portable recipe guide</Button>
     </div>
     <details className="mt-3 rounded border border-white/10 p-3"><summary className="cursor-pointer text-xs text-money">Current selectable recipe</summary>
       <label className="mt-2 block text-xs text-muted">Applied recipe JSON (read-only)
