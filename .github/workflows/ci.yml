@@ -26,6 +26,8 @@ jobs:
         run: ruff check .
       - name: Public evidence byte and catalogue verification
         run: python scripts/verify_public_artifacts.py --verify-receipt reports/public_artifact_receipt.json --summary
+      - name: Pinned release preflight
+        run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
         run: pytest -q --ignore=tests/leakage
       - name: Leakage suite (mandatory)
@@ -46,6 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -66,6 +70,7 @@ jobs:
           node tests/extension-web-v3.cjs
           node tests/extension-web-v4.cjs
           node tests/extension-web-v5.cjs
+          node tests/extension-web-v6.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

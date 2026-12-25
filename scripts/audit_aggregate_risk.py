@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from quantai.portfolio.aggregate_benchmark import aggregate_risk_benchmark
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantai.portfolio.aggregate_benchmark import aggregate_risk_benchmark  # noqa: E402
 
 
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--panel-root",type=Path,default=Path(__file__).resolve().parents[1]/"apps/web/public/data/returns")
+    parser.add_argument("--panel-root",type=Path,default=ROOT/"apps/web/public/data/returns")
     args=parser.parse_args()
     print(json.dumps(aggregate_risk_benchmark(args.panel_root),sort_keys=True,allow_nan=False,indent=2))
 

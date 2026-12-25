@@ -1,0 +1,147 @@
+"""Read-only release preflight against the actual pinned Git tree, never raw data."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path, PurePosixPath
+
+from quantai.research.evidence_bundle import FIXED_DOCS, REVISION, _strict_json, build_bundle, verify_bundle
+
+PUBLIC = "apps/web/public/data/"
+RECEIPT = "reports/public_artifact_receipt.json"
+MAX_FILE = 16 * 1024 * 1024
+MAX_TREE = 100 * 1024 * 1024
+RAW_SUFFIXES = {".parquet", ".csv", ".pkl", ".pickle", ".pt", ".pth", ".onnx", ".safetensors", ".zip", ".tar", ".gz"}
+REQUIRED_CLI = (
+    "scripts/audit_campaign_artifacts.py", "scripts/compare_campaign_market.py",
+    "scripts/audit_crypto_admission.py", "scripts/run_execution_study.py",
+    "scripts/audit_aggregate_risk.py", "scripts/audit_btcx_campaign.py",
+    "scripts/replay_quantai.py", "scripts/build_evidence_bundle.py",
+)
+
+
+ADDITIONAL_CLI = (
+    "scripts/audit_crypto_peg_proxy.py", "scripts/run_checkpoint_study.py",
+    "scripts/audit_risk_family.py", "scripts/audit_btcx_baselines.py",
+    "scripts/audit_btcx_policy.py", "scripts/verify_research_release.py",
+)
+
+
+def _git(repo: Path, *args: str, stdin: bytes | None = None) -> bytes:
+    return subprocess.run(["git", *args], cwd=repo, input=stdin, capture_output=True,
+                          check=True, timeout=60).stdout
+
+
+def inspect_tree(repo: Path, revision: str) -> dict:
+    if not REVISION.fullmatch(revision) or _git(repo, "rev-parse", f"{revision}^{{commit}}").decode().strip() != revision:
+        raise ValueError("exact full Git revision required")
+    tree = {}
+    seen_folded = set()
+    for entry in _git(repo, "ls-tree", "-rlz", revision).split(b"\0"):
+        if not entry:
+            continue
+        desc, name = entry.split(b"\t", 1)
+        path = name.decode()
+        mode, kind, oid, size = desc.decode().split()
+        pure = PurePosixPath(path)
+        if path.casefold() in seen_folded:
+            raise ValueError("duplicate or case-colliding tracked path")
+        seen_folded.add(path.casefold())
+        if (kind != "blob" or mode not in {"100644", "100755"} or pure.is_absolute()
+                or any(part in {"", ".", ".."} for part in path.split("/")) or "\\" in path):
+            raise ValueError("unsafe tracked file type/path")
+        if ((path.startswith("data/") and path != "data/manifest.yaml")
+                or path.startswith(("artifacts/", ".venv/"))
+                or any(part in {"node_modules", "__pycache__", ".next"} for part in pure.parts)
+                or pure.suffix.lower() in RAW_SUFFIXES
+                or (pure.name.startswith(".env") and pure.name != ".env.example")):
+            raise ValueError(f"unexpected raw data, build, model or environment file: {path}")
+        n = int(size)
+        if not 0 <= n <= MAX_FILE:
+            raise ValueError(f"tracked file exceeds release bound: {path}")
+        tree[path] = {"oid": oid, "bytes": n}
+    if not FIXED_DOCS <= tree.keys() or sum(row["bytes"] for row in tree.values()) > MAX_TREE:
+        raise ValueError("release docs missing or tree too large")
+    return tree
+
+
+def _batch_blobs(repo: Path, paths: dict) -> dict[str, bytes]:
+    """Read trusted Git blob IDs in one bounded subprocess, without checkout transformations."""
+    stdin = b"".join(row["oid"].encode() + b"\n" for row in paths.values())
+    raw = _git(repo, "cat-file", "--batch", stdin=stdin)
+    offset = 0
+    contents = {}
+    for path, row in paths.items():
+        end = raw.index(b"\n", offset)
+        oid, kind, count = raw[offset:end].decode().split()
+        n = int(count)
+        if oid != row["oid"] or kind != "blob" or n != row["bytes"]:
+            raise ValueError("Git batch blob identity mismatch")
+        start = end+1
+        if raw[start+n:start+n+1] != b"\n":
+            raise ValueError("truncated Git blob")
+        contents[path] = raw[start:start+n]
+        offset = start+n+1
+    if offset != len(raw):
+        raise ValueError("unexpected Git batch data")
+    return contents
+
+
+def committed_public_receipt(repo: Path, tree: dict) -> dict:
+    files = {p: row for p, row in tree.items() if p.startswith(PUBLIC)}
+    if not files or RECEIPT not in tree:
+        raise ValueError("public receipt files missing")
+    contents = _batch_blobs(repo, {**files, RECEIPT: tree[RECEIPT]})
+    receipt = _strict_json(contents.pop(RECEIPT))
+    entries = {p.removeprefix(PUBLIC): {"bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
+               for p, blob in sorted(contents.items())}
+    if (entries != receipt["files"] or receipt["file_count"] != len(entries)
+            or any(not p.endswith(".json") for p in entries)):
+        raise ValueError("committed Git public artifact bytes do not match receipt")
+    canonical = json.dumps(entries, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+    if hashlib.sha256(canonical).hexdigest() != receipt["snapshot_sha256"]:
+        raise ValueError("committed receipt snapshot digest mismatch")
+    return {"file_count": len(entries), "snapshot_sha256": receipt["snapshot_sha256"]}
+
+
+def offline_help_smoke(repo: Path, revision: str) -> dict:
+    if (_git(repo, "status", "--porcelain") or
+            _git(repo, "rev-parse", "HEAD").decode().strip() != revision):
+        raise ValueError("CLI smoke requires clean matching checkout")
+    allowed_env = {"PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "TMPDIR", "HOME",
+                   "USERPROFILE", "LOCALAPPDATA", "APPDATA", "SYSTEMDRIVE", "PATHEXT", "LANG", "LC_ALL"}
+    env = {k: v for k, v in os.environ.items() if k.upper() in allowed_env}
+    env.update(PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    completed = []
+    for name in (*REQUIRED_CLI, *(n for n in ADDITIONAL_CLI if (repo / n).is_file())):
+        result = subprocess.run([sys.executable, "-B", name, "--help"], cwd=repo, env=env,
+                                capture_output=True, timeout=40, check=False)
+        if result.returncode or b"usage:" not in result.stdout.lower():
+            raise ValueError(f"offline CLI help failed: {name}")
+        completed.append(name)
+    return {"passed": len(completed), "commands": completed, "scope": "entrypoint import/argument parser smoke only"}
+
+
+def release_preflight(repo: Path, revision: str, *, smoke: bool = False) -> dict:
+    tree = inspect_tree(repo, revision)
+    receipt = committed_public_receipt(repo, tree)
+    evidence = verify_bundle(build_bundle(repo, revision))
+    if evidence["public_artifact_snapshot_sha256"] != receipt["snapshot_sha256"]:
+        raise ValueError("bundle and committed receipt disagree")
+    has_license_file = any(p in tree for p in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"))
+    missing = [p for p in REQUIRED_CLI if p not in tree]
+    if missing:
+        raise ValueError("documented research CLI missing")
+    return {"scope": "pinned repository release preflight, not scientific or legal clearance",
+            "revision": revision, "tracked_files": len(tree), "tracked_bytes": sum(v["bytes"] for v in tree.values()),
+            "public_artifacts": receipt, "documentation_bundle_sha256": evidence["sha256"],
+            "documented_milestones": evidence["documented_milestones"],
+            "pending_milestones": evidence["pending_milestones"],
+            "license_file_present": has_license_file,
+            "release_warnings": ([] if has_license_file else ["No root LICENSE/COPYING file; verify intended license text before commercial distribution."])
+            + ["Data-source terms separately limit commercial use; no licensing or investment clearance implied."],
+            "offline_help_smoke": offline_help_smoke(repo, revision) if smoke else None}
