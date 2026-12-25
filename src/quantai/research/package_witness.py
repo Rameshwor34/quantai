@@ -18,7 +18,9 @@ import zipfile
 from email.parser import BytesParser
 from pathlib import Path, PurePosixPath
 
-from quantai.research.release_preflight import MAX_TREE, inspect_tree
+from quantai.research.dependency_audit import audit_lock
+from quantai.research.evidence_bundle import REVISION, _strict_json
+from quantai.research.release_preflight import MAX_TREE, _batch_blobs, inspect_tree
 from quantai.research.replay import runtime_versions
 
 MAX_WHEEL = 32 * 1024 * 1024
@@ -80,6 +82,52 @@ def _git(repo: Path, *args: str) -> bytes:
     return subprocess.run(["git", *args], cwd=repo, capture_output=True, check=True, timeout=60).stdout
 
 
+def verify_wheel_source(repo: Path, tree: dict, wheel: Path) -> dict:
+    """Independently match the installed module set to exact source Git blobs."""
+    expected = {p: row for p, row in tree.items() if p.startswith("src/quantai/") and p.endswith(".py")}
+    if not expected:
+        raise ValueError("no pinned Python source modules")
+    blobs = _batch_blobs(repo, expected)
+    with zipfile.ZipFile(wheel) as archive:
+        names = {name for name in archive.namelist() if name.startswith("quantai/")}
+        if names != {p.removeprefix("src/") for p in expected}:
+            raise ValueError("wheel module set differs from pinned source")
+        for name, blob in blobs.items():
+            if archive.read(name.removeprefix("src/")) != blob:
+                raise ValueError("wheel module bytes differ from pinned source")
+    return {"source_module_count": len(expected), "exact_git_blob_parity": True}
+
+
+def compare_package_builds(first: Path, second: Path) -> dict:
+    """Verify two independent receipts/wheels and compare actual package bytes."""
+    reports = []
+    for folder in (first, second):
+        receipt_path = folder / "package_receipt.json"
+        if not receipt_path.is_file() or receipt_path.is_symlink() or receipt_path.stat().st_size > 1024*1024:
+            raise ValueError("invalid package receipt file")
+        receipt = _strict_json(receipt_path.read_bytes())
+        if receipt["schema"] != "quantai-local-package-witness-v2" or not REVISION.fullmatch(receipt["revision"]):
+            raise ValueError("require deterministic package v2 receipts")
+        name = receipt["wheel"]["wheel"]
+        if Path(name).name != name or not name.endswith(".whl"):
+            raise ValueError("unsafe wheel name")
+        verified = verify_wheel(folder / name)
+        if verified != receipt["wheel"]:
+            raise ValueError("package receipt differs from verified wheel")
+        if receipt["source_module_parity"] != {"exact_git_blob_parity": True, "source_module_count": verified["python_modules"]}:
+            raise ValueError("receipt lacks exact module parity")
+        reports.append(receipt)
+    a, b = reports
+    for key in ("revision", "source_archive_sha256", "source_date_epoch", "dependency_lock_sha256",
+                "build_tools", "runtime_versions", "dependency_inventory"):
+        if a[key] != b[key]:
+            raise ValueError(f"incomparable package builds: {key}")
+    return {"revision": a["revision"], "source_date_epoch": a["source_date_epoch"],
+            "first_wheel_sha256": a["wheel"]["wheel_sha256"], "second_wheel_sha256": b["wheel"]["wheel_sha256"],
+            "byte_identical": a["wheel"]["wheel_sha256"] == b["wheel"]["wheel_sha256"],
+            "source_module_parity": a["source_module_parity"] == b["source_module_parity"],
+            "scope": "same-host same-toolchain reproducibility; not a universal cross-platform byte guarantee"}
+
 def wheel_import_smoke(wheel: Path) -> dict:
     code = """
 import json, math, sys
@@ -104,10 +152,28 @@ print(json.dumps({'wheel_import_confirmed':True,'numerical_smoke':True,'research
     return json.loads(result.stdout)
 
 
+def canonical_source_archive(repo: Path, tree: dict, epoch: int) -> bytes:
+    """Archive exact Git blobs, bypassing checkout/export newline transformations."""
+    blobs = _batch_blobs(repo, tree)
+    output = io.BytesIO()
+    with tarfile.open(fileobj=output, mode="w", format=tarfile.PAX_FORMAT) as archive:
+        for name, blob in sorted(blobs.items()):
+            info = tarfile.TarInfo(name)
+            info.size = len(blob)
+            info.mode = 0o644
+            info.mtime = epoch
+            info.uid = info.gid = 0
+            info.uname = info.gname = ""
+            archive.addfile(info, io.BytesIO(blob))
+    return output.getvalue()
+
 def build_local_wheel(repo: Path, revision: str, out_dir: Path) -> dict:
     """Never install into the user's environment or contact an index."""
     tree = inspect_tree(repo, revision)
-    source = _git(repo, "archive", "--format=tar", revision)
+    source_epoch = int(_git(repo, "show", "-s", "--format=%ct", revision).decode().strip())
+    if source_epoch < 315532800:
+        raise ValueError("commit timestamp predates supported ZIP epoch")
+    source = canonical_source_archive(repo, tree, source_epoch)
     if not source or len(source) > MAX_TREE + 8*1024*1024:
         raise ValueError("source archive exceeds bound")
     out_dir = out_dir.resolve()
@@ -116,7 +182,7 @@ def build_local_wheel(repo: Path, revision: str, out_dir: Path) -> dict:
                    "USERPROFILE", "LOCALAPPDATA", "APPDATA", "SYSTEMDRIVE", "PATHEXT", "LANG", "LC_ALL"}
     env = {k: v for k, v in os.environ.items() if k.upper() in allowed_env}
     env.update(PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1", PIP_NO_CACHE_DIR="1",
-               PYTHONDONTWRITEBYTECODE="1")
+               PYTHONDONTWRITEBYTECODE="1", SOURCE_DATE_EPOCH=str(source_epoch), PYTHONHASHSEED="0", TZ="UTC")
     # Isolated temporary directory; never extract into revision checkout or user data.
     with tempfile.TemporaryDirectory(prefix="quantai-source-", dir=out_dir) as temp:
         root = Path(temp)
@@ -126,6 +192,7 @@ def build_local_wheel(repo: Path, revision: str, out_dir: Path) -> dict:
                    or ".." in PurePosixPath(m.name).parts or "\\" in m.name for m in members):
                 raise ValueError("unsafe source archive member")
             archive.extractall(root, filter="data")
+        inventory = audit_lock(root / "requirements.lock", root / "pyproject.toml")
         with (out_dir / "build.log").open("wb") as log:
             subprocess.run([sys.executable, "-B", "-m", "pip", "wheel", "--no-index", "--no-deps",
                             "--no-build-isolation", "--no-cache-dir", "--wheel-dir", str(out_dir), str(root)],
@@ -135,9 +202,12 @@ def build_local_wheel(repo: Path, revision: str, out_dir: Path) -> dict:
         raise ValueError("offline build did not produce exactly one wheel")
     info = verify_wheel(wheels[0])
     smoke = wheel_import_smoke(wheels[0])
-    receipt = {"schema": "quantai-local-package-witness-v1", "revision": revision,
+    parity = verify_wheel_source(repo, tree, wheels[0])
+    receipt = {"schema": "quantai-local-package-witness-v2", "revision": revision,
                "scope": "local offline installability witness, not a release upload or licensing approval",
-               "source_archive_sha256": sha256(source), "tracked_source_files": len(tree),
+               "source_archive_sha256": sha256(source), "source_date_epoch": source_epoch,
+               "tracked_source_files": len(tree), "source_module_parity": parity,
+               "dependency_inventory": {k: inventory[k] for k in ("inventory_sha256", "active_pins", "component_counts", "issues")},
                "dependency_lock_sha256": sha256(_git(repo, "show", f"{revision}:requirements.lock")),
                "build_tools": {p: importlib.metadata.version(p) for p in ("pip", "setuptools", "wheel")},
                "runtime_versions": runtime_versions(), "wheel": info, "smoke": smoke,

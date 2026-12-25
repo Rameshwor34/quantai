@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantai.research.package_witness import build_local_wheel, verify_wheel  # noqa: E402
+from quantai.research.package_witness import build_local_wheel, compare_package_builds, verify_wheel  # noqa: E402
 
 
 def main() -> int:
@@ -19,11 +19,18 @@ def main() -> int:
     build.add_argument("--out-dir", type=Path, required=True)
     verify = sub.add_parser("verify")
     verify.add_argument("wheel", type=Path)
+    compare = sub.add_parser("compare-builds")
+    compare.add_argument("first", type=Path)
+    compare.add_argument("second", type=Path)
     args = p.parse_args()
-    result = (build_local_wheel(args.repo, args.revision, args.out_dir)
-              if args.action == "build" else verify_wheel(args.wheel))
+    if args.action == "build":
+        result = build_local_wheel(args.repo, args.revision, args.out_dir)
+    elif args.action == "verify":
+        result = verify_wheel(args.wheel)
+    else:
+        result = compare_package_builds(args.first, args.second)
     print(json.dumps(result, indent=2, sort_keys=True))
-    return 0
+    return 1 if args.action == "compare-builds" and not result["byte_identical"] else 0
 
 
 if __name__ == "__main__":
