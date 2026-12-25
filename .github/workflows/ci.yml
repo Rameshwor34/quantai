@@ -63,6 +63,10 @@ jobs:
           python scripts/build_public_source_package.py build --revision $(git rev-parse HEAD) --out "$RUNNER_TEMP/quantai-source-package.zip" > "$RUNNER_TEMP/quantai-source-package-build.json"
           sha=$(sha256sum "$RUNNER_TEMP/quantai-source-package.zip" | cut -d ' ' -f 1)
           python scripts/build_public_source_package.py smoke --file "$RUNNER_TEMP/quantai-source-package.zip" --expected-sha256 "$sha" > "$RUNNER_TEMP/quantai-source-package-smoke.json"
+          inventory=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_inventory_sha256"])' "$RUNNER_TEMP/quantai-source-package-build.json")
+          python -I -S -B scripts/build_public_source_package.py extract --file "$RUNNER_TEMP/quantai-source-package.zip" --expected-sha256 "$sha" --directory "$RUNNER_TEMP/quantai-source-extracted" > "$RUNNER_TEMP/quantai-source-package-extraction.json"
+          python -I -S -B scripts/build_public_source_package.py verify-extracted --directory "$RUNNER_TEMP/quantai-source-extracted" --expected-inventory-sha256 "$inventory" --expected-archive-sha256 "$sha" > "$RUNNER_TEMP/quantai-source-package-extracted-verify.json"
+          cmp "$RUNNER_TEMP/quantai-source-package-extraction.json" "$RUNNER_TEMP/quantai-source-package-extracted-verify.json"
       - uses: actions/upload-artifact@v4
         with:
           name: quantai-source-package-verification
@@ -155,6 +159,7 @@ jobs:
           node tests/extension-web-v23.cjs
           node tests/extension-web-v24.cjs
           node tests/extension-web-v25.cjs
+          node tests/extension-web-v26.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |
