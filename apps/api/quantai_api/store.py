@@ -10,8 +10,11 @@ import json
 import math
 import os
 import re
+import stat
+import sys
+import threading
+from collections import OrderedDict
 from datetime import date
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +27,12 @@ RUN_ID_RE = re.compile(r"[a-z0-9][a-z0-9_-]{1,80}")
 SET_RE = re.compile(r"[a-z0-9][a-z0-9_]{1,40}")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MAX_JSON_BYTES = 8 * 1024 * 1024
+MAX_ARTIFACT_DEPTH = 64
+MAX_ARTIFACT_NODES = 1_000_000
+MAX_ARTIFACT_STRING = 65_536
+MAX_CACHE_ENTRIES = 128
+MAX_CACHE_SOURCE_BYTES = 32 * 1024 * 1024
+MAX_CACHE_OBJECT_BYTES = 64 * 1024 * 1024
 MAX_RETURN_ROWS = 10_000
 MAX_RETURN_ASSETS = 64
 PERIODS_PER_YEAR = {"equity_sectors": 252.0, "multi_asset": 252.0, "crypto_majors": 365.0}
@@ -100,6 +109,96 @@ def _run_key(cfg: Any) -> tuple:
     return tuple(getattr(req, k) for k in CONFIG_FIELDS)
 
 
+def _integer(token: str) -> int:
+    if len(token.lstrip("-")) > 128:
+        raise StoreDataError("artifact integer exceeds limit")
+    return int(token)
+
+
+def _structure_weight(value: Any) -> int:
+    """Bound structure before clone; estimate retained Python object bytes conservatively.
+
+    Repeated immutable references count repeatedly; not an exact process RSS limit.
+    """
+    def check_string(text):
+        if len(text) > MAX_ARTIFACT_STRING or any(0xD800 <= ord(char) <= 0xDFFF for char in text):
+            raise StoreDataError("invalid or oversized artifact string")
+
+    count = weight = 0
+    stack = [(value, 0)]
+    while stack:
+        node, depth = stack.pop()
+        count += 1
+        if count > MAX_ARTIFACT_NODES or depth > MAX_ARTIFACT_DEPTH:
+            raise StoreDataError("artifact JSON structure exceeds limit")
+        weight += sys.getsizeof(node)
+        if isinstance(node, dict):
+            if count + len(stack) + 2*len(node) > MAX_ARTIFACT_NODES:
+                raise StoreDataError("artifact JSON structure exceeds limit")
+            for key, item in node.items():
+                check_string(key)
+                weight += sys.getsizeof(key)
+                count += 1
+                stack.append((item, depth + 1))
+        elif isinstance(node, list):
+            if count + len(stack) + len(node) > MAX_ARTIFACT_NODES:
+                raise StoreDataError("artifact JSON structure exceeds limit")
+            stack.extend((item, depth + 1) for item in node)
+        elif isinstance(node, str):
+            check_string(node)
+        if count > MAX_ARTIFACT_NODES:
+            raise StoreDataError("artifact JSON structure exceeds limit")
+    return weight
+
+
+_CACHE = OrderedDict()
+_CACHE_LOCK = threading.Lock()
+_CACHE_SOURCE_BYTES = 0
+_CACHE_OBJECT_BYTES = 0
+
+
+def _parse_artifact(data: bytes) -> Any:
+    global _CACHE_SOURCE_BYTES, _CACHE_OBJECT_BYTES
+    key = (hashlib.sha256(data).digest(), len(data))
+    with _CACHE_LOCK:
+        # Exact bytes were freshly read before this lookup; metadata cannot
+        # revive stale content. No raw bytes or filesystem paths are retained.
+        hit = _CACHE.get(key)
+        if hit is not None:
+            _CACHE.move_to_end(key)
+            return copy.deepcopy(hit[0])
+        try:
+            value = json.loads(data.decode("utf-8"), object_pairs_hook=_pairs,
+                               parse_constant=_invalid_number, parse_float=_finite_float, parse_int=_integer)
+            weight = _structure_weight(value)
+        except (UnicodeError, ValueError, RecursionError) as exc:
+            raise StoreDataError("invalid artifact JSON") from exc
+        if (len(data) <= MAX_CACHE_SOURCE_BYTES and weight <= MAX_CACHE_OBJECT_BYTES
+                and MAX_CACHE_ENTRIES > 0):
+            while _CACHE and (len(_CACHE) >= MAX_CACHE_ENTRIES
+                              or _CACHE_SOURCE_BYTES + len(data) > MAX_CACHE_SOURCE_BYTES
+                              or _CACHE_OBJECT_BYTES + weight > MAX_CACHE_OBJECT_BYTES):
+                _, (_, source_bytes, object_bytes) = _CACHE.popitem(last=False)
+                _CACHE_SOURCE_BYTES -= source_bytes
+                _CACHE_OBJECT_BYTES -= object_bytes
+            _CACHE[key] = (value, len(data), weight)
+            _CACHE_SOURCE_BYTES += len(data)
+            _CACHE_OBJECT_BYTES += weight
+        return copy.deepcopy(value)
+
+
+def _file_identity(st, *, cross_source=False):
+    basic = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+    # Windows lstat and fstat can report different ctime semantics for the
+    # same file. Compare ctime only within the same source on Windows.
+    return basic if cross_source and os.name == "nt" else (*basic, st.st_ctime_ns)
+
+
+def _is_link(st):
+    return stat.S_ISLNK(st.st_mode) or bool(getattr(st, "st_file_attributes", 0)
+                                            & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+
+
 class WebStore:
     def __init__(self, base_dir: str | Path | None = None) -> None:
         try:
@@ -107,20 +206,53 @@ class WebStore:
         except (OSError, RuntimeError) as exc:
             raise StoreDataError("public data directory is unavailable") from exc
 
+    def _checked_path(self, relative: str, *, directory=False):
+        # Only internal relative paths, no symbolic links or reparse components.
+        # Descriptor/path rechecks reduce races; not an OS sandbox against
+        # an actively hostile writer with control over the directory tree.
+        rel = Path(relative)
+        if (not rel.parts or rel.is_absolute() or rel.drive or "\\" in relative or ":" in relative
+                or any(part in ("..", ".") for part in rel.parts)):
+            raise StoreDataError("artifact path leaves public data directory")
+        path = self.base
+        for i, part in enumerate(rel.parts):
+            path = path / part
+            try:
+                entry = path.lstat()
+            except FileNotFoundError:
+                return None
+            if _is_link(entry):
+                raise StoreDataError("artifact link or reparse point is unsupported")
+            is_directory = i < len(rel.parts)-1 or directory
+            if not (stat.S_ISDIR(entry.st_mode) if is_directory else stat.S_ISREG(entry.st_mode)):
+                raise StoreDataError("artifact is not a regular file or directory")
+        if not path.resolve().is_relative_to(self.base):
+            raise StoreDataError("artifact path leaves public data directory")
+        return path, entry
+
     def _cached(self, relative: str) -> Any:
         try:
-            p = (self.base / relative).resolve()
-            if not p.is_relative_to(self.base):
-                raise StoreDataError("artifact path leaves public data directory")
-            if not p.exists():
+            checked = self._checked_path(relative)
+            if checked is None:
                 return None
-            if not p.is_file():
-                raise StoreDataError("artifact is not a file")
-            st = p.stat()
-            if st.st_size > MAX_JSON_BYTES:
+            path, initial = checked
+            if initial.st_size > MAX_JSON_BYTES:
                 raise StoreDataError("artifact exceeds size limit")
-            # Callers must not be able to poison an in-process cached snapshot.
-            return copy.deepcopy(_read_cached(str(p), st.st_mtime_ns, st.st_size, st.st_ino))
+            flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+            fd = os.open(path, flags)
+            with os.fdopen(fd, "rb") as file:
+                before = os.fstat(file.fileno())
+                if not stat.S_ISREG(before.st_mode) or _file_identity(initial, cross_source=True) != _file_identity(before, cross_source=True):
+                    raise StoreDataError("artifact changed before read")
+                data = file.read(MAX_JSON_BYTES + 1)
+                after = os.fstat(file.fileno())
+                current = self._checked_path(relative)
+                if (len(data) > MAX_JSON_BYTES or len(data) != before.st_size
+                        or _file_identity(before) != _file_identity(after) or current is None
+                        or _file_identity(initial) != _file_identity(current[1])
+                        or _file_identity(after, cross_source=True) != _file_identity(current[1], cross_source=True)):
+                    raise StoreDataError("artifact changed during read or exceeds limit")
+            return _parse_artifact(data)
         except (OSError, RuntimeError) as exc:
             if isinstance(exc, StoreDataError):
                 raise
@@ -267,27 +399,13 @@ class WebStore:
         return pd.DataFrame({a: values[a] for a in assets}, index=timestamps, dtype=float)
 
     def returns_sets(self) -> list[str]:
-        d = self.base / "returns"
-        if not d.is_dir() or not d.resolve().is_relative_to(self.base):
-            return []
-        return sorted(p.stem for p in d.glob("*.json") if SET_RE.fullmatch(p.stem) and p.stem in PERIODS_PER_YEAR)
-
-
-@lru_cache(maxsize=512)
-def _read_cached(path: str, _mtime: int, size: int, _inode: int) -> Any:
-    try:
-        with open(path, "rb") as fh:
-            data = fh.read(MAX_JSON_BYTES + 1)
-        if len(data) > MAX_JSON_BYTES or len(data) != size:
-            raise StoreDataError("artifact changed during read or exceeds limit")
-        return json.loads(
-            data.decode("utf-8"),
-            object_pairs_hook=_pairs,
-            parse_constant=_invalid_number,
-            parse_float=_finite_float,
-        )
-    except (OSError, UnicodeError, ValueError, RecursionError) as exc:
-        raise StoreDataError("invalid artifact JSON") from exc
+        try:
+            if self._checked_path("returns", directory=True) is None:
+                return []
+            return sorted(name for name in PERIODS_PER_YEAR if
+                          self._checked_path(f"returns/{name}.json") is not None)
+        except OSError as exc:
+            raise StoreDataError("returns directory cannot be read") from exc
 
 
 def default_store() -> WebStore:
