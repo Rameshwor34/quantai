@@ -97,7 +97,8 @@ def return_agreement(a: pd.Series, b: pd.Series) -> tuple[float | None, int]:
 
 
 def neutralise_conflicts(
-    chosen: pd.Series, other: pd.Series | None, tol: float = CONFLICT_TOL
+    chosen: pd.Series, other: pd.Series | None, tol: float = CONFLICT_TOL,
+    *, eligible_endpoints: pd.DatetimeIndex | None = None
 ) -> tuple[pd.Series, list[dict]]:
     """Apply an explicit zero-return sensitivity assumption, not an observed correction."""
     if not np.isfinite(tol) or tol < 0:
@@ -106,6 +107,8 @@ def neutralise_conflicts(
         return chosen, []
     ra, rb = _aligned_returns(chosen, other)
     bad = ra.index[(ra - rb).abs() > tol]
+    if eligible_endpoints is not None:
+        bad = bad.intersection(eligible_endpoints)
     out = chosen.astype(float).copy()
     records = []
     for d in bad:
@@ -133,6 +136,7 @@ def splice_periods(
         if part["date"].duplicated().any() or part["date"].isna().any() or not np.isfinite(part["close"]).all() or (part["close"] <= 0).any():
             raise ValueError("invalid or duplicate source prices at identity splice")
         part["source_symbol"] = symbol
+        part["source_close"] = part["close"]
         part["identity_seam"] = False
         part["seam_return_assumed"] = False
         parts.append(part)
