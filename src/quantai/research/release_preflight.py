@@ -55,6 +55,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_npm_lock.py", "scripts/audit_equity_missingness_bounds.py",
     "scripts/run_panel_estimands.py", "scripts/audit_path_order_risk.py",
     "scripts/audit_btcx_paired_threshold_bounds.py",
+    "scripts/export_dependency_inventory.py", "scripts/audit_equity_membership_vintage.py",
+    "scripts/run_equivalence_calibration.py", "scripts/audit_turnover_budget.py",
+    "scripts/audit_btcx_budget_robustness.py",
 )
 
 

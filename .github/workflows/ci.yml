@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,6 +28,8 @@ jobs:
         run: ruff check .
       - name: Public evidence byte and catalogue verification
         run: python scripts/verify_public_artifacts.py --verify-receipt reports/public_artifact_receipt.json --summary
+      - name: Verify source-pinned dependency inventory
+        run: python scripts/export_dependency_inventory.py verify --file reports/dependency_inventory_cdx.json --expected-sha256 e02996b00f8691a64b61b0a4594db6c6b37a1daf855e137ee3415419cf15dfc0
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
@@ -94,6 +98,7 @@ jobs:
           node tests/extension-web-v13.cjs
           node tests/extension-web-v14.cjs
           node tests/extension-web-v15.cjs
+          node tests/extension-web-v16.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

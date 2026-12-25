@@ -144,6 +144,8 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M481-M520: research reliability and evidence admission](reports/extension_520_milestones.md).
 - [M521-M560: research controls and corrected graph visibility](reports/extension_560_milestones.md).
 - [M561-M600: uncertainty, conformance and supply-chain evidence](reports/extension_600_milestones.md).
+- [M601-M640: membership-source uncertainty, inference and release hardening](reports/extension_640_milestones.md).
+- [Pinned declared-lock CycloneDX dependency inventory](reports/dependency_inventory_cdx.json) (not a complete build SBOM or vulnerability/license clearance).
 
 ## Public artifact release gate
 
