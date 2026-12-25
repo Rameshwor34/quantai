@@ -41,14 +41,14 @@ export async function verifyPanelBytes(bytes:Uint8Array,id:string):Promise<Retur
   return parsed as ReturnPanel;
 }
 /** Fetch only an allowlisted local static asset; bound decoded bytes and network wait. */
-export async function fetchVerifiedReturnPanel(id:string,signal?:AbortSignal):Promise<ReturnPanel>{
+export async function fetchVerifiedReturnPanel(id:string,signal?:AbortSignal,cache:"force-cache"|"reload"="force-cache"):Promise<ReturnPanel>{
   const pin=panelPin(id),controller=new AbortController();
   const abort=()=>controller.abort();
   if(signal?.aborted)abort();else signal?.addEventListener("abort",abort,{once:true});
   let timedOut=false;
   const timer=setTimeout(()=>{timedOut=true;abort();},30000);
   try{
-    const response=await fetch(dataUrl(`returns/${pin.id}.json`),{signal:controller.signal,cache:"force-cache",credentials:"omit",redirect:"error"});
+    const response=await fetch(dataUrl(`returns/${pin.id}.json`),{signal:controller.signal,cache,credentials:"omit",redirect:"error"});
     if(!response.ok)throw new Error("Static synthetic panel unavailable (HTTP "+response.status+").");
     if(!response.body)throw new Error("Synthetic panel response is empty.");
     const reader=response.body.getReader(),bytes=new Uint8Array(pin.bytes);
