@@ -15,9 +15,11 @@ from quantai_api.result_document import aggregate_result, compare_results, verif
 MANIFEST_VERSION = "quantai-consumer-batch-v1"
 REPORT_VERSION = "quantai-consumer-batch-report-v1"
 DIFF_VERSION = "quantai-consumer-batch-diff-v1"
+CHECKPOINT_VERSION = "quantai-consumer-batch-checkpoint-v1"
 MAX_BATCH_ITEMS = 6
 MAX_BATCH_BYTES = 256 * 1024
 MAX_BATCH_ENVELOPE = 1024 * 1024
+MAX_CHECKPOINT_BYTES = MAX_BATCH_ENVELOPE - MAX_BATCH_BYTES - 1024
 BUDGETS = {
     "simulation_cells": 1_000_000,
     "bootstrap_draws": 2000,
@@ -186,6 +188,17 @@ def _batch_report(manifest: dict, outcomes: list[dict]) -> dict:
     return value | {"batch_report_sha256": _sha(value)}
 
 
+def _execute_item(client, consumer: ConsumerContract, i: int, item: _Prepared) -> dict:
+    try:
+        report = execute_local_declared(client, consumer, item.recipe)
+        success = report["receipt"]["status_code"] in (200, 304)
+        result = aggregate_result(consumer.admitted, item.document, report["receipt"], **item.result_kwargs(success))
+        return _outcome(i, item, "verified_success" if success else "verified_error", report=report, result=result)
+    except Exception:
+        # Never leak exception strings or response bytes, and never retry.
+        return _outcome(i, item, "verification_failure", code="local_verification_failed")
+
+
 def execute_batch(client, consumer: ConsumerContract, manifest: dict) -> dict:
     """Verify every request before issuing one sequential attempt per admitted item."""
     items = verify_manifest(consumer, manifest)
@@ -193,32 +206,21 @@ def execute_batch(client, consumer: ConsumerContract, manifest: dict) -> dict:
     outcomes = []
     stopped = False
     for i, item in enumerate(items):
-        if stopped:
-            outcomes.append(_outcome(i, item, "skipped", code="prior_item_failed"))
-            continue
-        try:
-            report = execute_local_declared(client, consumer, item.recipe)
-            success = report["receipt"]["status_code"] in (200, 304)
-            result = aggregate_result(consumer.admitted, item.document, report["receipt"],
-                                      **item.result_kwargs(success))
-            state = "verified_success" if success else "verified_error"
-            outcomes.append(_outcome(i, item, state, report=report, result=result))
-        except Exception:
-            # Never leak exception strings or response bytes, and never retry.
-            state = "verification_failure"
-            outcomes.append(_outcome(i, item, state, code="local_verification_failed"))
-        if state != "verified_success" and manifest["failure_policy"] == "stop":
+        row = _outcome(i, item, "skipped", code="prior_item_failed") if stopped else _execute_item(client, consumer, i, item)
+        outcomes.append(row)
+        if row["state"] != "verified_success" and manifest["failure_policy"] == "stop":
             stopped = True
     return _batch_report(manifest, outcomes)
 
 
-def verify_batch_report(consumer: ConsumerContract, manifest: dict, report: dict) -> dict:
-    items = verify_manifest(consumer, manifest)
-    if not isinstance(report, dict) or not isinstance(report.get("outcomes"), list) or len(report["outcomes"]) != len(items):
-        raise ClientContractError("invalid batch report outcomes")
+def _verify_outcomes(consumer: ConsumerContract, manifest: dict, items: list[_Prepared],
+                     rows: list[dict], *, complete: bool) -> list[dict]:
+    if (not isinstance(rows, list) or len(rows) > len(items)
+            or (complete and len(rows) != len(items))):
+        raise ClientContractError("invalid batch outcome prefix")
     outcomes = []
     stopped = False
-    for i, (item, row) in enumerate(zip(items, report["outcomes"], strict=True)):
+    for i, (item, row) in enumerate(zip(items[:len(rows)], rows, strict=True)):
         if not isinstance(row, dict) or set(row) != {
             "index", "recipe_sha256", "state", "consumer_report", "aggregate_result", "failure_code",
         }:
@@ -245,12 +247,108 @@ def verify_batch_report(consumer: ConsumerContract, manifest: dict, report: dict
         outcomes.append(expected)
         if expected["state"] != "verified_success" and manifest["failure_policy"] == "stop":
             stopped = True
+    if stopped and len(rows) != len(items):
+        raise ClientContractError("stopped prefix must include terminal skipped suffix")
+    return outcomes
+
+
+def verify_batch_report(consumer: ConsumerContract, manifest: dict, report: dict) -> dict:
+    items = verify_manifest(consumer, manifest)
+    if not isinstance(report, dict):
+        raise ClientContractError("invalid batch report")
+    outcomes = _verify_outcomes(consumer, manifest, items, report.get("outcomes"), complete=True)
     rebuilt = _batch_report(manifest, outcomes)
     if canonical_json(rebuilt) != canonical_json(report):
         raise ClientContractError("batch report aggregate or digest mismatch")
     return {"version": REPORT_VERSION, "batch_report_sha256": report["batch_report_sha256"],
             "metadata_integrity_verified": True, "raw_response_reverified": False,
             "counts": rebuilt["counts"], "scope": _SCOPE}
+
+
+_CHECKPOINT_SCOPE = (
+    "Verified ordered aggregate prefix only; no raw requests or responses. "
+    "Resume never repeats recorded outcomes, including errors; no automatic retries. "
+    "Cannot prove execution authenticity or exactly-once work if interrupted before a checkpoint is saved."
+)
+
+
+def _checkpoint(manifest: dict, outcomes: list[dict]) -> dict:
+    report = _batch_report(manifest, outcomes)
+    ids = [row["consumer_report"]["receipt"]["request_id"] for row in outcomes
+           if row["consumer_report"] is not None]
+    if len(ids) != len(set(ids)):
+        raise ClientContractError("duplicate reported request IDs within checkpoint")
+    # Detach the new checkpoint from caller-owned nested prior receipt objects.
+    outcomes = json.loads(canonical_json(outcomes))
+    value = {
+        "version": CHECKPOINT_VERSION, "manifest_sha256": manifest["manifest_sha256"],
+        "contract_sha256": manifest["contract_sha256"], "rules_sha256": manifest["rules_sha256"],
+        "failure_policy": manifest["failure_policy"], "item_count": len(manifest["entries"]),
+        "next_index": len(outcomes), "complete": len(outcomes) == len(manifest["entries"]),
+        "attempted_count": report["attempted_count"], "counts": report["counts"], "outcomes": outcomes,
+        "scope": _CHECKPOINT_SCOPE,
+    }
+    checkpoint = value | {"checkpoint_sha256": _sha(value)}
+    if len(canonical_json(checkpoint)) > MAX_CHECKPOINT_BYTES:
+        raise ClientContractError("batch checkpoint exceeds envelope bound")
+    return checkpoint
+
+
+def _admit_checkpoint(consumer: ConsumerContract, manifest: dict, checkpoint: dict,
+                      items: list[_Prepared]) -> list[dict]:
+    if not isinstance(checkpoint, dict) or checkpoint.get("version") != CHECKPOINT_VERSION:
+        raise ClientContractError("unsupported batch checkpoint")
+    outcomes = _verify_outcomes(consumer, manifest, items, checkpoint.get("outcomes"), complete=False)
+    expected = _checkpoint(manifest, outcomes)
+    if canonical_json(expected) != canonical_json(checkpoint):
+        raise ClientContractError("checkpoint binding, cursor, counts or digest mismatch")
+    return outcomes
+
+
+def review_checkpoint(consumer: ConsumerContract, manifest: dict, checkpoint: dict) -> dict:
+    """Dry-run verification of metadata; no TestClient or raw bytes needed."""
+    items = verify_manifest(consumer, manifest)
+    _admit_checkpoint(consumer, manifest, checkpoint, items)
+    return {
+        "version": CHECKPOINT_VERSION, "checkpoint_sha256": checkpoint["checkpoint_sha256"],
+        "manifest_sha256": checkpoint["manifest_sha256"], "next_index": checkpoint["next_index"],
+        "item_count": checkpoint["item_count"], "complete": checkpoint["complete"],
+        "attempted_count": checkpoint["attempted_count"], "counts": checkpoint["counts"],
+        "metadata_integrity_verified": True, "execution_authenticity_verified": False,
+        "raw_response_reverified": False, "scope": _CHECKPOINT_SCOPE,
+    }
+
+
+def execute_batch_chunk(client, consumer: ConsumerContract, manifest: dict, *,
+                        checkpoint: dict | None = None, max_attempts: int = 1) -> dict:
+    """Explicit bounded execution of unrecorded items only; no automatic persistence."""
+    if type(max_attempts) is not int or not 1 <= max_attempts <= MAX_BATCH_ITEMS:
+        raise ClientContractError("invalid checkpoint chunk attempt limit")
+    items = verify_manifest(consumer, manifest)
+    outcomes = [] if checkpoint is None else _admit_checkpoint(consumer, manifest, checkpoint, items)
+    if len(outcomes) == len(items):
+        raise ClientContractError("completed checkpoint cannot be executed again")
+    _validate_local_client(client)
+    start = len(outcomes)
+    for i in range(start, min(start + max_attempts, len(items))):
+        row = _execute_item(client, consumer, i, items[i])
+        outcomes.append(row)
+        if row["state"] != "verified_success" and manifest["failure_policy"] == "stop":
+            outcomes.extend(_outcome(j, items[j], "skipped", code="prior_item_failed")
+                            for j in range(i+1, len(items)))
+            break
+    return _checkpoint(manifest, outcomes)
+
+
+def finish_checkpoint(consumer: ConsumerContract, manifest: dict, checkpoint: dict) -> dict:
+    """Export the existing report format only for a complete verified checkpoint."""
+    items = verify_manifest(consumer, manifest)
+    outcomes = _admit_checkpoint(consumer, manifest, checkpoint, items)
+    if len(outcomes) != len(items):
+        raise ClientContractError("cannot finish incomplete batch checkpoint")
+    report = _batch_report(manifest, outcomes)
+    verify_batch_report(consumer, manifest, report)
+    return report
 
 
 def prepare_conditional_batch(consumer: ConsumerContract, manifest: dict, report: dict, indexes: list[int]) -> dict:

@@ -10,9 +10,12 @@ from quantai_api.consumer_batch import (
     compare_batches,
     draft_batch,
     execute_batch,
+    execute_batch_chunk,
+    finish_checkpoint,
     parse_batch_input,
     prepare_conditional_batch,
     review_batch,
+    review_checkpoint,
     verify_batch_report,
 )
 from quantai_api.consumer_conformance import (
@@ -132,6 +135,12 @@ def _parser() -> argparse.ArgumentParser:
         if name == "batch-execute":
             command.add_argument("--execute-local", action="store_true",
                                  help="explicit sequential local TestClient batch; no retries")
+    for name in ("batch-checkpoint-execute", "batch-checkpoint-review", "batch-checkpoint-finish"):
+        command = commands.add_parser(name, help="bounded verified batch prefix continuation or export")
+        command.add_argument("--input", type=Path, help="bounded manifest/checkpoint envelope; default stdin")
+        if name == "batch-checkpoint-execute":
+            command.add_argument("--execute-local", action="store_true", help="explicit chunk of unrecorded local requests")
+            command.add_argument("--max-attempts", type=int, choices=range(1,7), default=1)
     for name in ("conformance-draft", "conformance-review", "conformance-execute", "conformance-verify"):
         command = commands.add_parser(name, help="bounded local equivalent-wire conformance workflow")
         command.add_argument("--input", type=Path, help="bounded JSON input; default stdin")
@@ -193,7 +202,8 @@ def _execute(document: dict, contract, attempt: int, *, consumer=None) -> tuple[
     return report, 0 if verified.status_code in (200, 304) else 3
 
 
-def _execute_batch(consumer, manifest: dict, *, conformance: bool = False) -> tuple[dict, int]:
+def _execute_batch(consumer, manifest: dict, *, conformance: bool = False,
+                   chunk: bool = False, checkpoint: dict | None = None, max_attempts: int = 1) -> tuple[dict, int]:
     from fastapi.testclient import TestClient
 
     from quantai_api.main import app
@@ -207,12 +217,17 @@ def _execute_batch(consumer, manifest: dict, *, conformance: bool = False) -> tu
     app.state.store = WebStore(public)
     try:
         with TestClient(app) as client:
-            result = execute_conformance(client, consumer, manifest) if conformance else execute_batch(client, consumer, manifest)
+            if chunk:
+                result = execute_batch_chunk(client, consumer, manifest, checkpoint=checkpoint, max_attempts=max_attempts)
+            else:
+                result = execute_conformance(client, consumer, manifest) if conformance else execute_batch(client, consumer, manifest)
     finally:
         if had_store:
             app.state.store = previous
         else:
             del app.state.store
+    if chunk and not result["complete"]:
+        return result, 0
     if conformance:
         return result, 0 if not (result["comparison_counts"]["difference"] or result["comparison_counts"]["unavailable"]) else 3
     failed = result["counts"]["verified_error"] + result["counts"]["verification_failure"] + result["counts"]["skipped"]
@@ -223,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         # Check explicit action before reading input or creating a TestClient.
-        if args.action in ("execute", "consumer-execute", "batch-execute", "conformance-execute") and not args.execute_local:
+        if args.action in ("execute", "consumer-execute", "batch-execute", "conformance-execute", "batch-checkpoint-execute") and not args.execute_local:
             raise ClientContractError("execution requires --execute-local")
         if args.action == "runtime-release-compare":
             if not args.execute_local:
@@ -286,6 +301,17 @@ def main(argv: list[str] | None = None) -> int:
             inventory = contract_inventory(schema)
             consumer = admit_consumer(canonical_json(schema), inventory, expected_sha256=inventory["canonical_schema_sha256"])
             data = _read(args.input, batch=True)
+            if args.action == "batch-checkpoint-execute" and set(data) in ({"manifest"}, {"manifest", "checkpoint"}):
+                if "checkpoint" in data and not isinstance(data["checkpoint"], dict):
+                    raise ClientContractError("a supplied checkpoint must be a verified object")
+                result, status = _execute_batch(consumer, data["manifest"], chunk=True,
+                                                checkpoint=data.get("checkpoint"), max_attempts=args.max_attempts)
+                _print(result)
+                return status
+            if args.action in ("batch-checkpoint-review", "batch-checkpoint-finish") and set(data) == {"manifest", "checkpoint"}:
+                handler = review_checkpoint if args.action == "batch-checkpoint-review" else finish_checkpoint
+                _print(handler(consumer, data["manifest"], data["checkpoint"]))
+                return 0
             if args.action == "batch-draft" and set(data) == {"documents", "policy"}:
                 manifest = draft_batch(consumer, data["documents"], policy=data["policy"])
             elif args.action == "batch-conditional" and set(data) == {"manifest", "report", "indexes"}:
