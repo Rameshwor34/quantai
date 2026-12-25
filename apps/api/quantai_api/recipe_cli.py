@@ -46,6 +46,7 @@ def _parser() -> argparse.ArgumentParser:
     p = _Parser(description="Local QuantAI recipe workflow; synthetic research, no network or credentials.")
     commands = p.add_subparsers(dest="action", required=True)
     commands.add_parser("contract", help="show installed contract fingerprint")
+    commands.add_parser("response-contract-coverage", help="aggregate declared success response shapes and headers")
     for name, description in (
         ("draft", "validate a JSON specification, dry-run by default"),
         ("review", "dry-run a portable recipe document"),
@@ -148,6 +149,12 @@ def main(argv: list[str] | None = None) -> int:
                 raise ClientContractError("invalid contract audit envelope")
             return 0
         contract = local_contract()
+        if args.action == "response-contract-coverage":
+            from quantai_api.main import app
+            from quantai_api.response_contracts import response_coverage
+
+            _print(response_coverage(app.openapi()) | {"canonical_schema_sha256": contract.schema_sha256})
+            return 0
         if args.action == "contract":
             _print({
                 "api_version": contract.api_version, "contract_sha256": contract.schema_sha256,

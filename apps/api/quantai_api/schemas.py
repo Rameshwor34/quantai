@@ -82,11 +82,12 @@ class MineRequest(RequestModel):
 
 
 class HealthResponse(BaseModel):
-    status: str = "ok"
-    runs: int
-    trials: int
-    data: str = "synthetic"
-    disclaimer: str = "Research and education only. Not financial advice. No live trading or mining."
+    model_config = ConfigDict(strict=True, extra="allow")
+    status: Literal["ok", "degraded"]
+    runs: StrictInt = Field(ge=0)
+    trials: StrictInt = Field(ge=0)
+    data: Literal["synthetic", "unavailable"]
+    disclaimer: str
 
 ReturnsSet = Literal["equity_sectors", "crypto_majors", "multi_asset"]
 

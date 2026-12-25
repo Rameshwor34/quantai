@@ -69,6 +69,28 @@ from quantai_api.resilience import (
     ResilienceMiddleware,
     safe_location,
 )
+from quantai_api.response_contracts import (
+    BootstrapPayload,
+    CapabilitiesPayload,
+    CataloguePayload,
+    ComparePayload,
+    ContractPayload,
+    DependencyPayload,
+    DrawdownsPayload,
+    EconomicPairPayload,
+    EconomicPayload,
+    ExecutionCapacityPayload,
+    ForecastPayload,
+    LivePayload,
+    MetricsPayload,
+    OperatingPayload,
+    ProvenancePayload,
+    ReturnsCataloguePayload,
+    install_header_components,
+    response_docs,
+    typed_json,
+    validate_payload,
+)
 from quantai_api.schemas import (
     CoverageStressRequest,
     DrawdownRequest,
@@ -146,23 +168,24 @@ async def invalid_request(request: Request, exc: RequestValidationError) -> JSON
     return JSONResponse({"detail": detail}, status_code=422)
 
 
-@router.get("/health", response_model=HealthResponse)
-def health(request: Request, response: Response) -> HealthResponse:
+@router.get("/health", response_model=HealthResponse, responses=response_docs(degraded_model=HealthResponse))
+def health(request: Request) -> JSONResponse:
     """Checks that the public catalogue is available and structurally valid."""
     try:
         idx = _store(request).index()
     except StoreDataError:
-        response.status_code = 503
-        return HealthResponse(status="degraded", runs=0, trials=0, data="unavailable")
+        return typed_json(HealthResponse, {"status": "degraded", "runs": 0, "trials": 0, "data": "unavailable",
+                                           "disclaimer": DISCLAIMER}, status_code=503)
     runs = len(idx["runs"])
     trials = idx["protocol"].get("trials_logged", 0)
     if not runs:
-        response.status_code = 503
-        return HealthResponse(status="degraded", runs=0, trials=trials, data="unavailable")
-    return HealthResponse(status="ok", runs=runs, trials=trials)
+        return typed_json(HealthResponse, {"status": "degraded", "runs": 0, "trials": trials, "data": "unavailable",
+                                           "disclaimer": DISCLAIMER}, status_code=503)
+    return typed_json(HealthResponse, {"status": "ok", "runs": runs, "trials": trials, "data": "synthetic",
+                                       "disclaimer": DISCLAIMER})
 
 
-@router.get("/health/dependencies")
+@router.get("/health/dependencies", response_model=DependencyPayload, responses=response_docs(degraded_model=DependencyPayload))
 def dependency_health(request: Request) -> JSONResponse:
     """Small local numerical checks plus admission of all three pinned synthetic panels."""
     from quantai_api.store import SYNTHETIC_PANEL_SHA256
@@ -186,14 +209,14 @@ def dependency_health(request: Request) -> JSONResponse:
         except (StoreDataError, ValueError):
             panels[name] = False
     healthy = all(checks.values()) and all(panels.values())
-    return JSONResponse({
+    return typed_json(DependencyPayload, {
         "status": "ok" if healthy else "degraded",
         "api_version": __version__, "checks": checks, "approved_synthetic_panels": panels,
         "scope": "local smoke only; no network, market feeds, deployment or comprehensive dependency assurance",
     }, status_code=200 if healthy else 503)
 
 
-@router.post("/runs", response_model=RunResponse)
+@router.post("/runs", response_model=RunResponse, responses=response_docs(post=True, not_found=True))
 def create_run(req: RunRequest, request: Request) -> RunResponse:
     try:
         run_id = lookup_run(_store(request), req)
@@ -202,7 +225,9 @@ def create_run(req: RunRequest, request: Request) -> RunResponse:
     return RunResponse(run_id=run_id)
 
 
-def _snapshot_response(request: Request, payload: dict, *, canonical: bool = False) -> Response:
+def _snapshot_response(request: Request, payload: dict, *, canonical: bool = False, model=None) -> Response:
+    if model is not None:
+        validate_payload(model, payload)
     # Hash exactly the bytes served, rather than timestamps or metadata that
     # can stay unchanged across a correction. Revalidate on every use.
     response = Response(canonical_json(payload), media_type="application/json") if canonical else JSONResponse(payload)
@@ -216,26 +241,26 @@ def _snapshot_response(request: Request, payload: dict, *, canonical: bool = Fal
     return response
 
 
-@router.get("/health/live")
+@router.get("/health/live", response_model=LivePayload, responses=response_docs())
 def liveness() -> JSONResponse:
     """Process responding; does not inspect data or readiness."""
-    return JSONResponse({"status": "alive", "api_version": __version__,
+    return typed_json(LivePayload, {"status": "alive", "api_version": __version__,
                          "scope": "process response only; readiness is separate"})
 
 
-@router.get("/metrics")
+@router.get("/metrics", response_model=MetricsPayload, responses=response_docs())
 def metrics() -> JSONResponse:
     """Aggregate local process metrics; never includes identities or raw data."""
-    return JSONResponse(METRICS.snapshot())
+    return typed_json(MetricsPayload, METRICS.snapshot())
 
 
-@router.get("/contract")
+@router.get("/contract", response_model=ContractPayload, responses=response_docs(snapshot=True))
 def api_contract(request: Request) -> Response:
     """Versioned, canonical OpenAPI digest and validated alias inventory."""
-    return _snapshot_response(request, contract_inventory(request.app.openapi()))
+    return _snapshot_response(request, contract_inventory(request.app.openapi()), model=ContractPayload)
 
 
-@router.get("/contract/schema")
+@router.get("/contract/schema", responses=response_docs(snapshot=True))
 def contract_schema(request: Request) -> Response:
     """Exact canonical JSON bytes matching the advertised schema digest."""
     schema = request.app.openapi()
@@ -243,7 +268,7 @@ def contract_schema(request: Request) -> Response:
     return _snapshot_response(request, schema, canonical=True)
 
 
-@router.get("/capabilities")
+@router.get("/capabilities", response_model=CapabilitiesPayload, responses=response_docs(snapshot=True))
 def capabilities(request: Request) -> Response:
     return _snapshot_response(request, {
         "api_version": __version__,
@@ -269,10 +294,10 @@ def capabilities(request: Request) -> Response:
         },
         "training": False, "live_trading": False, "live_market_data": False,
         "disclaimer": DISCLAIMER,
-    })
+    }, model=CapabilitiesPayload)
 
 
-@router.get("/runs")
+@router.get("/runs", response_model=CataloguePayload, responses=response_docs(snapshot=True))
 def list_runs(
     request: Request,
     universe: Universe | None = None,
@@ -289,10 +314,10 @@ def list_runs(
         "cost_bps": int(cost_bps) if cost_bps is not None else None,
         "seed": int(seed) if seed is not None else None,
     }
-    return _snapshot_response(request, catalogue(_store(request), filters, offset, limit))
+    return _snapshot_response(request, catalogue(_store(request), filters, offset, limit), model=CataloguePayload)
 
 
-@router.get("/runs/compare")
+@router.get("/runs/compare", response_model=ComparePayload, responses=response_docs(snapshot=True, not_found=True, conflict=True))
 def compare_runs(
     request: Request,
     left: Annotated[str, Query(min_length=2, max_length=81)],
@@ -306,20 +331,20 @@ def compare_runs(
         payload = compare(a, b)
     except IncomparableRuns as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
-    return _snapshot_response(request, payload)
+    return _snapshot_response(request, payload, model=ComparePayload)
 
 
-@router.get("/evidence/provenance")
+@router.get("/evidence/provenance", response_model=ProvenancePayload, responses=response_docs(snapshot=True))
 def evidence_provenance(request: Request) -> Response:
-    return _snapshot_response(request, provenance(_store(request)))
+    return _snapshot_response(request, provenance(_store(request)), model=ProvenancePayload)
 
 
-@router.get("/portfolio/returns-sets")
+@router.get("/portfolio/returns-sets", response_model=ReturnsCataloguePayload, responses=response_docs(snapshot=True))
 def portfolio_returns_sets(request: Request) -> Response:
-    return _snapshot_response(request, returns_catalogue(_store(request)))
+    return _snapshot_response(request, returns_catalogue(_store(request)), model=ReturnsCataloguePayload)
 
 
-@router.get("/runs/{run_id}")
+@router.get("/runs/{run_id}", responses=response_docs(snapshot=True, not_found=True))
 def get_run(run_id: str, request: Request) -> Response:
     payload = _store(request).get_run(run_id)
     if payload is None:
@@ -327,7 +352,7 @@ def get_run(run_id: str, request: Request) -> Response:
     return _snapshot_response(request, payload)
 
 
-@router.post("/portfolio/optimise")
+@router.post("/portfolio/optimise", responses=response_docs(post=True, not_found=True))
 def portfolio_optimise(req: PortfolioRequest, request: Request) -> JSONResponse:
     try:
         payload = optimise_portfolio(_store(request), req)
@@ -338,7 +363,7 @@ def portfolio_optimise(req: PortfolioRequest, request: Request) -> JSONResponse:
     return JSONResponse(payload)
 
 
-@router.post("/mine/simulate")
+@router.post("/mine/simulate", responses=response_docs(post=True))
 def mine_simulate(req: MineRequest) -> JSONResponse:
     try:
         payload = simulate_mine(req)
@@ -356,25 +381,25 @@ def _diagnostic_call(func, *args):
         raise HTTPException(status_code=422, detail="request parameters are incompatible with the research calculation") from exc
 
 
-@router.post("/portfolio/forecast")
+@router.post("/portfolio/forecast", response_model=ForecastPayload, responses=response_docs(post=True, not_found=True))
 def portfolio_forecast(req: ForecastRequest, request: Request) -> JSONResponse:
     """Historical one-observation-ahead coverage and scoring on approved synthetic panels."""
-    return JSONResponse(_diagnostic_call(forecast_summary, _store(request), req))
+    return typed_json(ForecastPayload, _diagnostic_call(forecast_summary, _store(request), req))
 
 
-@router.post("/portfolio/forecast/bootstrap")
+@router.post("/portfolio/forecast/bootstrap", response_model=BootstrapPayload, responses=response_docs(post=True, not_found=True))
 def portfolio_forecast_bootstrap(req: ForecastBootstrapRequest, request: Request) -> JSONResponse:
     """Conditional circular moving-block intervals (not a new forecast or retraining)."""
-    return JSONResponse(_diagnostic_call(forecast_bootstrap, _store(request), req))
+    return typed_json(BootstrapPayload, _diagnostic_call(forecast_bootstrap, _store(request), req))
 
 
-@router.post("/portfolio/drawdowns")
+@router.post("/portfolio/drawdowns", response_model=DrawdownsPayload, responses=response_docs(post=True, not_found=True))
 def drawdowns(req: DrawdownRequest, request: Request) -> JSONResponse:
     """Peak-to-recovery episode summaries of fixed equal-weight synthetic returns."""
-    return JSONResponse(_diagnostic_call(portfolio_drawdowns, _store(request), req))
+    return typed_json(DrawdownsPayload, _diagnostic_call(portfolio_drawdowns, _store(request), req))
 
 
-@router.post("/portfolio/forecast/export", response_class=Response)
+@router.post("/portfolio/forecast/export", response_class=Response, responses=response_docs(post=True, csv=True, not_found=True))
 def forecast_export(req: ForecastRequest, request: Request) -> Response:
     """Download one aggregate calibration summary row as CSV; no raw observations."""
     return Response(
@@ -384,42 +409,42 @@ def forecast_export(req: ForecastRequest, request: Request) -> Response:
     )
 
 
-@router.post("/mine/operating-cost")
+@router.post("/mine/operating-cost", response_model=OperatingPayload, responses=response_docs(post=True))
 def mine_operating_cost(req: MineOperatingRequest) -> JSONResponse:
-    return JSONResponse(_diagnostic_call(operating, req))
+    return typed_json(OperatingPayload, _diagnostic_call(operating, req))
 
 
-@router.post("/mine/sensitivity")
+@router.post("/mine/sensitivity", responses=response_docs(post=True))
 def mine_sensitivity(req: MineSensitivityRequest) -> JSONResponse:
     return JSONResponse(_diagnostic_call(sensitivity, req))
 
 
-@router.post("/portfolio/tail-compare")
+@router.post("/portfolio/tail-compare", responses=response_docs(post=True, not_found=True))
 def portfolio_tail_compare(req: TailComparisonRequest, request: Request) -> JSONResponse:
     return JSONResponse(_diagnostic_call(tail_compare, _store(request), req))
 
 
-@router.post("/portfolio/coverage-stress")
+@router.post("/portfolio/coverage-stress", responses=response_docs(post=True, not_found=True))
 def portfolio_coverage_stress(req: CoverageStressRequest, request: Request) -> JSONResponse:
     return JSONResponse(_diagnostic_call(coverage_stress, _store(request), req))
 
 
-@router.post("/execution/capacity")
+@router.post("/execution/capacity", response_model=ExecutionCapacityPayload, responses=response_docs(post=True, not_found=True))
 def capacity(req: ExecutionCapacityRequest, request: Request) -> JSONResponse:
-    return JSONResponse(_diagnostic_call(execution_capacity, _store(request), req))
+    return typed_json(ExecutionCapacityPayload, _diagnostic_call(execution_capacity, _store(request), req))
 
 
-@router.post("/mine/economics")
+@router.post("/mine/economics", response_model=EconomicPayload, responses=response_docs(post=True))
 def mining_economics(req: MineEconomicRequest) -> JSONResponse:
-    return JSONResponse(_diagnostic_call(economic, req))
+    return typed_json(EconomicPayload, _diagnostic_call(economic, req))
 
 
-@router.post("/mine/economics/compare")
+@router.post("/mine/economics/compare", response_model=EconomicPairPayload, responses=response_docs(post=True))
 def mining_economics_compare(req: MinePairedEconomicRequest) -> JSONResponse:
-    return JSONResponse(_diagnostic_call(economic_pair, req))
+    return typed_json(EconomicPairPayload, _diagnostic_call(economic_pair, req))
 
 
-@router.post("/mine/economics/export", response_class=Response)
+@router.post("/mine/economics/export", response_class=Response, responses=response_docs(post=True, csv=True))
 def mining_economics_export(req: MinePairedEconomicRequest) -> Response:
     return Response(
         _diagnostic_call(economic_pair_csv, req), media_type="text/csv",
@@ -427,7 +452,7 @@ def mining_economics_export(req: MinePairedEconomicRequest) -> Response:
     )
 
 
-@router.get("/btcx/metrics")
+@router.get("/btcx/metrics", responses=response_docs(snapshot=True, not_found=True))
 def btcx_metrics(request: Request) -> Response:
     payload = _store(request).btcx_metrics()
     if payload is None:
@@ -435,7 +460,7 @@ def btcx_metrics(request: Request) -> Response:
     return _snapshot_response(request, payload)
 
 
-@router.get("/hypotheses")
+@router.get("/hypotheses", responses=response_docs(snapshot=True, not_found=True))
 def hypotheses(request: Request) -> Response:
     payload = _store(request).hypotheses()
     if payload is None:
@@ -443,7 +468,7 @@ def hypotheses(request: Request) -> Response:
     return _snapshot_response(request, payload)
 
 
-@router.get("/readings")
+@router.get("/readings", responses=response_docs(snapshot=True, not_found=True))
 def readings(request: Request) -> Response:
     payload = _store(request).readings()
     if payload is None:
@@ -453,6 +478,15 @@ def readings(request: Request) -> Response:
 
 app.include_router(router)
 app.include_router(router, prefix="/api")
+
+_default_openapi = app.openapi
+
+
+def _documented_openapi() -> dict:
+    return install_header_components(_default_openapi())
+
+
+app.openapi = _documented_openapi
 
 # AWS Lambda entry point (container image; Function URL / CloudFront origin).
 handler = Mangum(app, lifespan="off")
