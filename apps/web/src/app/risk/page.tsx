@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
 import EvidenceVersion from "@/components/EvidenceVersion";
+import ReturnOrderWorkbench from "@/components/ReturnOrderWorkbench";
 import RiskForecastDiagnostics from "@/components/RiskForecastDiagnostics";
 import ExecutionCapacityWorkbench from "@/components/ExecutionCapacityWorkbench";
 import {
@@ -521,6 +522,7 @@ export default function RiskStudioPage() {
         </div>
       </div>
       {currentSet ? <div className="mt-4"><RiskForecastDiagnostics selected={currentSet}/></div> : null}
+      {currentSet ? <div className="mt-4"><ReturnOrderWorkbench selected={currentSet}/></div> : null}
       {currentSet ? <div className="mt-4"><ExecutionCapacityWorkbench selected={currentSet}/></div> : null}
     </main>
   );
