@@ -289,7 +289,7 @@ def build_crypto_panel(
     t0 = pd.Timestamp(start)
     t1 = pd.Timestamp(end) if end else max(df["date"].max() for df in raw.values())
     cutoff = t0 - pd.Timedelta(days=1)
-    report: dict = {"files_with_price_and_volume": len(raw), "classification_cutoff": cutoff.date().isoformat(),
+    report: dict = {"files_with_price_and_volume": len(raw), "classification_cutoff": cutoff.date().isoformat(), "requested_end": t1.date().isoformat(),
                     "classification_basis": "fixed pre-study observed history; post-cutoff new assets are not classified by future prices"}
 
     # Prefer the canonical base-file identity, otherwise choose the lexicographically first

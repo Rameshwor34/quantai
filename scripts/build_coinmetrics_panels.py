@@ -154,6 +154,7 @@ def main() -> int:
         selection.to_parquet(out / "crypto_selection.parquet", index=False)
         metadata = {"schema_version": 1, "licence": LICENCE, "source": SOURCE,
                     "settings": {"start": args.start, "end": args.end, "top_n": args.top_n},
+                    "resolved_end": rep["requested_end"],
                     "input_fingerprints": rep.pop("input_fingerprints"),
                     "btc_input_sha256": btc_sha,
                     "output_sha256": {name: sha256_file(out / name) for name in (
