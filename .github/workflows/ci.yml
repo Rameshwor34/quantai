@@ -38,6 +38,16 @@ jobs:
           python scripts/build_reviewer_packet.py verify --file "$RUNNER_TEMP/quantai-public-reviewer-packet.zip" --expected-sha256 44e662fce8138f8a87d41b251e3091f73fd235e4bebd67a4f06b7cf9a0c17d58
       - name: Verify exact public synthetic witness annex
         run: python scripts/build_synthetic_annex.py verify --file reports/synthetic_witness_annex.json --expected-sha256 94f13b36b86bcd81b633cdc1c909637d4cd293cca9de009bd0eb258953cdb378
+      - name: Compare independent same-source numeric synthetic replay
+        run: |
+          python scripts/build_synthetic_annex.py build --out "$RUNNER_TEMP/quantai-synthetic-replay.json"
+          sha=$(sha256sum "$RUNNER_TEMP/quantai-synthetic-replay.json" | cut -d ' ' -f 1)
+          python scripts/compare_synthetic_annexes.py --reference reports/synthetic_witness_annex.json --candidate "$RUNNER_TEMP/quantai-synthetic-replay.json" --reference-sha256 94f13b36b86bcd81b633cdc1c909637d4cd293cca9de009bd0eb258953cdb378 --candidate-sha256 "$sha" --out "$RUNNER_TEMP/quantai-synthetic-replay-comparison.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantai-synthetic-replay-comparison
+          path: ${{ runner.temp }}/quantai-synthetic-replay-comparison.json
+
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
@@ -122,6 +132,7 @@ jobs:
           node tests/extension-web-v19.cjs
           node tests/extension-web-v20.cjs
           node tests/extension-web-v21.cjs
+          node tests/extension-web-v22.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

@@ -70,7 +70,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_covariance_stability.py", "scripts/audit_btcx_as_issued_conformal.py",
     "scripts/audit_btc_monthly_availability.py", "scripts/run_joint_forecast_dependence.py",
     "scripts/audit_h4_nested_inference.py", "scripts/audit_btcx_selection_weighting.py",
-    "scripts/build_synthetic_annex.py",
+    "scripts/build_synthetic_annex.py", "scripts/compare_synthetic_annexes.py",
+    "scripts/audit_equity_vendor_notional_compatibility.py", "scripts/run_rank_reliability.py",
+    "scripts/audit_missing_tail_bounds.py", "scripts/audit_btcx_cluster_selection.py",
 )
 
 
