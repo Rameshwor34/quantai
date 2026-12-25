@@ -120,6 +120,7 @@ from quantai_api.service import (
     simulate_mine,
 )
 from quantai_api.store import StoreDataError, WebStore, default_store
+from quantai_api.workload import WorkloadBusy, admitted
 
 DISCLAIMER = "Research and education only. Not financial advice. No live trading or mining."
 
@@ -357,7 +358,7 @@ def get_run(run_id: str, request: Request) -> Response:
 @router.post("/portfolio/optimise", responses=response_docs(post=True, not_found=True))
 def portfolio_optimise(req: PortfolioRequest, request: Request) -> JSONResponse:
     try:
-        payload = optimise_portfolio(_store(request), req)
+        payload = _admitted_call(optimise_portfolio, _store(request), req)
     except ReturnsSetNotFound as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
@@ -368,15 +369,24 @@ def portfolio_optimise(req: PortfolioRequest, request: Request) -> JSONResponse:
 @router.post("/mine/simulate", responses=response_docs(post=True))
 def mine_simulate(req: MineRequest) -> JSONResponse:
     try:
-        payload = simulate_mine(req)
+        payload = _admitted_call(simulate_mine, req)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail="request parameters are incompatible with the research calculation") from exc
     return JSONResponse(payload)
 
 
+def _admitted_call(func, *args):
+    try:
+        with admitted(args[-1]):
+            return func(*args)
+    except WorkloadBusy as exc:
+        raise HTTPException(status_code=429, detail="research workload capacity busy",
+                            headers={"Retry-After": "1"}) from exc
+
+
 def _diagnostic_call(func, *args):
     try:
-        return func(*args)
+        return _admitted_call(func, *args)
     except ReturnsSetNotFound as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
