@@ -37,6 +37,9 @@ ADDITIONAL_CLI = (
     "scripts/audit_provider_attestation.py", "scripts/recover_campaign_development.py",
     "scripts/audit_mine_economic_risk.py", "scripts/resume_btcx_registered.py",
     "apps/api/research_recipe.py",
+    "scripts/build_attested_equity_panel.py", "scripts/materialize_development_artifact.py",
+    "scripts/audit_h4_robustness.py", "scripts/audit_btcx_structural_drift.py",
+    "scripts/audit_registered_checkpoint.py",
 )
 
 
@@ -132,6 +135,13 @@ def offline_help_smoke(repo: Path, revision: str) -> dict:
         if result.returncode or b"usage:" not in result.stdout.lower():
             raise ValueError(f"offline CLI help failed: {name}")
         completed.append(name)
+    if (repo / "src/quantai/cli.py").is_file():
+        cli = subprocess.run([sys.executable, "-B", "-m", "quantai.cli", "--help"], cwd=repo,
+                             env={**env, "PYTHONPATH": str(repo / "src")}, capture_output=True,
+                             timeout=40, check=False)
+        if cli.returncode or b"usage:" not in cli.stdout.lower():
+            raise ValueError("packaged CLI help failed")
+        completed.append("python -m quantai.cli")
     return {"passed": len(completed), "commands": completed, "scope": "entrypoint import/argument parser smoke only"}
 
 

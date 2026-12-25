@@ -62,3 +62,7 @@ Scope: controlled data reconstruction, causal evaluation, known-ground-truth syn
 ## Integrated verification
 
 848 local tests passed (8 dependency/runtime warnings); Ruff, seven Node contracts, TypeScript, 10 static pages, hidden mobile Chrome and unchanged built 323-file public receipt/base-path checks passed. M280 remains the one pending full experiment; no real graph claim before the final receipt and arithmetic audit. The clean Git release preflight is mandatory before push.
+
+## M280 recovery update
+
+The initial full registered real Elliptic replay on fc5dd11f95d67f8464f123e98f2dda0d04ae0962 timed out at 2,700.031 seconds while executing final EvolveGCN seed 4. Failed receipt SHA-256 7e308d0e5fde8315da2ee4a9b44a73645bf4af489db8db9053e8db967c10ed59. Only the plan and log were emitted; no complete benchmark aggregate, and no H3 result is inferred. See [M339–M344](extension_360_milestones.md) for the exact aggregate recovery runner subsequently added. Full registered recovery is restarted on frozen fc6c9ae7f56e6997e812358a7307bef104fe29dd. Completed checkpoints retain aggregate per-model/seed/per-step metrics. They have no H3 verdict until all 30 eligible work units finish and independently reconcile. The initial 15 logistic/tree pairs have been preserved, and the next GCN group is running. M280 remains pending.
