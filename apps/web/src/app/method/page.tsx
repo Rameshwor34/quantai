@@ -1,5 +1,6 @@
 "use client";
 
+import SelectiveWitness from "@/components/SelectiveWitness";
 import AnytimeWitness from "@/components/AnytimeWitness";
 import MethodologyEvidence from "@/components/MethodologyEvidence";
 import CorrectedGraphEvidence from "@/components/CorrectedGraphEvidence";
@@ -144,6 +145,7 @@ export default function MethodPage() {
       <p className="mb-4 text-xs"><a href="#aggregate-comparison-workbench" className="text-money underline">Compare previously exported aggregate results offline</a></p>
       <MethodologyEvidence/>
       <AnytimeWitness/>
+      <SelectiveWitness/>
       <PublicReceiptAudit/>
       <CommandPlanBuilder/>
       <AggregateComparisonWorkbench/>
