@@ -43,6 +43,9 @@ ADDITIONAL_CLI = (
     "scripts/replay_equity_asof.py", "scripts/run_prospective_fixture.py",
     "scripts/audit_h4_intervals.py", "scripts/audit_btcx_calibration_receipt.py",
     "scripts/snapshot_observed_runtime.py",
+    "scripts/verify_test_receipt.py",
+    "scripts/build_equity_causal_dataset.py", "scripts/run_experiment_plan.py",
+    "scripts/audit_robust_certificates.py", "scripts/audit_btcx_family_sensitivity.py",
 )
 
 

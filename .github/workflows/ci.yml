@@ -29,9 +29,15 @@ jobs:
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
       - name: Unit tests
-        run: pytest -q --ignore=tests/leakage
+        run: pytest -q --ignore=tests/leakage --junitxml "$RUNNER_TEMP/quantai-unit.xml"
       - name: Leakage suite (mandatory)
-        run: pytest -q tests/leakage
+        run: pytest -q tests/leakage --junitxml "$RUNNER_TEMP/quantai-leakage.xml"
+      - name: Create aggregate test validation receipt
+        run: python scripts/verify_test_receipt.py create --revision $(git rev-parse HEAD) --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --profile full-ci --out "$RUNNER_TEMP/quantai-validation-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantai-validation-receipt
+          path: ${{ runner.temp }}/quantai-validation-receipt.json
 
   secret-scan:
     runs-on: ubuntu-latest
@@ -76,6 +82,7 @@ jobs:
           node tests/extension-web-v9.cjs
           node tests/extension-web-v10.cjs
           node tests/extension-web-v11.cjs
+          node tests/extension-web-v12.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |
