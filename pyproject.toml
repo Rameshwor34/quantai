@@ -32,6 +32,9 @@ dependencies = [
   "packaging>=24",
 ]
 
+[project.scripts]
+quantai = "quantai.cli:main"
+
 [project.optional-dependencies]
 dev = [
   "pytest>=8",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import configparser
 import csv
 import hashlib
 import importlib.metadata
@@ -70,6 +71,14 @@ def verify_wheel(wheel: Path) -> dict:
         if "quantai/__init__.py" not in names:
             raise ValueError("wheel is missing package entrypoint")
         requirements = sorted(meta.get_all("Requires-Dist") or [])
+        if "quantai/cli.py" in names:
+            entry_name = prefix + "entry_points.txt"
+            if entry_name not in names:
+                raise ValueError("packaged CLI lacks console entrypoint")
+            entry = configparser.ConfigParser(interpolation=None, strict=True)
+            entry.read_string(archive.read(entry_name).decode("utf-8"))
+            if dict(entry["console_scripts"]) != {"quantai": "quantai.cli:main"}:
+                raise ValueError("unexpected packaged CLI entrypoint")
         return {"wheel": wheel.name, "wheel_sha256": sha256(wheel.read_bytes()), "wheel_bytes": wheel.stat().st_size,
                 "package_name": meta["Name"], "version": meta["Version"],
                 "requires_python": meta["Requires-Python"], "requires_dist": requirements,
@@ -149,7 +158,19 @@ print(json.dumps({'wheel_import_confirmed':True,'numerical_smoke':True,'research
 """
     result = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(wheel.resolve())],
                             cwd=wheel.parent, capture_output=True, text=True, timeout=60, check=True)
-    return json.loads(result.stdout)
+    smoke = json.loads(result.stdout)
+    with zipfile.ZipFile(wheel) as archive:
+        has_cli = "quantai/cli.py" in archive.namelist()
+    if has_cli:
+        cli = subprocess.run([sys.executable, "-I", "-B", "-c",
+                              "import sys; sys.path.insert(0,sys.argv[1]); from quantai.cli import main; raise SystemExit(main(['doctor']))",
+                              str(wheel.resolve())], cwd=wheel.parent, capture_output=True, text=True,
+                             timeout=60, check=True)
+        doctor = json.loads(cli.stdout)
+        if doctor["schema"] != "quantai-doctor-v1":
+            raise ValueError("packaged doctor entrypoint failed")
+        smoke["packaged_cli_smoke"] = True
+    return smoke
 
 
 def canonical_source_archive(repo: Path, tree: dict, epoch: int) -> bytes:
