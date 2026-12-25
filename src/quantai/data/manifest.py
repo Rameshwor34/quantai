@@ -43,7 +43,9 @@ def load_manifest(path: str | Path | None = None) -> dict[str, Any]:
     if not p.exists():
         return {"version": 1, "generated_at": None, "datasets": {}, "register": []}
     with open(p, encoding="utf-8") as fh:
-        data = yaml.safe_load(fh) or {}
+        data = yaml.safe_load(fh)
+    if not isinstance(data, dict) or not isinstance(data.get("datasets"), dict):
+        raise ValueError("manifest must contain a datasets mapping")
     data.setdefault("version", 1)
     data.setdefault("datasets", {})
     data.setdefault("register", [])
@@ -62,12 +64,15 @@ def save_manifest(manifest: dict[str, Any], path: str | Path | None = None) -> P
 
 def admission_gate(entry: dict[str, Any]) -> dict[str, bool]:
     """Check the five admission-gate conditions for one dataset entry."""
-    lic = str(entry.get("licence", "")).strip()
+    def named_text(value: Any) -> bool:
+        return isinstance(value, str) and value.strip().lower() not in {"", "unknown", "none", "null", "tbd"}
+
+    lic = entry.get("licence")
     coverage = entry.get("coverage") or {}
     checks = {
-        "named_source": bool(str(entry.get("source", "")).strip()),
-        "usable_licence": bool(lic) and lic.lower() not in {"unknown", "none", "tbd", "proprietary"},
-        "point_in_time_timestamps": bool(entry.get("timestamps", False)),
+        "named_source": named_text(entry.get("source")),
+        "usable_licence": named_text(lic) and lic.strip().lower() != "proprietary",
+        "point_in_time_timestamps": entry.get("timestamps") is True,
         "measured_coverage": bool(isinstance(coverage, dict) and len(coverage) > 0),
         "sha256": _valid_sha256(entry.get("sha256", "")),
     }
@@ -75,8 +80,7 @@ def admission_gate(entry: dict[str, Any]) -> dict[str, bool]:
 
 
 def _valid_sha256(value: Any) -> bool:
-    s = str(value)
-    return len(s) == 64 and all(c in "0123456789abcdef" for c in s)
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
 
 
 def register_dataset(
@@ -101,8 +105,8 @@ def register_dataset(
     p = Path(path)
     if not p.is_absolute():
         p = base / p
-    if not p.exists():
-        raise FileNotFoundError(f"dataset file not found: {p}")
+    if not p.is_file():
+        raise FileNotFoundError(f"dataset file missing or not a regular file: {p}")
     entry: dict[str, Any] = {
         "source": source,
         "licence": licence,
@@ -110,7 +114,7 @@ def register_dataset(
         "sha256": sha256_file(p),
         "bytes": p.stat().st_size,
         "rows": rows,
-        "timestamps": bool(timestamps),
+        "timestamps": timestamps,
         "coverage": coverage or {},
         "synthetic": bool(synthetic),
         "notes": notes,
@@ -140,19 +144,36 @@ def verify_manifest(
     base = Path(base_dir) if base_dir is not None else DATA_DIR
     wanted = set(names) if names is not None else None
     problems: list[str] = []
-    for name, entry in (m.get("datasets") or {}).items():
+    datasets = m.get("datasets")
+    if not isinstance(datasets, dict):
+        return ["manifest: datasets must be a mapping"]
+    if wanted is not None:
+        problems.extend(f"{name}: dataset not registered" for name in sorted(wanted - datasets.keys()))
+    for name, entry in datasets.items():
         if wanted is not None and name not in wanted:
+            continue
+        if not isinstance(entry, dict):
+            problems.append(f"{name}: invalid manifest entry")
             continue
         checks = admission_gate(entry)
         for k in REQUIRED_GATE_FIELDS:
             if not checks.get(k, False):
                 problems.append(f"{name}: admission gate failed on {k}")
-        p = Path(entry.get("path", ""))
+        raw_path = entry.get("path")
+        if not isinstance(raw_path, str) or not raw_path.strip():
+            problems.append(f"{name}: invalid file path")
+            continue
+        p = Path(raw_path)
         if not p.is_absolute():
             p = base / p
-        if not p.exists():
-            problems.append(f"{name}: file missing ({p})")
+        if not p.is_file():
+            problems.append(f"{name}: file missing or not a regular file ({p})")
             continue
-        if sha256_file(p) != entry.get("sha256"):
-            problems.append(f"{name}: SHA-256 mismatch")
+        try:
+            if sha256_file(p) != entry.get("sha256"):
+                problems.append(f"{name}: SHA-256 mismatch")
+            elif "bytes" in entry and (type(entry["bytes"]) is not int or entry["bytes"] != p.stat().st_size):
+                problems.append(f"{name}: invalid or mismatched byte count")
+        except OSError:
+            problems.append(f"{name}: file unreadable")
     return problems

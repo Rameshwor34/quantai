@@ -16,7 +16,10 @@ import pandas as pd
 
 
 def _as_ts(d: object) -> pd.Timestamp:
-    return pd.Timestamp(d).normalize()
+    ts = pd.Timestamp(d)
+    if pd.isna(ts) or ts.tz is not None:
+        raise ValueError("membership dates must be nonmissing timezone-naive calendar dates")
+    return ts.normalize()
 
 
 @dataclass
@@ -31,12 +34,19 @@ class PointInTimeUniverse:
     @classmethod
     def from_intervals(cls, frame: pd.DataFrame) -> PointInTimeUniverse:
         """Build from a frame with columns ``ticker, start, end`` (end may be NaT/None)."""
+        from quantai.data.audit import membership_check
+
+        if "end" not in frame.columns:
+            frame = frame.assign(end=None)
+        checked = membership_check(frame)
+        if not checked["passed"]:
+            raise ValueError(f"invalid membership intervals: {checked['issues']}")
         intervals: dict[str, list[tuple[pd.Timestamp, pd.Timestamp | None]]] = {}
         for row in frame.itertuples(index=False):
             ticker = str(row.ticker)
             start = _as_ts(row.start)
             end_raw = getattr(row, "end", None)
-            end = None if end_raw is None or pd.isna(end_raw) else _as_ts(end_raw)
+            end = None if end_raw is None or pd.isna(end_raw) or end_raw in ("", "NaT") else _as_ts(end_raw)
             intervals.setdefault(ticker, []).append((start, end))
         return cls(intervals)
 
@@ -51,13 +61,18 @@ class PointInTimeUniverse:
         Intra-year changes must be patched by adding snapshots (e.g. fja05680/sp500).
         """
         dates = sorted(_as_ts(d) for d in snapshots)
+        if len(set(dates)) != len(dates):
+            raise ValueError("duplicate normalized snapshot dates")
         if not dates:
             return cls({})
         lookup = {_as_ts(k): set(map(str, v)) for k, v in snapshots.items()}
         intervals: dict[str, list[tuple[pd.Timestamp, pd.Timestamp | None]]] = {}
         end_ts = _as_ts(end) if end is not None else None
+        if end_ts is not None and end_ts < dates[-1]:
+            raise ValueError("snapshot end precedes final snapshot")
         for i, d in enumerate(dates):
-            nxt = dates[i + 1] if i + 1 < len(dates) else end_ts
+            # Intervals are inclusive: previous membership expires before the new snapshot.
+            nxt = dates[i + 1] - pd.Timedelta(days=1) if i + 1 < len(dates) else end_ts
             for ticker in lookup[d]:
                 intervals.setdefault(ticker, []).append((d, nxt))
         return cls(intervals)
@@ -93,6 +108,12 @@ class PointInTimeUniverse:
     ) -> pd.DataFrame:
         """Return a copy of a wide (date x ticker) panel with non-members masked."""
         idx = pd.DatetimeIndex(dates if dates is not None else panel.index)
+        if idx.hasnans or idx.tz is not None or not idx.is_unique or not idx.is_monotonic_increasing:
+            raise ValueError("panel dates must be unique, increasing, nonmissing and timezone-naive")
+        if not panel.columns.is_unique or not all(isinstance(t, str) and t.strip() for t in panel.columns):
+            raise ValueError("panel tickers must be unique nonempty strings")
+        if dates is not None and not pd.DatetimeIndex(panel.index).equals(idx):
+            raise ValueError("explicit dates must match ordered panel observation labels")
         mask = pd.DataFrame(False, index=idx, columns=panel.columns)
         idx_norm = idx.normalize()
         for ticker in panel.columns:

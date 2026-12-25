@@ -90,7 +90,9 @@ def wide_from_long(
     """Pivot a long (date, ticker, value) frame to wide (date x ticker)."""
     df = long_df.copy()
     df[date_col] = pd.to_datetime(df[date_col])
-    wide = df.pivot_table(index=date_col, columns=ticker_col, values=value_col, aggfunc="last")
+    if df[date_col].isna().any() or df[ticker_col].isna().any() or df.duplicated([date_col, ticker_col]).any():
+        raise ValueError("wide panel requires unique nonmissing (date, ticker) observations")
+    wide = df.pivot(index=date_col, columns=ticker_col, values=value_col)
     wide = wide.sort_index()
     wide.index.name = "date"
     wide.columns.name = None
@@ -99,7 +101,13 @@ def wide_from_long(
 
 def load_price_panel(path: str | Path) -> dict[str, pd.DataFrame]:
     """Load the long synthetic/Kaggle panel into wide close and volume frames."""
+    from quantai.data.audit import schema_check
+
     long_df = read_table(path)
+    checked = schema_check(long_df)
+    if not checked["passed"]:
+        raise ValueError(f"invalid price panel: {checked['issues']}")
+    long_df[["close", "volume"]] = long_df[["close", "volume"]].apply(pd.to_numeric)
     close = wide_from_long(long_df, "close")
     volume = wide_from_long(long_df, "volume")
     close = close.astype(float)
@@ -108,7 +116,12 @@ def load_price_panel(path: str | Path) -> dict[str, pd.DataFrame]:
 
 
 def load_membership(path: str | Path) -> pd.DataFrame:
+    from quantai.data.audit import membership_check
+
     df = read_table(path)
+    checked = membership_check(df)
+    if not checked["passed"]:
+        raise ValueError(f"invalid membership: {checked['issues']}")
     df["ticker"] = df["ticker"].astype(str)
     df["start"] = pd.to_datetime(df["start"])
     if "end" in df.columns:

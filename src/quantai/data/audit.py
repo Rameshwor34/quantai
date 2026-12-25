@@ -44,18 +44,21 @@ def schema_check(panel: pd.DataFrame, *, max_zero_volume_share: float = 0.05) ->
     volume = pd.to_numeric(d["volume"], errors="coerce")
 
     n_bad_dates = int(dates.isna().sum())
-    n_null_close = int(close.isna().sum())
+    n_null_close = int((~np.isfinite(close.to_numpy(dtype=float, na_value=np.nan))).sum())
     n_nonpos_close = int((close <= 0).sum())
     n_neg_volume = int((volume < 0).sum())
-    n_null_ticker = int(d["ticker"].isna().sum())
+    n_invalid_volume = int((~np.isfinite(volume.to_numpy(dtype=float, na_value=np.nan))).sum())
+    n_null_ticker = int((~d["ticker"].map(lambda t: isinstance(t, str) and bool(t.strip()) and t == t.strip())).sum())
     n_dupes = int(pd.DataFrame({"date": dates, "ticker": d["ticker"]}).duplicated().sum())
     zero_vol_share = float((volume.fillna(0) == 0).mean()) if len(d) else 0.0
 
+    _issue(issues, d.empty, "empty price panel")
     _issue(issues, n_bad_dates > 0, f"{n_bad_dates} unparseable dates")
     _issue(issues, n_null_ticker > 0, f"{n_null_ticker} rows without a ticker")
-    _issue(issues, n_null_close > 0, f"{n_null_close} null or non-numeric prices")
+    _issue(issues, n_null_close > 0, f"{n_null_close} null, non-numeric or infinite prices")
     _issue(issues, n_nonpos_close > 0, f"{n_nonpos_close} non-positive prices")
     _issue(issues, n_neg_volume > 0, f"{n_neg_volume} negative volumes")
+    _issue(issues, n_invalid_volume > 0, f"{n_invalid_volume} non-finite volumes")
     _issue(issues, n_dupes > 0, f"{n_dupes} duplicate (date, ticker) rows")
     _issue(warnings, zero_vol_share > max_zero_volume_share,
            f"zero-volume share {zero_vol_share:.1%} above {max_zero_volume_share:.0%}")
@@ -73,6 +76,7 @@ def schema_check(panel: pd.DataFrame, *, max_zero_volume_share: float = 0.05) ->
         "non_positive_prices": n_nonpos_close,
         "null_prices": n_null_close,
         "negative_volumes": n_neg_volume,
+        "invalid_volumes": n_invalid_volume,
         "zero_volume_share": zero_vol_share,
     }
 
@@ -93,12 +97,16 @@ def membership_check(membership: pd.DataFrame, panel: pd.DataFrame | None = None
     start = pd.to_datetime(m["start"], errors="coerce")
     end = pd.to_datetime(m["end"], errors="coerce")  # NaT = still listed
     n_bad_start = int(start.isna().sum())
+    n_bad_end = int((end.isna() & m["end"].notna() & ~m["end"].astype(str).str.strip().isin(["", "NaT"])).sum())
+    n_bad_ticker = int((~m["ticker"].map(lambda t: isinstance(t, str) and bool(t.strip()) and t == t.strip())).sum())
     n_inverted = int((end.notna() & start.notna() & (end < start)).sum())
     iv = pd.DataFrame({"ticker": m["ticker"], "start": start, "end": end}).sort_values(["ticker", "start"])
     prev_end = iv.groupby("ticker")["end"].shift(1)
     again = iv["ticker"].duplicated()
     n_overlap = int((again & (prev_end.isna() | (iv["start"] <= prev_end))).sum())
     _issue(issues, n_bad_start > 0, f"{n_bad_start} intervals without a start date")
+    _issue(issues, n_bad_end > 0, f"{n_bad_end} intervals with malformed end dates")
+    _issue(issues, n_bad_ticker > 0, f"{n_bad_ticker} intervals without a valid ticker")
     _issue(issues, n_inverted > 0, f"{n_inverted} intervals end before they start")
     _issue(issues, n_overlap > 0, f"{n_overlap} overlapping intervals")
     out: dict[str, Any] = {
@@ -107,7 +115,7 @@ def membership_check(membership: pd.DataFrame, panel: pd.DataFrame | None = None
         "ended": int(end.notna().sum()),
         "tickers_with_several_intervals": int(iv.loc[again, "ticker"].nunique()),
     }
-    if panel is not None and not missing:
+    if panel is not None and not issues:
         dates = pd.to_datetime(panel["date"], errors="coerce").to_numpy()
         inside = np.zeros(len(panel), dtype=bool)
         rows_of = panel.reset_index(drop=True).groupby("ticker").indices
@@ -196,10 +204,19 @@ def cross_source_audit(
     constant factor) and the stability of the level ratio a/b. A split applied in one source but
     not the other shows up as a return mismatch on that date.
     """
+    if not np.isfinite(tol) or tol < 0 or not 0 <= max_mismatch_rate <= 1 or max_tickers < 1:
+        raise ValueError("invalid cross-source audit settings")
     a = source_a.loc[:, ["date", "ticker", "close"]].copy()
     b = source_b.loc[:, ["date", "ticker", "close"]].copy()
     for f in (a, b):
         f["date"] = pd.to_datetime(f["date"])
+        f["close"] = pd.to_numeric(f["close"], errors="coerce")
+        if (
+            f["date"].isna().any() or not np.isfinite(f["close"].to_numpy(dtype=float, na_value=np.nan)).all() or (f["close"] <= 0).any()
+            or f.duplicated(["date", "ticker"]).any()
+            or not f["ticker"].map(lambda t: isinstance(t, str) and bool(t.strip()) and t == t.strip()).all()
+        ):
+            raise ValueError("invalid or duplicate cross-source observations")
     shared = sorted(set(a["ticker"]) & set(b["ticker"]))
     rng = np.random.default_rng(seed)
     if len(shared) > max_tickers:
@@ -231,8 +248,13 @@ def cross_source_audit(
         only_a += int(len(wa.index.difference(wb.index)))
         only_b += int(len(wb.index.difference(wa.index)))
         common = wa.index.intersection(wb.index)
-        ra = wa.reindex(common).pct_change().iloc[1:]
-        rb = wb.reindex(common).pct_change().iloc[1:]
+        # Compare identical adjacent vendor intervals, not multi-bar changes spanning
+        # a date observed by only one source. Calendar weekends remain admissible.
+        prev_a = wa.index.to_series().shift(1).reindex(common)
+        prev_b = wb.index.to_series().shift(1).reindex(common)
+        matched = prev_a.eq(prev_b) & prev_a.notna()
+        ra = wa.pct_change(fill_method=None).reindex(common)[matched]
+        rb = wb.pct_change(fill_method=None).reindex(common)[matched]
         diff = (ra - rb).abs()
         bad = diff > tol
         n = int(diff.notna().sum())
@@ -244,6 +266,7 @@ def cross_source_audit(
             "ticker": t,
             "overlap_days": int(len(common)),
             "returns_compared": n,
+            "mismatched_intervals_excluded": max(0, len(common) - 1 - n),
             "mismatches": k,
             "level_ratio_log_std": float(ratio.std(ddof=1)) if len(ratio) > 1 else 0.0,
         })

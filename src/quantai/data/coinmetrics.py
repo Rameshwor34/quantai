@@ -48,8 +48,7 @@ def difficulty_from_hashrate(hashrate_ths: pd.Series | np.ndarray, blocks: pd.Se
     b = np.asarray(blocks, dtype=float)
     with np.errstate(divide="ignore", invalid="ignore"):
         d = h * 1e12 * SECONDS_PER_DAY / (b * TWO_32)
-    d[~np.isfinite(d) | (b <= 0)] = np.nan
-    return d
+    return np.where(np.isfinite(d) & (b > 0) & (h > 0), d, np.nan)
 
 
 def read_btc_daily(path: str | Path) -> pd.DataFrame:
@@ -70,6 +69,14 @@ def btc_monthly_from_daily(daily: pd.DataFrame, *, complete_months_only: bool = 
     simple return. An incomplete final month is dropped so the last change is not biased.
     """
     d = daily.copy()
+    d["date"] = pd.to_datetime(d["date"])
+    if d["date"].isna().any() or d["date"].dt.tz is not None or (d["date"] != d["date"].dt.normalize()).any() or d["date"].duplicated().any():
+        raise ValueError("daily BTC observations require unique timezone-naive calendar dates")
+    d = d.sort_values("date")
+    for col in ("price", "difficulty", "blocks"):
+        d[col] = pd.to_numeric(d[col], errors="coerce")
+        if not np.isfinite(d[col]).all() or (d[col] <= 0).any():
+            raise ValueError(f"daily BTC {col} must be finite and positive")
     d["month"] = d["date"].dt.to_period("M")
     g = d.groupby("month")
     out = pd.DataFrame(
@@ -81,10 +88,18 @@ def btc_monthly_from_daily(daily: pd.DataFrame, *, complete_months_only: bool = 
         }
     )
     if complete_months_only and len(out):
-        last = out.index[-1]
-        if out["last_date"].iloc[-1] < last.to_timestamp(how="end").normalize():
+        complete = out["n_days"].to_numpy() == out.index.days_in_month
+        # Only boundary partial months may be discarded. A missing interior month
+        # or day would silently turn a multi-month difference into a monthly one.
+        if not complete[0]:
+            out = out.iloc[1:]
+            complete = complete[1:]
+        if len(out) and not complete[-1]:
             out = out.iloc[:-1]
-    out["ret_price"] = out["price"].pct_change()
+            complete = complete[:-1]
+        if not complete.all() or (len(out) > 1 and not np.all(np.diff(out.index.asi8) == 1)):
+            raise ValueError("BTC monthly history contains incomplete interior months")
+    out["ret_price"] = out["price"].pct_change(fill_method=None)
     out = out.reset_index()
     out["month"] = out["month"].dt.to_timestamp()
     return out[["month", "price", "difficulty", "ret_price", "n_days"]]
