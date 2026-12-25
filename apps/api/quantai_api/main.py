@@ -40,6 +40,7 @@ from quantai_api.advanced_research import (
     execution_capacity,
     tail_compare,
 )
+from quantai_api.contract import canonical_json, contract_inventory, stable_operation_id
 from quantai_api.discovery import (
     MAX_PAGE_SIZE,
     IncomparableRuns,
@@ -48,6 +49,7 @@ from quantai_api.discovery import (
     provenance,
     returns_catalogue,
 )
+from quantai_api.metrics import METRICS
 from quantai_api.research import (
     forecast_bootstrap,
     forecast_csv,
@@ -102,6 +104,7 @@ app = FastAPI(
     title="QuantAI API",
     version=__version__,
     description="Evidence-first quant research platform (roadmap F7). " + DISCLAIMER,
+    generate_unique_id_function=stable_operation_id,
 )
 app.add_middleware(ResilienceMiddleware)
 app.add_middleware(
@@ -110,7 +113,8 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
-    expose_headers=["ETag"],
+    expose_headers=["ETag", "X-Request-ID", "X-QuantAI-API-Version", "X-QuantAI-Contract-Version",
+                    "X-QuantAI-Error-Code", "X-QuantAI-Representation-SHA256"],
 )
 
 router = APIRouter()
@@ -198,17 +202,45 @@ def create_run(req: RunRequest, request: Request) -> RunResponse:
     return RunResponse(run_id=run_id)
 
 
-def _snapshot_response(request: Request, payload: dict) -> Response:
+def _snapshot_response(request: Request, payload: dict, *, canonical: bool = False) -> Response:
     # Hash exactly the bytes served, rather than timestamps or metadata that
     # can stay unchanged across a correction. Revalidate on every use.
-    response = JSONResponse(payload)
-    etag = '"' + hashlib.sha256(response.body).hexdigest() + '"'
-    headers = {"ETag": etag, "Cache-Control": "public, no-cache"}
+    response = Response(canonical_json(payload), media_type="application/json") if canonical else JSONResponse(payload)
+    digest = hashlib.sha256(response.body).hexdigest()
+    etag = '"' + digest + '"'
+    headers = {"ETag": etag, "Cache-Control": "public, no-cache", "X-QuantAI-Representation-SHA256": digest}
     candidates = request.headers.get("if-none-match", "").split(",")
     if any(token.strip().removeprefix("W/") in ("*", etag) for token in candidates):
         return Response(status_code=304, headers=headers)
     response.headers.update(headers)
     return response
+
+
+@router.get("/health/live")
+def liveness() -> JSONResponse:
+    """Process responding; does not inspect data or readiness."""
+    return JSONResponse({"status": "alive", "api_version": __version__,
+                         "scope": "process response only; readiness is separate"})
+
+
+@router.get("/metrics")
+def metrics() -> JSONResponse:
+    """Aggregate local process metrics; never includes identities or raw data."""
+    return JSONResponse(METRICS.snapshot())
+
+
+@router.get("/contract")
+def api_contract(request: Request) -> Response:
+    """Versioned, canonical OpenAPI digest and validated alias inventory."""
+    return _snapshot_response(request, contract_inventory(request.app.openapi()))
+
+
+@router.get("/contract/schema")
+def contract_schema(request: Request) -> Response:
+    """Exact canonical JSON bytes matching the advertised schema digest."""
+    schema = request.app.openapi()
+    contract_inventory(schema)
+    return _snapshot_response(request, schema, canonical=True)
 
 
 @router.get("/capabilities")
@@ -223,6 +255,8 @@ def capabilities(request: Request) -> Response:
             "research_diagnostics": "approved synthetic panels: historical forecast coverage, bootstrap, drawdowns and CSV summary",
             "mine_sensitivity": "bounded common-seed scenario comparisons and operating-cost scenarios",
             "advanced_research": "synthetic tail-model comparison, coverage/stress, capacity and paired economic diagnostics",
+            "contract_inventory": "versioned OpenAPI canonical snapshot and alias validation",
+            "observability": "server correlation ID, fixed-cardinality process metrics and separate liveness",
         },
         "limits": {"request_bytes": MAX_REQUEST_BYTES, "catalogue_page_size": MAX_PAGE_SIZE},
         "resilience": {

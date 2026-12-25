@@ -198,6 +198,6 @@ def test_capabilities_disclose_scope_and_limits(client):
     assert data["api_version"]
     assert data["training"] is data["live_trading"] is data["live_market_data"] is False
     assert data["limits"] == {"request_bytes": 16 * 1024, "catalogue_page_size": 100}
-    assert client.get("/runs", headers={"Origin": "http://localhost:8001"}).headers[
+    assert "ETag" in client.get("/runs", headers={"Origin": "http://localhost:8001"}).headers[
         "access-control-expose-headers"
-    ] == "ETag"
+    ].split(", ")

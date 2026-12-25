@@ -10,12 +10,15 @@ import logging
 import math
 import re
 import threading
+import uuid
 from urllib.parse import parse_qsl
 
 from fastapi.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from quantai_api import __version__
+from quantai_api.contract import CONTRACT_VERSION
+from quantai_api.metrics import METRICS
 
 MAX_REQUEST_BYTES = 16 * 1024
 MAX_QUERY_BYTES = 4096
@@ -111,13 +114,20 @@ class ResilienceMiddleware:
             return
         method = scope.get("method")
         path = scope.get("path", "")
+        # Server-generated only: never trust or retain inbound correlation IDs.
+        request_id = uuid.uuid4().hex.encode("ascii")
+        observed = path not in ("/metrics", "/api/metrics")
+        started_ns = METRICS.begin() if observed else None
+        consumed_bytes = 0
+        sent_status = None
+        sent_bytes = 0
         # All current responses are bounded, buffered HTTP representations.
         start: Message | None = None
         output = bytearray()
         done = False
 
         async def guarded_send(event: Message) -> None:
-            nonlocal start, done
+            nonlocal start, done, sent_status, sent_bytes
             if done:
                 return
             if event["type"] == "http.response.start":
@@ -148,17 +158,21 @@ class ResilienceMiddleware:
             # health or accidental header-bearing private responses.
             headers = [(k, v) for k, v in original if k.lower() not in {
                 b"cache-control", b"x-content-type-options", b"x-quantai-api-version", b"x-quantai-error-code",
+                b"x-request-id", b"x-quantai-contract-version",
             }]
             headers.extend([
                 (b"cache-control", b"public, no-cache" if allow_public else b"private, no-store"),
                 (b"x-content-type-options", b"nosniff"),
                 (b"x-quantai-api-version", __version__.encode("ascii")),
+                (b"x-request-id", request_id),
+                (b"x-quantai-contract-version", CONTRACT_VERSION.encode("ascii")),
             ])
             if status >= 400:
                 headers.append((b"x-quantai-error-code", _error_code(status)))
             done = True
             await send({**start, "headers": headers})
             await send({"type": "http.response.body", "body": bytes(output), "more_body": False})
+            sent_status, sent_bytes = status, len(output)
 
         async def reject(status: int, detail, headers=None):
             nonlocal start
@@ -203,6 +217,7 @@ class ResilienceMiddleware:
                     await reject(400, "invalid request framing")
                     return
                 chunk = event.get("body", b"")
+                consumed_bytes += len(chunk)
                 if len(chunk) > MAX_REQUEST_BYTES - len(body):
                     await reject(413, "request body too large")
                     return
@@ -266,8 +281,11 @@ class ResilienceMiddleware:
             if done:
                 raise
             # Do not log raw exception strings, user inputs, local paths or artifacts.
-            logger.error("API request failed before completion (%s)", type(exc).__name__)
+            logger.error("API request failed before completion (%s), request_id=%s", type(exc).__name__, request_id.decode("ascii"))
             await reject(500, "internal service error")
         finally:
             if acquired:
                 _ADMISSION.release()
+            if started_ns is not None:
+                METRICS.finish(start_ns=started_ns, method=method, status=sent_status,
+                               request_bytes=consumed_bytes, response_bytes=sent_bytes)
