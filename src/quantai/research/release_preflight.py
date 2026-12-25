@@ -40,6 +40,9 @@ ADDITIONAL_CLI = (
     "scripts/build_attested_equity_panel.py", "scripts/materialize_development_artifact.py",
     "scripts/audit_h4_robustness.py", "scripts/audit_btcx_structural_drift.py",
     "scripts/audit_registered_checkpoint.py",
+    "scripts/replay_equity_asof.py", "scripts/run_prospective_fixture.py",
+    "scripts/audit_h4_intervals.py", "scripts/audit_btcx_calibration_receipt.py",
+    "scripts/snapshot_observed_runtime.py",
 )
 
 
