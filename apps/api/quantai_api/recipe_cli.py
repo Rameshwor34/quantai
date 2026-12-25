@@ -15,6 +15,14 @@ from quantai_api.consumer_batch import (
     review_batch,
     verify_batch_report,
 )
+from quantai_api.consumer_conformance import (
+    MAX_CONFORMANCE_ENVELOPE,
+    execute_conformance,
+    make_plan,
+    parse_conformance_input,
+    review_plan,
+    verify_conformance_report,
+)
 from quantai_api.consumer_contract import (
     admit_consumer,
     consumer_inventory,
@@ -111,11 +119,18 @@ def _parser() -> argparse.ArgumentParser:
         if name == "batch-execute":
             command.add_argument("--execute-local", action="store_true",
                                  help="explicit sequential local TestClient batch; no retries")
+    for name in ("conformance-draft", "conformance-review", "conformance-execute", "conformance-verify"):
+        command = commands.add_parser(name, help="bounded local equivalent-wire conformance workflow")
+        command.add_argument("--input", type=Path, help="bounded JSON input; default stdin")
+        if name == "conformance-draft":
+            command.add_argument("--emit-plan", action="store_true", help="explicitly output reviewed synthetic settings")
+        if name == "conformance-execute":
+            command.add_argument("--execute-local", action="store_true", help="explicit sequential local test only")
     return p
 
 
-def _read(path: Path | None, *, envelope: bool = False, result: bool = False, audit: bool = False, batch: bool = False) -> dict:
-    limit = MAX_BATCH_ENVELOPE if batch else MAX_AUDIT_ENVELOPE if audit else MAX_RESULT_ENVELOPE_BYTES if result else MAX_ENVELOPE_BYTES if envelope else MAX_DOCUMENT_BYTES
+def _read(path: Path | None, *, envelope: bool = False, result: bool = False, audit: bool = False, batch: bool = False, conformance: bool = False) -> dict:
+    limit = MAX_CONFORMANCE_ENVELOPE if conformance else MAX_BATCH_ENVELOPE if batch else MAX_AUDIT_ENVELOPE if audit else MAX_RESULT_ENVELOPE_BYTES if result else MAX_ENVELOPE_BYTES if envelope else MAX_DOCUMENT_BYTES
     try:
         if path is None:
             raw = sys.stdin.buffer.read(limit + 1)
@@ -124,7 +139,7 @@ def _read(path: Path | None, *, envelope: bool = False, result: bool = False, au
                 raw = source.read(limit + 1)
     except OSError:
         raise ClientContractError("recipe input unavailable") from None
-    return parse_batch_input(raw) if batch else parse_audit_input(raw) if audit else parse_result_envelope(raw) if result else parse_document(raw, envelope=envelope)
+    return parse_conformance_input(raw) if conformance else parse_batch_input(raw) if batch else parse_audit_input(raw) if audit else parse_result_envelope(raw) if result else parse_document(raw, envelope=envelope)
 
 
 def _print(payload: dict) -> None:
@@ -165,7 +180,7 @@ def _execute(document: dict, contract, attempt: int, *, consumer=None) -> tuple[
     return report, 0 if verified.status_code in (200, 304) else 3
 
 
-def _execute_batch(consumer, manifest: dict) -> tuple[dict, int]:
+def _execute_batch(consumer, manifest: dict, *, conformance: bool = False) -> tuple[dict, int]:
     from fastapi.testclient import TestClient
 
     from quantai_api.main import app
@@ -179,12 +194,14 @@ def _execute_batch(consumer, manifest: dict) -> tuple[dict, int]:
     app.state.store = WebStore(public)
     try:
         with TestClient(app) as client:
-            result = execute_batch(client, consumer, manifest)
+            result = execute_conformance(client, consumer, manifest) if conformance else execute_batch(client, consumer, manifest)
     finally:
         if had_store:
             app.state.store = previous
         else:
             del app.state.store
+    if conformance:
+        return result, 0 if not (result["comparison_counts"]["difference"] or result["comparison_counts"]["unavailable"]) else 3
     failed = result["counts"]["verified_error"] + result["counts"]["verification_failure"] + result["counts"]["skipped"]
     return result, 3 if failed else 0
 
@@ -193,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         # Check explicit action before reading input or creating a TestClient.
-        if args.action in ("execute", "consumer-execute", "batch-execute") and not args.execute_local:
+        if args.action in ("execute", "consumer-execute", "batch-execute", "conformance-execute") and not args.execute_local:
             raise ClientContractError("execution requires --execute-local")
         if args.action == "capture-contract":
             _print(capture_release(Path(__file__).resolve().parents[3], args.commit))
@@ -212,6 +229,28 @@ def main(argv: list[str] | None = None) -> int:
             if set(data) != {"prior", "current", "document"}:
                 raise ClientContractError("recipe impact requires prior/current snapshots and reviewed document")
             _print(recipe_impact(data["prior"], data["current"], data["document"]))
+            return 0
+        if args.action.startswith("conformance-"):
+            from quantai_api.main import app
+
+            schema = app.openapi()
+            inventory = contract_inventory(schema)
+            consumer = admit_consumer(canonical_json(schema), inventory, expected_sha256=inventory["canonical_schema_sha256"])
+            data = _read(args.input, conformance=True)
+            if args.action == "conformance-draft" and set(data) == {"documents"}:
+                plan = make_plan(consumer, data["documents"])
+            elif args.action == "conformance-review":
+                plan = data
+            elif args.action == "conformance-execute":
+                result, status = _execute_batch(consumer, data, conformance=True)
+                _print(result)
+                return status
+            elif args.action == "conformance-verify" and set(data) == {"plan", "report"}:
+                _print(verify_conformance_report(consumer, data["plan"], data["report"]))
+                return 0
+            else:
+                raise ClientContractError("invalid conformance workflow envelope")
+            _print(plan if getattr(args, "emit_plan", False) else review_plan(consumer, plan))
             return 0
         if args.action.startswith("batch-"):
             from quantai_api.main import app
