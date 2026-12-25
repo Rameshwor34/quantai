@@ -16,6 +16,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from quantai.btcx.data import (
+    TEST_MAX_STEP,
     TEST_MIN_STEP,
     TRAIN_MAX_STEP,
     BtcxGraph,
@@ -42,18 +43,28 @@ def _set_torch(seed: int) -> None:
 # Node-feature models (trees / linear)
 # ---------------------------------------------------------------------------
 
+def _registered_masks(graph: BtcxGraph) -> tuple[np.ndarray, np.ndarray]:
+    valid = np.isin(graph.labels, [0, 1])
+    train = valid & (graph.step >= 1) & (graph.step <= TRAIN_MAX_STEP)
+    test = valid & (graph.step >= TEST_MIN_STEP) & (graph.step <= TEST_MAX_STEP)
+    if set(graph.labels[train]) != {0, 1}:
+        raise ValueError("BTC-X training requires both labelled classes")
+    if not test.any():
+        raise ValueError("BTC-X requires labelled nodes inside the registered test window")
+    return train, test
+
+
 def train_node_model(model_name: str, graph: BtcxGraph, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
     x = node_feature_matrix(graph, include_degree=True)
     y = graph.labels
-    train_mask = np.isin(y, [0, 1]) & (graph.step <= TRAIN_MAX_STEP)
-    test_mask = np.isin(y, [0, 1]) & (graph.step >= TEST_MIN_STEP)
+    train_mask, test_mask = _registered_masks(graph)
     test_idx = np.where(test_mask)[0]
     x_tr, y_tr = x[train_mask], y[train_mask]
     if model_name == "logistic":
         model = Pipeline(
             [
                 ("scaler", StandardScaler()),
-                ("clf", LogisticRegression(class_weight="balanced", max_iter=1000, C=1.0)),
+                ("clf", LogisticRegression(class_weight="balanced", max_iter=1000, C=1.0, random_state=int(seed))),
             ]
         )
     elif model_name == "random_forest":
@@ -99,8 +110,11 @@ def _causal_norm_adj(src: np.ndarray, dst: np.ndarray, n_nodes: int, mode: str) 
     """Sparse (N x N) normalized causal adjacency. mode='gcn' (sym + self loops) or 'mean' (row-mean)."""
     if mode == "gcn":
         loop = np.arange(n_nodes, dtype=np.int64)
-        s = np.concatenate([src, dst, loop])
-        d = np.concatenate([dst, src, loop])
+        # The input has already been temporally oriented; re-adding dst -> src
+        # here would leak information from future nodes into earlier messages.
+        nonloop = src != dst
+        s = np.concatenate([src[nonloop], loop])
+        d = np.concatenate([dst[nonloop], loop])
         deg = np.bincount(d, minlength=n_nodes).astype(np.float32)
         norm = 1.0 / np.sqrt(np.maximum(deg[s], 1.0) * np.maximum(deg[d], 1.0))
         indices = torch.tensor(np.vstack([d, s]), dtype=torch.long)
@@ -266,8 +280,7 @@ def train_gnn_model(
     """Train GCN / GraphSAGE / EvolveGCN and return (test_idx, illicit probability)."""
     _set_torch(seed)
     y = graph.labels
-    train_mask = np.isin(y, [0, 1]) & (graph.step <= TRAIN_MAX_STEP)
-    test_mask = np.isin(y, [0, 1]) & (graph.step >= TEST_MIN_STEP)
+    train_mask, test_mask = _registered_masks(graph)
     test_idx = np.where(test_mask)[0]
     x_np = node_feature_matrix(graph, include_degree=False).astype(np.float32)
     x = torch.tensor(x_np)

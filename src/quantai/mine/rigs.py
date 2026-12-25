@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 RIGS: dict[str, dict] = {
     "s19j_pro": {
         "id": "s19j_pro",
@@ -30,20 +32,41 @@ RIGS: dict[str, dict] = {
 }
 
 
+def _validate_rig(base: dict) -> dict:
+    for key in ("hashrate_ths", "efficiency_j_th", "power_w", "price_usd"):
+        try:
+            value = float(base[key])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"rig {key} must be numeric") from exc
+        if not math.isfinite(value) or value < 0 or (key != "price_usd" and value == 0):
+            raise ValueError(f"rig {key} must be finite and {'nonnegative' if key == 'price_usd' else 'positive'}")
+        base[key] = value
+    if not math.isclose(base["power_w"], base["hashrate_ths"] * base["efficiency_j_th"], rel_tol=1e-6):
+        raise ValueError("rig power_w must equal hashrate_ths * efficiency_j_th")
+    return base
+
+
 def get_rig(rig: str | dict) -> dict:
-    """Resolve a rig id (or a full custom rig dict) with defaults."""
+    """Resolve reference/custom hardware; derive missing physical quantities consistently."""
     if isinstance(rig, dict):
         base = dict(RIGS.get(str(rig.get("id", "")), RIGS["s21_pro"]))
-        base.update({k: v for k, v in rig.items() if v is not None})
-        if "hashrate_ths" not in rig and "power_w" in rig and "efficiency_j_th" in rig:
-            base["hashrate_ths"] = float(rig["power_w"]) / float(rig["efficiency_j_th"])
-        if "power_w" not in rig and "efficiency_j_th" in rig and "hashrate_ths" in rig:
-            base["power_w"] = float(rig["efficiency_j_th"]) * float(rig["hashrate_ths"])
-        return base
+        supplied = {k: v for k, v in rig.items() if v is not None}
+        base.update(supplied)
+        hardware = set(supplied) & {"hashrate_ths", "power_w", "efficiency_j_th"}
+        try:
+            if "power_w" not in hardware:
+                base["power_w"] = float(base["hashrate_ths"]) * float(base["efficiency_j_th"])
+            elif "hashrate_ths" not in hardware and "efficiency_j_th" in hardware:
+                base["hashrate_ths"] = float(base["power_w"]) / float(base["efficiency_j_th"])
+            elif "efficiency_j_th" not in hardware:
+                base["efficiency_j_th"] = float(base["power_w"]) / float(base["hashrate_ths"])
+        except (ZeroDivisionError, TypeError, ValueError) as exc:
+            raise ValueError("invalid custom rig physical quantities") from exc
+        return _validate_rig(base)
     key = str(rig).strip().lower()
     if key not in RIGS:
         raise ValueError(f"unknown rig {rig!r}; choose one of {sorted(RIGS)}")
-    return dict(RIGS[key])
+    return _validate_rig(dict(RIGS[key]))
 
 
 def list_rigs() -> list[dict]:

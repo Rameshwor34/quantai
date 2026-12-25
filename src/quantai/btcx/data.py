@@ -58,44 +58,60 @@ class BtcxGraph:
         }
 
 
+def _integral_column(values: pd.Series, name: str) -> np.ndarray:
+    """Reject lossy integer coercions, including in large transaction identifiers."""
+    try:
+        numeric = pd.to_numeric(values, errors="raise")
+        if numeric.isna().any() or pd.api.types.is_bool_dtype(numeric.dtype):
+            raise ValueError
+        if pd.api.types.is_float_dtype(numeric.dtype):
+            a = numeric.to_numpy(dtype=float)
+            if not np.isfinite(a).all() or (np.abs(a) >= 2**53).any() or (a != np.floor(a)).any():
+                raise ValueError
+        if (numeric < -(2**63)).any() or (numeric >= 2**63).any():
+            raise ValueError
+        return numeric.to_numpy(dtype=np.int64)
+    except (ValueError, TypeError, OverflowError) as exc:
+        raise ValueError(f"{name} must contain exact int64 values") from exc
+
+
 def load_btcx_from_frames(nodes: pd.DataFrame, edges: pd.DataFrame, *, name: str) -> BtcxGraph:
-    """Build a BtcxGraph from nodes (tx_id, step, label, f*) and edges (src_tx, dst_tx)."""
+    """Build a validated graph; edge endpoints denote transaction IDs, never row positions."""
     nodes = nodes.copy()
+    if not nodes.columns.is_unique or not edges.columns.is_unique:
+        raise ValueError("node and edge column names must be unique")
+    if nodes.empty or not {"step", "label"} <= set(nodes.columns):
+        raise ValueError("nodes need nonempty step and label columns")
     if "tx_id" not in nodes.columns:
         nodes["tx_id"] = np.arange(len(nodes))
     feat_cols = [c for c in nodes.columns if c not in {"tx_id", "step", "label"}]
-    features = nodes[feat_cols].to_numpy(dtype=np.float32)
-    tx_ids = nodes["tx_id"].to_numpy(dtype=np.int64)
-    edges_df = edges.copy()
-    edges_df.columns = ["src_tx", "dst_tx"]
-    if len(edges_df) and not np.issubdtype(edges_df["src_tx"].dtype, np.integer):
-        # Elliptic uses txId values; map to row positions.
-        id_map = {int(t): i for i, t in enumerate(tx_ids)}
-        src = edges_df["src_tx"].map(id_map).to_numpy()
-        dst = edges_df["dst_tx"].map(id_map).to_numpy()
-    else:
-        src = edges_df["src_tx"].to_numpy()
-        dst = edges_df["dst_tx"].to_numpy()
-    ok = ~pd.isna(src) & ~pd.isna(dst)
-    src_i = src[ok].astype(np.int64)
-    dst_i = dst[ok].astype(np.int64)
-    # If tx ids are not 0..N-1, convert to positional ids.
-    if len(tx_ids) and (tx_ids.min() != 0 or tx_ids.max() != len(tx_ids) - 1):
-        id_map = {int(t): i for i, t in enumerate(tx_ids)}
-        src_i = np.array([id_map.get(int(v), -1) for v in src_i], dtype=np.int64)
-        dst_i = np.array([id_map.get(int(v), -1) for v in dst_i], dtype=np.int64)
-    ok2 = (src_i >= 0) & (dst_i >= 0) & (src_i < len(nodes)) & (dst_i < len(nodes))
-    edge_arr = np.column_stack([src_i[ok2], dst_i[ok2]]).astype(np.int64)
-    n_steps = int(max(49, nodes["step"].max())) if len(nodes) else 49
-    return BtcxGraph(
-        tx_id=tx_ids,
-        step=nodes["step"].to_numpy(dtype=int),
-        features=features,
-        labels=nodes["label"].to_numpy(dtype=int),
-        edges=edge_arr,
-        n_steps=n_steps,
-        name=name,
-    )
+    feature_order = [f"f{i}" for i in range(len(feat_cols))]
+    if not feat_cols or set(feat_cols) != set(feature_order):
+        raise ValueError("features must be contiguous and explicitly named f0, f1, ...")
+    features = nodes[feature_order].to_numpy(dtype=np.float32)
+    if not np.isfinite(features).all():
+        raise ValueError("node features must be finite")
+    tx_ids = _integral_column(nodes["tx_id"], "tx_id")
+    step = _integral_column(nodes["step"], "step")
+    labels = _integral_column(nodes["label"], "label")
+    id_index = pd.Index(tx_ids)
+    if not id_index.is_unique:
+        raise ValueError("transaction IDs must be unique")
+    if (step < 1).any() or (step > TEST_MAX_STEP).any():
+        raise ValueError("step must lie in the registered 1-49 window")
+    if not np.isin(labels, [-1, 0, 1]).all():
+        raise ValueError("labels must be -1, 0 or 1")
+    if edges.shape[1] != 2:
+        raise ValueError("edge table must contain two transaction ID columns")
+    src = id_index.get_indexer(_integral_column(edges.iloc[:, 0], "source edge endpoint"))
+    dst = id_index.get_indexer(_integral_column(edges.iloc[:, 1], "destination edge endpoint"))
+    if (src < 0).any() or (dst < 0).any():
+        raise ValueError("edge endpoints must refer to known transaction IDs")
+    edge_arr = np.column_stack([src, dst]).astype(np.int64)
+    if len(np.unique(edge_arr, axis=0)) != len(edge_arr):
+        raise ValueError("duplicate directed edges are ambiguous")
+    return BtcxGraph(tx_id=tx_ids, step=step, features=features, labels=labels,
+                     edges=edge_arr, n_steps=TEST_MAX_STEP, name=name)
 
 
 def ensure_elliptic_parquet(data_dir: str | Path | None = None) -> Path:
@@ -155,7 +171,9 @@ def oriented_edges(graph: BtcxGraph) -> tuple[np.ndarray, np.ndarray]:
     back = step[src] > step[dst]
     out_src = np.concatenate([src[fwd], dst[back], src[same], dst[same]])
     out_dst = np.concatenate([dst[fwd], src[back], dst[same], src[same]])
-    return out_src.astype(np.int64), out_dst.astype(np.int64)
+    # A reciprocal same-step edge or self-loop must not receive duplicate weight.
+    pairs = np.unique(np.column_stack([out_src, out_dst]), axis=0)
+    return pairs[:, 0].astype(np.int64), pairs[:, 1].astype(np.int64)
 
 
 def node_degrees(graph: BtcxGraph) -> np.ndarray:
@@ -167,10 +185,12 @@ def node_degrees(graph: BtcxGraph) -> np.ndarray:
 
 
 def node_feature_matrix(graph: BtcxGraph, include_degree: bool = True) -> np.ndarray:
-    """Features for node-only models: raw features plus log1p(degree)."""
+    """Raw features plus degree observed at each node's own step (not full-graph degree)."""
     x = graph.features.astype(np.float32)
     if include_degree:
-        deg = np.log1p(node_degrees(graph)).reshape(-1, 1).astype(np.float32)
+        _, dst = oriented_edges(graph)
+        causal_degree = np.bincount(dst, minlength=graph.n_nodes)
+        deg = np.log1p(causal_degree).reshape(-1, 1).astype(np.float32)
         x = np.concatenate([x, deg], axis=1)
     return x
 

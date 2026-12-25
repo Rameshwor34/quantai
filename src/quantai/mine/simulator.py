@@ -15,6 +15,7 @@ Analysis and simulation only. No live trading or mining.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from numbers import Integral
 
 import numpy as np
 
@@ -23,6 +24,8 @@ from quantai.mine.rigs import get_rig
 SECONDS_PER_DAY = 86400.0
 HASHES_PER_TH = 1.0e12
 TWO_POW_32 = float(2**32)
+SIMULATION_VERSION = "lagged-difficulty-v2"
+MAX_PATH_MONTHS = 2_000_000
 KWH_PER_THS_DAY_PER_JTH = 0.024  # 86400 s / 3.6e6 J per kWh
 
 
@@ -39,11 +42,37 @@ class MarketAssumptions:
     diff_trend: float = 0.01
     diff_price_beta: float = 0.35
     diff_shock_vol: float = 0.03
+    initial_price_log_return: float = 0.0
     halving_month: int = 16
     halving_diff_drop: float = -0.10
     horizon_months: int = 24
     n_paths: int = 2000
     seed: int = 42
+
+
+def _value(name: str, value: float, *, lower=None, upper=None, strict_lower=False) -> float:
+    try:
+        x = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{name} must be numeric") from exc
+    if not np.isfinite(x) or (lower is not None and (x < lower or (strict_lower and x == lower))) or (
+        upper is not None and x > upper
+    ):
+        raise ValueError(f"{name} outside finite admissible range")
+    return x
+
+
+def _integer(name: str, value: int, minimum: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, Integral) or value < minimum:
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+    return int(value)
+
+
+def _market(price, difficulty, subsidy, fee_share, pool_fee) -> tuple[float, ...]:
+    return (_value("price", price, lower=0, strict_lower=True),
+            _value("difficulty", difficulty, lower=0, strict_lower=True),
+            _value("subsidy", subsidy, lower=0), _value("fee_share", fee_share, lower=0),
+            _value("pool_fee", pool_fee, lower=0, upper=1))
 
 
 def revenue_per_ths_day(
@@ -55,16 +84,17 @@ def revenue_per_ths_day(
     pool_fee: float = 0.01,
 ) -> float:
     """Mining revenue in USD per TH/s per day (before power)."""
-    if difficulty <= 0:
-        raise ValueError("difficulty must be positive")
+    price, difficulty, subsidy, fee_share, pool_fee = _market(price, difficulty, subsidy, fee_share, pool_fee)
     fees = fee_share * subsidy
-    return float(
-        SECONDS_PER_DAY * HASHES_PER_TH * (subsidy + fees) * price * (1.0 - pool_fee) / (difficulty * TWO_POW_32)
-    )
+    denominator = difficulty * TWO_POW_32
+    if not np.isfinite(denominator) or denominator <= 0:
+        raise ValueError("difficulty cannot be represented in revenue calculation")
+    revenue = SECONDS_PER_DAY * HASHES_PER_TH * (subsidy + fees) * price * (1.0 - pool_fee) / denominator
+    return _value("revenue", revenue, lower=0)
 
 
 def kwh_per_ths_day(efficiency_j_th: float) -> float:
-    return float(efficiency_j_th * KWH_PER_THS_DAY_PER_JTH)
+    return float(_value("efficiency_j_th", efficiency_j_th, lower=0, strict_lower=True) * KWH_PER_THS_DAY_PER_JTH)
 
 
 def breakeven_tariff(
@@ -94,6 +124,7 @@ def miner_margin(
     pool_fee: float = 0.01,
 ) -> dict:
     """Daily revenue, power cost and margin for one rig (USD per day)."""
+    tariff = _value("tariff", tariff, lower=0)
     r = get_rig(rig)
     ths = float(r["hashrate_ths"])
     rev_ths = revenue_per_ths_day(price, difficulty, subsidy=subsidy, fee_share=fee_share, pool_fee=pool_fee)
@@ -102,7 +133,12 @@ def miner_margin(
     kwh = ths * kwh_ths
     power_cost = kwh * tariff
     margin = revenue - power_cost
-    be = rev_ths / kwh_ths if kwh_ths > 0 else 0.0
+    be = rev_ths / kwh_ths
+    ratio = tariff / be if be > 0 else None
+    if not all(np.isfinite(v) for v in (revenue, kwh, power_cost, margin, be)) or (
+        ratio is not None and not np.isfinite(ratio)
+    ):
+        raise ValueError("miner margin calculation produced non-finite output")
     return {
         "rig": r,
         "price": float(price),
@@ -117,7 +153,7 @@ def miner_margin(
         "margin_usd_day": float(margin),
         "margin_per_ths_day": float(margin / ths) if ths > 0 else 0.0,
         "breakeven_tariff": float(be),
-        "margin_at_breakeven_ratio": float(tariff / be) if be > 0 else float("inf"),
+        "margin_at_breakeven_ratio": ratio,
         "profitable": bool(margin > 0),
     }
 
@@ -134,6 +170,7 @@ def halving_scenario(
     halving_diff_drop: float = -0.10,
 ) -> dict:
     """Margin before and after the next halving (subsidy halves, difficulty drops by 10%)."""
+    halving_diff_drop = _value("halving_diff_drop", halving_diff_drop, lower=-1, strict_lower=True, upper=0)
     before = miner_margin(price, difficulty, tariff, rig, subsidy=subsidy, fee_share=fee_share, pool_fee=pool_fee)
     after = miner_margin(
         price,
@@ -171,34 +208,59 @@ def simulate_miner(
     diff_trend: float = 0.01,
     diff_price_beta: float = 0.35,
     diff_shock_vol: float = 0.03,
+    initial_price_log_return: float = 0.0,
     seed: int = 42,
 ) -> dict:
-    """Monte Carlo miner margin with price/difficulty paths and a halving scenario."""
+    """Educational Monte Carlo: monthly drift, annual volatility, lagged price-difficulty link."""
     if subsidy is None:
-        subsidy = 3.125 if horizon_months >= 0 else 3.125
+        subsidy = 3.125
+    price, difficulty, subsidy, fee_share, pool_fee = _market(price, difficulty, subsidy, fee_share, pool_fee)
+    tariff = _value("tariff", tariff, lower=0)
+    volatility = _value("volatility", volatility, lower=0)
+    drift = _value("drift", drift)
+    diff_trend = _value("diff_trend", diff_trend)
+    diff_price_beta = _value("diff_price_beta", diff_price_beta)
+    diff_shock_vol = _value("diff_shock_vol", diff_shock_vol, lower=0)
+    initial_price_log_return = _value("initial_price_log_return", initial_price_log_return)
+    halving_diff_drop = _value("halving_diff_drop", halving_diff_drop, lower=-1, strict_lower=True, upper=0)
+    h = _integer("horizon_months", horizon_months, 1)
+    n = _integer("n_paths", n_paths, 1)
+    halving_month = _integer("halving_month", halving_month, 1)
+    seed = _integer("seed", seed, 0)
+    if h * n > MAX_PATH_MONTHS:
+        raise ValueError("simulation exceeds path-month resource budget")
     r = get_rig(rig)
     ths = float(r["hashrate_ths"])
     kwh_day = ths * kwh_per_ths_day(float(r["efficiency_j_th"]))
     rng = np.random.default_rng(int(seed))
     sigma_m = float(volatility) / np.sqrt(12.0)
-    mu_m = (float(drift) - 0.5 * sigma_m**2)
-    h = max(1, int(horizon_months))
-    n = int(n_paths)
-    # paths[t, p]
-    p_ret = mu_m + sigma_m * rng.standard_normal((h, n))
-    log_p = np.log(price) + np.cumsum(p_ret, axis=0)
-    prices = np.exp(log_p)
-    dlog = diff_trend + diff_price_beta * p_ret + rng.normal(0.0, diff_shock_vol, size=(h, n))
-    subs = np.full((h, n), float(subsidy))
-    if 1 <= int(halving_month) <= h:
-        hm = int(halving_month) - 1
-        dlog[hm] += halving_diff_drop
-        subs[hm:] *= 0.5
-    log_d = np.log(difficulty) + np.cumsum(dlog, axis=0)
-    diffs = np.exp(log_d)
-    fees = fee_share * subs
-    rev_ths = SECONDS_PER_DAY * HASHES_PER_TH * (subs + fees) * prices * (1.0 - pool_fee) / (diffs * TWO_POW_32)
-    margins = ths * rev_ths - kwh_day * float(tariff)
+    with np.errstate(over="ignore", invalid="ignore"):
+        mu_m = float(drift) - 0.5 * sigma_m * sigma_m
+    if not np.isfinite(mu_m):
+        raise ValueError("volatility and drift produce unrepresentable monthly price dynamics")
+    try:
+        with np.errstate(over="raise", divide="raise", invalid="raise"):
+            # paths[t, p]
+            p_ret = mu_m + sigma_m * rng.standard_normal((h, n))
+            log_p = np.log(price) + np.cumsum(p_ret, axis=0)
+            prices = np.exp(log_p)
+            lagged_ret = np.vstack([np.full((1, n), initial_price_log_return), p_ret[:-1]])
+            dlog = diff_trend + diff_price_beta * lagged_ret + rng.normal(0.0, diff_shock_vol, size=(h, n))
+            subs = np.full((h, n), float(subsidy))
+            if 1 <= int(halving_month) <= h:
+                hm = int(halving_month) - 1
+                dlog[hm] += np.log1p(halving_diff_drop)
+                subs[hm:] *= 0.5
+            log_d = np.log(difficulty) + np.cumsum(dlog, axis=0)
+            diffs = np.exp(log_d)
+            fees = fee_share * subs
+            rev_ths = SECONDS_PER_DAY * HASHES_PER_TH * (subs + fees) * prices * (1.0 - pool_fee) / (diffs * TWO_POW_32)
+            margins = ths * rev_ths - kwh_day * float(tariff)
+    except FloatingPointError as exc:
+        raise ValueError("simulation generated unrepresentable numeric paths") from exc
+    if (not np.isfinite(margins).all() or not np.isfinite(prices).all() or not np.isfinite(diffs).all()
+            or (diffs <= 0).any() or (prices <= 0).any()):
+        raise ValueError("simulation generated non-finite or invalid price/difficulty paths")
     per_month = {
         "p10": np.quantile(margins, 0.10, axis=1),
         "p50": np.quantile(margins, 0.50, axis=1),
@@ -212,6 +274,12 @@ def simulate_miner(
     loss_prob = float(np.mean(margins < 0.0))
     return {
         "assumptions": {
+            "simulation_version": SIMULATION_VERSION,
+            "price_return_units": "monthly log return; volatility annualized",
+            "difficulty_driver": "previous monthly log return",
+            "initial_price_log_return": initial_price_log_return,
+            "halving_diff_drop_units": "fractional change in difficulty level",
+            "loss_probability_units": "share of sampled path-months with negative daily operating margin",
             "price": float(price),
             "difficulty": float(difficulty),
             "tariff": float(tariff),
@@ -233,6 +301,8 @@ def simulate_miner(
         "margin": today,
         "breakeven": float(today["breakeven_tariff"]),
         "loss_probability": loss_prob,
+        "prob_any_month_loss": float(np.mean((margins < 0).any(axis=0))),
+        "prob_all_months_loss": float(np.mean((margins < 0).all(axis=0))),
         "prob_loss_first_month": float(np.mean(margins[0] < 0.0)),
         "prob_loss_final_month": float(np.mean(margins[-1] < 0.0)),
         "halving": halv,
