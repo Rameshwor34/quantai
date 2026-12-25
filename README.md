@@ -138,6 +138,10 @@ Real data also gets an identity check: where two vendors overlap, their returns 
 The cross-source audit needs two vendors for the same tickers and dates, so it does not run on the synthetic
 demo (one source per market). With real data: `python scripts/audit_data.py --compare vendor_a.parquet vendor_b.parquet`.
 
+## Research extension and experiment replay
+
+The [second 40-milestone register](reports/extension_80_milestones.md) documents M41–M80, read-only data/market audits, rolling tail-risk diagnostics, version-aware A/B comparisons and replay commands. For a local frozen-commit job use `python scripts/replay_quantai.py plan --help`, then explicitly run into a fresh artifact folder and verify its receipt. Existing historical campaign results remain unchanged.
+
 ## Public artifact release gate
 
 Verify the exact committed synthetic/aggregate release with `python scripts/verify_public_artifacts.py --verify-receipt reports/public_artifact_receipt.json --summary`. After a reviewed regeneration of public outputs, rebuild the byte receipt using `python scripts/verify_public_artifacts.py --write-receipt`. This validates catalogue identity and the published bytes, not scientific truth. AWS deployment additionally requires the explicit `QUANTAI_DEPLOY_ENABLED=true` repository variable and an already authorized role; the variable is not enabled here.

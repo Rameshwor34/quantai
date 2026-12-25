@@ -62,6 +62,7 @@ jobs:
         run: |
           npm ci
           node tests/extension-web.cjs
+          node tests/extension-web-v2.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |

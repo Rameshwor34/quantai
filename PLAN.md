@@ -70,6 +70,10 @@ Built from `QuantAI_F7_Build_Guide.pdf` (Rameshwor Poudel, 16 December 2026).
 
 See the [40-milestone register](reports/extension_40_milestones.md) for each deliverable, acceptance evidence, practitioner/research value and outstanding experimental reruns.
 
+## Second extension (M41–M80)
+
+The [second 40-milestone register](reports/extension_80_milestones.md) adds research diagnostics, evidence comparison, versioned replay receipts, API workflows and a label-safe development sample.
+
 ## Current results
 
 See the two result tables in `README.md` and `reports/paper.md`; both are built from the stored artifacts.
