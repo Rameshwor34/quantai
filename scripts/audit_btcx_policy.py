@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+from pathlib import Path
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from quantai.btcx.data import load_btcx, node_feature_matrix
-from quantai.btcx.exploratory import bounded_graph
-from quantai.btcx.policy_audit import calibrated_policy_audit
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantai.btcx.data import load_btcx, node_feature_matrix  # noqa: E402
+from quantai.btcx.exploratory import bounded_graph  # noqa: E402
+from quantai.btcx.policy_audit import calibrated_policy_audit  # noqa: E402
 
 
 def main():

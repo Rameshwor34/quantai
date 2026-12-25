@@ -5,10 +5,14 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import sys
+from pathlib import Path
 
-from quantai.btcx.data import load_btcx
-from quantai.btcx.policy_campaign import run_policy_campaign
-from quantai.config import DATA_DIR
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantai.btcx.data import load_btcx  # noqa: E402
+from quantai.btcx.policy_campaign import run_policy_campaign  # noqa: E402
+from quantai.config import DATA_DIR  # noqa: E402
 
 
 def main():
