@@ -227,6 +227,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M2681-M2720: funding robustness, selected demo, dividend controls, market intake and evidence ledger](reports/extension_2720_milestones.md).
 - [M2721-M2760: cross-session alignment, portable generated outputs, lot evidence, paper-risk export and CI policy drift](reports/extension_2760_milestones.md).
 - [M2761-M2800: FX aggregation, browser-ready pilot, independent ledger bridge, guided rehearsal and wheel rights](reports/extension_2800_milestones.md).
+- [M2801-M2840: factor rounding, interpretation exercise, FX chronology, print completeness and root license indicator](reports/extension_2840_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
