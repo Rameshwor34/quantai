@@ -137,3 +137,4 @@ scripts/fixtures/paper_settlement_revisions.json -text whitespace=cr-at-eol,-bla
 scripts/fixtures/paper_replace_lineage.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_session_tif_evidence.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_fx_cash_settlement.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_market_state_evidence.json -text whitespace=cr-at-eol,-blank-at-eof
