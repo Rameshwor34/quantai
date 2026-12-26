@@ -65,3 +65,18 @@ def test_strict_pin_and_no_overwrite(tmp_path,monkeypatch):
         m.verify(*args,result['scope_sha256'])
     with pytest.raises(ValueError):
         m.compose(Path('.'),'a'*40,p,'0'*64)
+
+def test_cli_help_uses_checkout_source_without_pythonpath():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parents[1]
+    env = {k: v for k, v in os.environ.items() if k.upper() != "PYTHONPATH"}
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", str(repo/"scripts/select_private_pilot_scope.py"), "--help"],
+        cwd=repo, env=env, capture_output=True, timeout=40, check=False,
+    )
+    assert result.returncode == 0
+    assert b"usage:" in result.stdout.lower()

@@ -4,9 +4,11 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 
-from quantai.research import pilot_scope_selector as module
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from quantai.research import pilot_scope_selector as module  # noqa: E402
 
 
 def main():
