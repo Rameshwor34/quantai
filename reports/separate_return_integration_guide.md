@@ -147,3 +147,5 @@ native result. This is not a market backtest or a customer trial.
 No network, brokerage, model execution, external contact, payment,
 customer data collection or raw source transfer by this workflow.
 The original exact files and private proofs are retained only locally.
+
+For an externally declared expected date ledger and a preparation-only workflow with separate user-controlled native job execution, use [separate return onboarding](separate_return_onboarding.md) instead. This direct bridge checks mutual date agreement only, supports explicit percent conversion, and immediately produces descriptive native review; it cannot prove expected calendar completeness. Both rely on the existing native strategy calculation, not a new model.

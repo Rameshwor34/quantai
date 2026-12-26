@@ -71,3 +71,5 @@ After separately executing each generated native SDK job, both exact native repl
 6. Exact normalized native source and independent parser-only preflight plus ready explicit redacted SDK job manifest, no scoring during intake.
 7. Fresh completion-last no-overwrite local output and independent exact inventory verification; preserve original source identity and privacy.
 8. Generated native replay parity, hostile controls and actual repeated five-file CLI output plus two exact SDK job verifications.
+
+For a direct descriptive review of mutually date-matched independent returns (including explicit percent conversion), see the [separate return integration bridge](separate_return_integration_guide.md). This onboarding path instead strictly requires a separately pinned expected date ledger, simple-fraction original tokens, explicit calendar/fee/flow conventions, and no score until a separately invoked native job. Neither tool independently verifies source rights or venue calendar.

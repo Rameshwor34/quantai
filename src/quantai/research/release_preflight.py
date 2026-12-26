@@ -135,6 +135,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_admission_fence.py",
     "scripts/audit_nyfed_funding_reference.py", "scripts/audit_paper_admission_journal.py",
     "scripts/review_trial_activation.py", "scripts/archive_sdk_job_run.py",
+    "scripts/audit_boe_monthly_spot_reference.py", "scripts/bridge_separate_returns.py",
+    "scripts/onboard_separate_daily_returns.py", "scripts/audit_paper_tiered_fee_parity.py",
 )
 
 
