@@ -90,3 +90,5 @@ reports/paper_queue_stress_manifest.json -text whitespace=cr-at-eol,-blank-at-eo
 tests/fixtures/private_portfolio_snapshot_current_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 
 tests/fixtures/private_portfolio_snapshot_current_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/fixtures/paper_status_reconciliation.json -text whitespace=cr-at-eol,-blank-at-eof
