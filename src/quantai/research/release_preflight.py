@@ -89,6 +89,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_commercial_sources.py",
     "scripts/audit_worldbank_commodity.py", "scripts/audit_multicurrency_valuation.py",
     "scripts/validate_external_forecasts.py", "scripts/build_local_evidence_dossier.py",
+    "scripts/audit_global_factor_source.py", "scripts/audit_quote_stream.py",
+    "scripts/build_local_evidence_dossier_v2.py", "scripts/validate_private_portfolio.py",
 )
 
 
