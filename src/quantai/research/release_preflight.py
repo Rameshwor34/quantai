@@ -139,6 +139,8 @@ ADDITIONAL_CLI = (
     "scripts/onboard_separate_daily_returns.py", "scripts/audit_paper_tiered_fee_parity.py",
     "scripts/compare_return_workflows.py", "scripts/audit_singapore_monetary_survey.py",
     "scripts/exchange_sdk_job_status.py", "scripts/audit_paper_action_entitlement.py",
+    "scripts/demo_generated_return_journey.py", "scripts/audit_fed_h10_broad_reference.py",
+    "scripts/compare_sdk_status_snapshots.py", "scripts/audit_paper_settlement_boundary.py",
 )
 
 
