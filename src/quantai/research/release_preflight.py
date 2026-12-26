@@ -151,6 +151,9 @@ ADDITIONAL_CLI = (
     "scripts/review_sdk_resource_budget.py", "scripts/audit_paper_post_outflow_valuation.py",
     "scripts/audit_ff_industry_weighting_context.py", "scripts/build_current_return_trial_bundle.py",
     "scripts/run_sdk_guarded_generated.py", "scripts/audit_paper_pending_mark_brackets.py",
+    "scripts/audit_ff_industry_prior_covariance.py", "scripts/diagnose_return_trial_support.py",
+    "scripts/run_sdk_generated_acceptance.py", "scripts/prepare_sdk_generated_acceptance.py",
+    "scripts/audit_paper_settlement_revisions.py",
 )
 
 
