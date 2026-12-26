@@ -94,3 +94,13 @@ tests/fixtures/private_portfolio_snapshot_current_synthetic.json -text whitespac
 scripts/fixtures/paper_status_reconciliation.json -text whitespace=cr-at-eol,-blank-at-eof
 
 scripts/fixtures/paper_cross_venue_exposure_plan.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/import_preflight_fill_metadata_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/import_preflight_forecast_metadata_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/import_preflight_portfolio_metadata_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/import_preflight_strategy_metadata_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/import_preflight_strategy_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof

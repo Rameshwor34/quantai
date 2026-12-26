@@ -1,0 +1,9 @@
+{
+  "schema": "quantai-private-import-preflight-metadata-v1",
+  "family": "portfolio",
+  "source_authorization": "user_owned_or_authorized",
+  "declarations": {
+    "mode": "offline-valuation",
+    "holding_basis": "fixed_long_only_no_liabilities"
+  }
+}

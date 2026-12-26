@@ -1,0 +1,9 @@
+{
+  "schema": "quantai-private-import-preflight-metadata-v1",
+  "family": "strategy",
+  "source_authorization": "user_owned_or_authorized",
+  "declarations": {
+    "basis": "net",
+    "clock": "calendar_daily"
+  }
+}

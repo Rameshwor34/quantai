@@ -1,0 +1,9 @@
+{
+  "schema": "quantai-private-import-preflight-metadata-v1",
+  "family": "fill",
+  "source_authorization": "user_owned_or_authorized",
+  "declarations": {
+    "execution_scope": "actual_reported_executions_not_orders",
+    "cash_flow_scope": "fills_and_fees_only_no_other_movements"
+  }
+}
