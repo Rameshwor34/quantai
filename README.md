@@ -183,6 +183,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1361-M1400: market data intake, shadow risk, guided rehearsal, evaluation kit and Treasury curve research](reports/extension_1400_milestones.md).
 - [M1401-M1440: browser market intake, shadow-risk review, lifecycle import, buyer-readiness and CFTC futures source](reports/extension_1440_milestones.md).
 - [M1441-M1480: CFTC context and multi-year futures research, discrepancy triage and private buyer UX evaluation](reports/extension_1480_milestones.md).
+- [M1481-M1520: grouped navigation, declared sessions, paper transport simulation, local capability measurement and current CFTC capture](reports/extension_1520_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
