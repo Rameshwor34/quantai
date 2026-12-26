@@ -117,3 +117,4 @@ scripts/fixtures/paper_statement_revision_capture.json -text whitespace=cr-at-eo
 
 scripts/fixtures/paper_statement_revision_plan.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_evidence_chain_plan.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_admission_fence.json -text whitespace=cr-at-eol,-blank-at-eof
