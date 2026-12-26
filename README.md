@@ -205,6 +205,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1801-M1840: actual Canada-US reference coverage, portable generated trial, current Treasury review, local handoff and generated activity receipts](reports/extension_1840_milestones.md).
 - [M1841-M1880: fixed macro-feature negative experiment, local trial readiness, change review, Python SDK and generated statement windows](reports/extension_1880_milestones.md).
 - [M1881-M1920: generated prospective registry, private trial evaluations, negative macro review, SDK jobs and statement revisions](reports/extension_1920_milestones.md).
+- [M1921-M1960: declared dependency advisory review, macro calibration, trial browser review, runtime tolerances and paper evidence chain](reports/extension_1960_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
