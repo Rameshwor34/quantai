@@ -18,6 +18,32 @@ def expected_destination(source_minor,source_digits,dest_digits,rate):
     return Fraction(source_minor*10**dest_digits,10**source_digits)*rate
 
 
+def source_cash_bounds(opening,settled_legs):
+    """Source-clock observed-leg feasibility, with conservative tie-order bounds.
+
+    This is not an availability claim. For each currency and indistinguishable
+    source-clock group, credit-first is best and debit-first worst for the
+    intra-group low-water mark. No order is invented inside a tie.
+    """
+    groups={}
+    for source,currency,delta in settled_legs:
+        group=groups.setdefault((currency,source),[0,0])
+        group[0]+=min(delta,0)
+        group[1]+=max(delta,0)
+    balances=dict(opening)
+    best=dict(opening)
+    worst=dict(opening)
+    for (currency,_), (debit,credit) in sorted(groups.items()):
+        before=balances[currency]
+        after=before+debit+credit
+        best[currency]=min(best[currency],before,after)
+        worst[currency]=min(worst[currency],before+debit,after)
+        balances[currency]=after
+    status={c:("negative_in_all_supported_orders" if best[c]<0 else
+               "same_clock_order_ambiguous" if worst[c]<0 else
+               "nonnegative_for_all_supported_orders") for c in opening}
+    return balances,best,worst,status
+
 def evaluate(data,w):
     at=clock(w["at"])[0]
     rows=[r for r in data["events"] if clock(r["observed_at"])[0]<=at]
@@ -29,6 +55,7 @@ def evaluate(data,w):
     counts=Counter()
     cash=dict(data["opening_balances_minor"])
     moved=Counter()
+    settled_legs=[]
     digits=data["currency_minor_digits"]
     for r in rows:
         k=r["id"]
@@ -95,7 +122,7 @@ def evaluate(data,w):
             o["last_leg_source"][leg]=source
             counts["explicit_failed_leg_no_transfer"]+=1
             continue
-        if r["signed_minor_delta"]!=delta or cash[currency]+delta<0:
+        if r["signed_minor_delta"]!=delta:
             tainted.add(cid)
             counts["explicit_leg_amount_or_cash_feasibility_unknown"]+=1
             continue
@@ -106,6 +133,7 @@ def evaluate(data,w):
         o["last_leg_source"][leg]=source
         cash[currency]+=delta
         moved[currency]+=delta
+        settled_legs.append((source,currency,delta))
         counts["explicit_matched_leg_transfer_observed"]+=1
     tainted.update(k for k,v in obligations.items() if v["quote_id"] in tainted_quotes)
     payable=Counter()
@@ -143,7 +171,14 @@ def evaluate(data,w):
     if any(cash[c]!=data["opening_balances_minor"][c]+moved[c]
            or cash[c]-payable[c]+receivable[c]!=contractual[c] for c in digits):
         raise ArithmeticError("per-currency settled/contractual/pending conservation differs")
-    complete=w["coverage"]=="complete_generated_scope" and not tainted and not tainted_quotes
+    source_cash,best,worst,source_status=source_cash_bounds(data["opening_balances_minor"],settled_legs)
+    if source_cash!=cash:
+        raise ArithmeticError("source-clock and observed-leg endpoint conservation differs")
+    unsupported_currencies=sum(v!="nonnegative_for_all_supported_orders" for v in source_status.values())
+    if unsupported_currencies:
+        counts["explicit_leg_amount_or_cash_feasibility_unknown"]+=unsupported_currencies
+    complete=(w["coverage"]=="complete_generated_scope" and not tainted and not tainted_quotes
+              and not unsupported_currencies)
     def ordered(v):
         return {k:v[k] for k in sorted(digits)}
     return {"review_id":w["id"],"review_at":clock(w["at"])[1],"coverage":w["coverage"],
@@ -155,6 +190,9 @@ def evaluate(data,w):
             "gross_pending_debit_minor_by_currency":ordered(payable),"gross_pending_credit_minor_by_currency":ordered(receivable),
             "contractual_cash_if_all_obligations_settle_minor_by_currency":ordered(contractual),
             "contractual_source_fee_minor_by_currency":ordered(fees_contractual),"observed_source_fee_minor_by_currency":ordered(fees_observed),
+            "source_clock_best_case_minimum_minor_by_currency":ordered(best),
+            "source_clock_worst_case_minimum_minor_by_currency":ordered(worst),
+            "source_clock_feasibility_status_by_currency":{k:source_status[k] for k in sorted(digits)},
             "conditional_generated_settled_cash_ledger_minor_by_currency":ordered(cash) if complete else None,
             "exact_local_currency_cash_conservation":True,"cross_currency_netting_or_value_sum_inferred":False,
             "payment_versus_payment_assurance_inferred":False,"cash_availability_inferred":False,"actual_fx_conversion_performed":False}
@@ -164,7 +202,7 @@ def study(data,fixture_pin):
     parse_fixture(data)
     if hashlib.sha256(canonical(data)+b"\n").hexdigest()!=fixture_pin:
         raise ValueError("independent generated FX fixture differs")
-    body={"schema":"quantai.generated-fx-cash-settlement.receipt.v1","scope":"generated supplied FX obligation and explicit independent legs only",
+    body={"schema":"quantai.generated-fx-cash-settlement.receipt.v2","scope":"generated supplied FX obligation and explicit independent legs only",
           "fixture_file_sha256":fixture_pin,"currency_minor_digits":data["currency_minor_digits"],
           "windows":[evaluate(data,w) for w in data["reviews"]],"actual_account_access":False,
           "actual_fx_order_authorized":False,"actual_fx_conversion_performed":False,"cross_currency_valuation_or_settlement_guarantee":False}
