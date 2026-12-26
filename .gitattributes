@@ -26,3 +26,6 @@ scripts/fixtures/quote_stream_demo.json text eol=lf
 
 scripts/fixtures/forward_paper_quotes.json text eol=lf
 scripts/fixtures/forward_paper_signals.json text eol=lf
+
+scripts/fixtures/forward_checkpoint_quotes.json text eol=lf
+scripts/fixtures/forward_checkpoint_signals.json text eol=lf
