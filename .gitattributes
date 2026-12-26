@@ -17,3 +17,5 @@ reports/commercial_source_policy.json text eol=lf
 scripts/fixtures/paper_demo.json text eol=lf
 
 scripts/fixtures/multicurrency_demo.json text eol=lf
+
+tests/fixtures/external_forecasts_synthetic.txt text eol=lf
