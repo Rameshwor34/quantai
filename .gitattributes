@@ -143,3 +143,6 @@ scripts/fixtures/paper_option_expiry.json -text whitespace=cr-at-eol,-blank-at-e
 scripts/fixtures/paper_cash_loan_accrual.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_dividend_distribution.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_stock_lot_evidence.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_lot_ledger_bridge_fills.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_lot_ledger_bridge_lots.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_lot_ledger_bridge_plan.json -text whitespace=cr-at-eol,-blank-at-eof
