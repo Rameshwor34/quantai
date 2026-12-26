@@ -9,6 +9,7 @@ const NAV = [
   { href: "/validate/", label: "Validate strategy", short: "Validate" },
   { href: "/forecast/", label: "Validate forecasts", short: "Forecast" },
   { href: "/portfolio/", label: "Validate portfolio", short: "Portfolio" },
+  { href: "/portfolio-stress/", label: "Portfolio Stress Lab", short: "Stress" },
   { href: "/project-launcher/", label: "Project Launcher", short: "Project" },
   { href: "/evidence-desk/", label: "Evidence Desk", short: "Desk" },
   { href: "/paper/", label: "Paper Lab", short: "Paper" },
@@ -29,7 +30,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuButton=useRef<HTMLButtonElement>(null),focusContent=useRef(false);
   const current = norm(pathname || "/");
-  const privateRoute = ["/validate/", "/forecast/", "/portfolio/", "/paper/", "/evidence-desk/", "/project-launcher/"].includes(current);
+  const privateRoute = ["/validate/", "/forecast/", "/portfolio/", "/paper/", "/evidence-desk/", "/project-launcher/", "/portfolio-stress/"].includes(current);
 
   useEffect(() => {
     setOpen(false);
@@ -91,7 +92,7 @@ export default function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 2xl:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
             <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/project-launcher/" ? "local project" : current === "/evidence-desk/" ? "local review" : current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
+            {current === "/portfolio-stress/" ? "local stress" : current === "/project-launcher/" ? "local project" : current === "/evidence-desk/" ? "local review" : current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
           </span>
           <button
             type="button"
