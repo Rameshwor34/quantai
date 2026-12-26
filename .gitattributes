@@ -37,3 +37,6 @@ tests/fixtures/paired_equity_curve_synthetic.json -text whitespace=cr-at-eol,-bl
 tests/fixtures/paired_equity_curve_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 
 scripts/fixtures/private_portfolio_stress_demo.json -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/fixtures/multi_paper_quotes.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/multi_paper_signals.json -text whitespace=cr-at-eol,-blank-at-eof
