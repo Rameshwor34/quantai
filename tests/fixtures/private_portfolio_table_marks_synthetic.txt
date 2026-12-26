@@ -1,0 +1,4 @@
+instrument,status,currency,price_major,price_basis,event_at,observed_at
+SYN-EU,present,EUR,10.00,major_per_unit,2026-01-02T16:00:00Z,2026-01-02T16:15:00Z
+SYN-GB,present,GBP,11.00,major_per_lot,2026-01-02T16:00:00Z,2026-01-02T16:15:00Z
+SYN-JP,present,JPY,200,major_per_unit,2026-01-02T16:00:00Z,2026-01-02T16:15:00Z

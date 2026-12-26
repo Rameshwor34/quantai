@@ -1,0 +1,6 @@
+currency,amount_major
+CAD,0
+EUR,20.00
+GBP,0
+JPY,1000
+USD,100.00

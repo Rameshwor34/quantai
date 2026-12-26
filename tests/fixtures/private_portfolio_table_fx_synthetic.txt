@@ -1,0 +1,4 @@
+from_currency,to_currency,to_major_per_from_major,event_at,observed_at
+EUR,JPY,160,2026-01-02T16:05:00Z,2026-01-02T16:20:00Z
+EUR,USD,1.2,2026-01-02T16:05:00Z,2026-01-02T16:20:00Z
+USD,GBP,0.8,2026-01-02T16:05:00Z,2026-01-02T16:20:00Z

@@ -1,0 +1,14 @@
+{
+  "schema": "quantai-private-portfolio-table-adapter-v1",
+  "source_authorization": "user_owned_or_authorized",
+  "snapshot_basis": "all_cash_and_holdings_declared_fixed_long_only_no_liabilities",
+  "mark_basis": "one_explicit_present_or_absent_mark_per_holding",
+  "fx_basis": "supplied_directional_quotes_only_missing_paths_unavailable",
+  "amount_basis": "declared_major_currency_and_exact_underlying_units",
+  "base_currency": "USD",
+  "anchor_currency": "EUR",
+  "valuation_at": "2026-01-02T16:30:00Z",
+  "holdings_at": "2026-01-02T16:30:00Z",
+  "max_mark_age_seconds": 3600,
+  "max_fx_age_seconds": 3600
+}

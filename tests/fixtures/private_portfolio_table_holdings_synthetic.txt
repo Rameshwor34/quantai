@@ -1,0 +1,4 @@
+instrument,currency,quantity_units,units_per_lot,quote_basis
+SYN-EU,EUR,1.5,0.5,major_per_unit
+SYN-GB,GBP,2,1,major_per_lot
+SYN-JP,JPY,20,1,major_per_unit
