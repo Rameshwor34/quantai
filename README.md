@@ -219,6 +219,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M2361-M2400: private industry covariance, trial diagnostics, generated acceptance and settlement revisions](reports/extension_2400_milestones.md).
 - [M2401-M2440: SEC admission prototype, founder onboarding, bounded CI, replacement lineage and accessible navigation](reports/extension_2440_milestones.md).
 - [M2441-M2480: commodity context, interactive validation lab, extracted source CI, session evidence and explicit intake](reports/extension_2480_milestones.md).
+- [M2481-M2520: BTC controls, reviewer handoff, two-leg FX evidence, stress comparison and exact portability](reports/extension_2520_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
