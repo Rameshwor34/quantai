@@ -41,3 +41,4 @@ scripts/fixtures/private_portfolio_stress_demo.json -text whitespace=cr-at-eol,-
 scripts/fixtures/multi_paper_quotes.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/multi_paper_signals.json -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/executed_fill_ledger_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/multi_paper_stress_plan.json -text whitespace=cr-at-eol,-blank-at-eof
