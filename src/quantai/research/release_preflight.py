@@ -113,6 +113,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_bls_macro_source.py",
     "scripts/intake_private_portfolio_tables.py", "scripts/audit_paper_microstructure.py",
     "scripts/review_source_rights.py", "scripts/audit_cftc_oi_ridge.py",
+    "scripts/audit_paper_queue_stress.py", "scripts/calculate_pilot_unit_economics.py",
+    "scripts/audit_oil_reference_witness.py",
 )
 
 

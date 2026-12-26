@@ -31,6 +31,8 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **Market data intake** (/market-intake) | Validate private OHLCV coverage and information-time assumptions locally | - |
 | **Declared Session Ledger** (/session-ledger) | Validate caller-declared UTC sessions and gap/availability support | - |
 | **Source Coverage Explorer** (/source-coverage) | Review pinned local current CFTC aggregate and recapture boundaries | - |
+| **Model Evidence Review** (/model-evidence) | Review pinned retrospective same-support open-interest diagnostics and explicit limitations | - |
+| **Portfolio Tables** (/portfolio-tables) | Local private CSV/JSON intake, exact valuation when complete, redacted export | - |
 | **Paper Risk Review** (/paper-risk) | Inspect pinned prospective shadow-risk aggregate evidence and withheld valuations | - |
 | **Buyer Readiness Review** (/buyer-readiness) | Check native local readiness commitments and missing commercial prerequisites without clearance or valuation | - |
 | **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
@@ -188,6 +190,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1481-M1520: grouped navigation, declared sessions, paper transport simulation, local capability measurement and current CFTC capture](reports/extension_1520_milestones.md).
 - [M1521-M1560: session and source coverage UI, generated incident recovery, private evidence preview and new BLS macro data](reports/extension_1560_milestones.md).
 - [M1561-M1600: quantitative coverage visuals, portfolio table adapter, simulated microstructure, source rights review and actual ridge benchmark](reports/extension_1600_milestones.md).
+- [M1601-M1640: local model and portfolio table workflows, generated execution sensitivity, hypothetical pilot costs and blocked oil-source witness](reports/extension_1640_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
@@ -335,7 +338,7 @@ no secrets and no Elliptic rows are tracked.
 6. Only S3 (×2), CloudFront, Lambda, ECR, CloudWatch, Budgets, IAM OIDC. Tag `project=quantai`.
 7. Honest reporting: label synthetic/simulated numbers; report negative results.
 
-## Legal — Nepal
+## Global research scope and jurisdictional boundaries
 
 Nepal Rastra Bank prohibits cryptocurrency trading and mining. BTC-X and MineAI are analysis and simulation
 only: no exchange account, wallet, order routing or rig. This site is not marketed as trading or investment
@@ -343,5 +346,5 @@ advice.
 
 ## Licence
 
-MIT (code). Third-party datasets keep their own licences (see the dataset register). Research and education
+Python package metadata declares MIT, but root license and notice files are absent; the current declaration is not a verified grant. Third-party datasets retain their own terms (see the dataset register and source-rights review). Commercial redistribution is not cleared. Research and education
 only. Not financial advice. No live trading or mining.
