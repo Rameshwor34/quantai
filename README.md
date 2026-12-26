@@ -211,6 +211,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M2041-M2080: official UK curve coverage, funding browser review, return interoperability and generated fee parity](reports/extension_2080_milestones.md).
 - [M2081-M2120: shared return workflow parity, Singapore money stocks, private UK coverage, SDK status exchange and generated action entitlement](reports/extension_2120_milestones.md).
 - [M2121-M2160: generated evaluator journey, Federal Reserve broad-dollar context, Singapore survey browser, SDK snapshot comparison and settlement boundary](reports/extension_2160_milestones.md).
+- [M2161-M2200: H.10 browser review, generated product overview, Treasury TIC data, synthetic-only API and borrow evidence](reports/extension_2200_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
