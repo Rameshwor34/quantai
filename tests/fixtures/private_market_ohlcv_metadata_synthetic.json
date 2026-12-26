@@ -1,0 +1,25 @@
+{
+  "schema": "quantai-private-ohlcv-v1",
+  "source_authorization": "user_owned_or_authorized",
+  "timezone": "UTC",
+  "interval": "1d",
+  "calendar": "utc_calendar_grid",
+  "price_basis": "raw_unadjusted",
+  "volume_basis": "source_reported_nonnegative_units",
+  "availability_basis": "user_declared_row_availability_not_authenticated",
+  "grid_start_utc": "2026-01-01T00:00:00Z",
+  "grid_end_exclusive_utc": "2026-01-05T00:00:00Z",
+  "captured_at_utc": "2026-01-06T00:00:00Z",
+  "instruments": [
+    {
+      "instrument": "SYN_A",
+      "price_currency": "USD",
+      "volume_unit": "shares"
+    },
+    {
+      "instrument": "SYN_B",
+      "price_currency": "JPY",
+      "volume_unit": "base_asset_units"
+    }
+  ]
+}
