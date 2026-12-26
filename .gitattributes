@@ -23,3 +23,6 @@ tests/fixtures/external_forecasts_synthetic.txt text eol=lf
 scripts/fixtures/private_portfolio_intake_demo.json -text whitespace=cr-at-eol
 
 scripts/fixtures/quote_stream_demo.json text eol=lf
+
+scripts/fixtures/forward_paper_quotes.json text eol=lf
+scripts/fixtures/forward_paper_signals.json text eol=lf
