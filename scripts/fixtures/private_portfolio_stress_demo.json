@@ -1,0 +1,66 @@
+{
+  "schema": "quantai-private-portfolio-stress-v1",
+  "mode": "hypothetical-fixed-basket-stress",
+  "base_currency": "USD",
+  "shock_units": "percentage_of_reference",
+  "fx_direction": "base_major_per_local_major",
+  "unlisted_shocks": "zero_percent",
+  "local_overlay": "multiplicative_currency_then_instrument",
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "currency_price_shocks": [],
+      "instrument_price_shocks": [],
+      "fx_shocks": []
+    },
+    {
+      "scenario_id": 2,
+      "currency_price_shocks": [
+        {
+          "currency": "EUR",
+          "percent": "-10"
+        }
+      ],
+      "instrument_price_shocks": [
+        {
+          "instrument": "SYN-EU",
+          "percent": "20"
+        },
+        {
+          "instrument": "SYN-GB",
+          "percent": "-25"
+        }
+      ],
+      "fx_shocks": [
+        {
+          "currency": "EUR",
+          "percent": "-5"
+        },
+        {
+          "currency": "JPY",
+          "percent": "10"
+        }
+      ]
+    },
+    {
+      "scenario_id": 3,
+      "currency_price_shocks": [
+        {
+          "currency": "JPY",
+          "percent": "-15"
+        },
+        {
+          "currency": "GBP",
+          "percent": "500"
+        }
+      ],
+      "instrument_price_shocks": [],
+      "fx_shocks": [
+        {
+          "currency": "JPY",
+          "percent": "-50"
+        }
+      ]
+    }
+  ]
+}
