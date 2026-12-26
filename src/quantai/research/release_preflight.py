@@ -133,6 +133,8 @@ ADDITIONAL_CLI = (
     "scripts/review_runtime_equivalence.py", "scripts/audit_paper_evidence_chain.py",
     "scripts/review_dependency_candidate.py", "scripts/audit_cftc_oi_interval.py",
     "scripts/audit_paper_admission_fence.py",
+    "scripts/audit_nyfed_funding_reference.py", "scripts/audit_paper_admission_journal.py",
+    "scripts/review_trial_activation.py", "scripts/archive_sdk_job_run.py",
 )
 
 
