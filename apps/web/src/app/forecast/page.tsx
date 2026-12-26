@@ -7,6 +7,7 @@ import {
   forecastBrowserReceipt,validateForecastCsv,type ForecastDeclaration,type ForecastValidationBody,type Score
 } from "@/lib/externalForecastValidation";
 
+import { forecastInterpretation } from "@/lib/forecastInterpretation";
 function fmt(v:number|null,percent=false):string {
  if(v===null)return "N/A";
  const x=percent?v*100:v;
@@ -39,6 +40,28 @@ function Calibration({name,score,color}:{name:string;score:Score;color:string}){
   </div>
  </div>;
 }
+function Interpretation({body}:{body:ForecastValidationBody}){
+ const v=forecastInterpretation(body),[bin,setBin]=useState(0),selected=v.bins[bin];
+ return <Panel title="Interpret the evidence before comparing scores" subtitle="Screen-only companion to the unchanged aggregate receipt. No ranking or deployment decision.">
+  <h3 className="text-sm font-semibold text-mist">Eligible-label support partition</h3>
+  <p className="mt-1 text-xs text-muted">Every eligible label belongs to exactly one group. Other issued rows are outside this denominator.</p>
+  {v.total===0?<p className="mt-2 text-sm text-amber-300">No eligible labels: percentages and comparative scores are unavailable, not zero.</p>:<div className="mt-3 flex h-3 overflow-hidden rounded bg-white/10" aria-hidden="true">{v.share.map((s,i)=><div key={s.name} style={{width:(s.share!*100)+"%",backgroundColor:["#2dd4bf","#60a5fa","#f5b642","#64748b"][i]}}/>)}</div>}
+  <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{v.share.map(s=><div key={s.name} className="min-w-0 rounded border border-white/10 p-2"><dt className="text-xs text-muted">{s.name}</dt><dd className="num text-mist">{s.count} ({fmt(s.share,true)})</dd></div>)}</dl>
+  <p className="mt-2 text-sm text-muted">{v.skillReason} Even where scores exist, withheld predictions can change the comparison.</p>
+  <h3 className="mt-5 text-sm font-semibold text-mist">Uncertainty admission gates</h3>
+  <dl className="mt-2 grid gap-2 sm:grid-cols-3">{v.gates.map((g,i)=><div key={g.name} className="min-w-0 rounded border border-white/10 p-2"><dt className="text-xs text-muted">{g.name}</dt><dd className="num text-mist">{g.actual} / {g.required} minimum</dd><dd className="text-xs text-muted">{i===2&&!v.clusterReady?"Not run":g.actual>=g.required?"Threshold met":"Below threshold"}</dd></div>)}</dl>
+  <p className="mt-2 text-sm text-muted">{v.uncertaintyReason}</p>
+  <div className="mt-3 grid gap-3 sm:grid-cols-2">{([{label:"Brier gap",x:v.brier},{label:"Clipped log gap",x:v.log}]).map(({label,x})=><div key={label} className="min-w-0 rounded border border-white/10 p-3"><h4 className="text-sm text-mist">{label}</h4>{x?<><div className="relative mt-3 h-7 rounded bg-white/5" aria-hidden="true"><div className="absolute inset-y-0 left-1/2 border-l border-dashed border-white/60"/><div className="absolute top-3 h-1 bg-risk" style={{left:x.left+"%",width:(x.right-x.left)+"%",minWidth:2}}/><div className="absolute top-1 h-5 w-1 rounded bg-white" style={{left:x.estimate+"%",transform:"translateX(-50%)"}}/></div><p className="mt-2 text-xs text-muted">Estimate {fmt(x.point)}; interval {fmt(x.lower)} to {fmt(x.upper)}. Symmetric zero-centered axis ±{fmt(x.radius)} (separate scales).</p></>:<p className="mt-2 text-sm text-amber-300">Interval withheld; no plot or zero substitution.</p>}</div>)}</div>
+  <p className="mt-2 text-xs text-muted">Zero-centered tracks show interval and point estimate; no significance badge or independent model choice.</p>
+  <div className="mt-5 print:hidden">
+   <label className="block text-sm font-semibold text-mist" htmlFor="forecast-bin">Explore one probability bin side by side</label>
+   <select id="forecast-bin" value={bin} onChange={e=>setBin(Number(e.target.value))} className="mt-2 w-full rounded border border-white/10 bg-ink-900 p-2 text-sm text-mist sm:w-auto">{v.bins.map(({model:m},i)=><option key={i} value={i}>{m.lower.toFixed(1)} to {m.upper.toFixed(1)}{m.upper_inclusive?" (inclusive upper)":" (exclusive upper)"}</option>)}</select>
+   <div className="mt-3 grid gap-2 sm:grid-cols-2" role="status" aria-live="polite">{([{name:"Model",b:selected.model},{name:"Baseline",b:selected.baseline}]).map(({name,b})=><div key={name} className="min-w-0 rounded border border-white/10 p-3"><h4 className="text-sm text-mist">{name}</h4><p className="num text-sm text-mist">{b.count} rows</p><p className="text-xs text-muted">Mean probability {fmt(b.mean_probability)}; observed frequency {fmt(b.observed_frequency)}</p><p className="text-xs text-muted">{b.count===0?"Empty bin; no estimate":b.small_sample?"Sparse bin (<20); descriptive only":"At least 20 rows; still descriptive only"}</p></div>)}</div>
+   <p className="mt-2 text-xs text-muted">The two forecasters use identical overall paired rows but can place different rows in this bin. Do not interpret bin-level differences as paired effects. All ten bins remain in the full tables below.</p>
+  </div>
+ </Panel>;
+}
+
 function Report({body,receipt,demo}:{body:ForecastValidationBody;receipt:string;demo:boolean}){
  const c=body.coverage,p=body.paired,u=body.uncertainty;
  return <div id="forecast-report" className="space-y-5">
@@ -56,6 +79,7 @@ function Report({body,receipt,demo}:{body:ForecastValidationBody;receipt:string;
    </div>
    <p className="mt-2 text-xs text-muted">Both abstain on {c.eligible_label_support.both_abstain} eligible labels. No missing prediction or label is filled. Paired support can differ from independently observed model coverage.</p>
   </Panel>
+  <Interpretation body={body}/>
   <Panel title="Matched descriptive score comparison" subtitle="Lower Brier and clipped log diagnostic are better on this same paired support.">
    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Score metrics">
     <table className="data" aria-label="Matched scores"><thead><tr><th>Metric</th><th className="num">Model</th><th className="num">Baseline</th></tr></thead><tbody>
