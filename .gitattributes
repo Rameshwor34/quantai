@@ -21,3 +21,5 @@ scripts/fixtures/multicurrency_demo.json text eol=lf
 tests/fixtures/external_forecasts_synthetic.txt text eol=lf
 
 scripts/fixtures/private_portfolio_intake_demo.json -text whitespace=cr-at-eol
+
+scripts/fixtures/quote_stream_demo.json text eol=lf
