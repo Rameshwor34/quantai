@@ -1,0 +1,35 @@
+{
+  "schema": "quantai-private-ohlcv-v1",
+  "source_authorization": "user_owned_or_authorized",
+  "timezone": "UTC",
+  "interval": "1d",
+  "calendar": "utc_calendar_grid",
+  "price_basis": "raw_unadjusted",
+  "volume_basis": "source_reported_nonnegative_units",
+  "availability_basis": "user_declared_row_availability_not_authenticated",
+  "grid_start_utc": "2024-01-15T00:00:00Z",
+  "grid_end_exclusive_utc": "2024-01-24T00:00:00Z",
+  "captured_at_utc": "2024-01-25T00:00:00Z",
+  "instruments": [
+    {
+      "instrument": "SYN_BTC_CONTEXT",
+      "price_currency": "USD",
+      "volume_unit": "base_asset_units"
+    },
+    {
+      "instrument": "SYN_GOLD_CONTEXT",
+      "price_currency": "USD",
+      "volume_unit": "base_asset_units"
+    },
+    {
+      "instrument": "SYN_OTHER",
+      "price_currency": "USD",
+      "volume_unit": "base_asset_units"
+    },
+    {
+      "instrument": "SYN_SP_CONTEXT",
+      "price_currency": "USD",
+      "volume_unit": "base_asset_units"
+    }
+  ]
+}

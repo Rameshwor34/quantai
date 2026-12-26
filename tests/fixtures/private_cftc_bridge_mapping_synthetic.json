@@ -1,0 +1,25 @@
+{
+  "schema": "quantai-private-cftc-context-mapping-v1",
+  "rights": "local_research_only_cftc_attributed_no_redistribution",
+  "relationship": "context_only_not_instrument_or_spot_equivalence",
+  "mappings": [
+    {
+      "instrument": "SYN_BTC_CONTEXT",
+      "family": "financial",
+      "code": "133741",
+      "category": "leveraged_money"
+    },
+    {
+      "instrument": "SYN_GOLD_CONTEXT",
+      "family": "disaggregated",
+      "code": "088695",
+      "category": "managed_money"
+    },
+    {
+      "instrument": "SYN_SP_CONTEXT",
+      "family": "financial",
+      "code": "13874+",
+      "category": "asset_manager"
+    }
+  ]
+}
