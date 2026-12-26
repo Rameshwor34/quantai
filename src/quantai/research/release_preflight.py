@@ -105,6 +105,8 @@ ADDITIONAL_CLI = (
     "scripts/build_buyer_evaluation_kit.py", "scripts/audit_treasury_curve_research.py",
     "scripts/audit_paper_export.py", "scripts/review_buyer_readiness.py",
     "scripts/audit_cftc_position_source.py",
+    "scripts/audit_private_cftc_bridge.py", "scripts/review_paper_export.py",
+    "scripts/collect_ux_task_experiment.py", "scripts/audit_cftc_position_panel.py",
 )
 
 

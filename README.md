@@ -30,6 +30,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **Guided Rehearsal** (/demo-tour) | Execute bounded synthetic workflow checks with clear limitations and redacted completion status | - |
 | **Market data intake** (/market-intake) | Validate private OHLCV coverage and information-time assumptions locally | - |
 | **Paper Risk Review** (/paper-risk) | Inspect pinned prospective shadow-risk aggregate evidence and withheld valuations | - |
+| **Buyer Readiness Review** (/buyer-readiness) | Check native local readiness commitments and missing commercial prerequisites without clearance or valuation | - |
 | **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
 | **Risk Studio** (`/risk`) | HRP vs mean–variance vs 1/N vs min-CVaR: weights, efficient frontier, rolling VaR/CVaR, stress windows, weight heat-map | `POST /portfolio/optimise` |
 | **BTC-X Chain Graph** (`/btcx`) | Leaderboard (illicit F1, PR-AUC, recall@top-k), per-step curve with the drift marker at t = 43, H3 test, interactive synthetic example graph | `GET /btcx/metrics` |
@@ -181,6 +182,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1321-M1360: private ledger and stress review, transaction cost attribution, acceptance rehearsal and regional factors](reports/extension_1360_milestones.md).
 - [M1361-M1400: market data intake, shadow risk, guided rehearsal, evaluation kit and Treasury curve research](reports/extension_1400_milestones.md).
 - [M1401-M1440: browser market intake, shadow-risk review, lifecycle import, buyer-readiness and CFTC futures source](reports/extension_1440_milestones.md).
+- [M1441-M1480: CFTC context and multi-year futures research, discrepancy triage and private buyer UX evaluation](reports/extension_1480_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
