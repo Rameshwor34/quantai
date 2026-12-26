@@ -127,3 +127,4 @@ scripts/fixtures/paper_tiered_fee_parity.json -text whitespace=cr-at-eol,-blank-
 scripts/fixtures/paper_action_entitlement.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_settlement_boundary.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_borrow_evidence.json -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/generated_validation_openapi_v1.json -text whitespace=cr-at-eol,-blank-at-eof
