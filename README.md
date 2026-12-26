@@ -22,6 +22,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **Paper Lab** (/paper) | Inspect the pinned offline synthetic paper order lifecycle, cash, reservations and halt outcomes | - |
 | **Forecast validation** (/forecast) | Private cutoff-aware paired AI forecast scoring, calibration and issue-cluster uncertainty | - |
 | **Private portfolio** (/portfolio) | Locally import declared long-only holdings, exact multicurrency valuation and concentration | - |
+| **Evidence Desk** (/evidence-desk) | Validate selected aggregate receipts locally, compare evidence categories, and export redacted status | - |
 | **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
 | **Risk Studio** (`/risk`) | HRP vs mean–variance vs 1/N vs min-CVaR: weights, efficient frontier, rolling VaR/CVaR, stress windows, weight heat-map | `POST /portfolio/optimise` |
 | **BTC-X Chain Graph** (`/btcx`) | Leaderboard (illicit F1, PR-AUC, recall@top-k), per-step curve with the drift marker at t = 43, H3 test, interactive synthetic example graph | `GET /btcx/metrics` |
@@ -167,6 +168,12 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1081-M1120: commodity, multicurrency, AI forecast and evidence-dossier validation](reports/extension_1120_milestones.md).
 - [M1121-M1160: regional factors, quote normalization, forecast workbench and private portfolio intake](reports/extension_1160_milestones.md).
 - [M1161-M1200: BIS rates, causal forward-paper scheduling, private portfolio UI and actual commodity research](reports/extension_1200_milestones.md).
+- [M1201-M1240: private project workflows, checkpoint recovery and real macro/FX research](reports/extension_1240_milestones.md).
+- [Private validation project guide](reports/private_validation_project_guide.md).
+- [Evidence Desk guide](reports/private_evidence_desk_guide.md).
+- [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
+- [Macro/FX source alignment](reports/macro_fx_alignment_pilot.md).
+- [FX retrospective model study](reports/fx_reference_forecast_pilot.md).
 - [Three-minute generated onboarding pilot](reports/generated_onboarding_pilot_guide.md).
 - [BIS rate source pilot](reports/bis_policy_rate_pilot.md).
 - [Offline forward-paper guide](reports/forward_paper_guide.md).
