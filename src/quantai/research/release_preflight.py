@@ -84,6 +84,9 @@ ADDITIONAL_CLI = (
     "scripts/build_public_source_package.py",
     "scripts/audit_equity_delisted_archive_admission.py", "scripts/run_feature_attribution_controls.py",
     "scripts/audit_wasserstein_tail.py", "scripts/audit_btcx_linkage_uncertainty.py",
+    "scripts/audit_treasury_macro.py", "scripts/validate_external_strategy.py",
+    "scripts/paper_replay.py", "scripts/audit_ecb_reference_fx.py",
+    "scripts/audit_commercial_sources.py",
 )
 
 
