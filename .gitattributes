@@ -44,3 +44,4 @@ tests/fixtures/executed_fill_ledger_synthetic.json -text whitespace=cr-at-eol,-b
 scripts/fixtures/multi_paper_stress_plan.json -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/private_market_ohlcv_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/private_market_ohlcv_metadata_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_risk_plan.json -text whitespace=cr-at-eol,-blank-at-eof
