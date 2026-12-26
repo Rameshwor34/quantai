@@ -1,12 +1,14 @@
 "use client";
 import {useRef,useState,type DragEvent} from "react";
 import {Badge,Button,Panel} from "@/components/Ui";
+import CoverageVisuals,{CaptureTimeline} from "@/components/SourceCoverageVisuals";
 import {COVERAGE_MAX_BYTES,CATEGORY,CODES,YEARS,NEXT_DUE,reviewCoverage,coverageSummary,coverageReceipt,type CoverageReview,type CoverageView} from "@/lib/sourceCoverageReview";
 const words=(s:string)=>s.replace(/_/g," ");
 function download(t:string){const url=URL.createObjectURL(new Blob([t],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="quantai-private-cftc-coverage-summary.json";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);}
 export default function SourceCoverage(){
  const [file,setFile]=useState<File|null>(null),[pin,setPin]=useState(""),[result,setResult]=useState<CoverageReview|null>(null),[view,setView]=useState<CoverageView>("at_capture"),[year,setYear]=useState<typeof YEARS[number]>("2026"),[busy,setBusy]=useState(false),[error,setError]=useState(""),[status,setStatus]=useState(""),[reset,setReset]=useState(0);
  const generation=useRef(0),summary=result?coverageSummary(result,view):null,ready=file&&/^[0-9a-f]{64}$/.test(pin);
+ function selectView(v:CoverageView){generation.current++;setView(v);}
  function invalidate(){setResult(null);setStatus("");setError("");setView("at_capture");setYear("2026");}
  function clear(){generation.current++;setFile(null);setPin("");setReset(x=>x+1);setBusy(false);invalidate();}
  function pick(files:FileList|null){if(busy)return;invalidate();if(!files||files.length!==1||!files[0].size||files[0].size>COVERAGE_MAX_BYTES){setFile(null);setError("Choose exactly one bounded nonempty native aggregate receipt.");return;}setFile(files[0]);}
@@ -33,13 +35,14 @@ export default function SourceCoverage(){
  <Panel title="Capture and refresh boundary" subtitle="Explicit scenario clocks from the native receipt; not the user's current wall clock and not a presumed publication event.">
  {!summary||!result?<p className="text-sm text-muted">Awaiting a locally selected pinned receipt. There is no default market-data result.</p>:<>
  <p className="text-sm text-money">{result.registeredWitness?"Exact registered captured aggregate witness pin matched.":"Supplied pin matches; independence/authenticity not verified."}</p>
- <label className="mt-3 block text-sm text-muted print:hidden">Review clock<select aria-label="Review clock" value={view} onChange={e=>{generation.current++;setView(e.target.value as CoverageView);}} className="mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist"><option value="before">Before exact response completion (withhold)</option><option value="at_capture">At observed capture</option><option value="next_due">At next tentative release due</option></select></label>
+ <label className="mt-3 block text-sm text-muted print:hidden">Review clock<select aria-label="Review clock" value={view} onChange={e=>selectView(e.target.value as CoverageView)} className="mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist"><option value="before">Before exact response completion (withhold)</option><option value="at_capture">At observed capture</option><option value="next_due">At next tentative release due</option></select></label>
  <p className="mt-3 text-lg font-semibold text-mist">{words(summary.view.status)}</p>
+ <CaptureTimeline review={result} view={view} onView={selectView}/>
  {summary.view.coverage_exposed?<div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded border border-white/10 p-3"><p className="text-xs text-muted">2026 archive observed response complete (UTC)</p><p className="break-all text-sm text-mist">{summary.view.latest_capture_complete_utc}</p><p className="mt-2 text-xs text-muted">Latest observed source label</p><p className="text-sm text-mist">{summary.view.latest_observed_report_label}</p></div><div className="rounded border border-money/30 p-3"><p className="text-xs text-muted">Next tentative due (UTC)</p><p className="break-all text-sm text-mist">{NEXT_DUE}</p><p className="mt-2 text-sm text-money">Next report label: not inferred. {view==="next_due"?"Refresh required; original source lateness not verified.":"Captured snapshot only; no later capture verified."}</p></div></div>:<p className="mt-2 text-sm text-money">Before this recorded observation, no captured coverage is exposed or exported.</p>}
  <p className="mt-3 text-sm text-muted">No actual release times, source lateness, historical as-issued availability, or live-feed claims. CFTC attribution and potential third-party rights require separate review.</p>
  </>}
  </Panel>
- {summary&&result&&summary.view.coverage_exposed&&<><Panel title="Historical support by year" subtitle="Reported source-label counts and reconciled support. No pooled totals, return or notional conversion.">
+ {summary&&result&&summary.view.coverage_exposed&&<><CoverageVisuals review={result} view={view} year={year} onYear={setYear}/><Panel title="Historical support by year" subtitle="Reported source-label counts and reconciled support. No pooled totals, return or notional conversion.">
  <div className="overflow-x-auto" tabIndex={0} aria-label="Scrollable annual coverage table">
  <table className="w-full min-w-[680px] text-left text-sm text-muted"><caption className="mb-2 text-left text-sm font-semibold text-mist">Chronological coverage, 2019–2026</caption><thead><tr>{["Year","Report labels","Contract codes","Quarantined rows","All four common reconciled labels"].map(x=><th key={x} scope="col" className="p-2">{x}</th>)}</tr></thead><tbody>{summary.annual.map(a=><tr key={a.year} className="border-t border-white/10"><th scope="row" className="p-2">{a.year}</th><td className="p-2">{a.report_labels}</td><td className="p-2">{a.contract_codes}</td><td className="p-2">{a.quarantine_rows}</td><td className="p-2">{a.all_four_common_reconciled_labels}</td></tr>)}</tbody></table></div>
  <p className="mt-3 text-xs text-muted">These are retrospective report-label support, not reconstructed release dates. Missing Micro Bitcoin support in earlier years is coverage, not a trading inference.</p></Panel>

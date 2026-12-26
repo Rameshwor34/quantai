@@ -92,7 +92,7 @@ async function browserSmoke(){
  await enter("0".repeat(64));await evaluate(button("Review native aggregate"));await until(()=>evaluate('document.querySelector("#source-coverage [role=alert]")?.innerText.includes("does not match")'),"wrong pin");
  await evaluate('document.querySelector("#source-coverage input[maxlength]").select()');await enter(hash(bytes));await evaluate('Array.from(document.querySelectorAll("#source-coverage button")).find(b=>b.textContent.includes("Review native aggregate")).focus()');await call("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32,text:" "});await call("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
  await until(()=>evaluate('document.querySelectorAll("#source-coverage article").length===4'),"native receipt pin retry");
- assert.equal(await evaluate('document.querySelectorAll("#source-coverage tbody tr").length'),8);
+ assert.equal(await evaluate('document.querySelectorAll("#source-coverage [aria-label=\\"Scrollable annual coverage table\\"] tbody tr").length'),8);
  await evaluate('Array.from(document.querySelectorAll("#source-coverage select")).find(x=>x.getAttribute("aria-label")==="Review clock").focus()');
  async function press(key,code,vk){await call("Input.dispatchKeyEvent",{type:"keyDown",key,code,windowsVirtualKeyCode:vk});await call("Input.dispatchKeyEvent",{type:"keyUp",key,code,windowsVirtualKeyCode:vk});}
  await press("Home","Home",36);await until(()=>evaluate('document.querySelector("#source-coverage").innerText.includes("capture not observed yet")&&document.querySelectorAll("#source-coverage tbody tr").length===0'),"before capture withhold");
