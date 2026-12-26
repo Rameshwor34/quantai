@@ -63,3 +63,4 @@ tests/fixtures/private_portfolio_table_marks_synthetic.txt -text whitespace=cr-a
 tests/fixtures/private_portfolio_table_fx_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/private_portfolio_table_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/private_portfolio_table_native_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_microstructure.json -text whitespace=cr-at-eol,-blank-at-eof
