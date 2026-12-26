@@ -52,3 +52,5 @@ tests/fixtures/private_cftc_bridge_mapping_synthetic.json -text whitespace=cr-at
 scripts/fixtures/paper_export_review_plan.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/ux_task_protocol_demo.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/ux_task_observations_demo.json -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/private_session_ohlcv_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/private_session_ledger_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
