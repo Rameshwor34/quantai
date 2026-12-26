@@ -206,6 +206,7 @@ jobs:
           node tests/extension-web-v69.cjs
           node tests/extension-web-v70.cjs
           node tests/extension-web-v71.cjs
+          node tests/extension-web-v72.cjs
       - name: Verify built site and data receipt
         run: |
           python -c "from scripts.publish_site import check_app; from pathlib import Path; check_app(Path('apps/web/out'))"
