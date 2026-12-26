@@ -111,6 +111,8 @@ ADDITIONAL_CLI = (
     "scripts/benchmark_buyer_capability.py", "scripts/audit_cftc_current_bridge.py",
     "scripts/audit_paper_incident_recovery.py", "scripts/preview_buyer_evidence.py",
     "scripts/audit_bls_macro_source.py",
+    "scripts/intake_private_portfolio_tables.py", "scripts/audit_paper_microstructure.py",
+    "scripts/review_source_rights.py", "scripts/audit_cftc_oi_ridge.py",
 )
 
 
