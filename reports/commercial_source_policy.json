@@ -1,0 +1,126 @@
+{
+  "schema": "quantai-commercial-source-policy-v1",
+  "checked_on": "2026-12-26",
+  "scope": "Conservative engineering routing for research and commercial candidates; not license clearance or legal advice.",
+  "sources": [
+    {
+      "id": "alfred-vintage",
+      "class": "conditional-review",
+      "source": "https://fred.stlouisfed.org/docs/api/fred/alfred.html",
+      "terms": "https://fred.stlouisfed.org/legal/terms/",
+      "reason": "Series-level rights and API conditions vary; vintage is not an exact intraday availability clock."
+    },
+    {
+      "id": "alpaca-feed",
+      "class": "conditional-review",
+      "source": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "terms": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "reason": "Free-tier market coverage, eligibility, redistribution and broker permissions require separate review."
+    },
+    {
+      "id": "binance-vision",
+      "class": "research-only",
+      "source": "https://github.com/binance/binance-public-data",
+      "terms": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+      "reason": "Version 1.1 (21 Dec 2026) excludes paid products and derived commercial analytics absent separate enterprise permission."
+    },
+    {
+      "id": "bis-statistics",
+      "class": "conditional-review",
+      "source": "https://data.bis.org/bulkdownload",
+      "terms": "https://data.bis.org/help/legal",
+      "reason": "Attribution and no additional charge for inclusion in commercial publication/product; review actual packaging."
+    },
+    {
+      "id": "coinmetrics-community",
+      "class": "research-only",
+      "source": "https://github.com/coinmetrics/data",
+      "terms": "https://github.com/coinmetrics/data/blob/master/LICENSE",
+      "reason": "Existing local upstream LICENSE states CC BY-NC 4.0; no commercial dependency."
+    },
+    {
+      "id": "crsp",
+      "class": "access-blocked",
+      "source": "https://wrds-www.wharton.upenn.edu/documents/396/CRSP_US_Stock_Indices_Data_Descriptions.pdf",
+      "terms": "https://wrds-www.wharton.upenn.edu/",
+      "reason": "No authorized institutional access or commercial license verified."
+    },
+    {
+      "id": "customer-authorized-data",
+      "class": "customer-rights-required",
+      "source": "https://github.com/Rameshwor34/quantai",
+      "terms": "https://github.com/Rameshwor34/quantai",
+      "reason": "Customer-provided data requires explicit source/license/allowed-use review; possession alone does not grant rights."
+    },
+    {
+      "id": "ecb-fx-reference",
+      "class": "conditional-review",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "reason": "Attribution, accuracy, modification and free-source disclosures required; reference rates not execution quotes."
+    },
+    {
+      "id": "elliptic-research",
+      "class": "unverified",
+      "source": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+      "terms": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+      "reason": "Commercial entitlement and derivative model rights not verified."
+    },
+    {
+      "id": "fama-french",
+      "class": "unverified",
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+      "terms": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+      "reason": "Existing research files; no commercial redistribution permission established."
+    },
+    {
+      "id": "gdelt",
+      "class": "conditional-review",
+      "source": "https://gdeltproject.org/data.html",
+      "terms": "https://gdeltproject.org/data.html",
+      "reason": "News-derived metadata is distinct from source article rights; review allowed-use and provenance."
+    },
+    {
+      "id": "kaggle-other",
+      "class": "unverified",
+      "source": "https://www.kaggle.com/datasets",
+      "terms": "https://www.kaggle.com/terms",
+      "reason": "Individual dataset licensing and upstream market-data rights remain unverified."
+    },
+    {
+      "id": "sec-fundamentals",
+      "class": "access-blocked",
+      "source": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "terms": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+      "reason": "Official bulk and companyfacts requests HTTP 403; no payload admitted. Government/public filings may be reusable with exceptions."
+    },
+    {
+      "id": "synthetic-fixture",
+      "class": "synthetic-fixture",
+      "source": "https://github.com/Rameshwor34/quantai",
+      "terms": "https://github.com/Rameshwor34/quantai",
+      "reason": "Locally generated test-only evidence; routing for candidate demos only, not an ownership or commercial license determination."
+    },
+    {
+      "id": "treasury-rates",
+      "class": "conditional-review",
+      "source": "https://home.treasury.gov/interest-rates-data-csv-archive/",
+      "terms": "https://home.treasury.gov/subfooter/site-policies-and-notices",
+      "reason": "Public government archive; commercial rights by jurisdiction and source-specific restrictions need review."
+    },
+    {
+      "id": "world-bank-pink-sheet",
+      "class": "conditional-review",
+      "source": "https://www.worldbank.org/en/research/commodity-markets",
+      "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions",
+      "reason": "Dataset-specific terms and third-party inputs must be reviewed."
+    },
+    {
+      "id": "yahoo-price-cache",
+      "class": "unverified",
+      "source": "https://finance.yahoo.com/",
+      "terms": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+      "reason": "Research cache only; underlying licensed feed and commercial entitlement not verified."
+    }
+  ]
+}
