@@ -149,6 +149,8 @@ ADDITIONAL_CLI = (
     "scripts/review_generated_api_schema.py", "scripts/audit_paper_cash_funding_review.py",
     "scripts/benchmark_native_strategy_capacity.py", "scripts/audit_btc_regional_factor_attribution.py",
     "scripts/review_sdk_resource_budget.py", "scripts/audit_paper_post_outflow_valuation.py",
+    "scripts/audit_ff_industry_weighting_context.py", "scripts/build_current_return_trial_bundle.py",
+    "scripts/run_sdk_guarded_generated.py", "scripts/audit_paper_pending_mark_brackets.py",
 )
 
 
