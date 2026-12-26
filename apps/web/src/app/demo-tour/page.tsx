@@ -1,17 +1,19 @@
 "use client";
 import Link from "next/link";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {Badge,Button,Panel} from "@/components/Ui";
 import {TOUR_STEPS,advanceTour,tourSummary,tourReceipt,type TourRow} from "@/lib/guidedRehearsal";
 const words=(x:string)=>x.replace(/_/g," ");
 function download(text:string){const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="quantai-guided-synthetic-rehearsal.json";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);}
 export default function DemoTour(){
- const [rows,setRows]=useState<TourRow[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(""),[status,setStatus]=useState("");
- const generation=useRef(0),summary=tourSummary(rows),complete=rows.length===TOUR_STEPS.length;
- function clear(){generation.current++;setRows([]);setBusy(false);setError("");setStatus("");}
+ const [rows,setRows]=useState<TourRow[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(""),[status,setStatus]=useState(""),[exporting,setExporting]=useState(false);
+ const generation=useRef(0),activeRun=useRef<number|null>(null),activeExport=useRef<number|null>(null),summary=tourSummary(rows),complete=rows.length===TOUR_STEPS.length;
+ function invalidateJobs(){generation.current++;activeRun.current=null;activeExport.current=null;}
+ function clear(){invalidateJobs();setRows([]);setBusy(false);setExporting(false);setError("");setStatus("");}
+ useEffect(()=>{function hide(){invalidateJobs();}function show(e:PageTransitionEvent){if(e.persisted)clear();}window.addEventListener("pagehide",hide);window.addEventListener("pageshow",show);return()=>{window.removeEventListener("pagehide",hide);window.removeEventListener("pageshow",show);invalidateJobs();};},[]);
  async function advance(all:boolean){
-  if(busy||complete)return;
-  const job=++generation.current;setBusy(true);setError("");let next=rows;
+  if(busy||complete||activeRun.current!==null)return;
+  const job=++generation.current;activeRun.current=job;activeExport.current=null;setExporting(false);setBusy(true);setError("");let next=rows;
   try{
    do{
     if(generation.current!==job)return;
@@ -24,9 +26,9 @@ export default function DemoTour(){
    }while(all&&next.length<TOUR_STEPS.length);
    setStatus(next.length===TOUR_STEPS.length?"Synthetic rehearsal complete. No customer or commercial evidence clearance.":"Step executed locally. Remaining stages are incomplete.");
   }catch{if(generation.current===job){setError("Synthetic step failed or changed. Prior successful steps remain; the rehearsal is incomplete.");setStatus("");}}
-  finally{if(generation.current===job)setBusy(false);}
+  finally{if(generation.current===job&&activeRun.current===job){activeRun.current=null;setBusy(false);}}
  }
- async function exportReceipt(){const job=generation.current;try{const text=await tourReceipt(rows);if(job===generation.current)download(text);}catch{setError("Redacted rehearsal export failed.");}}
+ async function exportReceipt(){if(activeRun.current!==null||activeExport.current!==null)return;const job=generation.current;activeExport.current=job;setExporting(true);setError("");try{const text=await tourReceipt(rows);if(job===generation.current&&activeExport.current===job)download(text);}catch{if(job===generation.current&&activeExport.current===job)setError("Redacted rehearsal export failed.");}finally{if(job===generation.current&&activeExport.current===job){activeExport.current=null;setExporting(false);}}}
  return <main id="guided-rehearsal" className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
  <style jsx global>{`@media print {body:has(#guided-rehearsal){background:white!important;color:#101820!important}body:has(#guided-rehearsal) header.sticky,body:has(#guided-rehearsal) footer{display:none!important}#guided-rehearsal section,#guided-rehearsal article,#guided-rehearsal section div{color:#101820!important;background:white!important;box-shadow:none!important}#guided-rehearsal h1,#guided-rehearsal h2,#guided-rehearsal h3,#guided-rehearsal p,#guided-rehearsal li,#guided-rehearsal span,#guided-rehearsal dt,#guided-rehearsal dd{color:#101820!important}#guided-rehearsal article{break-inside:avoid}}`}</style>
  <header className="space-y-3"><p className="text-xs uppercase tracking-[0.18em] text-risk">QuantAI / global design partner walkthrough</p><h1 className="text-3xl font-semibold text-mist sm:text-4xl">Guided Rehearsal</h1><p className="max-w-3xl text-sm text-muted">Try the product workflows using only bundled generated examples. Each completed step runs a local validation, checks a pinned aggregate receipt or exercises a deliberate negative control. Visiting a route alone does not complete a step.</p><div className="flex flex-wrap gap-2"><Badge tone="teal">Synthetic only</Badge><Badge tone="muted">Offline rehearsal</Badge><Badge tone="amber">Not a customer pilot</Badge></div></header>
@@ -45,7 +47,7 @@ export default function DemoTour(){
  <p className="text-sm text-money">{words(summary.status)}. {summary.remaining_steps.length?summary.remaining_steps.length+" steps are not executed.":"All registered synthetic checks executed."}</p>
  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">{summary.limitations.map(x=><li key={x}>{x}</li>)}</ul>
  <div className="mt-3 grid gap-2 sm:grid-cols-2">{Object.keys(summary.authorization).map(x=><p key={x} className="rounded border border-money/25 p-2 text-sm text-money">{words(x)}: not cleared</p>)}</div>
- <div className="mt-4 flex flex-wrap gap-2 print:hidden"><Button disabled={busy} onClick={()=>void exportReceipt()}>Download redacted rehearsal JSON</Button><Button variant="ghost" disabled={busy} onClick={()=>window.print()}>Print rehearsal summary</Button></div>
+ <div className="mt-4 flex flex-wrap gap-2 print:hidden"><Button disabled={busy||exporting} onClick={()=>void exportReceipt()}>Download redacted rehearsal JSON</Button>{exporting&&<span role="status" className="text-xs text-muted">Preparing local report. Clear or run another step to cancel this pending download.</span>}<Button variant="ghost" disabled={busy} onClick={()=>window.print()}>Print rehearsal summary</Button></div>
  <p className="mt-3 text-xs text-muted">The rehearsal does not fetch resources, upload, persist records, initiate orders, or measure customer value. Selecting a route deliberately navigates to another page and may load its resources. Remaining steps are incomplete after a clear, cancel or navigation. Browser memory is not securely erasable.</p>
  </Panel></main>;
 }

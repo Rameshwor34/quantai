@@ -174,6 +174,10 @@ ADDITIONAL_CLI = (
     "scripts/backup_private_pilot_outputs.py",
     "scripts/audit_paper_stock_lot_evidence.py",
     "scripts/review_ci_source_policy_drift.py",
+    "scripts/audit_ecb_monthly_cross_aggregation.py",
+    "scripts/build_private_pilot_navigation.py",
+    "scripts/audit_paper_lot_ledger_bridge.py",
+    "scripts/review_wheel_rights_boundary.py",
 )
 
 
