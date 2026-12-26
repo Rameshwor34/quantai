@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 const NAV = [
   { href: "/", label: "Backtest Lab", short: "Backtest" },
+  { href: "/validate/", label: "Validate strategy", short: "Validate" },
   { href: "/evidence/", label: "Real evidence", short: "Evidence" },
   { href: "/risk/", label: "Risk Studio", short: "Risk" },
   { href: "/btcx/", label: "BTC-X Chain Graph", short: "BTC-X" },
@@ -58,7 +59,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 xl:flex">
           {NAV.map((item) => {
             const active = current === item.href;
             return (
@@ -79,10 +80,10 @@ export default function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-3">
+        <div className="ml-auto flex items-center gap-2 xl:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
             <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/evidence/" ? "historical real data" : "synthetic demo"}
+            {current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
           </span>
           <button
             type="button"
@@ -91,7 +92,7 @@ export default function SiteHeader() {
             aria-controls="mobile-navigation"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-mist lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-mist xl:hidden"
           >
             <span className="sr-only">Menu</span>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -105,7 +106,7 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      <nav id="mobile-navigation" aria-label="Main" hidden={!open} className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 lg:hidden">
+      <nav id="mobile-navigation" aria-label="Main" hidden={!open} className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 xl:hidden">
           {NAV.map((item) => {
             const active = current === item.href;
             return (
