@@ -8,6 +8,7 @@ const NAV = [
   { href: "/", label: "Backtest Lab", short: "Backtest" },
   { href: "/validate/", label: "Validate strategy", short: "Validate" },
   { href: "/forecast/", label: "Validate forecasts", short: "Forecast" },
+  { href: "/portfolio/", label: "Validate portfolio", short: "Portfolio" },
   { href: "/paper/", label: "Paper Lab", short: "Paper" },
   { href: "/evidence/", label: "Real evidence", short: "Evidence" },
   { href: "/risk/", label: "Risk Studio", short: "Risk" },
@@ -85,7 +86,7 @@ export default function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 2xl:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
             <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
+            {current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
           </span>
           <button
             type="button"
