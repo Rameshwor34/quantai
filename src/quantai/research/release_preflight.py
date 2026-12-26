@@ -117,6 +117,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_oil_reference_witness.py",
     "scripts/run_buyer_pilot_scorecard.py", "scripts/audit_asia_pacific_reference_quality.py",
     "scripts/audit_private_portfolio_snapshot_bridge.py", "scripts/audit_paper_status_reconciliation.py",
+    "scripts/audit_static_package_acceptance.py", "scripts/audit_treasury_cftc_regime_coverage.py",
+    "scripts/audit_paper_cross_venue_exposure.py",
 )
 
 
