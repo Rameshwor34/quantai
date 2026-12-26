@@ -9,6 +9,7 @@ const NAV = [
   { href: "/validate/", label: "Validate strategy", short: "Validate" },
   { href: "/forecast/", label: "Validate forecasts", short: "Forecast" },
   { href: "/portfolio/", label: "Validate portfolio", short: "Portfolio" },
+  { href: "/evidence-desk/", label: "Evidence Desk", short: "Desk" },
   { href: "/paper/", label: "Paper Lab", short: "Paper" },
   { href: "/evidence/", label: "Real evidence", short: "Evidence" },
   { href: "/risk/", label: "Risk Studio", short: "Risk" },
@@ -27,6 +28,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuButton=useRef<HTMLButtonElement>(null),focusContent=useRef(false);
   const current = norm(pathname || "/");
+  const privateRoute = ["/validate/", "/forecast/", "/portfolio/", "/paper/", "/evidence-desk/"].includes(current);
 
   useEffect(() => {
     setOpen(false);
@@ -50,7 +52,7 @@ export default function SiteHeader() {
   return (
     <header onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();setOpen(false);menuButton.current?.focus();}}} className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="group flex items-center gap-2.5">
+        <Link href="/" prefetch={privateRoute ? false : undefined} className="group flex items-center gap-2.5">
           <span className="relative flex h-7 w-7 items-center justify-center rounded-md border border-money/40 bg-money/10">
             <span className="h-2 w-2 rounded-full bg-money shadow-[0_0_10px_rgba(245,182,66,0.9)]" />
           </span>
@@ -69,12 +71,14 @@ export default function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={privateRoute ? false : undefined}
+                aria-label={item.label}
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-md px-3 py-1.5 text-[13px] transition-colors ${
                   active ? "text-money" : "text-muted hover:text-mist"
                 }`}
               >
-                {item.label}
+                {item.short}
                 {active ? (
                   <span className="absolute inset-x-3 -bottom-[9px] h-[2px] rounded-full bg-money" />
                 ) : null}
@@ -86,7 +90,7 @@ export default function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 2xl:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
             <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
+            {current === "/evidence-desk/" ? "local review" : current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
           </span>
           <button
             type="button"
@@ -116,6 +120,7 @@ export default function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={privateRoute ? false : undefined}
                 onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){if(active){setOpen(false);document.getElementById("content")?.focus();}else {focusContent.current=true;try{sessionStorage.setItem("quantai-focus-content",item.href);}catch{/* optional */}}}}}
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm ${
