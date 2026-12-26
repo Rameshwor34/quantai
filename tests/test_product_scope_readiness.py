@@ -143,3 +143,19 @@ def test_checkout_static_input_does_not_require_artifact_output_scope(tmp_path, 
     assert r.verify(tmp_path, "f"*40, core, static_root, output, result["readiness_sha256"])["verified"]
     with pytest.raises(ValueError):
         r.create(tmp_path, "f"*40, core, static_root, static_root/"no-output")
+
+def test_existing_checkout_static_inventory_uses_read_only_admission(tmp_path, monkeypatch):
+    monkeypatch.setattr(r.paths, "ROOT", tmp_path)
+    static_root = tmp_path / "apps" / "web" / "out"
+    static_root.mkdir(parents=True)
+    monkeypatch.setattr(r.static, "committed_scope", lambda *a: (["/"], {}, {"route_catalog_sha256": "a"*64}))
+
+    def inventory(root, routes, expected):
+        assert root == static_root
+        return {"index.html": b"generated"}, {"/": "index.html"}, []
+
+    monkeypatch.setattr(r.static, "inventory", inventory)
+    result = r.web_static(tmp_path, "a"*40, static_root)
+    assert result["status"] == "current_route_and_public_data_inventory_matched"
+    assert not result["build_provenance_verified"] and not result["hydration_verified"]
+    assert r.web_static(tmp_path, "a"*40, static_root/"missing")["status"] == "current_committed_export_inventory_not_established"

@@ -197,7 +197,8 @@ def web_metadata(repo,revision):
 def web_static(repo,revision,root):
     try:
         routes,expected,scope=static.committed_scope(repo,revision)
-        root=paths._output_path(root)
+        root=paths._checked_local_path(root,exists=False)
+        paths._directory(root)
         files,html,_=static.inventory(root,routes,expected)
     except (ValueError,OSError,subprocess.SubprocessError):
         return {"status":"current_committed_export_inventory_not_established","build_provenance_verified":False,
