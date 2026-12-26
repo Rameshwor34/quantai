@@ -221,6 +221,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M2441-M2480: commodity context, interactive validation lab, extracted source CI, session evidence and explicit intake](reports/extension_2480_milestones.md).
 - [M2481-M2520: BTC controls, reviewer handoff, two-leg FX evidence, stress comparison and exact portability](reports/extension_2520_milestones.md).
 - [M2521-M2560: CPI timing sensitivity, generated triage, venue-status evidence, forecast interpretation and release impact](reports/extension_2560_milestones.md).
+- [M2561-M2600: CPI negative control, actual scope probes, futures variation, evidence desk and stdlib source portability](reports/extension_2600_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
