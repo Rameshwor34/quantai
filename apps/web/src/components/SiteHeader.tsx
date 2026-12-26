@@ -8,12 +8,12 @@ import {GROUPS,MODE_LABEL,currentRoute,normalizeRoute,searchRoutes,type Group} f
 export default function SiteHeader(){
  const pathname=usePathname(),current=normalizeRoute(pathname),active=currentRoute(current);
  const [open,setOpen]=useState(false),[group,setGroup]=useState<Group|null>(null),[query,setQuery]=useState("");
- const root=useRef<HTMLElement>(null),opener=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),focusContent=useRef(false);
+ const root=useRef<HTMLElement>(null),menuButton=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),focusContent=useRef(false);
  const results=searchRoutes(query,group);
- function close(restore=false){setOpen(false);setGroup(null);setQuery("");if(restore)opener.current?.focus();}
+ function close(restore=false){setOpen(false);setGroup(null);setQuery("");if(restore)menuButton.current?.focus();}
  function disclose(e:MouseEvent<HTMLButtonElement>,selected:Group|null){
   if(open&&group===selected){close(true);return;}
-  opener.current=e.currentTarget;setGroup(selected);setQuery("");setOpen(true);
+  menuButton.current=e.currentTarget;setGroup(selected);setQuery("");setOpen(true);
   requestAnimationFrame(()=>search.current?.focus());
  }
  useEffect(()=>{
@@ -30,7 +30,7 @@ export default function SiteHeader(){
  useEffect(()=>{
   if(!open)return;
   const outside=(e:Event)=>{if(e.target instanceof Node&&!root.current?.contains(e.target)){setOpen(false);setGroup(null);setQuery("");}};
-  const resize=()=>{if(opener.current&&opener.current.getClientRects().length===0){setOpen(false);setGroup(null);setQuery("");}};
+  const resize=()=>{if(menuButton.current&&menuButton.current.getClientRects().length===0){setOpen(false);setGroup(null);setQuery("");}};
   document.addEventListener("pointerdown",outside);document.addEventListener("focusin",outside);window.addEventListener("resize",resize);
   return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("focusin",outside);window.removeEventListener("resize",resize);};
  },[open]);
