@@ -11,7 +11,7 @@ export default function SiteHeader(){
  const [open,setOpen]=useState(false),[group,setGroup]=useState<Group|null>(null),[query,setQuery]=useState(""),[mode,setMode]=useState<EvidenceMode|null>(null);
  const root=useRef<HTMLElement>(null),menuButton=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),directory=useRef<HTMLElement>(null),focusContent=useRef(false);
  const results=directoryResults(query,group,mode);
- function restoreTrigger(){const original=menuButton.current;const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[aria-label="Toggle navigation"],button[aria-label="Find a tool"]')??[]).find(b=>b.getClientRects().length>0);(original&&original.getClientRects().length?original:alternate)?.focus();}
+ function restoreTrigger(){if(menuButton.current?.getClientRects().length){menuButton.current?.focus();return;}const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[aria-label="Toggle navigation"],button[aria-label="Find a tool"]')??[]).find(b=>b.getClientRects().length>0);alternate?.focus();}
  function close(restore=false){setOpen(false);setGroup(null);setQuery("");setMode(null);if(restore)restoreTrigger();}
  function disclose(e:MouseEvent<HTMLButtonElement>,selected:Group|null){
   if(open&&group===selected){close(true);return;}
