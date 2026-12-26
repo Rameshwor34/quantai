@@ -27,6 +27,7 @@ from quantai.research.release_preflight import (
     committed_public_receipt,
     inspect_tree,
 )
+from quantai.research.root_license_indicator import review_root_license
 
 MANIFEST = "_quantai_source_manifest.json"
 SCHEMA = "quantai-public-source-package-v1"
@@ -202,11 +203,18 @@ def _open_verified(path, expected_sha256):
 
 
 def verify_package(path, expected_sha256):
-    manifest, _ = _open_verified(path, expected_sha256)
+    manifest, files = _open_verified(path, expected_sha256)
+    # Keep the historical v1 manifest byte-for-byte reproducible. Its legacy
+    # filename-prefix indicator is not a reliable license candidate check.
+    license_review = review_root_license(manifest["source_entries"], files.__getitem__)
     return {"verified": True, "revision": manifest["revision"], "sha256": expected_sha256,
             "source_file_count": manifest["source_file_count"], "source_total_bytes": manifest["source_total_bytes"],
             "public_snapshot": manifest["public_snapshot"], "source_inventory_sha256": manifest["source_inventory_sha256"],
-            "license_file_present": manifest["license_file_present"], "scope": SCOPE}
+            "legacy_manifest_license_prefix_indicator": manifest["license_file_present"],
+            "license_file_present": license_review["root_text_candidate_present"],
+            "root_license_indicator": license_review,
+            "commercial_distribution_authorized": False, "release_authorized": False, "legal_clearance": False,
+            "scope": SCOPE}
 
 
 def smoke_package(path, expected_sha256):

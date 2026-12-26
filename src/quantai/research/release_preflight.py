@@ -10,6 +10,11 @@ import sys
 from pathlib import Path, PurePosixPath
 
 from quantai.research.evidence_bundle import FIXED_DOCS, REVISION, _strict_json, build_bundle, verify_bundle
+from quantai.research.root_license_indicator import (
+    MAX_ROOT_TEXT,
+    conventional_root_names,
+    review_root_license,
+)
 
 PUBLIC = "apps/web/public/data/"
 RECEIPT = "reports/public_artifact_receipt.json"
@@ -291,7 +296,10 @@ def release_preflight(repo: Path, revision: str, *, smoke: bool = False) -> dict
     evidence = verify_bundle(build_bundle(repo, revision))
     if evidence["public_artifact_snapshot_sha256"] != receipt["snapshot_sha256"]:
         raise ValueError("bundle and committed receipt disagree")
-    has_license_file = any(p in tree for p in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"))
+    names = conventional_root_names(tree)
+    small = {p: tree[p] for p in names if tree[p]["bytes"] <= MAX_ROOT_TEXT}
+    candidates = _batch_blobs(repo, small) if small else {}
+    license_review = review_root_license(tree, candidates.__getitem__)
     missing = [p for p in REQUIRED_CLI if p not in tree]
     if missing:
         raise ValueError("documented research CLI missing")
@@ -300,9 +308,10 @@ def release_preflight(repo: Path, revision: str, *, smoke: bool = False) -> dict
             "public_artifacts": receipt, "documentation_bundle_sha256": evidence["sha256"],
             "documented_milestones": evidence["documented_milestones"],
             "pending_milestones": evidence["pending_milestones"],
-            "license_file_present": has_license_file,
-            "release_warnings": ([] if has_license_file else ["No root LICENSE/COPYING file; verify intended license text before commercial distribution."])
-            + ["Data-source terms separately limit commercial use; no licensing or investment clearance implied."],
+            "license_file_present": license_review["root_text_candidate_present"],
+            "root_license_indicator": license_review,
+            "commercial_distribution_authorized": False, "release_authorized": False, "legal_clearance": False,
+            "release_warnings": license_review["warnings"],
             "offline_help_smoke": offline_help_smoke(repo, revision) if smoke else None} |
             ({"registered_graph_summary": evidence["registered_graph_summary"]}
              if "registered_graph_summary" in evidence else {}))
