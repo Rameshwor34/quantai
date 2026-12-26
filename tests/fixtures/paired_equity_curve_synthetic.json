@@ -1,0 +1,54 @@
+{
+  "declarations": {
+    "schema": "quantai-paired-equity-curve-v1",
+    "strategy_currency": "USD",
+    "benchmark_currency": "USD",
+    "strategy_basis": "gross",
+    "benchmark_basis": "gross",
+    "clock": "business_daily",
+    "observation_time_utc": "21:00:00",
+    "nav_units": "declared_currency_units",
+    "external_cash_flows": "none_declared_each_interval",
+    "turnover": "measured_one_way_notional_fraction_of_start_nav",
+    "source_authorization": "user_owned_or_authorized"
+  },
+  "rows": [
+    {
+      "strategy_timestamp": "2024-01-04T21:00:00Z",
+      "benchmark_timestamp": "2024-01-04T21:00:00Z",
+      "strategy_nav": "1000",
+      "benchmark_nav": "1000",
+      "strategy_external_flow": "0",
+      "benchmark_external_flow": "0",
+      "strategy_turnover": null
+    },
+    {
+      "strategy_timestamp": "2024-01-05T21:00:00Z",
+      "benchmark_timestamp": "2024-01-05T21:00:00Z",
+      "strategy_nav": "1100",
+      "benchmark_nav": "1020",
+      "strategy_external_flow": "0",
+      "benchmark_external_flow": "0",
+      "strategy_turnover": "0.50"
+    },
+    {
+      "strategy_timestamp": "2024-01-08T21:00:00Z",
+      "benchmark_timestamp": "2024-01-08T21:00:00Z",
+      "strategy_nav": "880",
+      "benchmark_nav": "1009.8",
+      "strategy_external_flow": "0",
+      "benchmark_external_flow": "0",
+      "strategy_turnover": "1"
+    },
+    {
+      "strategy_timestamp": "2024-01-09T21:00:00Z",
+      "benchmark_timestamp": "2024-01-09T21:00:00Z",
+      "strategy_nav": "924",
+      "benchmark_nav": "1009.8",
+      "strategy_external_flow": "0",
+      "benchmark_external_flow": "0",
+      "strategy_turnover": "0.25"
+    }
+  ]
+}
+
