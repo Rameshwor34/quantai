@@ -47,7 +47,10 @@ KINDS = {
 SOURCE_PINS = {
     "research/local_evidence_dossier.py": "cd9d3746203a3fe0f950ba05cc17ef228e1058869e4f47cbab3fc3f6a51d9d42",
     "research/external_strategy_validation.py": "b3442eff4c52592a837aa3db20a6b942b08a25ec22f17e7a41284efba4308418",
-    "research/external_forecast_validation.py": "4f4cf740423897f51bc867281191a509300d0acac7b1608cf58417f5ffa4fcf7",
+    # Explicit portability review: fixed high-precision log loss over the
+    # exact clipped binary64 input. Historical producer pin remains in the
+    # prior revision; this pin admits only the reviewed corrected bytes.
+    "research/external_forecast_validation.py": "c47b70f160281659b006078225f3bb3de676a0d0c3f1497b34e149320815662b",
     "research/commercial_sources.py": "e815ba46aff9739c3a9c623496e250cf641e219220cefc0bea555f1f31caae12",
     "paper/replay.py": "a9444e005b96bd4061f7f97840d48476cd8ebf81c75353303eb20e69aa69fe3a",
     "multicurrency/replay.py": "e99c52bd53486590bae385ea4c9d7630cb93a474f1fd770c9351dfdc78cac2a3",

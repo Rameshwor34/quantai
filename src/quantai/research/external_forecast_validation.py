@@ -12,7 +12,7 @@ import re
 from bisect import bisect_right
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_EVEN, Context, Decimal, InvalidOperation, localcontext
 
 from quantai.research.external_strategy_validation import NUMBER_PATTERN, canonical_json
 
@@ -23,6 +23,7 @@ MAX_ROWS = 4096
 MAX_HORIZON_MINUTES = 10080
 MAX_BLOCK_LENGTH = 32
 EPSILON = 1e-6
+LOG_LOSS_DECIMAL_PRECISION = 80
 BIN_EDGES = tuple(i / 10 for i in range(11))
 BOOTSTRAP_DRAWS = 1000
 BOOTSTRAP_SEED = 271828
@@ -187,7 +188,14 @@ def _coverage(rows: tuple[ForecastRow, ...], cutoff: datetime) -> dict:
 def _loss(p: float, y: int) -> tuple[float, float, bool]:
     clipped = max(EPSILON, min(1.0 - EPSILON, p))
     brier = (p - y) * (p - y)
-    log_loss = -math.log(clipped) if y else -math.log1p(-clipped)
+    # libm log1p can differ by an ULP across Windows and glibc; the
+    # original clipped binary64 probability and Bernoulli loss are unchanged.
+    # Evaluate the log of its exact decimal representation at fixed high
+    # precision, then convert once to binary64. The explicit context is
+    # independent of caller Decimal settings and avoids float 1-p cancellation.
+    with localcontext(Context(prec=LOG_LOSS_DECIMAL_PRECISION, rounding=ROUND_HALF_EVEN)):
+        probability = Decimal.from_float(clipped)
+        log_loss = float(-(probability if y else Decimal(1) - probability).ln())
     return brier, log_loss, clipped != p
 
 
