@@ -216,6 +216,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M2241-M2280: bounded OpenStatz comparison, actual TIC sign disagreement, local prior-context UI, schema compatibility and cash funding evidence](reports/extension_2280_milestones.md).
 - [M2281-M2320: local native capacity, private BTC regional attribution, TIC disagreement review, resource admission and post-outflow valuation](reports/extension_2320_milestones.md).
 - [M2321-M2360: private 49-industry weighting context, refreshed portable trial, BTC category-only review, guarded jobs and paired mark sensitivity](reports/extension_2360_milestones.md).
+- [M2361-M2400: private industry covariance, trial diagnostics, generated acceptance and settlement revisions](reports/extension_2400_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
