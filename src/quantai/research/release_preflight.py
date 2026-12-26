@@ -164,6 +164,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_market_state_evidence.py", "scripts/review_release_diff_impact.py",
     "scripts/audit_cpi_regime_negative_control.py", "scripts/probe_product_scope_readiness.py",
     "scripts/audit_paper_futures_variation.py", "scripts/review_stdlib_source_portability.py",
+    "scripts/audit_btc_factor_residual_scale.py", "scripts/review_runtime_remediation.py",
+    "scripts/audit_paper_option_expiry.py", "scripts/review_release_test_handoff.py",
 )
 
 
