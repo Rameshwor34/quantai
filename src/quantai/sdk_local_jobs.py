@@ -94,7 +94,7 @@ def _sdk_request(family: str, source: sdk.PinnedBytes, metadata: sdk.PinnedBytes
     raise sdk.LocalValidationError("invalid_request")
 
 
-def _job(parent: Path, job: dict, ordinal: int) -> tuple[dict, dict[str, bytes]]:
+def _job(parent: Path, job: dict, ordinal: int, *, captured=None) -> tuple[dict, dict[str, bytes]]:
     family, mode, output = job["family"], job["mode"], job["output"]
     stem = f"job-{ordinal:04d}"
     files = {}
@@ -105,12 +105,21 @@ def _job(parent: Path, job: dict, ordinal: int) -> tuple[dict, dict[str, bytes]]
         "failure": None, "native_dispatch_attempted": False, "artifacts": [],
     }
     try:
-        source = sdk.PinnedBytes.read(
-            parent / job["source"]["file"], job["source"]["sha256"], limit=preflight.FAMILIES[family][1],
-        )
-        metadata = sdk.PinnedBytes.read(
-            parent / job["metadata"]["file"], job["metadata"]["sha256"], limit=preflight.MAX_METADATA,
-        )
+        if captured is None:
+            source = sdk.PinnedBytes.read(
+                parent / job["source"]["file"], job["source"]["sha256"], limit=preflight.FAMILIES[family][1],
+            )
+            metadata = sdk.PinnedBytes.read(
+                parent / job["metadata"]["file"], job["metadata"]["sha256"], limit=preflight.MAX_METADATA,
+            )
+        else:
+            source, metadata = captured
+            require(type(source) is sdk.PinnedBytes and type(metadata) is sdk.PinnedBytes,
+                    "captured immutable pinned inputs required")
+            require(source.expected_sha256 == job["source"]["sha256"]
+                    and metadata.expected_sha256 == job["metadata"]["sha256"]
+                    and len(source.data) <= preflight.FAMILIES[family][1]
+                    and len(metadata.data) <= preflight.MAX_METADATA, "captured input binding mismatch")
         diagnostics = sdk.run_preflight(sdk.PreflightRequest(family, source, metadata))
         row["preflight_status"] = diagnostics.status
         row["preflight_receipt_sha256"] = diagnostics.receipt_sha256
@@ -142,11 +151,20 @@ def _job(parent: Path, job: dict, ordinal: int) -> tuple[dict, dict[str, bytes]]
 
 
 def compose(path: Path, expected: str) -> tuple[dict[str, bytes], bytes]:
-    path, jobs = _manifest(path, expected)
+    path, schedule = _manifest(path, expected)
+    return _compose_schedule(path.parent, schedule, expected)
+
+
+def _compose_schedule(parent: Path, schedule: list[dict], expected: str, *, captured=None):
+    if captured is not None:
+        require(type(captured) is tuple and len(captured) == len(schedule), "complete captured schedule required")
     rows = []
     files = {}
-    for ordinal, job in enumerate(jobs, 1):
-        row, outputs = _job(path.parent, job, ordinal)
+    for ordinal, job in enumerate(schedule, 1):
+        if captured is None:
+            row, outputs = _job(parent, job, ordinal)
+        else:
+            row, outputs = _job(parent, job, ordinal, captured=captured[ordinal-1])
         rows.append(row)
         files.update(outputs)
     body = {
@@ -192,6 +210,13 @@ def run(path: Path, expected: str, output: Path) -> dict:
     if output.exists() or output.is_symlink():
         raise FileExistsError("job output already exists")
     files, completion = compose(path, expected)
+    return _publish(output, files, completion)
+
+
+def _publish(output: Path, files: dict[str, bytes], completion: bytes) -> dict:
+    output = _output_path(output)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("job output already exists")
     output.mkdir()
     for name, raw in sorted(files.items()):
         write_receipt(output/name, raw)
