@@ -123,3 +123,4 @@ tests/fixtures/separate_return_strategy_synthetic.txt -text whitespace=cr-at-eol
 tests/fixtures/separate_return_benchmark_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/separate_return_expected_dates_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/separate_return_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_tiered_fee_parity.json -text whitespace=cr-at-eol,-blank-at-eof
