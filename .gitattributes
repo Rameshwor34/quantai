@@ -86,3 +86,7 @@ scripts/fixtures/paper_queue_stress_plan.json -text whitespace=cr-at-eol,-blank-
 reports/paper_queue_stress_guide.md -text whitespace=cr-at-eol,-blank-at-eof
 
 reports/paper_queue_stress_manifest.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/private_portfolio_snapshot_current_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/fixtures/private_portfolio_snapshot_current_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof

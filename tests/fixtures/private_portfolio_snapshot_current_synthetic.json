@@ -1,0 +1,122 @@
+{
+  "schema": "quantai-private-portfolio-intake-v1",
+  "mode": "offline-valuation",
+  "holding_basis": "fixed_long_only_no_liabilities",
+  "base_currency": "USD",
+  "anchor_currency": "EUR",
+  "valuation_at": "2026-01-03T16:30:00Z",
+  "holdings_at": "2026-01-03T16:30:00Z",
+  "max_mark_age_seconds": 3600,
+  "max_fx_age_seconds": 3600,
+  "currencies": [
+    {
+      "code": "CAD",
+      "minor_digits": 2
+    },
+    {
+      "code": "EUR",
+      "minor_digits": 2
+    },
+    {
+      "code": "GBP",
+      "minor_digits": 2
+    },
+    {
+      "code": "JPY",
+      "minor_digits": 0
+    },
+    {
+      "code": "USD",
+      "minor_digits": 2
+    }
+  ],
+  "cash": [
+    {
+      "currency": "CAD",
+      "amount_major": "0"
+    },
+    {
+      "currency": "EUR",
+      "amount_major": "20.00"
+    },
+    {
+      "currency": "GBP",
+      "amount_major": "0"
+    },
+    {
+      "currency": "JPY",
+      "amount_major": "1000"
+    },
+    {
+      "currency": "USD",
+      "amount_major": "100.00"
+    }
+  ],
+  "positions": [
+    {
+      "instrument": "SYN-EU",
+      "currency": "EUR",
+      "quantity_units": "1.5",
+      "units_per_lot": "0.5",
+      "quote_basis": "major_per_unit",
+      "mark": {
+        "currency": "EUR",
+        "price_major": "12.00",
+        "price_basis": "major_per_unit",
+        "event_at": "2026-01-03T16:00:00Z",
+        "observed_at": "2026-01-03T16:15:00Z"
+      }
+    },
+    {
+      "instrument": "SYN-GB",
+      "currency": "GBP",
+      "quantity_units": "2",
+      "units_per_lot": "1",
+      "quote_basis": "major_per_lot",
+      "mark": {
+        "currency": "GBP",
+        "price_major": "10.50",
+        "price_basis": "major_per_lot",
+        "event_at": "2026-01-03T16:00:00Z",
+        "observed_at": "2026-01-03T16:15:00Z"
+      }
+    },
+    {
+      "instrument": "SYN-JP",
+      "currency": "JPY",
+      "quantity_units": "20",
+      "units_per_lot": "1",
+      "quote_basis": "major_per_unit",
+      "mark": {
+        "currency": "JPY",
+        "price_major": "210",
+        "price_basis": "major_per_unit",
+        "event_at": "2026-01-03T16:00:00Z",
+        "observed_at": "2026-01-03T16:15:00Z"
+      }
+    }
+  ],
+  "fx_quotes": [
+    {
+      "from_currency": "EUR",
+      "to_currency": "JPY",
+      "to_major_per_from_major": "150",
+      "event_at": "2026-01-03T16:05:00Z",
+      "observed_at": "2026-01-03T16:20:00Z"
+    },
+    {
+      "from_currency": "EUR",
+      "to_currency": "USD",
+      "to_major_per_from_major": "1.5",
+      "event_at": "2026-01-03T16:05:00Z",
+      "observed_at": "2026-01-03T16:20:00Z"
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "GBP",
+      "to_major_per_from_major": "0.75",
+      "event_at": "2026-01-03T16:05:00Z",
+      "observed_at": "2026-01-03T16:20:00Z"
+    }
+  ]
+}
