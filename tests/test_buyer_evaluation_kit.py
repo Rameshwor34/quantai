@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from quantai.research import buyer_evaluation_kit as kit
+from quantai.research import design_partner_acceptance as native
 
 ROOT = Path(__file__).resolve().parents[1]
 REV = "1"*40
@@ -53,6 +54,7 @@ def test_two_builds_exact_committed_blobs_and_no_historical_source(tmp_path, rep
     manifest,files=kit._read(a,first["sha256"])
     assert files==kit.git_sources(root,rev)
     assert not manifest["commercial_clearance"] and not manifest["license_assigned"]
+    assert manifest["expected_generated_completion_sha256"] == "eee51d3de0b02fa79cf5e7d9b11fab511637a6a2e1ce2ce985523caf45f37dec"
     assert not manifest["historical_market_data_included"] and not manifest["customer_data_included"]
     assert b"never-package" not in a.read_bytes()
     assert set(files)==kit.SOURCE_ALLOWLIST
@@ -83,7 +85,11 @@ def test_actual_extraction_and_independent_verification(extracted):
     assert result["source_commit_provenance_verified"] and result["repeat_byte_identical"]
     assert result["stdlib_isolated_run_and_verify_count"]==4 and result["actual_orders"]==0
     assert result["repeat_files"]==7
-    assert result["generated_completion_sha256"]==kit.EXPECTED_DEMO
+    # Independent current-runtime native source recomposition, not a Windows libm hash.
+    native_files, native_completion = native.compose()
+    assert result["generated_completion_sha256"] == native._sha(native_completion)
+    assert (out/"artifacts/demo-a"/native.COMPLETE).read_bytes() == native_completion
+    assert all((out/"artifacts/demo-b"/name).read_bytes() == blob for name,blob in native_files.items())
     assert kit.verify_rehearsal(path,pin,root,rev,out,result["rehearsal_sha256"])["verified"]
     assert not (out/".git").exists()
     assert not list(out.rglob("__pycache__"))
@@ -220,3 +226,26 @@ def test_root_rights_change_blocks_new_package(tmp_path,repo):
     assert new!=rev
     with pytest.raises(ValueError,match="rights"):
         kit.git_sources(other,new)
+
+
+
+def test_hand_oracle_rejects_wrong_exact_endpoint(extracted):
+    import json
+
+    _,_,_,_,out,_=extracted
+    base=out/"artifacts/demo-a"
+    outputs={name:(base/name).read_bytes() for name in kit.DEMO_NAMES}
+    kit._hand_oracle(outputs)
+    n=json.loads(outputs["nav-receipt.json"])
+    n["normalization"]["exact_endpoint_total_returns"]["strategy"]="0"
+    outputs["nav-receipt.json"]=kit.canonical(n)+b"\n"
+    with pytest.raises(ValueError,match="oracle"):
+        kit._hand_oracle(outputs)
+
+
+def test_equal_tampered_repeats_do_not_replace_independent_reference(extracted):
+    path,pin,root,rev,out,result=extracted
+    for leg in ("demo-a","demo-b"):
+        (out/"artifacts"/leg/"nav-receipt.json").write_bytes(b"{}")
+    with pytest.raises(ValueError):
+        kit.verify_rehearsal(path,pin,root,rev,out,result["rehearsal_sha256"])

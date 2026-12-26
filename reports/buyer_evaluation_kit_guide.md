@@ -53,25 +53,32 @@ but not in the extracted kit. It extracts validated entries individually
 into a fresh directory, checks the full tree, and runs the generated
 acceptance twice and verifies both runs with isolated Python
 -I -S -B (no site packages, no dependency downloads or Git in the extracted tree).
-The two runs must have seven identical files, and the reference completion
-must exactly match the fixed generated fixture witness on a compatible
-runtime. A changed witness or missing source dependency fails closed.
+Before running them, a separate scratch tree populated directly from the trusted
+Git blobs produces and verifies a same-runtime native generated reference.
+Independent exact hand oracles check the paired NAV endpoints, ledger cash and
+inventory, baseline valuation and three scenario changes. Both extracted
+runs must match all seven reference files exactly. The archived v1
+reference hash is the historical Windows witness, not a requirement that
+native binary64 log1p/expm1 implementations produce identical bytes on Linux.
+A changed fixture, oracle, source dependency or same-runtime output fails closed.
 
     python -I -S -B scripts/build_buyer_evaluation_kit.py rehearse --repo <local-repo> --revision <trusted-commit> --archive <file.zip> --expected-archive-sha256 <independent-archive-pin> --directory <fresh-local-directory>
 
-Record the returned rehearsal SHA independently. An additional no-execution
-verifier checks exact source parity, full extracted tree, both native output
-inventories, and exact generated completion digest:
+Record the returned rehearsal SHA independently. An independent verifier recomputes the reference solely from trusted Git
+blobs in separate scratch and checks exact source parity, full extracted tree,
+both native inventories and the exact same-runtime generated completion digest.
+It never executes the extracted tree:
 
     python -I -S -B scripts/build_buyer_evaluation_kit.py verify-rehearsal --repo <local-repo> --revision <trusted-commit> --archive <file.zip> --expected-archive-sha256 <independent-archive-pin> --directory <existing-extraction> --expected-rehearsal-sha256 <independent-rehearsal-pin>
 
 The completion marker is written last; any interrupted or failed extraction
 can leave partial files and must not be considered verified. Do not overwrite
 or repair an existing directory with the tool. Preserve it locally for
-diagnosis and rerun into a fresh path. The verifier rejects extra or missing
-files/directories, tampered receipts and changed source. It rechecks bytes,
-not historical execution claims; historical execution itself must be
-observed through an actual rehearsal. Source and destination must be local
+diagnosis and rerun into a fresh path. The verifier rejects extra or missing files/directories, tampered receipts
+and changed source. It recomputes trusted source arithmetic and checks bytes,
+not historical execution claims; historical extracted execution itself must
+be observed through an actual rehearsal. A historical receipt can be exactly
+verified only on a compatible runtime; never silently reseal an old receipt. Source and destination must be local
 and trusted; the implementation does not defend against concurrent malicious
 processes with the same filesystem privileges.
 

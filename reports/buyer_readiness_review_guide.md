@@ -14,7 +14,9 @@ The review requires two independent evidence chains:
 2. A separately recorded buyer evaluation archive hash, trusted local exact
    Git commit, extracted buyer kit rehearsal directory and rehearsal receipt
    hash. The native package verifier rechecks all exact archive/tree/receipt
-   bytes and the trusted source parity without re-executing archive code.
+   bytes and the trusted source parity, then derives an independent same-runtime
+   reference using trusted Git blobs in a fresh scratch directory. It never
+   executes the extracted archive tree.
    This is generated fixture evidence, even if the acceptance directory
    comes from a separate local asserted source. Historical execution itself
    is not newly observed by this review.

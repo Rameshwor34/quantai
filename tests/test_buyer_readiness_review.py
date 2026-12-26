@@ -25,7 +25,7 @@ def case(tmp_path,monkeypatch):
     args=(out,pin,tmp_path/"archive.zip",ARCHIVE_PIN,tmp_path/"repo",REV,tmp_path/"rehearsal",REHEARSAL_PIN)
     proof={"verified":True,"archive_sha256":ARCHIVE_PIN,"revision":REV,
            "rehearsal_sha256":REHEARSAL_PIN,"source_commit_provenance_verified":True,
-           "generated_completion_sha256":B.EXPECTED_DEMO,"repeat_byte_identical":True,"repeat_files":7,
+           "generated_completion_sha256":pin,"repeat_byte_identical":True,"repeat_files":7,
            "commercial_release_cleared":False,"actual_orders":0}
 
     def verifier(*called):

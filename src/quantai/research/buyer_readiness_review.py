@@ -169,11 +169,12 @@ def compose(
     if (proof.get("verified") is not True or proof.get("archive_sha256") != archive_pin
             or proof.get("rehearsal_sha256") != rehearsal_pin or proof.get("revision") != revision
             or proof.get("source_commit_provenance_verified") is not True
-            or proof.get("generated_completion_sha256") != buyer.EXPECTED_DEMO
+            or type(proof.get("generated_completion_sha256")) is not str
             or proof.get("repeat_byte_identical") is not True or proof.get("repeat_files") != 7
             or proof.get("commercial_release_cleared") is not False or proof.get("actual_orders") != 0):
         raise ValueError("unexpected generated rehearsal scope")
-    if mode == "generated_fixture_rehearsal" and acceptance_pin != buyer.EXPECTED_DEMO:
+    paths._pin(proof["generated_completion_sha256"])
+    if mode == "generated_fixture_rehearsal" and acceptance_pin != proof["generated_completion_sha256"]:
         raise ValueError("generated acceptance differs from packaged reference")
     # After checking the separately pinned buyer kit, recheck exact acceptance
     # inventory and commitments so a mid-review alteration cannot pass unnoticed.

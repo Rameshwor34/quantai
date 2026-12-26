@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -26,6 +27,7 @@ REHEARSAL = "rehearsal-complete.json"
 REVISION = re.compile(r"[0-9a-f]{40}\Z")
 MAX_FILE = 512 * 1024
 MAX_ARCHIVE = 2 * 1024 * 1024
+# Historical Windows v1 evidence pin retained to preserve existing archive bytes.
 EXPECTED_DEMO = "eee51d3de0b02fa79cf5e7d9b11fab511637a6a2e1ce2ce985523caf45f37dec"
 MODULES = (
     "__init__", "multicurrency/__init__", "multicurrency/fx", "multicurrency/intake",
@@ -227,14 +229,77 @@ def _demo_run(root, directory, expected_demo):
               "extracted generated acceptance failed")
 
 
+DEMO_NAMES = {"acceptance-complete.json", "ledger-receipt.json", "nav-receipt.json", "portfolio-receipt.json",
+              "stress-receipt.json", "stress-review.html", "stress-review.json"}
+
+
+def _hand_oracle(output):
+    """Independent exact fixture identities, excluding platform libm bytes."""
+    nav, ledger, portfolio, stress, completion = [strict_json(output[name]) for name in (
+        "nav-receipt.json", "ledger-receipt.json", "portfolio-receipt.json", "stress-receipt.json",
+        "acceptance-complete.json")]
+    _must(nav["normalization"]["exact_endpoint_total_returns"] == {"strategy": "-19/250", "benchmark": "49/5000"}
+          and ledger["cash"]["computed_closing"] == "9647/10" and ledger["inventory"]["matching_count"] == 3
+          and portfolio["complete_portfolio"]["nav_base_minor"] == {"numerator": "20700", "denominator": "1"}
+          and [x["total_change_base_minor"] for x in stress["scenarios"]] == [
+              {"numerator": "0", "denominator": "1"}, {"numerator": "-3857", "denominator": "10"},
+              {"numerator": "11650", "denominator": "1"}]
+          and completion["mode"] == "generated_fixture_rehearsal"
+          and completion["workflow_acceptance"] == "supported_arithmetic_pass"
+          and not any(completion["authorization"].values()), "independent generated arithmetic oracle differs")
+
+
+def _native_reference(trusted_files):
+    """Independently replay exact trusted Git blobs in a separate scratch tree.
+
+    The archived v1 reference is the historical Windows witness. Native log1p
+    and expm1 bytes are compatible-runtime evidence, so do not demand that
+    historic hash across different platform libm implementations.
+    """
+    with tempfile.TemporaryDirectory(prefix="quantai-buyer-reference-") as scratch:
+        root = Path(scratch)
+        for name, raw in trusted_files.items():
+            dest = root/name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            write_receipt(dest, raw)
+        _inventory(root, trusted_files)
+        (root/"artifacts").mkdir()
+        output = root/"artifacts"/"reference"
+        args = [sys.executable, "-I", "-S", "-B", str(root/"scripts/run_design_partner_acceptance.py")]
+        run = subprocess.run([*args, "run", "--generated-demo", "--directory", str(output)],
+                             cwd=root, capture_output=True, timeout=30, check=True)
+        result = strict_json(run.stdout)
+        paths._inventory(output, DEMO_NAMES)
+        observed = {name: read_bounded(output/name, MAX_FILE) for name in DEMO_NAMES}
+        digest = sha(observed["acceptance-complete.json"])
+        _must(result.get("verified") is True and result.get("completion_sha256") == digest
+              and result.get("workflow_acceptance") == "supported_arithmetic_pass"
+              and result.get("actual_orders") == 0 and result.get("commercial_release_cleared") is False,
+              "independent native reference run failed")
+        check = subprocess.run([*args, "verify", "--generated-demo", "--directory", str(output),
+                                "--expected-completion-sha256", digest],
+                               cwd=root, capture_output=True, timeout=30, check=True)
+        confirmation = strict_json(check.stdout)
+        _must(confirmation.get("verified") is True and confirmation.get("completion_sha256") == digest
+              and confirmation.get("workflow_acceptance") == "supported_arithmetic_pass",
+              "independent native reference verify failed")
+        paths._inventory(output, DEMO_NAMES)
+        _must(all(read_bounded(output/name, MAX_FILE) == raw for name, raw in observed.items()),
+              "independent native reference readback differs")
+        _hand_oracle(observed)
+        return digest, observed
+
+
 def rehearse(path: Path, expected: str, repo: Path, revision: str, directory: Path) -> dict:
     """Run only after exact parity to the caller's independently trusted local commit."""
     manifest, files = _read(path, expected)
-    _must(manifest["revision"] == _revision(revision) and git_sources(repo, revision) == files,
+    trusted_files = git_sources(repo, revision)
+    _must(manifest["revision"] == _revision(revision) and trusted_files == files,
           "archive source differs from trusted local commit; never execute")
     directory = paths._output_path(directory)
     if directory.exists() or directory.is_symlink():
         raise FileExistsError("fresh rehearsal directory required")
+    reference_pin, reference_files = _native_reference(trusted_files)
     payload = {**files, NOTICE: NOTICE_BYTES, MANIFEST: canonical(manifest)+b"\n"}
     directory.mkdir()
     for name, blob in payload.items():
@@ -246,11 +311,11 @@ def rehearse(path: Path, expected: str, repo: Path, revision: str, directory: Pa
     outputs = {}
     for leaf in ("demo-a", "demo-b"):
         dest = directory/"artifacts"/leaf
-        _demo_run(directory, dest, EXPECTED_DEMO)
-        names = {"acceptance-complete.json", "ledger-receipt.json", "nav-receipt.json", "portfolio-receipt.json",
-                 "stress-receipt.json", "stress-review.html", "stress-review.json"}
+        _demo_run(directory, dest, reference_pin)
+        names = DEMO_NAMES
         paths._inventory(dest, names)
         output = {name: read_bounded(dest/name, MAX_FILE) for name in names}
+        _must(output == reference_files, "extracted output differs from independent native reference")
         if outputs:
             _must(output == outputs, "extracted repeat differs")
         outputs = output
@@ -258,7 +323,7 @@ def rehearse(path: Path, expected: str, repo: Path, revision: str, directory: Pa
     _inventory(directory, payload)
     body = {"schema": "quantai-buyer-evaluation-rehearsal-v1", "archive_sha256": expected,
             "revision": revision, "source_commit_provenance_verified": True,
-            "generated_completion_sha256": EXPECTED_DEMO, "repeat_files": len(outputs),
+            "generated_completion_sha256": reference_pin, "repeat_files": len(outputs),
             "repeat_byte_identical": True, "stdlib_isolated_run_and_verify_count": 4,
             "actual_orders": 0, "commercial_release_cleared": False,
             "output_commitments": {name: {"bytes": len(blob), "sha256": sha(blob)} for name, blob in outputs.items()}}
@@ -270,18 +335,20 @@ def rehearse(path: Path, expected: str, repo: Path, revision: str, directory: Pa
 
 def verify_rehearsal(path: Path, expected: str, repo: Path, revision: str,
                      directory: Path, expected_rehearsal: str) -> dict:
-    """Verify the exact extracted tree and native commitments, without executing archive code."""
+    """Recompute trusted Git reference, then verify extracted bytes without executing extracted code."""
     manifest, files = _read(path, expected)
-    _must(manifest["revision"] == _revision(revision) and git_sources(repo, revision) == files,
+    trusted_files = git_sources(repo, revision)
+    _must(manifest["revision"] == _revision(revision) and trusted_files == files,
           "archive source differs from trusted local commit")
     directory = paths._output_path(directory)
     paths._directory(directory)
     receipt = paths._read_pin(directory/REHEARSAL, expected_rehearsal, MAX_FILE)
+    reference_pin, reference_files = _native_reference(trusted_files)
     payload = {**files, NOTICE: NOTICE_BYTES, MANIFEST: canonical(manifest)+b"\n", REHEARSAL: receipt}
     outputs = {}
     for leaf in ("demo-a", "demo-b"):
         dest = directory/"artifacts"/leaf
-        completion = paths._read_pin(dest/"acceptance-complete.json", EXPECTED_DEMO, MAX_FILE)
+        completion = paths._read_pin(dest/"acceptance-complete.json", reference_pin, MAX_FILE)
         declarations = strict_json(completion)
         commitments = declarations["files"]
         names = set(commitments) | {"acceptance-complete.json"}
@@ -291,13 +358,14 @@ def verify_rehearsal(path: Path, expected: str, repo: Path, revision: str,
             blob = paths._read_pin(dest/name, item["sha256"], MAX_FILE)
             _must(len(blob) == item["bytes"], "native output length mismatch")
             output[name] = blob
+        _must(output == reference_files, "extracted output differs from independent native reference")
         if outputs:
             _must(output == outputs, "extracted repeat differs")
         outputs = output
         payload.update({f"artifacts/{leaf}/{name}": blob for name, blob in output.items()})
     body = {"schema": "quantai-buyer-evaluation-rehearsal-v1", "archive_sha256": expected,
             "revision": revision, "source_commit_provenance_verified": True,
-            "generated_completion_sha256": EXPECTED_DEMO, "repeat_files": len(outputs),
+            "generated_completion_sha256": reference_pin, "repeat_files": len(outputs),
             "repeat_byte_identical": True, "stdlib_isolated_run_and_verify_count": 4,
             "actual_orders": 0, "commercial_release_cleared": False,
             "output_commitments": {name: {"bytes": len(blob), "sha256": sha(blob)} for name, blob in outputs.items()}}
