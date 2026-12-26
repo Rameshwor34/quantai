@@ -333,9 +333,9 @@ export default function BacktestLabPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-12">
         {/* ---------------- configuration ---------------- */}
-        <aside className="lg:col-span-3">
+        <aside className="min-w-0 lg:col-span-3">
           <div className="space-y-4 lg:sticky lg:top-20">
             <Panel title="Run configuration" subtitle="Every configuration is in the trial log.">
               <div className="space-y-3">
@@ -399,7 +399,7 @@ export default function BacktestLabPage() {
         </aside>
 
         {/* ---------------- results ---------------- */}
-        <div className="space-y-4 lg:col-span-9">
+        <div className="min-w-0 space-y-4 lg:col-span-9">
           {error ? (
             <ErrorPanel message={error} onRetry={onRun} hint="Check the run configuration, or rebuild the public data." />
           ) : null}
@@ -537,7 +537,7 @@ export default function BacktestLabPage() {
                   </Badge>
                 }
               >
-                <div className="grid gap-5 lg:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 [&>*]:min-w-0">
                   <div>
                     <div className="mb-1 text-[11px] text-muted">
                       Safeguards switched on one at a time (wireframe path)

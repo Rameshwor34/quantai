@@ -273,7 +273,7 @@ export function EvidenceTable({ title, columns, rows }: {
           <span role="status" className="num text-xs text-muted">Rows {start+1}–{end} of {rows.length}</span>
           <Button variant="ghost" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Next rows</Button>
         </div> : null}
-        <div tabIndex={0} role="region" aria-label={title+" scrollable table"} className="overflow-x-auto px-3 pb-3">
+        <div tabIndex={0} role="region" aria-label={title+" scrollable table"} className="relative overflow-x-auto px-3 pb-3">
           <table className="data">
             <caption className="sr-only">{title}</caption>
             <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>

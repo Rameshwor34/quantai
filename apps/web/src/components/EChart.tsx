@@ -71,7 +71,7 @@ export default function EChart({
       handlers[key] = (params: unknown) => eventsRef.current?.[key]?.(params);
       chart.on(key, handlers[key]);
     }
-    const resize=()=>{try{chart.resize();}catch{setRenderError(true);}};
+    const resize=()=>{try{chart.dispatchAction({type:"hideTip"});chart.resize();}catch{setRenderError(true);}};
     const ro=typeof ResizeObserver==="function"?new ResizeObserver(resize):null;
     if(ro)ro.observe(ref.current);
     else window.addEventListener("resize",resize);
@@ -93,7 +93,7 @@ export default function EChart({
   }, [option]);
 
   return <div className={`min-w-0 ${className}`}>
-    <div ref={ref} role="img" aria-label={label} aria-hidden={renderError||undefined}
+    <div ref={ref} className="overflow-hidden" role="img" aria-label={label} aria-hidden={renderError||undefined}
       style={{width:"100%",height:renderError?0:height,visibility:renderError?"hidden":"visible"}}/>
     {renderError?<p role="status" className="rounded border border-white/10 p-3 text-sm text-muted">Chart renderer is unavailable. Plotted values remain available in the table below when present.</p>:null}
     {plottedRows.length?<EvidenceTable title={label+" — raw plotted values"} columns={["Series","Category / row","Plotted value or coordinate tuple"]} rows={plottedRows}/>:null}

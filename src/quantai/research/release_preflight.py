@@ -131,6 +131,8 @@ ADDITIONAL_CLI = (
     "scripts/run_sdk_local_jobs.py", "scripts/audit_paper_statement_revision.py",
     "scripts/review_dependency_advisories.py", "scripts/audit_macro_evidence_calibration.py",
     "scripts/review_runtime_equivalence.py", "scripts/audit_paper_evidence_chain.py",
+    "scripts/review_dependency_candidate.py", "scripts/audit_cftc_oi_interval.py",
+    "scripts/audit_paper_admission_fence.py",
 )
 
 

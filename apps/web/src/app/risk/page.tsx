@@ -27,6 +27,7 @@ import { API_BASE, loadIndex, loadRisk } from "@/lib/data";
 import type { IndexData, RiskPayload } from "@/lib/data";
 import {
   COLORS,
+  escapeChartHtml,
   PALETTE,
   TOOLTIP,
   axisLabel,
@@ -169,7 +170,7 @@ export default function RiskStudioPage() {
           if (p.seriesName === "Efficient frontier") {
             return `Efficient frontier<br/>vol ${Number(v[0]).toFixed(1)}% · return ${Number(v[1]).toFixed(1)}%`;
           }
-          return `${p.name}<br/>vol ${Number(v[0]).toFixed(1)}% · return ${Number(v[1]).toFixed(1)}%`;
+          return `${escapeChartHtml(p.name)}<br/>vol ${Number(v[0]).toFixed(1)}% · return ${Number(v[1]).toFixed(1)}%`;
         },
       },
       xAxis: yValue({
@@ -278,7 +279,7 @@ export default function RiskStudioPage() {
         ...TOOLTIP,
         formatter: (p: { value?: number[] }) => {
           const v = p.value || [];
-          return `${assets[v[1]] ?? ""} · ${dates[v[0]]?.slice(0, 7) ?? ""}<br/>weight ${Number(v[2]).toFixed(2)}%`;
+          return `${escapeChartHtml(assets[v[1]])} · ${escapeChartHtml(typeof dates[v[0]] === "string" ? dates[v[0]].slice(0, 7) : "")}<br/>weight ${Number(v[2]).toFixed(2)}%`;
         },
       },
       xAxis: {

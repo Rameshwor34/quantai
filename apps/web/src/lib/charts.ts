@@ -28,6 +28,7 @@ export const PALETTE = [
 ];
 
 export const TOOLTIP = {
+  confine: true,
   backgroundColor: "rgba(8,14,19,0.96)",
   borderColor: COLORS.border,
   borderWidth: 1,
@@ -84,4 +85,8 @@ export function yValue(extra: Record<string, unknown> = {}) {
     splitLine: { lineStyle: { color: COLORS.grid } },
     ...extra,
   };
+}
+/** Escape untrusted chart text before interpolating it into an HTML tooltip. */
+export function escapeChartHtml(value: unknown): string {
+  return typeof value === "string" ? value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;") : "";
 }
