@@ -125,3 +125,4 @@ tests/fixtures/separate_return_expected_dates_synthetic.txt -text whitespace=cr-
 tests/fixtures/separate_return_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_tiered_fee_parity.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_action_entitlement.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_settlement_boundary.json -text whitespace=cr-at-eol,-blank-at-eof

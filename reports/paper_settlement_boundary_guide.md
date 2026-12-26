@@ -1,0 +1,22 @@
+# Generated trade-date versus observed settlement cash boundary (M2153–2160)
+
+The existing native M2080 paper/fee witness recognizes economic cash and inventory on generated trade observations. M2120 assumed an opening settlement snapshot for corporate actions but did not infer actual trade settlement. This separate accounting audit distinguishes executed economic obligations and observed settlement transfers under fictional declared session calendars. No market/vendor T+1 assumption, actual calendar, real funds, account, margin, buying power, routing or order is implemented.
+
+| Milestone | Acceptance / industry and research value |
+|---|---|
+| M2153 | Strict bounded, independently pinned generated settlement fixture and explicit predecessor M2080/M2120 source and receipt pins; each generated fixed fill has precisely one declared obligation. |
+| M2154 | Distinct fictional market calendars with all consecutive dates explicitly open/closed, declared session lag and explicit due date checked against that local contract. No market timing or exact settlement hour inferred; omitted dates and wrong due dates refused. |
+| M2155 | Independently derive exact trade economic cash/unit obligations from fixed generated fill principal, side, source units and incremental fees; full economic totals equal existing tiered native witness. |
+| M2156 | Match separate observed settlement transfer claims to exact fill/source/side/units/cash and explicit source-observation clocks; closed/early, impossible inventory/cash and contradiction remain unknown. No automatic payment on due date. |
+| M2157 | Failed settlement is a distinct observed zero-transfer claim; keep pending obligation, later explicitly matched receipt resolves, exact duplicate idempotent; conflicting/repeated claims never silently double-book. |
+| M2158 | Per-review exact settled cash − gross pending payables + gross pending receivables = economic cash, and settled units + pending net units = economic units. Keep separate gross per-market obligation buckets; no fungibility, buying power, financing or collateral assertion. |
+| M2159 | Independently rederive M2120 action witness, explicitly identify its assumed opening precedes these hypothetical due dates, preserve latest historical action review separately and never combine cash or entitlements, even when all trade settlements subsequently arrive. |
+| M2160 | Bounded aggregate exact receipt and no-overwrite local output, twelve hand/adversarial tests including wrong/closed/missing calendar, amount/identity discrepancy, failed transfer, unmatched inventory, late source, no action merge and receipt tamper. |
+
+Generated witness uses ALPHA closed Jan 6 (fictional), due Jan 7; BETA open Jan 6, due Jan 6. At trade close economic cash 49,031¢, settled cash 50,000¢, gross pending payable 2,518¢ and receivable 1,549¢; no settlement transfers yet. Late BETA buy obligation fails on its explicit due date, remains pending 502¢ after all ALPHA transfers, then later observed explicit transfer resolves it. Cash before that last transfer is 49,533¢, and review before delayed observation with partial scope withholds conditional settled ledger. Final 8 matched settlements, cash 49,031¢ and source units ALPHA5/BETA10, no remaining gross obligations. Separately observed M2120 30¢ pending dividend and later 47¢ action cash are deliberately excluded: this hypothetical settlement schedule makes the earlier action assumed opening incompatible. Even the final review does not merge the ledgers. Conditional settled ledger at intermediate complete observation scope reflects matched transfers only, not available cash, ownership or settlement guarantee.
+
+Run:
+
+    python -I -B scripts/audit_paper_settlement_boundary.py run --fixture scripts/fixtures/paper_settlement_boundary.json --expected-fixture-sha256 359703e06a0c432cdc479a0a5d523ffe10d6fdf7a809a9a5049d5b4ba9e1d8f6 --fee-source scripts/fixtures/paper_tiered_fee_parity.json --expected-fee-source-sha256 54717ac23c96b1baf044d19bc7af67a7296b2d73c60405329a2b4f95a0133f51 --action-source scripts/fixtures/paper_action_entitlement.json --expected-action-source-sha256 ab1e8aca6158b6483c018e6a16aab3c768246680f194f9605cc3d1a5d1933bf3 --out settlement.boundary.receipt.json
+
+Verify using the same pinned inputs and verify instead of run, replacing --out with --receipt and --expected-receipt-sha256. No provider data, network, account, credentials, paid dependency or real funds.
