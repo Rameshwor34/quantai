@@ -183,6 +183,8 @@ ADDITIONAL_CLI = (
     "scripts/build_private_pilot_navigation.py",
     "scripts/audit_paper_lot_ledger_bridge.py",
     "scripts/review_wheel_rights_boundary.py",
+    "scripts/audit_ff_annual_rounding.py",
+    "scripts/build_pilot_interpretation_exercise.py",
 )
 
 
