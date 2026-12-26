@@ -1,0 +1,22 @@
+# Generated explicit full settlement reversal/rebook evidence (M2393–2400)
+
+M1920 statement revision reports unsupported correction/bust notices and does not infer an accounting reversal. M2160 handles failed or delayed settlement, not explicit reversal after a previously complete review. This separate narrow generated protocol only supports externally supplied exact full inverse of a previously matched synthetic settlement transfer and later exact full rebook referencing that reversal. It is not a provider correction format, actual account adjustment, or a trade/market execution. No assumptions about real settlement rules, fees, or authorization.
+
+| Milestone | Acceptance / value |
+|---|---|
+| M2393 | Bounded canonical generated correction fixture, independent original source/expected receipt pins, explicit post-original source and observation clocks. |
+| M2394 | Independently rederive exact M2160 and M2280 original review at same clock and digest, reconstruct each original matched supplied settlement ID and independently verify full original cash/units. No ambiguous or incomplete earlier source accepted. |
+| M2395 | Explicit full inverse required for matched original cash and signed units; wrong amount/unit, unknown identity and unsupported notice do not create a correction or obligation. |
+| M2396 | Exact separate rebook must reference previously observed exact reversal, with strictly later source/observation clocks, same original identity and exact positive original transfer. No automatic recovery. |
+| M2397 | Exact buy/sell sign handling, restored gross pending payable/receivable and signed pending units; cash and unit conservation against unchanged original economic obligations. Cash or inventory infeasibility withholds. |
+| M2398 | Recompose independently at each review from original immutable evidence and only observed prefix; exact duplicate idempotent, contradictory identity and partial revision coverage preserve diagnostics and withhold conditional revised ledger. |
+| M2399 | Preserve historical settlement and funding receipt commitments unchanged; require new funding review at later clock even if rebook returns to prior arithmetic. No revised residual or actual funding clearance. |
+| M2400 | Twelve targeted tests, hand buy/sell inversion, delayed/unsupported/conflicting/wrong reference, historical immutability, clock/source pins, no-overwrite bounded exact repeat receipt. |
+
+Generated witness reverses original fictional BETA buy settlement 4 (explicit original receipt b-4-late). Original exact full ledger cash49,031¢, ALPHA5/BETA10. Before delayed reversal observation, partial correction coverage withholds even though diagnostic retains original. Exact observed inverse +502¢ cash/−10 BETA units restores pending payable502¢ and pending +10 BETA while revised conditional settled cash49,533¢ and BETA0. Economic cash remains49,031¢; no trade was reversed. Before rebook observation, pending retained and partial coverage null. Exact later rebook −502¢/+10 BETA restores original cash49,031¢/ALPHA5/BETA10, duplicate observed rebook no double effect. Opposite sell reversal test restores receivable517¢ and pending BETA−10 units. Unsupported notices never infer reversal; wrong amount/identity, repeat/conflicting or incomplete scope withhold. Original M2280 funding review stays immutable/historical and no current residual recomputed.
+
+Run:
+
+    python -I -B scripts/audit_paper_settlement_revisions.py run --fixture scripts/fixtures/paper_settlement_revisions.json --expected-fixture-sha256 bc7085fd6a4fbb23aa3266a61046e666d2f61d7ff72ca75179c65d67370552b7 --funding-source scripts/fixtures/paper_cash_funding_review.json --expected-funding-source-sha256 a08d05cfb7d94455d988c6b7c482285c355d35ae6ebf10d4dad8f3a05d3f6cf7 --settlement-source scripts/fixtures/paper_settlement_boundary.json --expected-settlement-source-sha256 359703e06a0c432cdc479a0a5d523ffe10d6fdf7a809a9a5049d5b4ba9e1d8f6 --fee-source scripts/fixtures/paper_tiered_fee_parity.json --expected-fee-source-sha256 54717ac23c96b1baf044d19bc7af67a7296b2d73c60405329a2b4f95a0133f51 --action-source scripts/fixtures/paper_action_entitlement.json --expected-action-source-sha256 ab1e8aca6158b6483c018e6a16aab3c768246680f194f9605cc3d1a5d1933bf3 --out settlement.revision.receipt.json
+
+Verify same inputs and pins using verify and --receipt/--expected-receipt-sha256 instead of --out. All records fictional; no real corrections, transfers, account access, orders, funds, network or paid service.
