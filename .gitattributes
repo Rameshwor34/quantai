@@ -13,3 +13,5 @@ reports/synthetic_witness_annex.json text eol=lf
 reports/research_extension_claim_registry.json text eol=lf
 
 reports/commercial_source_policy.json text eol=lf
+
+scripts/fixtures/paper_demo.json text eol=lf
