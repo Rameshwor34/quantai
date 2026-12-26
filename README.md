@@ -19,6 +19,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 |---|---|---|
 | **Backtest Lab** (`/`) | Pick universe, model, splitter, costs and seed; see equity curve, drawdown and the **Alpha Survival Ladder** (2×2×2 factorial, Shapley attribution, verdict gate) | `POST /runs`, `GET /runs/{id}` |
 | **Validate strategy** (/validate) | Import paired daily returns locally, compare descriptive metrics, cost sensitivity and export aggregate receipt without upload | - |
+| **Paper Lab** (/paper) | Inspect the pinned offline synthetic paper order lifecycle, cash, reservations and halt outcomes | - |
 | **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
 | **Risk Studio** (`/risk`) | HRP vs mean–variance vs 1/N vs min-CVaR: weights, efficient frontier, rolling VaR/CVaR, stress windows, weight heat-map | `POST /portfolio/optimise` |
 | **BTC-X Chain Graph** (`/btcx`) | Leaderboard (illicit F1, PR-AUC, recall@top-k), per-step curve with the drift marker at t = 43, H3 test, interactive synthetic example graph | `GET /btcx/metrics` |
@@ -161,6 +162,10 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M961-M1000: holdings observability, robust risk, semantic recipes and public-source package](reports/extension_1000_milestones.md).
 - [M1001-M1040: delisted inputs, attribution, Wasserstein risk and verified extraction](reports/extension_1040_milestones.md).
 - [M1041-M1080: global macro/FX inputs, private validation and offline paper replay](reports/extension_1080_milestones.md).
+- [M1081-M1120: commodity, multicurrency, AI forecast and evidence-dossier validation](reports/extension_1120_milestones.md).
+- [World Bank commodity pilot](reports/worldbank_commodity_pilot.md).
+- [Multicurrency valuation guide](reports/multicurrency_valuation_guide.md).
+- [Local evidence dossier quickstart](reports/local_evidence_dossier_guide.md).
 - [100-point global commercial roadmap](reports/commercial_roadmap.md).
 - [Offline paper replay guide](reports/paper_replay_guide.md).
 - [Treasury macro pilot guide](reports/treasury_macro_pilot.md).

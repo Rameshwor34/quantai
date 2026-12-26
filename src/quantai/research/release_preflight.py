@@ -87,6 +87,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_treasury_macro.py", "scripts/validate_external_strategy.py",
     "scripts/paper_replay.py", "scripts/audit_ecb_reference_fx.py",
     "scripts/audit_commercial_sources.py",
+    "scripts/audit_worldbank_commodity.py", "scripts/audit_multicurrency_valuation.py",
+    "scripts/validate_external_forecasts.py", "scripts/build_local_evidence_dossier.py",
 )
 
 
