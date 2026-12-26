@@ -30,6 +30,7 @@ export const ROUTES:readonly Route[]=[
  {href:"/demo-tour/",label:"Guided Rehearsal",group:"Evaluation",mode:"synthetic_replay",detail:"Run the generated local workflows and negative controls; not a customer pilot.",keywords:"demo walkthrough onboarding start design partner"},
  {href:"/project-launcher/",label:"Project Launcher",group:"Evaluation",mode:"local_validation",detail:"Compose separate local validation families without pooled financial scores.",keywords:"project workflow local files strategy forecast portfolio"},
  {href:"/evidence-desk/",label:"Evidence Desk",group:"Evaluation",mode:"local_review",detail:"Review local aggregate receipts; no original-source replay.",keywords:"receipt review evidence aggregate file"},
+ {href:"/change-control/",label:"Validation Change Control",group:"Evaluation",mode:"local_review",detail:"Pinned two-revision native aggregate differences, retest and rights gates; accepted for review is not approval.",keywords:"validation revision change control retest reviewer rights evidence"},
  {href:"/buyer-scorecard/",label:"Buyer Pilot Scorecard",group:"Evaluation",mode:"local_review",detail:"Local pinned three-task technical and time gate review; no actual buyer acceptance.",keywords:"pilot scorecard observer time criteria buyer acceptance"},
  {href:"/buyer-readiness/",label:"Buyer Readiness Review",group:"Evaluation",mode:"local_review",detail:"Private checklist of native reported checks and missing external gates; no valuation or pricing.",keywords:"buyer design partner readiness commercial checklist"},
 ];
