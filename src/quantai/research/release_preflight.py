@@ -145,6 +145,8 @@ ADDITIONAL_CLI = (
     "scripts/demo_generated_validation_api.py", "scripts/audit_paper_borrow_evidence.py",
     "scripts/run_generated_evaluator_challenges.py", "scripts/audit_tic_prior_context.py",
     "scripts/capture_generated_validation_wire.py", "scripts/audit_paper_collateral_haircut.py",
+    "scripts/compare_openstatz_generated.py", "scripts/audit_tic_stock_flow_disagreement.py",
+    "scripts/review_generated_api_schema.py", "scripts/audit_paper_cash_funding_review.py",
 )
 
 
