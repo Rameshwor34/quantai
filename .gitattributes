@@ -134,3 +134,4 @@ scripts/fixtures/paper_post_outflow_valuation.json -text whitespace=cr-at-eol,-b
 scripts/fixtures/paper_pending_mark_brackets.json -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/generated_sdk_acceptance_recipe_v1.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_settlement_revisions.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_replace_lineage.json -text whitespace=cr-at-eol,-blank-at-eof
