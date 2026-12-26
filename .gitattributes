@@ -112,3 +112,7 @@ scripts/fixtures/paper_provider_readonly.json -text whitespace=cr-at-eol,-blank-
 scripts/fixtures/paper_activity_readonly.json -text whitespace=cr-at-eol,-blank-at-eof
 
 scripts/fixtures/paper_statement_windows.json -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/fixtures/paper_statement_revision_capture.json -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/fixtures/paper_statement_revision_plan.json -text whitespace=cr-at-eol,-blank-at-eof
