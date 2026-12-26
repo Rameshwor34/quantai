@@ -119,3 +119,7 @@ scripts/fixtures/paper_statement_revision_plan.json -text whitespace=cr-at-eol,-
 scripts/fixtures/paper_evidence_chain_plan.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_admission_fence.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_admission_journal_plan.json -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/separate_return_strategy_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/separate_return_benchmark_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/separate_return_expected_dates_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
+tests/fixtures/separate_return_config_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof

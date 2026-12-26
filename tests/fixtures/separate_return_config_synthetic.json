@@ -1,0 +1,16 @@
+{
+  "schema": "quantai-separate-dated-return-onboarding-v1",
+  "strategy_basis": "gross",
+  "benchmark_basis": "gross",
+  "strategy_fee_basis": "gross_before_reported_costs",
+  "benchmark_fee_basis": "gross_before_reported_costs",
+  "strategy_external_cash_flows": "none_declared",
+  "benchmark_external_cash_flows": "none_declared",
+  "return_units": "daily_simple_fraction",
+  "date_label_semantics": "utc_date_label_not_observation_timestamp",
+  "timezone": "UTC",
+  "clock": "business_daily",
+  "calendar_policy": "caller_declared_weekday_sessions",
+  "strategy_turnover": "measured_one_way_notional_fraction_of_start_nav",
+  "source_authorization": "user_owned_or_authorized"
+}
