@@ -143,6 +143,8 @@ ADDITIONAL_CLI = (
     "scripts/compare_sdk_status_snapshots.py", "scripts/audit_paper_settlement_boundary.py",
     "scripts/present_generated_product_overview.py", "scripts/audit_tic_treasury_holdings.py",
     "scripts/demo_generated_validation_api.py", "scripts/audit_paper_borrow_evidence.py",
+    "scripts/run_generated_evaluator_challenges.py", "scripts/audit_tic_prior_context.py",
+    "scripts/capture_generated_validation_wire.py", "scripts/audit_paper_collateral_haircut.py",
 )
 
 
