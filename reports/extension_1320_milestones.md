@@ -55,3 +55,11 @@
 - All new modules passed integrated focused tests. Historical 323 public JSON files remain byte-identical to registered digest ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418.
 
 Full integrated regression and release validation recorded after completion below.
+
+## Integrated validation
+
+The first full suite caught one responsive-table markup quality gate in the new web route; its wrapper was already present, but the table opening was on the same physical line. Corrected formatting, reran the complete suite and rebuilt the static product. Exact clean code revision 7b667cb2c3eedda3ee2783d0d8f3c82c8c1eab62: 2,774 Windows unit passes, two allowed Windows symlink privilege skips; 26 mandatory leakage passes with no skips. Total 2,800 passes of 2,802 exact identities, zero failures. Unit identity SHA 3405f29e536a3bc15b8ce1b9e550e177b4afe560201e9e19db96eb0c4b344330; leakage d6fe0b5300bc7364a646678e1a135495bf37108b0b36353fa616295735f66bd9. Validation receipt da0a966b8a7d0babf969bf9aecdd66176959d0df85845789779acfb769fe571f; selection reconciliation c59ecb43960fc220a22010eb6a3e81067c50a166e1536b3cb53aa14badb50279; skip-policy 44a303882c32249802cbb735146a5bbf3a1125ba874245d0d6d548e9e212dd78. Ruff, all 33 Node contracts, TypeScript, 17-page static build, 143 CLI smoke checks, evidence registry and unchanged 323 public artifacts validated.
+
+Integrated independent repeated CLI witnesses match all above staged hashes for ledger, paper stress, actual macro risk and all four stress-review representations. Two exact ledger/paper fixture pins also match the committed Git tree. No raw inputs redistributed.
+
+Prior [hosted M1280 run 51903969879](https://github.com/Rameshwor34/quantai/actions/runs/51903969879) succeeded: 2,680 Linux passing, one scoped skip, all 2,681 collected identities match Windows; aggregate receipt structurally verified 372118f78d7a107e0f373b5692cfaf0b4ccee1afd62c7724745d6dcdd11fd0ad (raw hosted JUnit not retrieved), selection reconciliation 83a449b8a1c96b049d42180b2b1bc0ee3eac57a8ea426dbf10bd3349683ff67a; source package extraction and verification both 8724ff1c9d721d75e2304e08de1485031da47dad6fadc207951fac49c561d5af. Deployment skipped. M1320 hosted CI pending at publication.
