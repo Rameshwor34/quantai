@@ -39,6 +39,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **Source Preflight Review** (/source-preflight) | Local pinned redacted diagnostics; no auto-dispatch or actual validation | - |
 | **Treasury Coverage Review** (/treasury-coverage) | Pinned private current quote-label coverage and retrospective lag/age support | - |
 | **Validation Change Control** (/change-control) | Local pinned two-revision review; retest, rights and actual approval separate | - |
+| **Macro Feature Review** (/macro-feature-review) | Pinned exploratory incremental error and same-support baseline; no model promotion | - |
 | **Paper Risk Review** (/paper-risk) | Inspect pinned prospective shadow-risk aggregate evidence and withheld valuations | - |
 | **Buyer Readiness Review** (/buyer-readiness) | Check native local readiness commitments and missing commercial prerequisites without clearance or valuation | - |
 | **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
@@ -203,6 +204,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1761-M1800: generated read-only provider status, actual global coverage, source preflight review, owner rights and evidence change control](reports/extension_1800_milestones.md).
 - [M1801-M1840: actual Canada-US reference coverage, portable generated trial, current Treasury review, local handoff and generated activity receipts](reports/extension_1840_milestones.md).
 - [M1841-M1880: fixed macro-feature negative experiment, local trial readiness, change review, Python SDK and generated statement windows](reports/extension_1880_milestones.md).
+- [M1881-M1920: generated prospective registry, private trial evaluations, negative macro review, SDK jobs and statement revisions](reports/extension_1920_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
