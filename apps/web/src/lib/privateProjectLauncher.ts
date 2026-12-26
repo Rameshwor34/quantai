@@ -6,6 +6,7 @@ import {deskCanonical} from "./privateEvidenceDesk";
 export const PROJECT_KINDS=["strategy","forecast","portfolio"] as const;
 export type ProjectKind=typeof PROJECT_KINDS[number];
 export const PROJECT_CAPS={strategy:MAX_BYTES,forecast:FORECAST_MAX_BYTES,portfolio:PORTFOLIO_MAX_BYTES};
+export class ProjectInputError extends Error {constructor(readonly kind:ProjectKind,readonly phase:"admission"|"calculation",message:string){super(message);this.name="ProjectInputError";}}
 export type Pin={mode:"local_computed"}|{mode:"supplied";expected:string};
 type Common={bytes:Uint8Array;pin:Pin};
 export type ProjectInput=Common&({kind:"strategy";declaration:Declaration}|{kind:"forecast";declaration:ForecastDeclaration}|{kind:"portfolio";declaration:{holding_basis:"fixed_long_only_no_liabilities"}});
@@ -15,9 +16,11 @@ function fields(x:unknown,ks:string[]):boolean{return Boolean(x&&typeof x==="obj
 export async function runLocalProject(inputs:ProjectInput[]){
  need(Array.isArray(inputs)&&inputs.length>=1&&inputs.length<=3,"Choose one to three distinct input families.");
  const kinds=new Set<ProjectKind>(),hashes=new Set<string>(),copies:Uint8Array[]=[],prepared:{input:ProjectInput;bytes:Uint8Array;pin_status:Item["pin_status"];hash:string}[]=[];
+ let active:ProjectKind|null=null,phase:"admission"|"calculation"="admission";
  try{
   for(const input of inputs){
-   need(fields(input,["kind","declaration","bytes","pin"])&&PROJECT_KINDS.includes(input.kind)&&!kinds.has(input.kind),"Invalid or duplicate input family.");kinds.add(input.kind);
+   active=null;
+   need(fields(input,["kind","declaration","bytes","pin"])&&PROJECT_KINDS.includes(input.kind)&&!kinds.has(input.kind),"Invalid or duplicate input family.");kinds.add(input.kind);active=input.kind;
    need(input.bytes instanceof Uint8Array&&input.bytes.length>0&&input.bytes.length<=PROJECT_CAPS[input.kind],"Input outside family byte bound.");
    need(input.pin?.mode==="local_computed"?fields(input.pin,["mode"]):input.pin?.mode==="supplied"&&fields(input.pin,["mode","expected"])&&typeof input.pin.expected==="string"&&/^[0-9a-f]{64}$/.test(input.pin.expected),"Explicit local or lowercase supplied SHA-256 pin required.");
    if(input.kind==="strategy")need(fields(input.declaration,["basis","calendar"]),"Explicit return basis and clock required.");
@@ -32,6 +35,7 @@ export async function runLocalProject(inputs:ProjectInput[]){
   }
   const result:Item[]=[];
   for(const {input,bytes,pin_status,hash} of prepared.sort((a,b)=>PROJECT_KINDS.indexOf(a.input.kind)-PROJECT_KINDS.indexOf(b.input.kind))){
+   active=input.kind;phase="calculation";
    const common={pin_status,input_identity_checked:true as const,source_recomputed:true as const};
    if(input.kind==="strategy"){
     const b=await validateExternalCsv(bytes,input.declaration);need(b.input.sha256===hash,"Input identity changed.");
@@ -45,7 +49,7 @@ export async function runLocalProject(inputs:ProjectInput[]){
    }
   }
   return result;
- }finally{copies.forEach(b=>b.fill(0));}
+ }catch(e){if(active)throw new ProjectInputError(active,phase,e instanceof Error?e.message:"Local validation failed.");throw e;}finally{copies.forEach(b=>b.fill(0));}
 }
 export function demoProjectInputs():ProjectInput[]{
  return [{kind:"strategy",bytes:new TextEncoder().encode(DEMO_CSV),pin:{mode:"local_computed"},declaration:{basis:"gross",calendar:"business_daily"}},

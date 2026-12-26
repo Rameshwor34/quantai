@@ -156,6 +156,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_settlement_revisions.py",
     "scripts/audit_sec_fundamentals_admission.py", "scripts/build_return_trial_onboarding_dossier.py",
     "scripts/run_sdk_acceptance_ci.py", "scripts/audit_paper_replace_lineage.py",
+    "scripts/audit_commodity_breadth_context.py", "scripts/build_generated_validation_lab.py",
+    "scripts/run_sdk_extracted_source_ci.py", "scripts/audit_paper_session_tif_evidence.py",
 )
 
 

@@ -1,0 +1,14 @@
+# Project Launcher first-time file preparation and recovery (M2473–2480)
+
+Existing primary local workflow, no new route. Base d9266192e87a26edd6c6c1d994b316c5222efa2a. The launcher could execute bundled examples but not download the exact example files for first-time users to exercise manual intake. A truthy invalid forecast declaration enabled the button, rejection did not identify a family, and editing after an asynchronous manifest export request could leave the older export active.
+
+1. Per-family expandable schema, units and admission checklist from existing native contract; exact strategy/forecast/portfolio generated sample download with bundled/computed file SHA-256, no duplicate fixture contents. Browser-only.
+2. Deliberate example-declarations-only button; no file or pin set, no auto-submit, no substitution. User separately selects the generated file and pin mode; generated pin is not independent attestation.
+3. Exact readiness gate for selected family file size, pin syntax, strategy calendar/basis, canonical UTC real date, integer 1–10080 horizon and 1–32 block, fixed-long declaration. Clear per-control missing remedies, never auto repair.
+4. Shared typed family/stage failure context at actual admission/calculation; recognized static messages and specific safe remedies, unknown errors sanitized. All selected families remain all-or-nothing; no partial retained result.
+5. Recognize exact bundled sample bytes selected manually and classify resulting project as generated_demo. Mixed known bundled sample and nonfixture inputs rejected rather than labeling mixed evidence. This does not detect all possible synthetic or modified records; other local data remain user-declared, unverified.
+6. Input changes invalidate pending asynchronous manifest export generation and old results. Invalid file selection clears corresponding DOM file control; valid dropped bytes do not leave stale picker display. No source filenames in new recovery output.
+7. Real offline Chromium generated sample bytes/digest, no automatic selection, declaration only, invalid readiness, wrong forecast pin, retry synthetic-origin manifest, mixed-source rejection, distinct local synthetic file route and stale-result cancellation. No actual customer files or persistent writes.
+8. Current TS and static build, exact generic quality/base path, Node fixture/pin/hostile/checklist/failure isolation, unchanged v32 direct module receipts and legacy browser workflows including drop, repeat export, print, withheld states. Real five widths 320/390/768/1280/1536 tested; no external deployment or trade.
+
+Example downloads are intentionally generated fixtures, not actual evidence. Do not disguise them as customer input. Declarations remain assertions, supplied pins match bytes only, and no origin or rights verification is automatic. Imported exact generated sample identity is recognized locally; it does not prove modified samples or unrelated files are genuine.

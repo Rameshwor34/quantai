@@ -1,0 +1,38 @@
+/** First-use preparation and typed, privacy-safe recovery for private project launcher. */
+import {demoProjectInputs,PROJECT_CAPS,PROJECT_KINDS,ProjectInputError,type ProjectKind} from "./privateProjectLauncher";
+import {sha256} from "./externalStrategyValidation";
+import {FORECAST_HEADER,DEMO_FORECAST_DECLARATION} from "./externalForecastValidation";
+export const PROJECT_GUIDE={
+ strategy:{format:"ASCII CSV",schema:"date,strategy_return,benchmark_return[,turnover]",declaration:"Gross / business_daily for this synthetic sample. Returns are fractions (0.01 = 1%); optional turnover is a one-way fraction.",check:"2–4,096 unique increasing Gregorian dates; no weekends for business daily, no fill, quotes or extra columns."},
+ forecast:{format:"ASCII CSV",schema:FORECAST_HEADER,declaration:"Synthetic sample: 60 minute horizon, 2024-01-17T02:00:00Z cutoff, 3 issue-cluster block length.",check:"1–4,096 rows; strict issue/instrument order, canonical UTC seconds, label and availability paired, probabilities 0–1 or blank."},
+ portfolio:{format:"UTF-8 JSON",schema:"schema, mode, holding_basis, base_currency, anchor_currency, valuation_at, holdings_at, max_mark_age_seconds, max_fx_age_seconds, currencies, cash, positions, fx_quotes",declaration:"Synthetic sample: fixed_long_only_no_liabilities. Decimal money, quantity, lot and FX values encoded as strings.",check:"Exact schema, 2–16 currencies, up to 64 positions, timestamped quotes and no invented marks or currency paths."}
+} as const;
+export type IntakeState={selected:boolean;bytes:number|null;mode:string;pin:string;basis:string;clock:string;horizon:string;cutoff:string;block:string;fixed:boolean};
+export type Check={key:"file"|"pin"|"declaration";label:string;ready:boolean;remedy:string};
+function canonicalUtc(x:string){if(!/^(?:19|20|21)\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x))return false;const n=Date.parse(x);return Number.isFinite(n)&&new Date(n).toISOString().replace(".000Z","Z")===x;}
+function integer(x:string,hi:number){return /^[1-9]\d*$/.test(x)&&x.length<=5&&Number(x)<=hi;}
+export function intakeChecks(k:ProjectKind,s:IntakeState):Check[]{
+ if(!PROJECT_KINDS.includes(k))throw Error("Unknown project family.");
+ const declaration=k==="strategy"?["gross","net"].includes(s.basis)&&["business_daily","calendar_daily"].includes(s.clock):k==="forecast"?integer(s.horizon,10080)&&canonicalUtc(s.cutoff)&&integer(s.block,32):s.fixed===true;
+ return [
+ {key:"declaration",label:"Declarations",ready:declaration,remedy:k==="strategy"?"Choose gross/net and the actual daily calendar.":k==="forecast"?"Enter integer horizon 1–10080, valid UTC seconds (1900–2199) and block 1–32.":"Confirm fixed long-only holdings with no liabilities."},
+ {key:"pin",label:"Pin mode",ready:s.mode==="local_computed"||s.mode==="supplied"&&/^[0-9a-f]{64}$/.test(s.pin),remedy:"Choose locally computed or separately obtained 64-character lowercase SHA-256."},
+ {key:"file",label:"File",ready:Number.isSafeInteger(s.bytes)&&s.bytes!==null&&s.bytes>0&&s.bytes<=PROJECT_CAPS[k],remedy:"Choose exactly one nonempty file within the family byte limit."}];
+}
+export async function generatedProjectExample(k:ProjectKind){
+ const inputs=demoProjectInputs();try{const input=inputs.find(x=>x.kind===k);if(!input)throw Error("Unknown generated family.");const pin=await sha256(input.bytes);if(input.pin.mode==="supplied"&&pin!==input.pin.expected)throw Error("Generated sample identity mismatch.");
+ return {bytes:new Uint8Array(input.bytes),pin,filename:"quantai-generated-"+k+(k==="portfolio"?".json":".csv"),contentType:k==="portfolio"?"application/json":"text/csv",declaration:{...input.declaration}};}finally{inputs.forEach(x=>x.bytes.fill(0));}
+}
+export async function detectGeneratedProjectInput(k:ProjectKind,bytes:Uint8Array){const sample=await generatedProjectExample(k);try{return await sha256(bytes)===sample.pin;}finally{sample.bytes.fill(0);}}
+export const EXAMPLE_FORECAST=DEMO_FORECAST_DECLARATION;
+const known:readonly {match:RegExp;remedy:string}[]=[
+ {match:/^Bundled generated files cannot be mixed with other local inputs\.$/,remedy:"Run the known generated samples separately from your other local inputs, so the project origin remains accurate. No input was substituted."},
+ {match:/^Supplied file SHA-256 does not match\.$/,remedy:"Verify the digest from its independent source and select the exact intended file. Do not replace it with a computed pin merely to pass."},
+ {match:/^Duplicate source bytes across families\.$/,remedy:"Choose the distinct source file for each selected family. Do not rename a duplicate to disguise it."},
+ {match:/^(?:Header must match the documented CSV schema exactly\.|Unexpected forecast CSV header\.|Every row must have exactly the declared columns\.|Malformed forecast CSV row\.|Unexpected or missing fields\.)$/,remedy:"Compare the schema against the generated example. Correct the originating export; do not drop columns or rows to force admission."},
+ {match:/^(?:Invalid Gregorian date\.|Dates must be valid ISO dates \(1900-2199\)\.|Dates must be unique and strictly increasing\.|Business-daily observations cannot include weekends\.|Forecast keys must be strictly ordered and unique\.|Issue after cutoff\.|Target inconsistent with declared horizon\.|Label availability precedes target or issue\.|Label and availability must be both present or both empty\.|Expected canonical UTC timestamp \(1900-2199, second precision\)\.|Invalid UTC timestamp\.)$/,remedy:"Check original timestamps, observation order and declared calendar/horizon/cutoff. Do not invent missing dates or relabel observations."},
+ {match:/^(?:Invalid probability cell\.|Probability outside exact unit interval\.|Probability underflow\.|Labels must be literal zero or one\.|Returns must be greater than -1 and at most 10\.|Turnover outside \[0,10\]\.|Use finite literal decimal values, without extra whitespace or formula expressions\.|Numeric underflow\.|Compounded NAV exceeds numeric safety bounds\.)$/,remedy:"Check units and exact source values. Do not clip, round, impute or convert unless the source meaning is established."},
+ {match:/^(?:Malformed JSON string\.|Duplicate decoded JSON field\.|JSON numeric fields require integer tokens; money uses strings\.|Unsafe JSON integer\.|Invalid JSON token\.|Trailing JSON content\.|Not exactly representable within declared minor-unit or lot bounds; rounding forbidden\.|Quote clocks contradict valuation as-of instant\.|Invalid canonical UTC second timestamp\.|Unknown or undeclared currency\.)$/,remedy:"Check the exact JSON schema, decimal-string units, lots and original quote clocks. Do not fabricate missing amounts or quotes."},
+ {match:/^(?:Input outside family byte bound\.|CSV must be 1-256 KiB\.|CSV must have 2-4,096 paired observations\.|Forecast CSV outside 512 KiB byte bound\.|Forecast CSV must contain 1-4,096 rows\.|Portfolio input outside 512 KiB bounds\.|CSV must contain only ASCII text\.|Forecast CSV requires ASCII text\.|Use consistent LF or CRLF(?: newlines)?\.)$/,remedy:"Export the intended bounded data in the documented format; keep a separate original and record any deliberate population change."}
+];
+export function projectRecovery(e:unknown){const family=e instanceof ProjectInputError?e.kind:null,phase=e instanceof ProjectInputError?e.phase:null,message=e instanceof Error?e.message:"",entry=known.find(x=>x.match.test(message));return {family,phase,reason:entry?message:"Input could not be admitted under the selected contract.",remedy:entry?.remedy??"Review the selected family declarations, original source and documented generated example. Do not substitute a generated file for customer evidence."};}
