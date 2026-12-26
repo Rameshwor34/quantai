@@ -162,6 +162,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_fx_cash_settlement.py", "scripts/review_forecast_numerical_portability.py",
     "scripts/audit_cpi_commodity_delay.py", "scripts/triage_generated_review.py",
     "scripts/audit_paper_market_state_evidence.py", "scripts/review_release_diff_impact.py",
+    "scripts/audit_cpi_regime_negative_control.py", "scripts/probe_product_scope_readiness.py",
+    "scripts/audit_paper_futures_variation.py", "scripts/review_stdlib_source_portability.py",
 )
 
 
