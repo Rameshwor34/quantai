@@ -91,3 +91,10 @@ def test_real_new_cli_help_only(script):
     result = subprocess.run([sys.executable, "-B", str(root / "scripts" / script), "--help"],
                             capture_output=True, text=True, cwd=root, timeout=30, check=True)
     assert "usage:" in result.stdout
+
+
+def test_release_cli_manifest_has_unique_entrypoints():
+    from quantai.research.release_preflight import ADDITIONAL_CLI, REQUIRED_CLI
+
+    commands = REQUIRED_CLI + ADDITIONAL_CLI
+    assert len(commands) == len(set(commands))

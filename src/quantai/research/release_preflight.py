@@ -170,10 +170,10 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_cash_loan_accrual.py", "scripts/review_docs_only_release_ancestry.py",
     "scripts/audit_funding_basis_scale.py", "scripts/launch_selected_private_pilot.py",
     "scripts/audit_paper_dividend_distribution.py", "scripts/review_release_evidence_ledger.py",
-    "scripts/audit_paper_dividend_distribution.py", "scripts/audit_cross_session_alignment.py",
-    "scripts/audit_paper_dividend_distribution.py", "scripts/backup_private_pilot_outputs.py",
-    "scripts/audit_paper_dividend_distribution.py", "scripts/audit_paper_stock_lot_evidence.py",
-    "scripts/audit_paper_dividend_distribution.py", "scripts/review_ci_source_policy_drift.py",
+    "scripts/audit_cross_session_alignment.py",
+    "scripts/backup_private_pilot_outputs.py",
+    "scripts/audit_paper_stock_lot_evidence.py",
+    "scripts/review_ci_source_policy_drift.py",
 )
 
 
@@ -262,6 +262,8 @@ def offline_help_smoke(repo: Path, revision: str) -> dict:
                    "USERPROFILE", "LOCALAPPDATA", "APPDATA", "SYSTEMDRIVE", "PATHEXT", "LANG", "LC_ALL"}
     env = {k: v for k, v in os.environ.items() if k.upper() in allowed_env}
     env.update(PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    if len(set(REQUIRED_CLI + ADDITIONAL_CLI)) != len(REQUIRED_CLI + ADDITIONAL_CLI):
+        raise ValueError("duplicate CLI smoke entry")
     completed = []
     for name in (*REQUIRED_CLI, *(n for n in ADDITIONAL_CLI if (repo / n).is_file())):
         result = subprocess.run([sys.executable, "-B", name, "--help"], cwd=repo, env=env,
