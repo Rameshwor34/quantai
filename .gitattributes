@@ -140,3 +140,4 @@ scripts/fixtures/paper_fx_cash_settlement.json -text whitespace=cr-at-eol,-blank
 scripts/fixtures/paper_market_state_evidence.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_futures_variation.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_option_expiry.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_cash_loan_accrual.json -text whitespace=cr-at-eol,-blank-at-eof
