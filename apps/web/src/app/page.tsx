@@ -5,6 +5,7 @@ import type { EChartsCoreOption } from "echarts/core";
 import EChart from "@/components/EChart";
 import SavedComparison from "@/components/SavedComparison";
 import EvidenceVersion from "@/components/EvidenceVersion";
+import HomeWorkflow from "@/components/HomeWorkflow";
 import {
   Badge,
   Button,
@@ -308,6 +309,8 @@ export default function BacktestLabPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <HomeWorkflow />
+      <div id="backtest-workspace" className="scroll-mt-28" />
       <PageIntro
         eyebrow="01 · Backtest Lab"
         title="Backtest Lab"

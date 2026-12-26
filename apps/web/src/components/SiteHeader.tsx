@@ -1,146 +1,82 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import {usePathname} from "next/navigation";
+import {useEffect,useRef,useState,type MouseEvent} from "react";
+import {GROUPS,MODE_LABEL,currentRoute,normalizeRoute,searchRoutes,type Group} from "@/lib/routeCatalog";
 
-const NAV = [
-  { href: "/", label: "Backtest Lab", short: "Backtest" },
-  { href: "/validate/", label: "Validate strategy", short: "Validate" },
-  { href: "/forecast/", label: "Validate forecasts", short: "Forecast" },
-  { href: "/portfolio/", label: "Validate portfolio", short: "Portfolio" },
-  { href: "/portfolio-stress/", label: "Portfolio Stress Lab", short: "Stress" },
-  { href: "/stress-review/", label: "Stress Evidence Review", short: "Review" },
-  { href: "/ledger/", label: "Executed fill ledger", short: "Ledger" },
-  { href: "/demo-tour/", label: "Guided Rehearsal", short: "Tour" },
-  { href: "/market-intake/", label: "Market data intake", short: "Data" },
-  { href: "/paper-risk/", label: "Paper Risk Review", short: "Shadow" },
-  { href: "/buyer-readiness/", label: "Buyer Readiness Review", short: "Buyer" },
-  { href: "/project-launcher/", label: "Project Launcher", short: "Project" },
-  { href: "/evidence-desk/", label: "Evidence Desk", short: "Desk" },
-  { href: "/paper/", label: "Paper Lab", short: "Paper" },
-  { href: "/evidence/", label: "Real evidence", short: "Evidence" },
-  { href: "/risk/", label: "Risk Studio", short: "Risk" },
-  { href: "/btcx/", label: "BTC-X Chain Graph", short: "BTC-X" },
-  { href: "/mine/", label: "MineAI Desk", short: "MineAI" },
-  { href: "/method/", label: "Method & data", short: "Method" },
-];
-
-function norm(path: string): string {
-  if (!path) return "/";
-  return path.endsWith("/") ? path : `${path}/`;
-}
-
-export default function SiteHeader() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const menuButton=useRef<HTMLButtonElement>(null),focusContent=useRef(false);
-  const current = norm(pathname || "/");
-  const privateRoute = ["/validate/", "/forecast/", "/portfolio/", "/paper/", "/evidence-desk/", "/project-launcher/", "/portfolio-stress/", "/stress-review/", "/ledger/", "/demo-tour/", "/market-intake/", "/paper-risk/", "/buyer-readiness/"].includes(current);
-
-  useEffect(() => {
-    setOpen(false);
-    // Preserve a keyboard navigation intent through client routing or a static-host full page load.
-    let saved="";
-    try{saved=sessionStorage.getItem("quantai-focus-content")||"";}catch{/* storage may be blocked */}
-    if(focusContent.current||saved===norm(pathname||"/")){
-      focusContent.current=false;
-      try{sessionStorage.removeItem("quantai-focus-content");}catch{/* optional enhancement */}
-      const restore=()=>{
-        const focused=document.activeElement;
-        if(focused===document.body||focused===document.documentElement||focused===menuButton.current||
-          document.getElementById("mobile-navigation")?.contains(focused))document.getElementById("content")?.focus();
-      };
-      const frame=requestAnimationFrame(restore);
-      const timer=window.setTimeout(restore,120);
-      return ()=>{cancelAnimationFrame(frame);window.clearTimeout(timer);};
-    }
-  }, [pathname]);
-
-  return (
-    <header onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();setOpen(false);menuButton.current?.focus();}}} className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" prefetch={privateRoute ? false : undefined} className="group flex items-center gap-2.5">
-          <span className="relative flex h-7 w-7 items-center justify-center rounded-md border border-money/40 bg-money/10">
-            <span className="h-2 w-2 rounded-full bg-money shadow-[0_0_10px_rgba(245,182,66,0.9)]" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-[15px] font-semibold tracking-tight text-mist">
-              Quant<span className="text-money">AI</span>
-            </span>
-            <span className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-faint">research terminal</span>
-          </span>
-        </Link>
-
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-0 2xl:flex">
-          {NAV.map((item) => {
-            const active = current === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={privateRoute ? false : undefined}
-                aria-label={item.label}
-                aria-current={active ? "page" : undefined}
-                className={`relative rounded-md px-2 py-1.5 text-[13px] transition-colors ${
-                  active ? "text-money" : "text-muted hover:text-mist"
-                }`}
-              >
-                {item.short}
-                {active ? (
-                  <span className="absolute inset-x-3 -bottom-[9px] h-[2px] rounded-full bg-money" />
-                ) : null}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-2 2xl:ml-3">
-          <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
-            <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/buyer-readiness/" ? "local review" : current === "/paper-risk/" ? "shadow review" : current === "/market-intake/" ? "local data audit" : current === "/demo-tour/" ? "synthetic rehearsal" : current === "/ledger/" ? "local reconciliation" : current === "/stress-review/" ? "local review" : current === "/portfolio-stress/" ? "local stress" : current === "/project-launcher/" ? "local project" : current === "/evidence-desk/" ? "local review" : current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
-          </span>
-          <button
-            type="button"
-            ref={menuButton}
-            aria-label="Toggle navigation"
-            aria-controls="mobile-navigation"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-mist 2xl:hidden"
-          >
-            <span className="sr-only">Menu</span>
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              {open ? (
-                <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              ) : (
-                <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav id="mobile-navigation" aria-label="Main" hidden={!open} className="border-t border-white/[0.06] bg-ink-950/95 px-4 py-2 2xl:hidden">
-          {NAV.map((item) => {
-            const active = current === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={privateRoute ? false : undefined}
-                onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){if(active){setOpen(false);document.getElementById("content")?.focus();}else {focusContent.current=true;try{sessionStorage.setItem("quantai-focus-content",item.href);}catch{/* optional */}}}}}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm ${
-                  active ? "bg-money/10 text-money" : "text-muted hover:bg-white/[0.03] hover:text-mist"
-                }`}
-              >
-                {item.label}
-                <span className="num text-[10px] uppercase tracking-[0.12em] text-faint">{item.short}</span>
-              </Link>
-            );
-          })}
-        </nav>
-    </header>
-  );
+export default function SiteHeader(){
+ const pathname=usePathname(),current=normalizeRoute(pathname),active=currentRoute(current);
+ const [open,setOpen]=useState(false),[group,setGroup]=useState<Group|null>(null),[query,setQuery]=useState("");
+ const root=useRef<HTMLElement>(null),opener=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),focusContent=useRef(false);
+ const results=searchRoutes(query,group);
+ function close(restore=false){setOpen(false);setGroup(null);setQuery("");if(restore)opener.current?.focus();}
+ function disclose(e:MouseEvent<HTMLButtonElement>,selected:Group|null){
+  if(open&&group===selected){close(true);return;}
+  opener.current=e.currentTarget;setGroup(selected);setQuery("");setOpen(true);
+  requestAnimationFrame(()=>search.current?.focus());
+ }
+ useEffect(()=>{
+  setOpen(false);setGroup(null);setQuery("");
+  let saved="";try{saved=sessionStorage.getItem("quantai-focus-content")||"";}catch{/* optional navigation focus */}
+  if(focusContent.current||saved===normalizeRoute(pathname)){
+   focusContent.current=false;
+   try{sessionStorage.removeItem("quantai-focus-content");}catch{/* optional */}
+   const restore=()=>{const focused=document.activeElement;if(focused===document.body||focused===document.documentElement||root.current?.contains(focused))document.getElementById("content")?.focus();};
+   const frame=requestAnimationFrame(restore),timer=window.setTimeout(restore,120);
+   return()=>{cancelAnimationFrame(frame);window.clearTimeout(timer);};
+  }
+ },[pathname]);
+ useEffect(()=>{
+  if(!open)return;
+  const outside=(e:Event)=>{if(e.target instanceof Node&&!root.current?.contains(e.target)){setOpen(false);setGroup(null);setQuery("");}};
+  const resize=()=>{if(opener.current&&opener.current.getClientRects().length===0){setOpen(false);setGroup(null);setQuery("");}};
+  document.addEventListener("pointerdown",outside);document.addEventListener("focusin",outside);window.addEventListener("resize",resize);
+  return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("focusin",outside);window.removeEventListener("resize",resize);};
+ },[open]);
+ function follow(e:MouseEvent<HTMLAnchorElement>,href:string){
+  if(e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  if(href===current){e.preventDefault();close();document.getElementById("content")?.focus();return;}
+  focusContent.current=true;
+  // Store only an explicit navigation focus target, never query strings or private data.
+  try{sessionStorage.setItem("quantai-focus-content",href);}catch{/* optional focus recovery across static page load */}
+  close();
+ }
+ return <header ref={root} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close(true);}}} className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/95 backdrop-blur-md">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6">
+   <div className="flex min-h-14 items-center gap-3 py-2">
+    <Link href="/" prefetch={false} onClick={e=>follow(e,"/")} className="group flex shrink-0 items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">
+     <span className="relative flex h-7 w-7 items-center justify-center rounded-md border border-money/40 bg-money/10"><span className="h-2 w-2 rounded-full bg-money shadow-[0_0_10px_rgba(245,182,66,0.9)]"/></span>
+     <span className="flex flex-col leading-none"><span className="text-[15px] font-semibold tracking-tight text-mist">Quant<span className="text-money">AI</span></span><span className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-faint">research terminal</span></span>
+    </Link>
+    <button type="button" aria-label="Toggle navigation" aria-controls="mobile-navigation" aria-expanded={open&&group===null} onClick={e=>disclose(e,null)} className="ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden">
+     <span>{open&&group===null?"Close tools":"Browse tools"}</span>
+    </button>
+    <nav aria-label="Tool categories" className="ml-auto hidden items-center gap-1 lg:flex">
+     {GROUPS.map(g=><button key={g} type="button" aria-controls="mobile-navigation" aria-expanded={open&&group===g} data-current-group={active?.group===g?"true":"false"} onClick={e=>disclose(e,g)} className={`rounded-md border px-2.5 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-money ${active?.group===g?"border-money/35 bg-money/10 text-money":"border-transparent text-muted hover:border-white/10 hover:text-mist"}`}>{g}<span aria-hidden="true" className="ml-1 text-xs">⌄</span></button>)}
+    </nav>
+    <button type="button" aria-label="Find a tool" aria-controls="mobile-navigation" aria-expanded={open&&group===null} onClick={e=>disclose(e,null)} className="hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block">Find tools</button>
+   </div>
+   <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/[0.05] py-1.5 text-[11px] text-muted">
+    <div className="min-w-0"><span className="text-faint">{active?.group??"Research"} / </span><span aria-current="page" className="font-medium text-mist">{active?.label??"Current page"}</span></div>
+    {active&&<span className={`inline-flex min-w-0 items-center gap-1.5 text-[11px] ${active.mode==="historical_evidence"?"text-risk":"text-muted"}`}><span className={`h-1.5 w-1.5 shrink-0 rounded-full ${active.mode==="historical_evidence"?"bg-risk":"bg-money"}`}/>{MODE_LABEL[active.mode]}</span>}
+   </div>
+  </div>
+  <nav id="mobile-navigation" aria-label="Tool directory" hidden={!open} className="max-h-[calc(100dvh-110px)] overflow-y-auto border-t border-white/10 bg-ink-950 shadow-panel">
+   <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
+    <div className="flex flex-wrap items-end gap-3">
+     <label className="min-w-0 flex-1 text-xs font-semibold text-muted" htmlFor="tool-search">Find a tool by name, task or evidence mode<input id="tool-search" ref={search} type="search" value={query} autoComplete="off" spellCheck={false} maxLength={120} onChange={e=>setQuery(e.target.value)} placeholder="e.g. forecast, ledger, buyer" className="mt-1 block w-full min-w-0 rounded-md border border-white/15 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money"/></label>
+     <button type="button" onClick={()=>{setQuery("");setGroup(null);search.current?.focus();}} className="rounded-md border border-white/10 px-3 py-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">All tools</button>
+     <button type="button" onClick={()=>close(true)} className="rounded-md border border-white/10 px-3 py-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Close</button>
+    </div>
+    <p role="status" aria-live="polite" className="text-xs text-muted">{results.length} tools {query.trim()?"matching search":group?"in "+group:"across six categories"}.</p>
+    {results.length===0?<p className="rounded-md border border-white/10 p-4 text-sm text-muted">No matching tool. Try a broader task or All tools.</p>:<div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+     {GROUPS.map(g=>{const entries=results.filter(r=>r.group===g);return entries.length>0?<section key={g} aria-label={g} className="min-w-0 rounded-lg border border-white/10 bg-ink-900/50 p-2.5"><h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-risk">{g}</h2><div className="space-y-1">{entries.map(r=><Link key={r.href} href={r.href} prefetch={false} aria-current={r.href===current?"page":undefined} onClick={e=>follow(e,r.href)} className={`block min-w-0 rounded-md border px-2 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-money ${r.href===current?"border-money/40 bg-money/10":"border-transparent hover:border-white/10 hover:bg-white/[0.03]"}`}>
+      <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span className={`text-sm font-semibold ${r.href===current?"text-money":"text-mist"}`}>{r.label}</span>{r.href===current&&<span className="text-[10px] text-money">Current</span>}</span><span className="mt-0.5 block text-[11px] text-muted">{MODE_LABEL[r.mode]}</span><span className="mt-1 block text-xs leading-relaxed text-faint">{r.detail}</span>
+     </Link>)}</div></section>:null;})}
+    </div>}
+    <p className="text-xs text-muted">Opening a route deliberately loads its resources. Directory search and browsing never prefetch tools or inspect private inputs.</p>
+   </div>
+  </nav>
+ </header>;
 }

@@ -1,11 +1,11 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {Badge,Button,ErrorPanel,Panel,Select} from "@/components/Ui";
+import {Badge,Button,ErrorPanel,EvidenceTable,Panel,Select} from "@/components/Ui";
 import {fetchVerifiedReturnPanel} from "@/lib/executionRecipe";
 import type {ReturnPanel} from "@/lib/riskForecast";
 import type {RiskSet} from "@/lib/data";
 import {evaluateMissingTail,missingTailText,MISSING_REVISION,MISSING_SOURCE,MASKS,SUPPORTS,type Mask,type Support} from "@/lib/missingTailWitness";
-const labels=["Intermittent first asset (every fourth row)","All assets absent (rows 37–48)","Seed 42 scattered cells (15%)"];
+const labels=["Intermittent first asset (every fourth row)","All assets absent (rows 37-48)","Seed 42 scattered cells (15%)"];
 const fmt=(v:number)=>v.toFixed(6);
 export default function MissingTailWitness({selected}:{selected:RiskSet}){
   const [panel,setPanel]=useState<ReturnPanel|null>(null),[error,setError]=useState<string|null>(null),[attempt,setAttempt]=useState(0);
@@ -30,7 +30,7 @@ export default function MissingTailWitness({selected}:{selected:RiskSet}){
     {r.truth?<p role="status" className="mt-2 text-sm text-mist">{r.truth.support_valid?"Support contains all withheld synthetic cells.":"Invalid support: containment premise fails."} {r.truth.missing_truth_outside_support_cells} withheld cells outside support; {r.truth.portfolio_loss_rows_outside_bounds} portfolio loss rows outside bounds. Scalar metrics all contained: {String(r.truth.all_scalar_metrics_contained)}. Even if aggregates happen to be contained, invalid support precludes a containment claim.</p>:<p className="mt-2 text-xs text-muted">Withheld truth not displayed or exported until explicitly revealed.</p>}
     <h3 className="mt-4 text-sm font-medium">Ordinal loss intervals (120 withheld rows)</h3>
     <svg viewBox="0 0 600 130" width="100%" role="img" aria-label="Vertical bars show each date's conditional lower and upper loss boundaries; table below provides exact values"><line x1="0" x2="600" y1={120-(0-min)/span*110} y2={120-(0-min)/span*110} stroke="currentColor" opacity=".4"/>{rows.map((x,i)=><line key={x.date} x1={i*5+2.5} x2={i*5+2.5} y1={120-(x.lo-min)/span*110} y2={120-(x.hi-min)/span*110} stroke="currentColor" strokeWidth="2"/>)}</svg>
-    <details><summary className="cursor-pointer text-sm">Exact loss interval table</summary><div className="overflow-x-auto max-h-80" role="region" aria-label="Per-date bounds" tabIndex={0}><table className="data"><thead><tr><th scope="col">Date</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">Missing cells</th></tr></thead><tbody>{rows.map(x=><tr key={x.date}><th scope="row">{x.date}</th><td>{fmt(x.lo)}</td><td>{fmt(x.hi)}</td><td>{x.missing}</td></tr>)}</tbody></table></div></details>
+    <EvidenceTable title="Exact loss interval table" columns={["Date","Lower","Upper","Missing cells"]} rows={rows.map(x=>[x.date,fmt(x.lo),fmt(x.hi),x.missing])}/>
     <p className="mt-2 text-xs text-muted">Aggregate JSON excludes raw returns and date-level loss intervals. Noninteger values use 12 significant digits; runtime last-digit differences remain possible.</p>
   </Panel>:null}
   </section>;
