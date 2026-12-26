@@ -101,6 +101,8 @@ ADDITIONAL_CLI = (
     "scripts/review_private_portfolio_stress.py", "scripts/audit_global_macro_risk.py",
     "scripts/audit_multi_paper_tca.py", "scripts/run_design_partner_acceptance.py",
     "scripts/audit_regional_factor_risk.py",
+    "scripts/audit_private_market_ohlcv.py", "scripts/audit_paper_risk.py",
+    "scripts/build_buyer_evaluation_kit.py", "scripts/audit_treasury_curve_research.py",
 )
 
 
