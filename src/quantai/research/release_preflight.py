@@ -119,6 +119,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_private_portfolio_snapshot_bridge.py", "scripts/audit_paper_status_reconciliation.py",
     "scripts/audit_static_package_acceptance.py", "scripts/audit_treasury_cftc_regime_coverage.py",
     "scripts/audit_paper_cross_venue_exposure.py",
+    "scripts/run_founder_discovery_register.py", "scripts/audit_treasury_current_coverage.py",
+    "scripts/preflight_private_import.py", "scripts/audit_paper_operational_acceptance.py",
 )
 
 

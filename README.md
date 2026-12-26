@@ -196,6 +196,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1601-M1640: local model and portfolio table workflows, generated execution sensitivity, hypothetical pilot costs and blocked oil-source witness](reports/extension_1640_milestones.md).
 - [M1641-M1680: independent buyer-pilot scorecard, Asia-Pacific source quality, exact multicurrency attribution and generated multi-venue status](reports/extension_1680_milestones.md).
 - [M1681-M1720: private package acceptance, actual Treasury/CFTC context coverage, browser evidence reviews and generated cross-currency venue exposure](reports/extension_1720_milestones.md).
+- [M1721-M1760: founder discovery, actual current Treasury data, onboarding, import diagnostics and operational acceptance](reports/extension_1760_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
