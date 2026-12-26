@@ -68,3 +68,21 @@ scripts/fixtures/paper_microstructure.json -text whitespace=cr-at-eol,-blank-at-
 scripts/fixtures/pilot_unit_economics_demo.json -text whitespace=cr-at-eol,-blank-at-eof
 
 scripts/fixtures/pilot_unit_economics_unknown_rights_demo.json -text whitespace=cr-at-eol,-blank-at-eof
+
+src/quantai/paper_queue_stress/__init__.py -text whitespace=cr-at-eol,-blank-at-eof
+
+src/quantai/paper_queue_stress/model.py -text whitespace=cr-at-eol,-blank-at-eof
+
+src/quantai/paper_queue_stress/fees.py -text whitespace=cr-at-eol,-blank-at-eof
+
+src/quantai/paper_queue_stress/replay.py -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/audit_paper_queue_stress.py -text whitespace=cr-at-eol,-blank-at-eof
+
+tests/test_paper_queue_stress.py -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/fixtures/paper_queue_stress_plan.json -text whitespace=cr-at-eol,-blank-at-eof
+
+reports/paper_queue_stress_guide.md -text whitespace=cr-at-eol,-blank-at-eof
+
+reports/paper_queue_stress_manifest.json -text whitespace=cr-at-eol,-blank-at-eof
