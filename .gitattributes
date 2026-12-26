@@ -136,3 +136,4 @@ tests/fixtures/generated_sdk_acceptance_recipe_v1.json -text whitespace=cr-at-eo
 scripts/fixtures/paper_settlement_revisions.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_replace_lineage.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_session_tif_evidence.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_fx_cash_settlement.json -text whitespace=cr-at-eol,-blank-at-eof
