@@ -21,6 +21,8 @@ from pathlib import Path
 from types import MappingProxyType
 from zoneinfo import ZoneInfo
 
+from quantai.paper.journal import read_bounded
+
 SOURCE = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 ECB_REFERENCE = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
 ECB_TERMS = "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
@@ -61,10 +63,7 @@ def _require_hash(value: str) -> None:
 
 def _read_pinned(path: Path, expected: str, limit: int) -> bytes:
     _require_hash(expected)
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("a regular source file is required")
-    with path.open("rb") as inp:
-        payload = inp.read(limit + 1)
+    payload = read_bounded(path, limit)
     if not payload or len(payload) > limit:
         raise ValueError("source file size outside bound")
     if hashlib.sha256(payload).hexdigest() != expected:
@@ -161,6 +160,7 @@ def load_archive(path: Path, receipt_path: Path, expected_sha: str, expected_rec
         unix_type = stat.S_IFMT(info.external_attr >> 16)
         if (
             info.filename != MEMBER
+            or info.orig_filename != MEMBER
             or info.is_dir()
             or unix_type not in (0, stat.S_IFREG)
             or info.flag_bits & 1
