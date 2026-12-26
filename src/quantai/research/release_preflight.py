@@ -103,6 +103,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_regional_factor_risk.py",
     "scripts/audit_private_market_ohlcv.py", "scripts/audit_paper_risk.py",
     "scripts/build_buyer_evaluation_kit.py", "scripts/audit_treasury_curve_research.py",
+    "scripts/audit_paper_export.py", "scripts/review_buyer_readiness.py",
+    "scripts/audit_cftc_position_source.py",
 )
 
 
