@@ -1,0 +1,72 @@
+{
+  "schema": "quantai-executed-fill-ledger-v1",
+  "declarations": {
+    "source_authorization": "user_owned_or_authorized",
+    "instrument_type": "unleveraged_spot_units",
+    "price_units": "account_currency_per_instrument_unit",
+    "quantity_units": "signed_instrument_units",
+    "fee_units": "account_currency_nonnegative",
+    "cash_flow_scope": "fills_and_fees_only_no_other_movements",
+    "inventory_scope": "fills_only_no_corporate_actions_or_transfers",
+    "execution_scope": "actual_reported_executions_not_orders",
+    "sequence_scope": "contiguous_declared_ledger_order",
+    "snapshot_scope": "opening_before_first_and_closing_after_last_fill",
+    "balance_policy": "nonnegative_cash_and_inventory_after_every_fill"
+  },
+  "currency": "USD",
+  "instruments": [
+    "SYN_A",
+    "SYN_B",
+    "UNCHANGED"
+  ],
+  "opening": {
+    "timestamp": "2026-01-01T00:00:00Z",
+    "cash": "1000",
+    "inventory": {
+      "SYN_A": "1",
+      "SYN_B": "0",
+      "UNCHANGED": "2"
+    }
+  },
+  "closing": {
+    "timestamp": "2026-01-02T00:00:00Z",
+    "cash": "964.7",
+    "inventory": {
+      "SYN_A": "2",
+      "SYN_B": "0.5",
+      "UNCHANGED": "2"
+    }
+  },
+  "fills": [
+    {
+      "sequence": 1,
+      "fill_id": "SYN1",
+      "timestamp": "2026-01-01T01:00:00Z",
+      "instrument": "SYN_A",
+      "currency": "USD",
+      "signed_quantity": "2",
+      "price": "10",
+      "fee": "0.1"
+    },
+    {
+      "sequence": 2,
+      "fill_id": "SYN2",
+      "timestamp": "2026-01-01T01:00:00Z",
+      "instrument": "SYN_A",
+      "currency": "USD",
+      "signed_quantity": "-1",
+      "price": "15",
+      "fee": "0.2"
+    },
+    {
+      "sequence": 3,
+      "fill_id": "SYN3",
+      "timestamp": "2026-01-01T02:00:00.123456Z",
+      "instrument": "SYN_B",
+      "currency": "USD",
+      "signed_quantity": "0.5",
+      "price": "60",
+      "fee": "0"
+    }
+  ]
+}
