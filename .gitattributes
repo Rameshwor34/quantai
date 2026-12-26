@@ -106,3 +106,5 @@ tests/fixtures/import_preflight_strategy_metadata_synthetic.json -text whitespac
 tests/fixtures/import_preflight_strategy_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
 
 scripts/fixtures/paper_operational_acceptance_plan.json -text whitespace=cr-at-eol,-blank-at-eof
+
+scripts/fixtures/paper_provider_readonly.json -text whitespace=cr-at-eol,-blank-at-eof
