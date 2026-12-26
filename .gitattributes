@@ -149,3 +149,4 @@ scripts/fixtures/paper_lot_ledger_bridge_plan.json -text whitespace=cr-at-eol,-b
 scripts/fixtures/paper_fx_source_chronology_adverse.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_replace_lineage_split_clock_adverse.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_session_tif_evidence_split_clock_adverse.json -text whitespace=cr-at-eol,-blank-at-eof
+apps/web/tests/fixtures/buyer-scorecard-gates.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
