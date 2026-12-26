@@ -55,3 +55,4 @@ scripts/fixtures/ux_task_observations_demo.json -text whitespace=cr-at-eol,-blan
 tests/fixtures/private_session_ohlcv_synthetic.txt -text whitespace=cr-at-eol,-blank-at-eof
 tests/fixtures/private_session_ledger_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/paper_transport_sandbox_plan.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/paper_incident_recovery_plan.json -text whitespace=cr-at-eol,-blank-at-eof
