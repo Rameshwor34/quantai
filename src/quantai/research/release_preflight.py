@@ -121,6 +121,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_cross_venue_exposure.py",
     "scripts/run_founder_discovery_register.py", "scripts/audit_treasury_current_coverage.py",
     "scripts/preflight_private_import.py", "scripts/audit_paper_operational_acceptance.py",
+    "scripts/audit_paper_provider_readonly.py", "scripts/audit_sovereign_cross_market.py",
+    "scripts/review_rights_decision.py", "scripts/review_validation_change_control.py",
 )
 
 

@@ -36,6 +36,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **Buyer Pilot Scorecard** (/buyer-scorecard) | Local pinned technical and time-gate review; no actual buyer acceptance | - |
 | **Asia-Pacific Reference Review** (/asia-pacific) | Pinned ECB/BIS date-label coverage and mechanical checks; RBA acquisition blocked | - |
 | **Snapshot Bridge** (/snapshot-bridge) | Pinned private fixed-basket valuation attribution; no realized performance | - |
+| **Source Preflight Review** (/source-preflight) | Local pinned redacted diagnostics; no auto-dispatch or actual validation | - |
 | **Paper Risk Review** (/paper-risk) | Inspect pinned prospective shadow-risk aggregate evidence and withheld valuations | - |
 | **Buyer Readiness Review** (/buyer-readiness) | Check native local readiness commitments and missing commercial prerequisites without clearance or valuation | - |
 | **Real evidence** (`/evidence`) | See what survives on real S&P 500, crypto, Bitcoin difficulty and Elliptic data: verdicts, survival ladder, factor alphas, data coverage | — |
@@ -197,6 +198,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1641-M1680: independent buyer-pilot scorecard, Asia-Pacific source quality, exact multicurrency attribution and generated multi-venue status](reports/extension_1680_milestones.md).
 - [M1681-M1720: private package acceptance, actual Treasury/CFTC context coverage, browser evidence reviews and generated cross-currency venue exposure](reports/extension_1720_milestones.md).
 - [M1721-M1760: founder discovery, actual current Treasury data, onboarding, import diagnostics and operational acceptance](reports/extension_1760_milestones.md).
+- [M1761-M1800: generated read-only provider status, actual global coverage, source preflight review, owner rights and evidence change control](reports/extension_1800_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
