@@ -208,6 +208,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M1921-M1960: declared dependency advisory review, macro calibration, trial browser review, runtime tolerances and paper evidence chain](reports/extension_1960_milestones.md).
 - [M1961-M2000: web dependency remediation, unresolved Python candidate review, chart migration, historical interval calibration and local admission fence](reports/extension_2000_milestones.md).
 - [M2001-M2040: official funding references, generated journal recovery, trial activation, SDK archives and OI interval review](reports/extension_2040_milestones.md).
+- [M2041-M2080: official UK curve coverage, funding browser review, return interoperability and generated fee parity](reports/extension_2080_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
