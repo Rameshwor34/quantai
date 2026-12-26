@@ -125,6 +125,8 @@ ADDITIONAL_CLI = (
     "scripts/review_rights_decision.py", "scripts/review_validation_change_control.py",
     "scripts/audit_canada_reference_coverage.py", "scripts/build_generated_trial_bundle.py",
     "scripts/review_intake_validation_handoff.py", "scripts/audit_paper_activity_readonly.py",
+    "scripts/audit_cftc_macro_ridge_exploratory.py", "scripts/diagnose_trial_installation.py",
+    "scripts/audit_paper_statement_windows.py",
 )
 
 
