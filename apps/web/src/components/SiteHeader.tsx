@@ -15,6 +15,7 @@ const NAV = [
   { href: "/demo-tour/", label: "Guided Rehearsal", short: "Tour" },
   { href: "/market-intake/", label: "Market data intake", short: "Data" },
   { href: "/paper-risk/", label: "Paper Risk Review", short: "Shadow" },
+  { href: "/buyer-readiness/", label: "Buyer Readiness Review", short: "Buyer" },
   { href: "/project-launcher/", label: "Project Launcher", short: "Project" },
   { href: "/evidence-desk/", label: "Evidence Desk", short: "Desk" },
   { href: "/paper/", label: "Paper Lab", short: "Paper" },
@@ -35,7 +36,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuButton=useRef<HTMLButtonElement>(null),focusContent=useRef(false);
   const current = norm(pathname || "/");
-  const privateRoute = ["/validate/", "/forecast/", "/portfolio/", "/paper/", "/evidence-desk/", "/project-launcher/", "/portfolio-stress/", "/stress-review/", "/ledger/", "/demo-tour/", "/market-intake/", "/paper-risk/"].includes(current);
+  const privateRoute = ["/validate/", "/forecast/", "/portfolio/", "/paper/", "/evidence-desk/", "/project-launcher/", "/portfolio-stress/", "/stress-review/", "/ledger/", "/demo-tour/", "/market-intake/", "/paper-risk/", "/buyer-readiness/"].includes(current);
 
   useEffect(() => {
     setOpen(false);
@@ -97,7 +98,7 @@ export default function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 2xl:ml-3">
           <span className="hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted md:inline-flex">
             <span className={`h-1.5 w-1.5 rounded-full ${current === "/evidence/" ? "bg-risk" : "bg-money"}`} />
-            {current === "/paper-risk/" ? "shadow review" : current === "/market-intake/" ? "local data audit" : current === "/demo-tour/" ? "synthetic rehearsal" : current === "/ledger/" ? "local reconciliation" : current === "/stress-review/" ? "local review" : current === "/portfolio-stress/" ? "local stress" : current === "/project-launcher/" ? "local project" : current === "/evidence-desk/" ? "local review" : current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
+            {current === "/buyer-readiness/" ? "local review" : current === "/paper-risk/" ? "shadow review" : current === "/market-intake/" ? "local data audit" : current === "/demo-tour/" ? "synthetic rehearsal" : current === "/ledger/" ? "local reconciliation" : current === "/stress-review/" ? "local review" : current === "/portfolio-stress/" ? "local stress" : current === "/project-launcher/" ? "local project" : current === "/evidence-desk/" ? "local review" : current === "/portfolio/" ? "local valuation" : current === "/forecast/" ? "local validation" : current === "/paper/" ? "offline replay" : current === "/validate/" ? "local validation" : current === "/evidence/" ? "historical real data" : "synthetic demo"}
           </span>
           <button
             type="button"
