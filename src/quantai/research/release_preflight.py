@@ -141,6 +141,8 @@ ADDITIONAL_CLI = (
     "scripts/exchange_sdk_job_status.py", "scripts/audit_paper_action_entitlement.py",
     "scripts/demo_generated_return_journey.py", "scripts/audit_fed_h10_broad_reference.py",
     "scripts/compare_sdk_status_snapshots.py", "scripts/audit_paper_settlement_boundary.py",
+    "scripts/present_generated_product_overview.py", "scripts/audit_tic_treasury_holdings.py",
+    "scripts/demo_generated_validation_api.py", "scripts/audit_paper_borrow_evidence.py",
 )
 
 
