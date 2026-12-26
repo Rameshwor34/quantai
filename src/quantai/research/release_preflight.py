@@ -147,6 +147,8 @@ ADDITIONAL_CLI = (
     "scripts/capture_generated_validation_wire.py", "scripts/audit_paper_collateral_haircut.py",
     "scripts/compare_openstatz_generated.py", "scripts/audit_tic_stock_flow_disagreement.py",
     "scripts/review_generated_api_schema.py", "scripts/audit_paper_cash_funding_review.py",
+    "scripts/benchmark_native_strategy_capacity.py", "scripts/audit_btc_regional_factor_attribution.py",
+    "scripts/review_sdk_resource_budget.py", "scripts/audit_paper_post_outflow_valuation.py",
 )
 
 
