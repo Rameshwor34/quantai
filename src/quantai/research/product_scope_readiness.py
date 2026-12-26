@@ -261,7 +261,7 @@ def plan(doc):
 
 def create(repo,revision,core,static_root,output):
     output=paths._output_path(output)
-    must(not any(output.is_relative_to(paths._output_path(p)) for p in (core.extraction,core.support_dir,static_root)),
+    must(not any(output.is_relative_to(paths._checked_local_path(p,exists=False)) for p in (core.extraction,core.support_dir,static_root)),
          "output inside evidence")
     if output.exists() or output.is_symlink():
         raise FileExistsError("fresh feature readiness directory required")

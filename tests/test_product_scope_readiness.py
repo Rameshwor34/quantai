@@ -125,3 +125,21 @@ def test_metadata_state_change_requires_new_report(context,tmp_path,monkeypatch)
 def test_output_inside_original_evidence_refused(context):
     with pytest.raises(ValueError):
         r.create(*context,context[2].extraction/"never")
+
+def test_checkout_static_input_does_not_require_artifact_output_scope(tmp_path, monkeypatch):
+    # apps/web/out is an existing read-only input, not an output destination.
+    monkeypatch.setattr(r.paths, "ROOT", tmp_path)
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    extraction = artifacts / "extract"
+    support = artifacts / "support"
+    static_root = tmp_path / "apps" / "web" / "out"
+    for directory in (extraction, support, static_root):
+        directory.mkdir(parents=True)
+    core = r.Core("a"*40, artifacts/"a.zip", "b"*64, extraction, "c"*64, support, "d"*64)
+    monkeypatch.setattr(r, "compose", lambda *a: fixture_doc())
+    output = artifacts/"readiness"
+    result = r.create(tmp_path, "f"*40, core, static_root, output)
+    assert r.verify(tmp_path, "f"*40, core, static_root, output, result["readiness_sha256"])["verified"]
+    with pytest.raises(ValueError):
+        r.create(tmp_path, "f"*40, core, static_root, static_root/"no-output")
