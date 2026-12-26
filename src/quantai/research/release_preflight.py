@@ -170,6 +170,10 @@ ADDITIONAL_CLI = (
     "scripts/audit_paper_cash_loan_accrual.py", "scripts/review_docs_only_release_ancestry.py",
     "scripts/audit_funding_basis_scale.py", "scripts/launch_selected_private_pilot.py",
     "scripts/audit_paper_dividend_distribution.py", "scripts/review_release_evidence_ledger.py",
+    "scripts/audit_paper_dividend_distribution.py", "scripts/audit_cross_session_alignment.py",
+    "scripts/audit_paper_dividend_distribution.py", "scripts/backup_private_pilot_outputs.py",
+    "scripts/audit_paper_dividend_distribution.py", "scripts/audit_paper_stock_lot_evidence.py",
+    "scripts/audit_paper_dividend_distribution.py", "scripts/review_ci_source_policy_drift.py",
 )
 
 

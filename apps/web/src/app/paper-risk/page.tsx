@@ -5,14 +5,14 @@ import {RISK_RECEIPT_CAP,reviewRiskDemo,reviewPaperRisk,riskReviewSummary,riskRe
 const words=(x:string)=>x.replace(/_/g," ");
 function download(t:string){const url=URL.createObjectURL(new Blob([t],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="quantai-paper-risk-redacted-review.json";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);}
 export default function PaperRiskPage(){
- const [file,setFile]=useState<File|null>(null),[pin,setPin]=useState(""),[result,setResult]=useState<RiskReview|null>(null),[origin,setOrigin]=useState<"generated_demo"|"local_receipt">("local_receipt"),[busy,setBusy]=useState(false),[status,setStatus]=useState(""),[error,setError]=useState(""),[reset,setReset]=useState(0);
- const generation=useRef(0),summary=result?riskReviewSummary(result,origin):null,ready=file&&/^[0-9a-f]{64}$/.test(pin);
- function invalidate(){setResult(null);setStatus("");setError("");}
- function clear(){generation.current++;setFile(null);setPin("");setReset(x=>x+1);setBusy(false);invalidate();}
- function pick(list:FileList|null){if(busy)return;invalidate();if(!list||list.length!==1||!list[0].size||list[0].size>RISK_RECEIPT_CAP){setFile(null);setError("Choose exactly one bounded nonempty native receipt.");return;}setFile(list[0]);}
+ const [file,setFile]=useState<File|null>(null),[pin,setPin]=useState(""),[result,setResult]=useState<RiskReview|null>(null),[origin,setOrigin]=useState<"generated_demo"|"local_receipt">("local_receipt"),[busy,setBusy]=useState(false),[status,setStatus]=useState(""),[error,setError]=useState(""),[reset,setReset]=useState(0),[exporting,setExporting]=useState(false);
+ const generation=useRef(0),exportJob=useRef<number|null>(null),summary=result?riskReviewSummary(result,origin):null,ready=file&&pin.length===64&&/^[0-9a-f]{64}$/.test(pin);
+ function invalidate(cancel=true){if(cancel)generation.current++;exportJob.current=null;setExporting(false);setResult(null);setStatus("");setError("");}
+ function clear(){setFile(null);setPin("");setReset(x=>x+1);setBusy(false);invalidate();}
+ function pick(list:FileList|null){if(busy)return;const replacement=list?.length===1?list[0]:null;invalidate();const input=document.getElementById("paper-risk-file") as HTMLInputElement|null;if(input)input.value="";if(file||!replacement||!replacement.size||replacement.size>RISK_RECEIPT_CAP)setPin("");if(!replacement||!replacement.size||replacement.size>RISK_RECEIPT_CAP){setFile(null);setError("Choose exactly one bounded nonempty native receipt.");return;}setFile(replacement);if(file)setStatus("Receipt replaced; the previous expected pin was cleared.");}
  function drop(e:DragEvent<HTMLDivElement>){e.preventDefault();pick(e.dataTransfer.files);}
  async function run(demo:boolean){
-  const job=++generation.current;setBusy(true);invalidate();setStatus("Checking native receipt pin, aggregate identities and independent direct recovery oracle.");
+  const job=++generation.current;setBusy(true);invalidate(false);setStatus("Checking native receipt pin, aggregate identities and independent direct recovery oracle.");
   let bytes:Uint8Array|undefined;
   try{
    let r:RiskReview;
@@ -21,7 +21,7 @@ export default function PaperRiskPage(){
   }catch(e){if(generation.current===job){setError(e instanceof Error?e.message:"Review rejected.");setStatus("");}}
   finally{bytes?.fill(0);if(generation.current===job)setBusy(false);}
  }
- async function exportReview(){if(!result)return;const job=generation.current;try{const text=await riskReviewReceipt(result,origin);if(job===generation.current)download(text);}catch{setError("Redacted report could not be generated.");}}
+ async function exportReview(){if(!result||exportJob.current!==null)return;const job=generation.current;exportJob.current=job;setExporting(true);try{const text=await riskReviewReceipt(result,origin);if(job===generation.current&&exportJob.current===job)download(text);}catch{if(job===generation.current&&exportJob.current===job)setError("Redacted report could not be generated.");}finally{if(job===generation.current&&exportJob.current===job){exportJob.current=null;setExporting(false);}}}
  return <main id="private-paper-risk" className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6">
  <style jsx global>{`@media print {body:has(#private-paper-risk){background:white!important;color:#101820!important}body:has(#private-paper-risk) header.sticky,body:has(#private-paper-risk) footer{display:none!important}#private-paper-risk section,#private-paper-risk article,#private-paper-risk section div{color:#101820!important;background:white!important;box-shadow:none!important}#private-paper-risk h1,#private-paper-risk h2,#private-paper-risk h3,#private-paper-risk p,#private-paper-risk li,#private-paper-risk span,#private-paper-risk dd,#private-paper-risk dt{color:#101820!important}#private-paper-risk article{break-inside:avoid}}`}</style>
  <header className="space-y-2"><p className="text-xs uppercase tracking-[0.18em] text-risk">QuantAI / shadow paper diagnostics</p><h1 className="text-3xl font-semibold text-mist sm:text-4xl">Paper Risk Review</h1><p className="text-sm text-muted">Review a pinned native paper-risk aggregate receipt, not an executed risk policy. The baseline fills were unchanged. No alternate execution, avoided loss, counterfactual P&L, broker connectivity or order instruction is estimated.</p><div className="flex flex-wrap gap-2"><Badge tone="teal">Native aggregate review</Badge><Badge tone="muted">Original sources not replayed</Badge><Badge tone="amber">No clearances</Badge></div></header>
@@ -48,6 +48,6 @@ export default function PaperRiskPage(){
  <p className="mt-3 text-sm text-muted">The receipt reports causal prefix equality and baseline ledger reconciliation. Visible aggregate counters were checked; original prefix history and ledger arithmetic cannot be independently inspected from these aggregates.</p>
  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">{summary.limitations.map(x=><li key={x}>{x}</li>)}</ul>
  <div className="mt-3 grid gap-2 sm:grid-cols-2">{Object.keys(summary.authorization).map(x=><p key={x} className="rounded border border-money/25 p-2 text-sm text-money">{words(x)}: not cleared</p>)}</div>
- <div className="mt-4 flex flex-wrap gap-2 print:hidden"><Button onClick={()=>void exportReview()}>Download redacted JSON</Button><Button variant="ghost" onClick={()=>window.print()}>Print redacted review</Button></div></>}
+ <div className="mt-4 flex flex-wrap gap-2 print:hidden"><Button disabled={exporting} onClick={()=>void exportReview()}>Download redacted JSON</Button>{exporting&&<span role="status" className="text-xs text-muted">Preparing local summary; changing the input cancels the pending download.</span>}<Button variant="ghost" onClick={()=>window.print()}>Print redacted review</Button></div></>}
  </Panel><p className="text-xs text-muted">No network uploads, persistent storage writes, orders or paid services. Clear or leave to discard state; JavaScript memory is not securely erasable.</p></main>;
 }
