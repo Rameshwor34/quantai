@@ -158,6 +158,8 @@ ADDITIONAL_CLI = (
     "scripts/run_sdk_acceptance_ci.py", "scripts/audit_paper_replace_lineage.py",
     "scripts/audit_commodity_breadth_context.py", "scripts/build_generated_validation_lab.py",
     "scripts/run_sdk_extracted_source_ci.py", "scripts/audit_paper_session_tif_evidence.py",
+    "scripts/audit_btc_factor_placebo.py", "scripts/manage_reviewer_handoff_record.py",
+    "scripts/audit_paper_fx_cash_settlement.py", "scripts/review_forecast_numerical_portability.py",
 )
 
 
