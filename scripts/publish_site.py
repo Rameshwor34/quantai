@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "codex/project-site"
 SITE = "https://rameshwor34.github.io/quantai/"
 BASE = "quantai/app"
-PAGES = ("", "evidence", "risk", "btcx", "mine", "method", "validate", "paper", "forecast", "portfolio", "evidence-desk", "project-launcher", "portfolio-stress", "stress-review", "ledger", "demo-tour", "market-intake", "paper-risk", "buyer-readiness", "session-ledger", "source-coverage", "model-evidence", "portfolio-tables", "buyer-scorecard", "asia-pacific", "snapshot-bridge", "source-preflight", "treasury-coverage", "change-control", "macro-feature-review")
+PAGES = ("", "evidence", "risk", "btcx", "mine", "method", "validate", "paper", "forecast", "portfolio", "evidence-desk", "project-launcher", "portfolio-stress", "stress-review", "ledger", "demo-tour", "market-intake", "paper-risk", "buyer-readiness", "session-ledger", "source-coverage", "model-evidence", "portfolio-tables", "buyer-scorecard", "asia-pacific", "snapshot-bridge", "source-preflight", "treasury-coverage", "change-control", "macro-feature-review", "trial-evaluation")
 ALLOWED = {".html", ".js", ".css", ".json", ".txt", ".woff", ".woff2", ".svg", ".png", ".ico"}
 
 

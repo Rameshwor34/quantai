@@ -1,0 +1,14 @@
+# Trial Evaluation Review (M1937–1944)
+
+Route /trial-evaluation/ (Evaluation). Select only native redacted trial-evaluation-summary.json, independently supplied expected file SHA-256. Do not import PRIVATE-evaluation-proof.json, observation/source records, archive, underlying receipts or trial tree. Safe native summary contains no internal digest or private proof; canonical exact frame and supplied file pin establish byte identity only. Browser cannot reexecute underlying trial, authenticate prior execution, validate original proof or observe current host. A consistently forged summary under new matching pin may pass.
+
+1. Strict bounded canonical safe-summary-only admission; refuse private proof/extra fields.
+2. Fixed reported generated technical replay and native oracle semantics, three technical criteria; one missing time, two assigned nonhuman times.
+3. Five exact historical heuristic gates and ordered fixed remediation actions; technical report remains distinct even when recorded install is blocked.
+4. Optional stack null vs checked, exact allowed Node states, bounded positive Python/npm direct status counts; no dependency or security guarantee.
+5. Runtime descriptor separate from historical host probe, no archival cross-runtime digest equality required; all human, buyer, commercial, legal, deployment and trading claims false.
+6. Private file/drop, wrong pin retry, two invented native summaries (ready-heuristic and blocked), clear/cancel, accessible mobile/keyboard.
+7. Deliberate local next steps: trusted fresh extraction, recheck actual gates, read START_HERE.md; command shown only as instructions when reported gates met, no launch/fetch/install. Explicit links to generated browser rehearsal and methods. Deterministic reduced local JSON omits runtime descriptor and native/private commitments; print shows displayed descriptor.
+8. Native generated installation observation and summary projection parity, hostile controls, generic and real offline browser tests.
+
+Node v54 two invented native summaries (native installation/body construction from synthetic observations, not recorded executions) and 24 hostile controls. Python six generated native observation/body cases and optional independently pinned actual safe summary projection (SHA 5369e21a333f3448326def542a1a283588898a22ecaf663f9a3a59bfaab8244c), no private proof read. Exact generic quality/base-path seven, Ruff, TypeScript and isolated static build. Actual Chrome 390/1280/1536 with both safe native local witness and invented summary, wrong pin/retry, keyboard blocked example, ready example, deliberate link URLs, repeat export/drop/clear, zero HTTP/storage/overflow. No private source files or actual recorded summary bundled, no actual human/customer evidence, orders, fees, external calls or deployment.
