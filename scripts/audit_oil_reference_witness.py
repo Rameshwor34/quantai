@@ -7,9 +7,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
-from quantai.data.oil_reference_witness import receipt_bytes  # noqa: E402
 from quantai.paper.journal import read_bounded  # noqa: E402
 from quantai.research.external_strategy_validation import write_receipt  # noqa: E402
+from quantai.research.oil_reference_witness import receipt_bytes  # noqa: E402
 
 
 def main()->int:

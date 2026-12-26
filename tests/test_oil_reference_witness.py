@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from quantai.data import oil_reference_witness as m
+from quantai.research import oil_reference_witness as m
 
 
 @pytest.mark.parametrize("token,value,missing",[("-25.50",-2550,None),("0.00",0,None),("12.3",1230,None),
@@ -86,3 +86,17 @@ def test_blocked_receipt_tamper(tmp_path):
 
 def test_row_day_exact():
     assert m.parse_csv(csv_bytes("2020-04-01,0,."))[0].day==date(2020,4,1)
+
+
+def test_cli_really_runs_without_site_dependencies():
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", str(root / "scripts/audit_oil_reference_witness.py"), "--help"],
+        cwd=root, capture_output=True, text=True, timeout=10, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "--blocked-eia-receipt" in result.stdout
