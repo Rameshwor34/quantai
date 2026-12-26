@@ -97,6 +97,8 @@ ADDITIONAL_CLI = (
     "scripts/audit_fx_reference_forecast.py", "scripts/run_private_validation_project.py",
     "scripts/intake_equity_curve.py", "scripts/audit_multi_paper.py",
     "scripts/validate_private_portfolio_stress.py", "scripts/render_private_project_review.py",
+    "scripts/intake_executed_fills.py", "scripts/audit_multi_paper_stress.py",
+    "scripts/review_private_portfolio_stress.py", "scripts/audit_global_macro_risk.py",
 )
 
 
