@@ -123,6 +123,8 @@ ADDITIONAL_CLI = (
     "scripts/preflight_private_import.py", "scripts/audit_paper_operational_acceptance.py",
     "scripts/audit_paper_provider_readonly.py", "scripts/audit_sovereign_cross_market.py",
     "scripts/review_rights_decision.py", "scripts/review_validation_change_control.py",
+    "scripts/audit_canada_reference_coverage.py", "scripts/build_generated_trial_bundle.py",
+    "scripts/review_intake_validation_handoff.py", "scripts/audit_paper_activity_readonly.py",
 )
 
 

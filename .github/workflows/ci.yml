@@ -184,6 +184,7 @@ jobs:
           node tests/extension-web-v48.cjs
           node tests/extension-web-v49.cjs
           node tests/extension-web-v50.cjs
+          node tests/extension-web-v51.cjs
           npm run build
       - name: Verify built site and data receipt
         run: |
