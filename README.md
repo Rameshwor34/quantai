@@ -214,6 +214,7 @@ The [second 40-milestone register](reports/extension_80_milestones.md) documents
 - [M2161-M2200: H.10 browser review, generated product overview, Treasury TIC data, synthetic-only API and borrow evidence](reports/extension_2200_milestones.md).
 - [M2201-M2240: generated evaluator challenges, actual prior TIC context, TIC browser, Python-to-Node wire and collateral haircut evidence](reports/extension_2240_milestones.md).
 - [M2241-M2280: bounded OpenStatz comparison, actual TIC sign disagreement, local prior-context UI, schema compatibility and cash funding evidence](reports/extension_2280_milestones.md).
+- [M2281-M2320: local native capacity, private BTC regional attribution, TIC disagreement review, resource admission and post-outflow valuation](reports/extension_2320_milestones.md).
 - [Private validation project guide](reports/private_validation_project_guide.md).
 - [Evidence Desk guide](reports/private_evidence_desk_guide.md).
 - [Forward checkpoint guide](reports/forward_checkpoint_guide.md).
