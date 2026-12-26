@@ -1,0 +1,13 @@
+# Launch the selected private generated pilot
+
+The prior scope selector verifies the capabilities of two fixed generated lanes and identifies the smallest lane set. This launcher adds the missing action: choose an **exact admitted minimal set**, reproduce its technical artifacts from trusted committed source, and keep a concise navigable local demo folder. It does not accept arbitrary customer data or allow optional tasks to expand the scope. The original scope admission still independently replays both fixed references, while only the selected lane outputs are materialized in the new demo folder.
+
+After independently saving the scope request pin and output pin, use the same exact full Git revision as the selector:
+
+```bash
+python scripts/launch_selected_private_pilot.py --repo . --revision TRUSTED_COMMIT --request REQUEST.json --request-sha256 REQUEST_PIN --scope-dir LOCAL_SCOPE --scope-sha256 SCOPE_PIN --lane return_audit --output artifacts/pilot-launch
+```
+
+Only if the independently verified selector permits both lanes as a minimal set, use `--lane return_audit --lane risk_arithmetic` (canonical sorted order). For a risk-only required task use `--lane risk_arithmetic`. The launcher refuses empty, duplicate, enlarged, unsatisfied or wrong-revision scope, wrong pins, nonfresh output and actual arbitrary source. Open the resulting `START_HERE.md` and linked local HTML. The return demo includes the original generated overview, controls, integration view, parity, private generated job backup and two reference manifests; those reference manifests describe the original full native tree, not the selectively retained folder. The risk demo preserves four independent native generated arithmetic receipts, stress review, and exact completion. No linkage across source accounts is asserted. The native source and generated fixture bytes are not copied into the demo folder. The generated job backup is only the generated example.
+
+Keep the completion pin separately; rerun with the same arguments plus `--verify-sha256 LAUNCH_PIN` to independently regenerate and compare all output bytes and exact inventory. Existing or partly written directories fail closed; preserve and rerun in a new directory. Output contains synthetic numerical examples and private commitments and is not cleared for sharing. No customer observations, source rights, commercial release, production, valuation or orders. No package installation, external contact, paid services or network in the fixed generated child. Actual independently authorized local input onboarding remains a separate existing workflow with explicit scope and rights declarations; this launcher cannot substitute a declaration for independently established provenance or consent.
