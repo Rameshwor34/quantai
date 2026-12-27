@@ -101,7 +101,9 @@
       "id": "Q012",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B12",
+      "remaining": "Generated separate exact rights/warrant holdings, explicit exercise allotment and subscription debit, sale credit, lapse and fractional settlement verified; actual issuer/security terms, execution and entitlement evidence remain."
     },
     {
       "id": "Q013",
