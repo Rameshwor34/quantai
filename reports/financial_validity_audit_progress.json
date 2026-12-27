@@ -1056,8 +1056,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Register fixed era/calendar splits, pre-era train/calibration and separate outcomes. Report all windows including support/warmup and net return uncertainty; no best-era selection or causal claim. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "Register fixed era/calendar splits, pre-era train/calibration and separate outcomes. Report all windows including support/warmup and net return uncertainty; no best-era selection or causal claim. Review: reports/financial_remaining_research_product_gaps.md. | B39 fixed five retrospective calendar eras on existing pinned actual Treasury/H10 reference captures, exact four-consecutive-weekday support and separated earlier feature/later target dates, frozen-scale rational ridge expanding prior and previous era only against zero/prior means; 1979 candidate issues, 1694 complete, 4 supported held eras and 60 independent score checks; actual private outcomes retained, no old holdout. Future independently registered regime definitions, as-issued times, prospective outcomes, source rights, economic utility and uncertainty remain. See reports/financial_reference_era_stability_review.md.",
+      "milestone": "DOT-review-research + B39"
     },
     {
       "id": "Q132",
