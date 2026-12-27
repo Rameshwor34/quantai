@@ -1,0 +1,102 @@
+{
+  "schema": "quantai-tax-lot-scenario-v1",
+  "classification": "fictional_stated_basis_only",
+  "rebalance_case_file_sha256": "a203800c0f24d9dfedc7643a01053eef9de77ddd9999cb5112144b651a017f53",
+  "opening_state_receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "decision_at": "2020-01-01T12:00:00Z",
+  "currency": "USD",
+  "inventory_scope": "complete_fictional_stated_basis",
+  "max_exact_allocations": 2048,
+  "lots": [
+    {
+      "id": "OLD_A",
+      "symbol": "FICT_A",
+      "units": 4,
+      "stated_adjusted_basis_minor": 40,
+      "acquired_at": "2018-01-01T12:00:00Z",
+      "basis_observed_at": "2019-12-31T12:00:00Z",
+      "basis_receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "id": "NEW_A",
+      "symbol": "FICT_A",
+      "units": 3,
+      "stated_adjusted_basis_minor": 330,
+      "acquired_at": "2019-12-01T12:00:00Z",
+      "basis_observed_at": "2019-12-31T12:00:00Z",
+      "basis_receipt_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  ],
+  "tax_profiles": [
+    {
+      "id": "ZERO",
+      "policy_observed_at": "2019-12-31T12:00:00Z",
+      "holding_calendar_days_at_least": 365,
+      "short_gain_rate_bps": 0,
+      "long_gain_rate_bps": 0,
+      "loss_offset": "none"
+    },
+    {
+      "id": "STIPULATED",
+      "policy_observed_at": "2019-12-31T12:00:00Z",
+      "holding_calendar_days_at_least": 365,
+      "short_gain_rate_bps": 3000,
+      "long_gain_rate_bps": 1000,
+      "loss_offset": "none"
+    },
+    {
+      "id": "SAME_BUCKET_NET",
+      "policy_observed_at": "2019-12-31T12:00:00Z",
+      "holding_calendar_days_at_least": 0,
+      "short_gain_rate_bps": 0,
+      "long_gain_rate_bps": 2000,
+      "loss_offset": "within_holding_bucket"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "HOLD",
+      "buy_lots": {
+        "FICT_A": 0,
+        "FICT_B": 0
+      },
+      "sell_lots": {
+        "FICT_A": 0,
+        "FICT_B": 0
+      }
+    },
+    {
+      "id": "BUY2",
+      "buy_lots": {
+        "FICT_A": 0,
+        "FICT_B": 1
+      },
+      "sell_lots": {
+        "FICT_A": 0,
+        "FICT_B": 0
+      }
+    },
+    {
+      "id": "SELL3_BUY2",
+      "buy_lots": {
+        "FICT_A": 0,
+        "FICT_B": 1
+      },
+      "sell_lots": {
+        "FICT_A": 1,
+        "FICT_B": 0
+      }
+    },
+    {
+      "id": "SELL6_BUY2",
+      "buy_lots": {
+        "FICT_A": 0,
+        "FICT_B": 1
+      },
+      "sell_lots": {
+        "FICT_A": 2,
+        "FICT_B": 0
+      }
+    }
+  ]
+}
