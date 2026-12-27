@@ -5,9 +5,11 @@
 [extend]
 useDefault = true
 
-[[allowlists]]
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
 description = "Four exact generated accession SHA256 commitments; not authentication keys"
-targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['^(?:.*/)?scripts/fixtures/issue_clock_fundamentals_generated\.json$']
 regexTarget = "secret"
