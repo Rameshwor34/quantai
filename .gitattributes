@@ -170,3 +170,4 @@ scripts/fixtures/inflation_linked_scenario.json -text whitespace=cr-at-eol,-blan
 scripts/fixtures/aggregate_review_economics_generated.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_discrete_portfolio_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/benchmark_constituent_replay.json text eol=lf
+scripts/fixtures/mine_lifecycle_scenario.json -text whitespace=cr-at-eol,-blank-at-eof
