@@ -1,0 +1,20 @@
+{
+ "scope":"fictional_global_turnover","base_currency":"USD",
+ "minor_per_major":{"JPY":1,"USD":100,"EUR":100,"GBP":100,"CAD":100},
+ "expected_assets":["US","JP","EU","UK","CA","ABSENT"],
+ "issue_ms":200,"max_fx_age_ms":50,
+ "bars":[
+  {"asset":"US","currency":"USD","close_minor":10000,"shares":100,"close_ms":160,"available_ms":170},
+  {"asset":"JP","currency":"JPY","close_minor":1200,"shares":100,"close_ms":160,"available_ms":170},
+  {"asset":"EU","currency":"EUR","close_minor":9500,"shares":100,"close_ms":160,"available_ms":170},
+  {"asset":"UK","currency":"GBP","close_minor":8000,"shares":100,"close_ms":160,"available_ms":170},
+  {"asset":"CA","currency":"CAD","close_minor":11000,"shares":100,"close_ms":160,"available_ms":200}
+ ],
+ "fx_marks":[
+  {"currency":"JPY","base":"USD","source_ms":140,"available_ms":145,"numerator":1,"denominator":150},
+  {"currency":"EUR","base":"USD","source_ms":155,"available_ms":159,"numerator":11,"denominator":10},
+  {"currency":"EUR","base":"USD","source_ms":160,"available_ms":200,"numerator":1,"denominator":1},
+  {"currency":"GBP","base":"USD","source_ms":80,"available_ms":90,"numerator":5,"denominator":4},
+  {"currency":"CAD","base":"USD","source_ms":150,"available_ms":155,"numerator":3,"denominator":4}
+ ]
+}

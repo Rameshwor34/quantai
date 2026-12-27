@@ -316,9 +316,9 @@
       "id": "Q038",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`reports/financial_validity_milestone_b7.md` compatible raw liquidity support; `src/quantai/research/cross_market_fund_economics.py` valuation/FX distinctions. Implementation pending: bind raw local price\u00d7shares volume to currency-specific prior-available FX marks; disclose stale/missing conversion coverage and verify local/base notional ranking changes. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated exact raw-close x share-volume local/base notional proxy with currency minor units, direction, source/availability FX clocks, stale and missing gates and full-roster withholding. Actual historical global price/volume and contemporaneously available FX source rights and provenance remain. Evidence: reports/financial_cross_currency_turnover_guide.md.",
+      "milestone": "DOT-cross-currency-turnover"
     },
     {
       "id": "Q039",
