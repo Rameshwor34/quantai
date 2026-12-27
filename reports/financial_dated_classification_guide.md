@@ -1,0 +1,11 @@
+# Q036/Q051: Dated classification and credit mandate support
+
+    python scripts/audit_dated_classification.py --input scripts/fixtures/dated_classification.synthetic.json
+
+The fictional taxonomy and rating-provider identities are explicit. Each full state event has a unique ID, effective clock and availability clock. Changes may be announced before their effective clock. For an issue, require effective <= issue and available < issue; choose the latest effective state then the latest admitted revision of that state. Withdrawal explicitly becomes unknown, not forward-filled; duplicate effective/available states refuse. The input is a fixed single-version taxonomy and single-provider rating scale, not a definition of actual international classifications or ratings.
+
+The declared opening values are nonnegative, with one common anonymous monetary basis. They are not inferred from the classification. Country/sector weights use full opening value as denominator, including unknown class weight. The ordered supplied rating scale defines eligibility threshold; explicit negative-watch policy can withhold otherwise eligible holdings without downgrading the rating. Actual downgrade and withdrawal remain distinct. Eligible, ineligible and withheld credit exposure reconcile to opening value. No automatic rebalance, trade, rating recommendation or security purchase.
+
+At fictional issue 100, sector weights are industrial 3/5 and technology 2/5; credit eligible 1. At issue 200, a reclassification arriving exactly at the issue is still unavailable, and the negative watch withholds 3/5 credit weight. At issue 300, the first holding has moved to the technology classification and is independently below the rating mandate: ineligible 3/5. The second holding's mapping and rating are withdrawn, leaving 2/5 unknown classification and withheld credit. The known sector is not renormalized to 100%.
+
+Actual licensed country/sector histories, provider ratings, stable security mapping, point-in-time publication evidence, market valuation and separately modeled turnover/costs to meet mandate changes remain required. Real classifications and rating history rights are not inferred, nor are watch policy and threshold presented as regulatory rules.

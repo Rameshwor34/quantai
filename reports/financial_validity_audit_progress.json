@@ -300,9 +300,9 @@
       "id": "Q036",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/data/security_master.py` dated security mapping; `src/quantai/research/ff_industry_weighting_context.py` aggregate industry context, no security-level taxonomy migration. Implementation pending: versioned country/sector assignments with validity and publication clocks; actual licensed taxonomy history, unknown-weight and migration exposure results. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-version country/sector classification state replay gates effective and publication clocks, distinguishes migration and withdrawal, preserves full opening-value unknown weights. Actual licensed historical taxonomy, security identity and source-clock evidence remain. Evidence: reports/financial_dated_classification_guide.md.",
+      "milestone": "DOT-dated-classification"
     },
     {
       "id": "Q037",
@@ -419,9 +419,9 @@
       "id": "Q051",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/research/credit_swap_economics.py` stipulated spread/default economics, not ratings migrations. Implementation pending: chronological rating agency events, watchlist/downgrade/withdrawal and eligibility rule transitions, transaction-cost scenario; actual rating history rights required. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated dated rating scale, watch, downgrade and withdrawal states admit only prior-available events; eligibility threshold and withheld weight explicit. Actual rating provider history rights, vintage data, transaction and mandate-transition cost scenario remain. Evidence: reports/financial_dated_classification_guide.md.",
+      "milestone": "DOT-dated-classification"
     },
     {
       "id": "Q052",
