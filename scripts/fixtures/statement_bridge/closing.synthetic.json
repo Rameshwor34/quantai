@@ -1,0 +1,33 @@
+{
+  "schema": "quantai.statement-snapshot.v1",
+  "role": "closing",
+  "source_id": "CLOSING_EXPORT",
+  "account": "ACCOUNT_DEMO",
+  "currency": "USD",
+  "captured_at": "2026-01-02T00:01:01Z",
+  "coverage": "complete_declared",
+  "as_of": "2026-01-02T00:01:00Z",
+  "settled_cash_minor": 104348,
+  "settled_units": {
+    "ALPHA": 10,
+    "BETA": 10
+  },
+  "reserved_cash_minor": 700,
+  "reserved_units": {
+    "ALPHA": 1,
+    "BETA": 0
+  },
+  "pending": [
+    {
+      "fill_id": "BUY_B",
+      "instrument": "BETA",
+      "side": "buy",
+      "quantity_atomic": 5,
+      "price_minor_per_major": 2000,
+      "gross_minor": 1000,
+      "fee_minor": 10,
+      "trade_at": "2026-01-02T00:00:50Z",
+      "due_at": "2026-01-02T00:01:20Z"
+    }
+  ]
+}
