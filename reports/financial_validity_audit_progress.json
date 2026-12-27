@@ -58,7 +58,7 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Provider declared adjustment and action vintage required."
+      "remaining": "B7 local cache schema confirms no separate verified contemporaneous raw close; independent action/adjustment methodology, identity, rights and as-known vintage required."
     },
     {
       "id": "Q007",
@@ -718,7 +718,9 @@
       "id": "Q112",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B7",
+      "remaining": "Strict common-currency raw-close/share-volume proxy and prior-window ADV implemented; no separate verified contemporaneous raw close basis in inspected existing primary cache; executed notional and source evidence remain."
     },
     {
       "id": "Q113",
@@ -778,7 +780,9 @@
       "id": "Q122",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B7",
+      "remaining": "Strict nonlegacy volume/ADV support flags and tabular OOF abstention verified; strict LSTM unavailable rather than reuse legacy features; actual source support and new cohort remain."
     },
     {
       "id": "Q123",
