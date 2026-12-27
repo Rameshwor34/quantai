@@ -12,10 +12,10 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -24,7 +24,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
           cache: npm
@@ -53,7 +53,7 @@ jobs:
           python scripts/build_synthetic_annex.py build --out "$RUNNER_TEMP/quantai-synthetic-replay.json"
           sha=$(sha256sum "$RUNNER_TEMP/quantai-synthetic-replay.json" | cut -d ' ' -f 1)
           python scripts/compare_synthetic_annexes.py --reference reports/synthetic_witness_annex.json --candidate "$RUNNER_TEMP/quantai-synthetic-replay.json" --reference-sha256 94f13b36b86bcd81b633cdc1c909637d4cd293cca9de009bd0eb258953cdb378 --candidate-sha256 "$sha" --out "$RUNNER_TEMP/quantai-synthetic-replay-comparison.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: quantai-synthetic-replay-comparison
           path: ${{ runner.temp }}/quantai-synthetic-replay-comparison.json
@@ -67,7 +67,7 @@ jobs:
           python -I -S -B scripts/build_public_source_package.py extract --file "$RUNNER_TEMP/quantai-source-package.zip" --expected-sha256 "$sha" --directory "$RUNNER_TEMP/quantai-source-extracted" > "$RUNNER_TEMP/quantai-source-package-extraction.json"
           python -I -S -B scripts/build_public_source_package.py verify-extracted --directory "$RUNNER_TEMP/quantai-source-extracted" --expected-inventory-sha256 "$inventory" --expected-archive-sha256 "$sha" > "$RUNNER_TEMP/quantai-source-package-extracted-verify.json"
           cmp "$RUNNER_TEMP/quantai-source-package-extraction.json" "$RUNNER_TEMP/quantai-source-package-extracted-verify.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: quantai-source-package-verification
           path: ${{ runner.temp }}/quantai-source-package-*.json
@@ -79,7 +79,7 @@ jobs:
         run: pytest -q -p quantai.research.test_selection tests/leakage --junitxml "$RUNNER_TEMP/quantai-leakage.xml" --quantai-selection-profile leakage --quantai-selection-revision $(git rev-parse HEAD) --quantai-selection-output "$RUNNER_TEMP/quantai-leakage-selection.json"
       - name: Create aggregate test validation receipt
         run: python scripts/verify_test_receipt.py create --revision $(git rev-parse HEAD) --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --profile full-ci --out "$RUNNER_TEMP/quantai-validation-receipt.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: quantai-validation-receipt
           path: ${{ runner.temp }}/quantai-validation-receipt.json
@@ -87,7 +87,7 @@ jobs:
         run: |
           sha=$(sha256sum "$RUNNER_TEMP/quantai-validation-receipt.json" | cut -d ' ' -f 1)
           python scripts/verify_test_selection.py --validation "$RUNNER_TEMP/quantai-validation-receipt.json" --expected-validation-sha256 "$sha" --unit-selection "$RUNNER_TEMP/quantai-unit-selection.json" --leakage-selection "$RUNNER_TEMP/quantai-leakage-selection.json" --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --out "$RUNNER_TEMP/quantai-selection-reconciliation.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: quantai-selection-reconciliation
           path: ${{ runner.temp }}/quantai-selection-reconciliation.json
@@ -96,7 +96,7 @@ jobs:
           vsha=$(sha256sum "$RUNNER_TEMP/quantai-validation-receipt.json" | cut -d ' ' -f 1)
           ssha=$(sha256sum "$RUNNER_TEMP/quantai-selection-reconciliation.json" | cut -d ' ' -f 1)
           python scripts/verify_test_skip_policy.py --validation "$RUNNER_TEMP/quantai-validation-receipt.json" --selection "$RUNNER_TEMP/quantai-selection-reconciliation.json" --expected-validation-sha256 "$vsha" --expected-selection-sha256 "$ssha" --unit-junit "$RUNNER_TEMP/quantai-unit.xml" --leakage-junit "$RUNNER_TEMP/quantai-leakage.xml" --platform linux --out "$RUNNER_TEMP/quantai-skip-policy.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: quantai-skip-policy
           path: ${{ runner.temp }}/quantai-skip-policy.json
@@ -105,26 +105,26 @@ jobs:
   secret-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   web-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Build and test static site
@@ -216,7 +216,7 @@ jobs:
         run: |
           python -c "from scripts.publish_site import check_app; from pathlib import Path; check_app(Path('apps/web/out'))"
           python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: web-out
           path: apps/web/out
@@ -231,13 +231,13 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ap-south-1
