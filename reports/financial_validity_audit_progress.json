@@ -1852,7 +1852,9 @@
       "id": "Q291",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "D2",
+      "remaining": "Local input/output and customer retention/encryption/access/deletion review requirements documented; actual customer privacy lifecycle and security approval remain."
     },
     {
       "id": "Q292",
@@ -1864,7 +1866,9 @@
       "id": "Q293",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "D2",
+      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA."
     },
     {
       "id": "Q294",
@@ -1888,7 +1892,9 @@
       "id": "Q297",
       "priority": "P2",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "D2",
+      "remaining": "README Next.js architecture inventory corrected to actual matching package manifest/lock 15.5.29; not a dependency upgrade."
     },
     {
       "id": "Q298",
@@ -1900,7 +1906,9 @@
       "id": "Q299",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "D2",
+      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains."
     },
     {
       "id": "Q300",
