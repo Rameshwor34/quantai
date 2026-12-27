@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from quantai.backtest import CostModel, run_financial_backtest
+from quantai.backtest.source_admission import review_source_contract
 
 _REQUIRED = {
     "schema", "data_scope", "dates", "assets", "weights", "returns", "benchmark_returns",
@@ -16,7 +17,7 @@ _REQUIRED = {
     "benchmark_currency", "risk_free_source", "risk_free_currency", "currency", "sampling", "periods_per_year",
     "initial_valuation_time", "cost_model",
 }
-_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag"}
+_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract"}
 _COST_REQUIRED = {"fee_bps", "half_spread_bps", "impact_kappa", "capital"}
 
 
@@ -53,15 +54,16 @@ def audit(payload: dict) -> dict:
 
     keys = ("returns_basis", "benchmark_basis", "benchmark_source", "benchmark_currency", "risk_free_source",
             "risk_free_currency", "currency", "sampling", "periods_per_year", "initial_valuation_time")
+    source_admission = review_source_contract(payload, Path(__file__).resolve().parents[1] / "reports/commercial_source_policy.json")
     result = run_financial_backtest(
         matrix("weights"), matrix("returns"), benchmark_returns=series("benchmark_returns"),
         benchmark_coverage=series("benchmark_coverage"), risk_free_returns=series("risk_free_returns"),
         cost_model=CostModel(**payload["cost_model"]), sigma=matrix("sigma") if "sigma" in payload else None,
         adv=matrix("adv") if "adv" in payload else None, **{k: payload[k] for k in keys},
-        **{k: payload[k] for k in _OPTIONAL - {"sigma", "adv"} if k in payload},
+        **{k: payload[k] for k in _OPTIONAL - {"sigma", "adv", "source_contract"} if k in payload},
     )
     return {"schema": "financial-audit-report-v1", "data_scope_declared_by_caller": payload["data_scope"],
-            "rights_verified": False, "data_lineage_verified": False, "metrics": result.metrics}
+            "rights_verified": False, "data_lineage_verified": False, "source_admission": source_admission, "metrics": result.metrics}
 
 
 def main(argv=None):
