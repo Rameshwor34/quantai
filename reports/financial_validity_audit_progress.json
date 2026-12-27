@@ -37,7 +37,7 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Independent corporate action records or quarantine each affected event."
+      "remaining": "Independent corporate action records or quarantine each affected event; B5 actual local candidate recheck does not establish event identity, terms, settlement or corrected total returns."
     },
     {
       "id": "Q004",
@@ -688,7 +688,9 @@
       "id": "Q108",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B5",
+      "remaining": "Every flagged historical equity candidate reviewed locally against matched native predecessor labels of existing secondary prices; limited overlap and independent corporate-action/issuer source evidence remain."
     },
     {
       "id": "Q109",

@@ -288,3 +288,83 @@ def cross_source_audit(
     if total == 0:
         result["reason"] = "no overlapping dates"
     return result
+
+
+def flagged_discrepancy_review(primary: pd.DataFrame, comparison: pd.DataFrame, *, tolerance: float = .005) -> dict:
+    """Compare every retrospective jump candidate, not a sampled universe.
+
+    Match exact ticker/current/prior observed date labels. Do not compress
+    distinct native intervals into a joint-date return. A matched comparison
+    is only agreement of price claims, never independent issuer identity,
+    action terms, time of close, calendar completeness or entitlement.
+    The second leg of a suspected spike is separately compared.
+    """
+    from collections import Counter, defaultdict
+
+    if not np.isfinite(tolerance) or not 0 <= tolerance < 1:
+        raise ValueError("comparison tolerance must be finite and in [0, 1)")
+    fields = ["date", "ticker", "close"]
+
+    def prepare(frame):
+        if not set(fields) <= set(frame.columns) or frame.empty:
+            raise ValueError("nonempty date, ticker and close inputs required")
+        d = frame[fields].copy()
+        if pd.api.types.is_numeric_dtype(d["date"]):
+            raise ValueError("native date labels required, not inferred epoch numbers")
+        d["date"] = pd.to_datetime(d["date"], errors="raise")
+        if d["date"].isna().any() or d["date"].dt.tz is not None or not d["date"].eq(d["date"].dt.normalize()).all():
+            raise ValueError("native date labels required, not inferred timestamp sessions")
+        if not d["ticker"].map(lambda v: type(v) is str and bool(v) and v == v.strip()).all():
+            raise ValueError("nonempty exact ticker labels required")
+        d["close"] = pd.to_numeric(d["close"], errors="coerce")
+        return d.sort_values(["ticker", "date"])
+
+    a, b = prepare(primary), prepare(comparison)
+    if a.duplicated(["ticker", "date"]).any() or not np.isfinite(a["close"]).all() or (a["close"] <= 0).any():
+        raise ValueError("primary candidate scan needs unique labels and positive finite prices")
+    hits = suspect_jumps(a)
+    names = {h["ticker"] for h in hits}
+    primary_groups = {t: g.set_index("date")["close"] for t, g in a[a["ticker"].isin(names)].groupby("ticker")}
+    secondary_groups = {t: g.set_index("date")["close"] for t, g in b[b["ticker"].isin(names)].groupby("ticker")}
+    counts, reversal = Counter(), Counter()
+    by_kind = defaultdict(Counter)
+
+    def compare(a, b, day):
+        if b is None or day not in b.index:
+            return "no_secondary_current_label"
+        if not b.index.is_unique:
+            return "secondary_duplicate_labels"
+        i, j = a.index.get_loc(day), b.index.get_loc(day)
+        if not i or not j:
+            return "no_predecessor"
+        if a.index[i-1] != b.index[j-1]:
+            return "different_predecessor"
+        vals = np.array([a.iloc[i-1], a.iloc[i], b.iloc[j-1], b.iloc[j]], dtype=float)
+        if not np.isfinite(vals).all() or (vals <= 0).any():
+            return "invalid_price"
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+            diff = abs(vals[1]/vals[0] - vals[3]/vals[2])
+        if not np.isfinite(diff):
+            return "invalid_price"
+        return "comparison_agreement" if diff <= tolerance else "comparison_disagreement"
+
+    for h in hits:
+        x = primary_groups[h["ticker"]]
+        y = secondary_groups.get(h["ticker"])
+        date = pd.Timestamp(h["date"])
+        status = compare(x, y, date)
+        counts[status] += 1
+        by_kind[h["kind"]][status] += 1
+        if h["kind"] == "bad_tick":
+            next_pos = x.index.get_loc(date)+1
+            next_status = compare(x, y, x.index[next_pos]) if next_pos < len(x) else "no_primary_reversion_label"
+            reversal[next_status] += 1
+    if sum(counts.values()) != len(hits):
+        raise ArithmeticError("candidate partition failed")
+    return {"schema": "quantai-flagged-discrepancy-review-v1", "candidate_count": len(hits),
+            "candidate_assets": len(names), "comparison_tolerance_absolute_simple_return": float(tolerance),
+            "candidate_partition": dict(counts), "partition_by_candidate_kind": {k: dict(v) for k, v in by_kind.items()},
+            "bad_tick_reversion_leg_partition": dict(reversal),
+            "candidate_matching_basis": "exact ticker and current and native previous date labels; no calendar or identity certification",
+            "unresolved_corporate_action_candidates": len(hits), "auto_corrected_candidates": 0,
+            "scope": "Retrospective comparison of price claims; no corrections, entitlement, first-availability or trade claim."}
