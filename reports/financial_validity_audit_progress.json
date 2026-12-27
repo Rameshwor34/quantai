@@ -309,8 +309,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 actual H.10 February 2019 definition change and June 2019 rebase archive comparison: 8 fixed documents, 25 matched version movement diagnostics; explicitly refuses raw cross-identity splice and keeps base bridge conditional. Prior weights, actual equity methodology and causal constituent return attribution remain external. See reports/financial_h10_methodology_vintage_review.md.",
-      "milestone": "DOT-review-data + B49"
+      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 actual H.10 February 2019 definition change and June 2019 rebase archive comparison: 8 fixed documents, 25 matched version movement diagnostics; explicitly refuses raw cross-identity splice and keeps base bridge conditional. Prior weights, actual equity methodology and causal constituent return attribution remain external. See reports/financial_h10_methodology_vintage_review.md. | B50 official Jan2019 Board Table2 old/new displayed weights (different trade years), 26+26 members and 25 common, explicit entry/exit. Exact unit-sum rounding polytope and seven fixed log shock sensitivities with 28 independent LP extrema, common/entry/exit contributions reconcile. No actual FX or daily full weights, historical equity methodology or causal attribution. See reports/financial_h10_weight_rounding_sensitivity.md.",
+      "milestone": "DOT-review-data + B49 + B50"
     },
     {
       "id": "Q038",
@@ -817,8 +817,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3 + B47",
-      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved. | B47 actual BLS consecutive archived same-provider one-month headline/prior statement crosswalk PDF/HTML: 21 comparable, 20 matching rounded values, one Dec2023 revised displayed +30 to +20bp in Feb2024 document; three gap/horizon cases withheld. Valid pinned values may differ by vintage, not proven error or independent provider truth; actual independent comparisons still needed."
+      "milestone": "A3 + B47 + B50",
+      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved. | B47 actual BLS consecutive archived same-provider one-month headline/prior statement crosswalk PDF/HTML: 21 comparable, 20 matching rounded values, one Dec2023 revised displayed +30 to +20bp in Feb2024 document; three gap/horizon cases withheld. Valid pinned values may differ by vintage, not proven error or independent provider truth; actual independent comparisons still needed. | B50 official Board Table2 PDF/HTML displayed old/new weights crosschecked, one prose-vs-table rounding difference retained (India); exact conditional rounding bounds on hypothetical sensitivities, not measured provider error nor independent truth. See reports/financial_h10_weight_rounding_sensitivity.md."
     },
     {
       "id": "Q102",
