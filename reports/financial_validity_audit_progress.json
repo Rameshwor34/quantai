@@ -966,7 +966,9 @@
       "id": "Q152",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "D1,C1",
+      "remaining": "Matched net vs benchmark differences in bp and design-only economic margin precision; actual capacity and independently justified decision threshold/uncertainty require real prospective evidence."
     },
     {
       "id": "Q153",
@@ -1784,7 +1786,7 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Rights-cleared or buyer-owned real workflow required."
+      "remaining": "D1 cohesive fictional report workflow tested; actual rights-cleared or buyer-owned financial pilot and independent review still required."
     },
     {
       "id": "Q282",
@@ -1814,13 +1816,17 @@
       "id": "Q286",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "D1",
+      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed."
     },
     {
       "id": "Q287",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "D1",
+      "remaining": "Private traceable portfolio/performance/cost Markdown built from verified numerical JSON; actual financial-domain template evaluation and consented real data remain."
     },
     {
       "id": "Q288",

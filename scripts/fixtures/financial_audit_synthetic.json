@@ -1,0 +1,265 @@
+{
+  "schema": "financial-audit-input-v1",
+  "data_scope": "synthetic",
+  "dates": [
+    "2025-01-02",
+    "2025-01-03",
+    "2025-01-06",
+    "2025-01-07",
+    "2025-01-08",
+    "2025-01-09"
+  ],
+  "assets": [
+    "FICTIONAL_US",
+    "FICTIONAL_EU"
+  ],
+  "weights": [
+    [
+      0.5,
+      0.3
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      0.3,
+      0.5
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      null,
+      null
+    ]
+  ],
+  "returns": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.02,
+      0.015
+    ],
+    [
+      -0.01,
+      0.02
+    ],
+    [
+      0.007,
+      -0.025
+    ],
+    [
+      -0.008,
+      0.008
+    ],
+    [
+      0.01,
+      0.02
+    ]
+  ],
+  "benchmark_returns": [
+    0.0,
+    0.012,
+    -0.004,
+    0.001,
+    -0.002,
+    0.009
+  ],
+  "benchmark_coverage": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "risk_free_returns": [
+    0.0001,
+    0.0001,
+    0.0003,
+    0.0001,
+    0.0001,
+    0.0001
+  ],
+  "returns_basis": "total_return",
+  "benchmark_basis": "total_return",
+  "benchmark_source": "Fictional independent comparator fixture",
+  "benchmark_currency": "USD",
+  "risk_free_source": "Fictional period cash-reference fixture",
+  "risk_free_currency": "USD",
+  "currency": "USD",
+  "sampling": "Illustrative period-end calendar; irregular gaps",
+  "periods_per_year": 252,
+  "initial_valuation_time": "2025-01-01",
+  "cost_model": {
+    "fee_bps": 2,
+    "half_spread_bps": 3,
+    "impact_kappa": 0.05,
+    "capital": 10000
+  },
+  "sigma": [
+    [
+      0.02,
+      0.025
+    ],
+    [
+      0.02,
+      0.025
+    ],
+    [
+      0.02,
+      0.025
+    ],
+    [
+      0.02,
+      0.025
+    ],
+    [
+      0.02,
+      0.025
+    ],
+    [
+      0.02,
+      0.025
+    ]
+  ],
+  "adv": [
+    [
+      100000,
+      50000
+    ],
+    [
+      100000,
+      50000
+    ],
+    [
+      100000,
+      50000
+    ],
+    [
+      100000,
+      50000
+    ],
+    [
+      100000,
+      50000
+    ],
+    [
+      100000,
+      50000
+    ]
+  ],
+  "execution_policy": {
+    "participation_limit": 0.1,
+    "turnover_limit": 1.5
+  },
+  "eligible": [
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "currency_conversion": {
+    "asset_currencies": [
+      "USD",
+      "EUR"
+    ],
+    "quote_direction": "base_per_local",
+    "cost_currency": "USD",
+    "sigma_basis": "base_currency_period_return"
+  },
+  "fx_open": [
+    [
+      1,
+      1.1
+    ],
+    [
+      1,
+      1.1
+    ],
+    [
+      1,
+      1.09
+    ],
+    [
+      1,
+      1.12
+    ],
+    [
+      1,
+      1.08
+    ],
+    [
+      1,
+      1.09
+    ]
+  ],
+  "fx_close": [
+    [
+      1,
+      1.1
+    ],
+    [
+      1,
+      1.09
+    ],
+    [
+      1,
+      1.12
+    ],
+    [
+      1,
+      1.08
+    ],
+    [
+      1,
+      1.09
+    ],
+    [
+      1,
+      1.1
+    ]
+  ],
+  "cash_accrual_policy": {
+    "currency": "USD",
+    "day_count": "ACT/360",
+    "quote_basis": "stipulated_free_cash_simple_annual_bp",
+    "source": "Illustrative fictional free-cash quote fixture"
+  },
+  "cash_annual_bps": [
+    300,
+    300,
+    300,
+    300,
+    300,
+    300
+  ]
+}

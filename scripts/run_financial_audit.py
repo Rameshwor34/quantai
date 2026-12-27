@@ -11,6 +11,7 @@ import pandas as pd
 from quantai.backtest import CostModel, run_financial_backtest
 from quantai.backtest.currency_returns import translate_total_returns
 from quantai.backtest.financial_execution import cash_accrual_returns, run_cash_funded_financial_audit
+from quantai.backtest.financial_report import financial_markdown
 from quantai.backtest.source_admission import review_source_contract
 
 _REQUIRED = {
@@ -114,6 +115,7 @@ def audit(payload: dict) -> dict:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="local research input JSON; do not commit input or report")
+    parser.add_argument("--format", choices=("json","markdown"), default="json", help="private report output format; JSON is the full numerical record")
     args = parser.parse_args(argv)
     # A bounded pilot, not a general data-ingestion service.
     if not args.input.is_file() or args.input.stat().st_size > 20 * 1024**2:
@@ -132,7 +134,8 @@ def main(argv=None):
 
         payload = json.loads(args.input.read_text(encoding="utf-8"), parse_constant=reject_constant,
                              object_pairs_hook=unique_object)
-        print(json.dumps(audit(payload), allow_nan=False, indent=2))
+        report = audit(payload)
+        print(financial_markdown(report) if args.format=="markdown" else json.dumps(report, allow_nan=False, indent=2))
     except (TypeError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     return 0
