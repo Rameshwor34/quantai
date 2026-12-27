@@ -910,7 +910,7 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Practical margin and new registered sample; existing synthetic equivalence toolkit not real validation."
+      "remaining": "Requires a new independently time-registered, rights-cleared untouched sample and justified economic margin; C1 design-only precision does not establish equivalence."
     },
     {
       "id": "Q145",
@@ -988,7 +988,9 @@
       "id": "Q157",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "C1",
+      "remaining": "Explicit known-variance AR(1) prospective precision/power grid and sample-size cap tested; realistic trial-specific margin, dependence and development estimate remain."
     },
     {
       "id": "Q158",
