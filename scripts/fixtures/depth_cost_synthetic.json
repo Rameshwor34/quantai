@@ -1,0 +1,297 @@
+{
+  "schema": "quantai-depth-cost-input-v1",
+  "source": {
+    "source_id": "SYNTH_L2",
+    "instrument": "ALPHA",
+    "venue": "FICTIONAL_X",
+    "currency": "USD",
+    "quantity_unit": "SHARES",
+    "tick_minor": 1,
+    "scope": "generated_synthetic",
+    "local_use": "generated_by_project",
+    "time_basis": "relative_ms_synthetic"
+  },
+  "policy": {
+    "max_age_ms": 30,
+    "flat_ex_fee_bps": 100,
+    "taker_fee_bps": 10,
+    "fee_per_unit_minor": 1
+  },
+  "snapshots": [
+    {
+      "event_ms": 1000,
+      "observed_ms": 1001,
+      "state": "continuous",
+      "bids": [
+        [
+          99,
+          8
+        ],
+        [
+          97,
+          6
+        ]
+      ],
+      "asks": [
+        [
+          101,
+          8
+        ],
+        [
+          103,
+          6
+        ]
+      ]
+    },
+    {
+      "event_ms": 1010,
+      "observed_ms": 1012,
+      "state": "continuous",
+      "bids": [
+        [
+          101,
+          2
+        ],
+        [
+          99,
+          4
+        ]
+      ],
+      "asks": [
+        [
+          103,
+          2
+        ],
+        [
+          105,
+          4
+        ]
+      ]
+    },
+    {
+      "event_ms": 1020,
+      "observed_ms": 1021,
+      "state": "continuous",
+      "bids": [
+        [
+          106,
+          5
+        ],
+        [
+          104,
+          5
+        ]
+      ],
+      "asks": [
+        [
+          108,
+          5
+        ],
+        [
+          110,
+          5
+        ]
+      ]
+    },
+    {
+      "event_ms": 1100,
+      "observed_ms": 1102,
+      "state": "auction",
+      "bids": [],
+      "asks": []
+    },
+    {
+      "event_ms": 1300,
+      "observed_ms": 1302,
+      "state": "continuous",
+      "bids": [
+        [
+          195,
+          8
+        ],
+        [
+          193,
+          6
+        ]
+      ],
+      "asks": [
+        [
+          205,
+          8
+        ],
+        [
+          207,
+          6
+        ]
+      ]
+    },
+    {
+      "event_ms": 1310,
+      "observed_ms": 1312,
+      "state": "continuous",
+      "bids": [
+        [
+          197,
+          6
+        ],
+        [
+          195,
+          6
+        ]
+      ],
+      "asks": [
+        [
+          203,
+          6
+        ],
+        [
+          205,
+          6
+        ]
+      ]
+    },
+    {
+      "event_ms": 1320,
+      "observed_ms": 1321,
+      "state": "continuous",
+      "bids": [
+        [
+          199,
+          6
+        ],
+        [
+          197,
+          6
+        ]
+      ],
+      "asks": [
+        [
+          205,
+          6
+        ],
+        [
+          207,
+          6
+        ]
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "id": "BUY_FIRST",
+      "decision_ms": 1005,
+      "arrival_ms": 1015,
+      "horizon_ms": 1025,
+      "sequence": 0,
+      "side": "buy",
+      "quantity": 3,
+      "limit_minor": null
+    },
+    {
+      "id": "BUY_SHARED",
+      "decision_ms": 1005,
+      "arrival_ms": 1015,
+      "horizon_ms": 1025,
+      "sequence": 1,
+      "side": "buy",
+      "quantity": 4,
+      "limit_minor": 105
+    },
+    {
+      "id": "BUY_UNFILLED",
+      "decision_ms": 1005,
+      "arrival_ms": 1015,
+      "horizon_ms": 1200,
+      "sequence": 2,
+      "side": "buy",
+      "quantity": 2,
+      "limit_minor": 103
+    },
+    {
+      "id": "SELL_FIRST",
+      "decision_ms": 1005,
+      "arrival_ms": 1015,
+      "horizon_ms": 1025,
+      "sequence": 3,
+      "side": "sell",
+      "quantity": 3,
+      "limit_minor": null
+    },
+    {
+      "id": "AUCTION",
+      "decision_ms": 1104,
+      "arrival_ms": 1105,
+      "horizon_ms": 1108,
+      "sequence": 0,
+      "side": "buy",
+      "quantity": 3,
+      "limit_minor": null
+    },
+    {
+      "id": "STALE",
+      "decision_ms": 1150,
+      "arrival_ms": 1151,
+      "horizon_ms": 1155,
+      "sequence": 0,
+      "side": "buy",
+      "quantity": 3,
+      "limit_minor": null
+    },
+    {
+      "id": "TIED",
+      "decision_ms": 1305,
+      "arrival_ms": 1312,
+      "horizon_ms": 1325,
+      "sequence": 0,
+      "side": "buy",
+      "quantity": 1,
+      "limit_minor": null
+    },
+    {
+      "id": "BUY_LATER",
+      "decision_ms": 1305,
+      "arrival_ms": 1315,
+      "horizon_ms": 1325,
+      "sequence": 0,
+      "side": "buy",
+      "quantity": 3,
+      "limit_minor": null
+    },
+    {
+      "id": "SELL_LATER",
+      "decision_ms": 1305,
+      "arrival_ms": 1315,
+      "horizon_ms": 1325,
+      "sequence": 1,
+      "side": "sell",
+      "quantity": 3,
+      "limit_minor": null
+    }
+  ],
+  "depth_cases": [
+    {
+      "id": "FULL_DISPLAY",
+      "displayed_fraction_bps": 10000
+    },
+    {
+      "id": "HALF_DISPLAY",
+      "displayed_fraction_bps": 5000
+    }
+  ],
+  "passive_cases": [
+    {
+      "id": "DECLARED_FLOW",
+      "quantity": 5,
+      "hypothetical_eligible_flow": 8,
+      "ahead_low": 2,
+      "ahead_high": 7
+    },
+    {
+      "id": "QUOTE_TOUCH_ONLY",
+      "quantity": 5,
+      "hypothetical_eligible_flow": null,
+      "ahead_low": 0,
+      "ahead_high": 5
+    }
+  ]
+}
