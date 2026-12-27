@@ -161,3 +161,4 @@ scripts/fixtures/financial_study_design_draft.json -text whitespace=cr-at-eol,-b
 scripts/fixtures/financial_factor_stress_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/option_chain_scenario.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/sec_annual_asset_turnover/*.json text eol=lf
+scripts/fixtures/financial_liability_gap_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof

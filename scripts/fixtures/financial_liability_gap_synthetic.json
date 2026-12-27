@@ -1,0 +1,105 @@
+{
+  "schema": "financial-liability-gap-input-v1",
+  "data_scope": "synthetic",
+  "source": "Fictional fixed cash-flow schedule and stipulated 5% model par curve; no actual positions",
+  "base_currency": "USD",
+  "valuation_date": "2026-01-01",
+  "liquidity_horizon_end": "2027-01-01",
+  "opening_cash": {
+    "free_minor": 1000,
+    "reserved_minor": 500,
+    "collateral_minor": 300
+  },
+  "pending_receivables": [
+    {
+      "id": "receivable",
+      "amount_minor": 800,
+      "due_date": "2026-04-01",
+      "available_date": "2025-12-31"
+    }
+  ],
+  "pending_payables": [
+    {
+      "id": "payable",
+      "amount_minor": 700,
+      "due_date": "2026-02-01",
+      "available_date": "2025-12-31"
+    }
+  ],
+  "asset_receipts": [
+    {
+      "id": "asset_A",
+      "amount_minor": 2000,
+      "due_date": "2026-07-01",
+      "available_date": "2025-12-31"
+    },
+    {
+      "id": "asset_B",
+      "amount_minor": 600,
+      "due_date": "2027-01-01",
+      "available_date": "2025-12-31"
+    }
+  ],
+  "liability_payments": [
+    {
+      "id": "liability_A",
+      "amount_minor": 1500,
+      "due_date": "2026-04-01",
+      "available_date": "2025-12-31"
+    },
+    {
+      "id": "liability_B",
+      "amount_minor": 2200,
+      "due_date": "2026-07-01",
+      "available_date": "2025-12-31"
+    },
+    {
+      "id": "liability_C",
+      "amount_minor": 500,
+      "due_date": "2027-01-01",
+      "available_date": "2025-12-31"
+    }
+  ],
+  "restricted_cash_releases": [
+    {
+      "id": "reserve_release",
+      "amount_minor": 500,
+      "due_date": "2026-04-01",
+      "available_date": "2025-12-31",
+      "pocket": "reserved_minor"
+    },
+    {
+      "id": "collateral_release",
+      "amount_minor": 100,
+      "due_date": "2026-07-01",
+      "available_date": "2025-12-31",
+      "pocket": "collateral_minor"
+    }
+  ],
+  "discount_curve": {
+    "frequency": 1,
+    "par_grid": [
+      {
+        "date": "2027-01-01",
+        "annual_par_bp": 500
+      },
+      {
+        "date": "2028-01-01",
+        "annual_par_bp": 500
+      }
+    ]
+  },
+  "parallel_rate_shocks_bp": [
+    100,
+    -100
+  ],
+  "liquidity_scenarios": [
+    {
+      "id": "haircut_and_delayed_receipts",
+      "asset_receipt_fraction_bp": 9000,
+      "asset_delay_days": 30,
+      "receivable_delay_days": 10,
+      "release_delay_days": 15
+    }
+  ]
+}
