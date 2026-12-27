@@ -166,3 +166,4 @@ scripts/fixtures/cross_market_fund_scenario.json -text whitespace=cr-at-eol,-bla
 scripts/fixtures/financial_forecast_economic_generated.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/crypto_venue_liquidity.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_capital_grid_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/inflation_linked_scenario.json -text whitespace=cr-at-eol,-blank-at-eof
