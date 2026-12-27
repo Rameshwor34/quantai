@@ -1620,7 +1620,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Actual local generated horizon audit: beyond-support stress, tail hit/support counts, descriptive clustering, joint score and historical versus EWMA on matched cohorts; prospective calibration, dependent uncertainty, GARCH and actual data remain.",
+      "remaining": "Actual local generated horizon audit: beyond-support stress, tail hit/support counts, descriptive clustering, joint score and historical versus EWMA on matched cohorts; prospective calibration, dependent uncertainty and actual data remain. B30 adds matched generated GARCH/history/EWMA joint FZ0 and realized ES residual with complete-cohort nonpositive ES withholding; real prospective evidence unchanged.",
       "milestone": "DOT-F6"
     },
     {
@@ -1628,8 +1628,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Actual local generated horizon audit: beyond-support stress, tail hit/support counts, descriptive clustering, joint score and historical versus EWMA on matched cohorts; prospective calibration, dependent uncertainty, GARCH and actual data remain.",
-      "milestone": "DOT-F6"
+      "remaining": "Fixed strictly prior variance-targeted stationary GARCH finite grid (all trials), separate warmup/fit and frozen later one-observation causal recursion, matched native historical/EWMA Gaussian tail and second-moment forecasts, QLIKE/pinball/FZ0/ES residual/hit clustering plus paired metrics on two known generated panels. Both grid selections boundary; GARCH equity pinball worse than EWMA and majority row losses higher despite lower average QLIKE/FZ0. Actual rights-cleared as-issued data, prospective freeze, dependence-calibrated uncertainty and regime/tail stability remain. See reports/financial_garch_conditional_review.md and existing DOT-F6 horizon audit.",
+      "milestone": "B30"
     },
     {
       "id": "Q206",
