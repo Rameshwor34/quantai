@@ -197,3 +197,6 @@ scripts/fixtures/financial_dated_mandate_synthetic.json text eol=lf
 
 # Exact generated native-token entitlement fixture.
 scripts/fixtures/financial_token_entitlement_synthetic.json text eol=lf
+
+# Exact generated signed-target grid fixture.
+scripts/fixtures/financial_signed_target_grid_synthetic.json text eol=lf

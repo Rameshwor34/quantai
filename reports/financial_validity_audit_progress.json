@@ -1443,9 +1443,9 @@
       "id": "Q182",
       "priority": "P1",
       "audit_class": "C",
-      "state": "reviewed_implementation_pending",
-      "remaining": "signed risk-budget B16 and signed factor stress do not produce separately governed causal long/short funded targets with actual positions. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "partial_evidence_gate",
+      "remaining": "Separate fictional exact bounded signed target-grid enumerates prior-only common sample variance, gross/net and per-name short/long bounds and strictly prior hypothetical borrow caps, disjoint normalized free/restricted/posted collateral and explicit debt choices, exact signed variance components and stipulated carry, independent B21 base/instantaneous stress reconciliation; no feasible target if constraints or enumeration bound fail. Native long-only allocator unchanged. Actual funding positions, borrow, signed mandate, costs, settlement, liquidity and prospective economic validation remain.",
+      "milestone": "B26 + DOT-review-risk"
     },
     {
       "id": "Q183",
@@ -1532,8 +1532,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B21 + DOT-review-risk",
-      "remaining": "Fictional fixed signed opening book, exact equity NAV deducting marked short liability, separately measured gross/net risky and debt ratios, strict prior ledger/mark/stock-loan claims, scenario caps, collateral eligibility and cash-only gap diagnostics tested; real position/financing terms, lender, liquidity and jurisdiction remain external. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): financial_factor_stress_audit.md reports signed gross/net exposures; dated financing limits and integrated leverage path remain. Review: reports/financial_remaining_risk_review.md."
+      "milestone": "B21 + DOT-review-risk + B26",
+      "remaining": "Fictional fixed signed opening book, exact equity NAV deducting marked short liability, separately measured gross/net risky and debt ratios, strict prior ledger/mark/stock-loan claims, scenario caps, collateral eligibility and cash-only gap diagnostics tested; real position/financing terms, lender, liquidity and jurisdiction remain external. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): financial_factor_stress_audit.md reports signed gross/net exposures; dated financing limits and integrated leverage path remain. Review: reports/financial_remaining_risk_review.md. | B26 adds fictional normalized signed target-grid feasibility and independent B21 base gross/net/debt/funding witness; no actual holdings or financing established."
     },
     {
       "id": "Q194",
@@ -1700,8 +1700,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred.",
-      "milestone": "DOT-F11 + B21"
+      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred. | B26 independently values fixed hypothetical selected target under post-selection instantaneous B21 collateral/mark shocks, exposes breached gross/net/collateral and cash-only gap without reoptimization or call/transfer; actual funding and temporal terms still external.",
+      "milestone": "DOT-F11 + B21 + B26"
     },
     {
       "id": "Q215",

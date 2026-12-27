@@ -1,0 +1,169 @@
+{
+  "schema": "quantai-fictional-signed-target-grid-v1",
+  "classification": "fictional_signed_normalized_equity",
+  "base_currency": "USD",
+  "decision_at": "2026-01-08T00:00:00Z",
+  "assets": [
+    {
+      "id": "FICT_A",
+      "long_cap_bps": 7500,
+      "short_cap_bps": 7500,
+      "borrow": {
+        "status": "available",
+        "maximum_short_weight_bps": 7500,
+        "source_at": "2026-01-07T12:00:00Z",
+        "observed_at": "2026-01-07T13:00:00Z",
+        "receipt_sha256": "a15af06ba30333bcd30d97863285d978c3c2613e10b791ce44de7b97ed49243f"
+      }
+    },
+    {
+      "id": "FICT_B",
+      "long_cap_bps": 7500,
+      "short_cap_bps": 7500,
+      "borrow": {
+        "status": "available",
+        "maximum_short_weight_bps": 7500,
+        "source_at": "2026-01-07T12:00:00Z",
+        "observed_at": "2026-01-07T13:00:00Z",
+        "receipt_sha256": "a18aa18f9e01932e42994dbc0b022a8e04bf64d893540a2a6f3fafe8a6c84201"
+      }
+    },
+    {
+      "id": "FICT_C",
+      "long_cap_bps": 2500,
+      "short_cap_bps": 2500,
+      "borrow": null
+    }
+  ],
+  "prior": {
+    "return_basis": "fictional_common_currency_simple_total_return_bps",
+    "first_start_at": "2026-01-01T00:00:00Z",
+    "period_seconds": 86400,
+    "expected_count": 6,
+    "max_end_to_decision_seconds": 86400,
+    "rows": [
+      {
+        "start_at": "2026-01-01T00:00:00Z",
+        "end_at": "2026-01-02T00:00:00Z",
+        "observed_at": "2026-01-02T01:00:00Z",
+        "returns_bps": {
+          "FICT_A": 100,
+          "FICT_B": 90,
+          "FICT_C": 300
+        },
+        "receipt_sha256": "3f492e2a936a6c11d878f275bc051d60092ca6390aa0495d4a9ec19a643f88f4"
+      },
+      {
+        "start_at": "2026-01-02T00:00:00Z",
+        "end_at": "2026-01-03T00:00:00Z",
+        "observed_at": "2026-01-03T01:00:00Z",
+        "returns_bps": {
+          "FICT_A": -100,
+          "FICT_B": -90,
+          "FICT_C": 300
+        },
+        "receipt_sha256": "b04d48ddd5079bfc38e209b277425d217a07c0c563a1546cfae4cfe3ee494cbe"
+      },
+      {
+        "start_at": "2026-01-03T00:00:00Z",
+        "end_at": "2026-01-04T00:00:00Z",
+        "observed_at": "2026-01-04T01:00:00Z",
+        "returns_bps": {
+          "FICT_A": 100,
+          "FICT_B": 95,
+          "FICT_C": -300
+        },
+        "receipt_sha256": "f1c9ecb79638f2c655054f68c100cf52dad9f084fac91b00a9395c08cc74d661"
+      },
+      {
+        "start_at": "2026-01-04T00:00:00Z",
+        "end_at": "2026-01-05T00:00:00Z",
+        "observed_at": "2026-01-05T01:00:00Z",
+        "returns_bps": {
+          "FICT_A": -100,
+          "FICT_B": -95,
+          "FICT_C": -300
+        },
+        "receipt_sha256": "f2031efabf5513a8f4ce25284cdf4f12b22946cd89c646c7a41c5fe42bef4325"
+      },
+      {
+        "start_at": "2026-01-05T00:00:00Z",
+        "end_at": "2026-01-06T00:00:00Z",
+        "observed_at": "2026-01-06T01:00:00Z",
+        "returns_bps": {
+          "FICT_A": 80,
+          "FICT_B": 75,
+          "FICT_C": 100
+        },
+        "receipt_sha256": "62e6fc229bd8c0b4e4bc735d8197bc1566f9e7a6370df89cb4f95b044e80b498"
+      },
+      {
+        "start_at": "2026-01-06T00:00:00Z",
+        "end_at": "2026-01-07T00:00:00Z",
+        "observed_at": "2026-01-07T01:00:00Z",
+        "returns_bps": {
+          "FICT_A": -80,
+          "FICT_B": -75,
+          "FICT_C": -100
+        },
+        "receipt_sha256": "687ccdf9b24e6bafe36d3ea6456ddf8e8036e1fafb59e0718a0d59c3bfac6b20"
+      }
+    ]
+  },
+  "mandate": {
+    "effective_at": "2026-01-07T00:00:00Z",
+    "observed_at": "2026-01-07T12:00:00Z",
+    "receipt_sha256": "4765d4e2045a0ba6e9565a624a30f1e5ea5f735c7958119bfdc48b0a2ad40d58",
+    "grid_step_bps": 2500,
+    "maximum_candidates": 50000,
+    "gross_min_bps": 15000,
+    "gross_max_bps": 15000,
+    "net_min_bps": 0,
+    "net_max_bps": 0,
+    "minimum_free_cash_bps": 1000,
+    "maximum_debt_bps": 5000,
+    "debt_grid_bps": [
+      0,
+      2500,
+      5000
+    ],
+    "short_collateral_ratio_bps": 15000,
+    "restricted_proceeds_eligible_bps": 10000,
+    "posted_collateral_eligible_bps": 10000,
+    "max_borrow_age_seconds": 86400
+  },
+  "carry": {
+    "free_period_rate_bps": 1,
+    "restricted_period_rate_bps": 0,
+    "posted_period_rate_bps": 1,
+    "debt_period_rate_bps": 2,
+    "borrow_period_rate_bps": {
+      "FICT_A": 5,
+      "FICT_B": 3,
+      "FICT_C": 7
+    }
+  },
+  "reference": {
+    "weights_bps": {
+      "FICT_A": 7500,
+      "FICT_B": -7500,
+      "FICT_C": 0
+    },
+    "debt_bps": 2500
+  },
+  "stress_diagnostics": [
+    {
+      "id": "ADVERSE",
+      "observed_at": "2026-01-07T12:00:00Z",
+      "receipt_sha256": "12c85b0e4da42bafad098ca4693830ba0722df29588f8158681a73836af9dd8b",
+      "mark_shocks_bps": {
+        "FICT_A": 3000,
+        "FICT_B": -2000,
+        "FICT_C": 0
+      },
+      "short_collateral_ratio_bps": 15000,
+      "restricted_proceeds_eligible_bps": 8000,
+      "posted_collateral_eligible_bps": 7500
+    }
+  ]
+}
