@@ -241,6 +241,7 @@ def test_exact_manifest_pin_and_repeat_cli(fixture):
         audit(root, "0" * 64)
     cmd = [
         sys.executable,
+        "-I", "-B",
         str(ROOT / "scripts/audit_filing_text_admission.py"),
         "--source-dir",
         str(root),

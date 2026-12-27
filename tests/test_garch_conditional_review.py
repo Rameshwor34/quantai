@@ -272,7 +272,7 @@ def test_paired_mismatch_and_nonfinite_variance():
 
 
 def test_cli_exact_repeat_runtime_not_floating_pin(result):
-    cmd = [sys.executable, str(ROOT / "scripts/audit_garch_conditional_review.py")]
+    cmd = [sys.executable, "-I", "-B", str(ROOT / "scripts/audit_garch_conditional_review.py")]
     a = subprocess.check_output(cmd)
     b = subprocess.check_output(cmd)
     assert a == b

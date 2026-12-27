@@ -230,11 +230,11 @@ def test_cli_generated_repeat_and_no_overwrite(tmp_path):
 
     script = Path(__file__).parents[1] / "scripts/audit_pretrained_forecast_boundary.py"
     target = tmp_path / "mock.json"
-    cmd = [sys.executable, str(script), "--make-generated-mock", str(target)]
+    cmd = [sys.executable, "-I", "-B", str(script), "--make-generated-mock", str(target)]
     subprocess.check_output(cmd)
     assert target.read_bytes() == make_mock()
     assert subprocess.run(cmd, capture_output=True).returncode != 0
-    score_cmd = [sys.executable, str(script), "--mock-input", str(target)]
+    score_cmd = [sys.executable, "-I", "-B", str(script), "--mock-input", str(target)]
     a = subprocess.check_output(score_cmd)
     b = subprocess.check_output(score_cmd)
     assert a == b

@@ -2322,8 +2322,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2",
-      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA."
+      "milestone": "D2 + B51",
+      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA. | B51 actual isolated source CLI import failures in six review operators reproduced and repaired with explicit checkout src; all 20 added CLI standalone help probes tested. 369 passing selected integration cases after first four fixes, two further import-only fixes tested separately; one mandatory LSTM case unresolved in cloud due absent torch, no CI policy change or support SLA. See reports/financial_review_integration_b51.md."
     },
     {
       "id": "Q294",

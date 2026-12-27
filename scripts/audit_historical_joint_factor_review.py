@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from quantai.research.historical_joint_factor_review import audit
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from quantai.research.historical_joint_factor_review import audit  # noqa: E402
 
 
 def main():

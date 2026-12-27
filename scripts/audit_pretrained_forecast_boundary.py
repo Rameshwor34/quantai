@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from quantai.paper.journal import _checked_local_path, read_bounded
-from quantai.research.pretrained_forecast_boundary import CONTEXT_LENGTH, mock_comparison, preflight
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from quantai.paper.journal import _checked_local_path, read_bounded  # noqa: E402
+from quantai.research.pretrained_forecast_boundary import CONTEXT_LENGTH, mock_comparison, preflight  # noqa: E402
 
 
 def make_mock():

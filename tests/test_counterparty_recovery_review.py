@@ -215,6 +215,7 @@ def test_numeric_receipt_and_cli_repeat():
     assert digest == hashlib.sha256(json.dumps(x, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     cmd = [
         sys.executable,
+        "-I", "-B",
         str(ROOT / "scripts/audit_counterparty_recovery_review.py"),
         "--input",
         str(FIXTURE),
