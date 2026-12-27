@@ -1,0 +1,163 @@
+{
+  "schema": "quantai-lot-rebalance-replay-input-v1",
+  "entries": [
+    {
+      "case": {
+        "schema": "quantai-lot-rebalance-scenario-v1",
+        "data_scope": "stipulated_model_scenario",
+        "currency": "USD",
+        "minor_digits": 2,
+        "decision_at": "2020-01-01T12:00:00Z",
+        "holdings_at": "2020-01-01T12:00:00Z",
+        "opening_state_receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "forecast_observed_at": "2020-01-01T11:00:00Z",
+        "forecast_receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "opening_free_cash_minor": 1000,
+        "opening_unsettled_minor": 200,
+        "reuse_sale_proceeds": false,
+        "min_free_cash_weight_bps": 1000,
+        "turnover_cap_bps": 9000,
+        "max_mark_age_seconds": 90,
+        "objective": "robust_wealth",
+        "target_cash_weight_bps": 2000,
+        "target_asset_weight_bps": {
+          "FICT_A": 3000,
+          "FICT_B": 5000
+        },
+        "tracking_cost_penalty_bps": 0,
+        "assets": [
+          {
+            "symbol": "FICT_A",
+            "opening_units": 7,
+            "lot_units": 3,
+            "mark_minor_per_unit": 100,
+            "min_trade_notional_minor": 250,
+            "max_trade_notional_minor": 1200,
+            "fee_minor_per_lot": 1,
+            "spread_minor_per_lot": 1,
+            "eligible": true,
+            "min_weight_bps": 0,
+            "max_weight_bps": 10000,
+            "mark_event_at": "2020-01-01T11:59:00Z",
+            "mark_observed_at": "2020-01-01T11:59:30Z",
+            "mark_receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "symbol": "FICT_B",
+            "opening_units": 0,
+            "lot_units": 2,
+            "mark_minor_per_unit": 250,
+            "min_trade_notional_minor": 400,
+            "max_trade_notional_minor": 1200,
+            "fee_minor_per_lot": 3,
+            "spread_minor_per_lot": 2,
+            "eligible": true,
+            "min_weight_bps": 0,
+            "max_weight_bps": 10000,
+            "mark_event_at": "2020-01-01T11:59:00Z",
+            "mark_observed_at": "2020-01-01T11:59:30Z",
+            "mark_receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "BASE",
+            "asset_return_bps": {
+              "FICT_A": -1000,
+              "FICT_B": 1500
+            },
+            "free_cash_return_bps": 10
+          },
+          {
+            "id": "STRESS",
+            "asset_return_bps": {
+              "FICT_A": -2000,
+              "FICT_B": 300
+            },
+            "free_cash_return_bps": 10
+          }
+        ]
+      },
+      "settled_previous_minor": 0
+    },
+    {
+      "case": {
+        "schema": "quantai-lot-rebalance-scenario-v1",
+        "data_scope": "stipulated_model_scenario",
+        "currency": "USD",
+        "minor_digits": 2,
+        "decision_at": "2020-01-02T12:00:00Z",
+        "holdings_at": "2020-01-02T12:00:00Z",
+        "opening_state_receipt_sha256": "3235f3695fdb49ddc238ddee9beec7543880b22c8ac3929c4ce3c9b332730324",
+        "forecast_observed_at": "2020-01-02T11:00:00Z",
+        "forecast_receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "opening_free_cash_minor": 791,
+        "opening_unsettled_minor": 500,
+        "reuse_sale_proceeds": false,
+        "min_free_cash_weight_bps": 1000,
+        "turnover_cap_bps": 9000,
+        "max_mark_age_seconds": 90,
+        "objective": "robust_wealth",
+        "target_cash_weight_bps": 2000,
+        "target_asset_weight_bps": {
+          "FICT_A": 3000,
+          "FICT_B": 5000
+        },
+        "tracking_cost_penalty_bps": 0,
+        "assets": [
+          {
+            "symbol": "FICT_A",
+            "opening_units": 1,
+            "lot_units": 3,
+            "mark_minor_per_unit": 125,
+            "min_trade_notional_minor": 250,
+            "max_trade_notional_minor": 1200,
+            "fee_minor_per_lot": 1,
+            "spread_minor_per_lot": 1,
+            "eligible": true,
+            "min_weight_bps": 0,
+            "max_weight_bps": 10000,
+            "mark_event_at": "2020-01-02T11:59:00Z",
+            "mark_observed_at": "2020-01-02T11:59:30Z",
+            "mark_receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "symbol": "FICT_B",
+            "opening_units": 2,
+            "lot_units": 2,
+            "mark_minor_per_unit": 275,
+            "min_trade_notional_minor": 400,
+            "max_trade_notional_minor": 1200,
+            "fee_minor_per_lot": 3,
+            "spread_minor_per_lot": 2,
+            "eligible": true,
+            "min_weight_bps": 0,
+            "max_weight_bps": 10000,
+            "mark_event_at": "2020-01-02T11:59:00Z",
+            "mark_observed_at": "2020-01-02T11:59:30Z",
+            "mark_receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "BASE",
+            "asset_return_bps": {
+              "FICT_A": -1000,
+              "FICT_B": 1500
+            },
+            "free_cash_return_bps": 10
+          },
+          {
+            "id": "STRESS",
+            "asset_return_bps": {
+              "FICT_A": -2000,
+              "FICT_B": 300
+            },
+            "free_cash_return_bps": 10
+          }
+        ]
+      },
+      "settled_previous_minor": 300
+    }
+  ]
+}

@@ -1248,27 +1248,33 @@
       "id": "Q189",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B19",
+      "remaining": "Explicit hypothetical integer-lot opening holdings/cash, per-lot fee/spread cost-aware robust wealth objective, minimum trade size/direction/cap, feasible no-trade and fixed-quantity/reoptimized zero-cost comparisons. Actual holdings, schedules, impact and future evaluation remain."
     },
     {
       "id": "Q190",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B19",
+      "remaining": "Exact modeled opening/ending units, free and unsettled cash, gross notional/opening NAV turnover cap, chained simulated state with intervening mark drift and explicit settlement; no target-difference turnover. Actual fills and as-of position source remain."
     },
     {
       "id": "Q191",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B19",
+      "remaining": "Constrained integer-lot MILP with minimum notionals, locked odd opening residue, explicit remaining free/unsettled cash and postcost target deviation; real exchange lot/price/fee terms and execution remain."
     },
     {
       "id": "Q192",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B4",
-      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain."
+      "milestone": "B4,B19",
+      "remaining": "Free cash B4 accrual and B19 exact modeled free/unsettled distinction with explicitly non-reusable sale claims, no settled proceeds spent prematurely and explicit partial settlement. Actual source-backed reserved, unsettled, collateral ledgers and accrual/restriction rules remain."
     },
     {
       "id": "Q193",
