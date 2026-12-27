@@ -1,0 +1,87 @@
+{
+  "schema": "quantai-aggregate-review-economics-v1",
+  "mode": "generated_illustrative",
+  "chain": "fictional_bitcoin_like",
+  "unit": "transaction",
+  "feature_timing": "fictional_declared",
+  "permissions": {
+    "source_rights_sha256": null,
+    "aggregate_release_sha256": null,
+    "frozen_budget_protocol_sha256": null
+  },
+  "settings": {
+    "available_minutes": 60,
+    "max_review_count": 3,
+    "initial_review_minutes": 10,
+    "negative_review_extra_minutes": 5,
+    "capacity_mode": "reserve_all_negative_followups",
+    "analyst_cents_per_hour": 6000,
+    "negative_review_extra_nonlabor_cents": 300,
+    "score_floor_bp": 7000,
+    "target_prevalence_bp": [
+      100,
+      500,
+      1000,
+      5000
+    ]
+  },
+  "batches": [
+    {
+      "batch": "fictional_mixed_ties",
+      "histogram": [
+        {
+          "score_bp": 9000,
+          "known_positive": 1,
+          "known_negative": 1,
+          "unknown": 0
+        },
+        {
+          "score_bp": 8000,
+          "known_positive": 0,
+          "known_negative": 1,
+          "unknown": 2
+        },
+        {
+          "score_bp": 4000,
+          "known_positive": 1,
+          "known_negative": 2,
+          "unknown": 1
+        }
+      ]
+    },
+    {
+      "batch": "fictional_no_known_positive",
+      "histogram": [
+        {
+          "score_bp": 9000,
+          "known_positive": 0,
+          "known_negative": 1,
+          "unknown": 1
+        },
+        {
+          "score_bp": 8000,
+          "known_positive": 0,
+          "known_negative": 2,
+          "unknown": 1
+        }
+      ]
+    },
+    {
+      "batch": "fictional_all_abstain",
+      "histogram": [
+        {
+          "score_bp": 5000,
+          "known_positive": 1,
+          "known_negative": 1,
+          "unknown": 1
+        },
+        {
+          "score_bp": 3000,
+          "known_positive": 0,
+          "known_negative": 1,
+          "unknown": 1
+        }
+      ]
+    }
+  ]
+}

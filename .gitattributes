@@ -167,3 +167,4 @@ scripts/fixtures/financial_forecast_economic_generated.json -text whitespace=cr-
 scripts/fixtures/crypto_venue_liquidity.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_capital_grid_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/inflation_linked_scenario.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/aggregate_review_economics_generated.json -text whitespace=cr-at-eol,-blank-at-eof
