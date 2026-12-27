@@ -285,45 +285,57 @@
       "id": "Q042",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B9",
+      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain."
     },
     {
       "id": "Q043",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B9",
+      "remaining": "Dated complete regular par-grid bootstrap, log-linear DF interpolation and continuous zero rates verified; native short-grid support rechecked privately; sparse longer tenor and actual market curve evidence remain."
     },
     {
       "id": "Q044",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B4",
-      "remaining": "Whole-day ACT/360 and ACT/365F simple stipulated free-cash accrual verified; other instruments, day counts and settlement/session conventions remain."
+      "milestone": "B4,B9",
+      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain."
     },
     {
       "id": "Q045",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain."
     },
     {
       "id": "Q046",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Explicit effective annual reinvestment sensitivity grid for conditional coupon cash; actual account/market reinvestment evidence unavailable."
     },
     {
       "id": "Q047",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Frozen opening relative-tenor curve carry, clean-price roll, principal, reinvestment and closing-model repricing reconcile; no known future curve or realized return."
     },
     {
       "id": "Q048",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Conditional continuous zero-node key-rate DV01, parallel duration/convexity and exact stress residual verified; no market par-yield or actual position risk claim."
     },
     {
       "id": "Q049",
