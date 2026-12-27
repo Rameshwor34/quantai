@@ -1,0 +1,278 @@
+{
+  "schema": "quantai-mining-lifecycle-scenario-v1",
+  "data_scope": "stipulated_equipment_project",
+  "opening_equity_cash_usd": 80,
+  "annual_effective_discount_rate": 0.1,
+  "pool_fee_fraction": 0.1,
+  "reward_cash_conversion_haircut_fraction": 0.02,
+  "expected_reward_blocks_per_capacity_day": 0.1,
+  "subsidy_schedule": [
+    {
+      "effective_height": 0,
+      "subsidy_units_per_block": 8
+    },
+    {
+      "effective_height": 25,
+      "subsidy_units_per_block": 4
+    }
+  ],
+  "equipment_schedule": [
+    {
+      "date": "2027-01-01",
+      "id": "MODEL-UNIT-A",
+      "productive_capacity_units": 2,
+      "rated_active_kw": 2,
+      "standby_kw": 0.2,
+      "capex_usd": 100,
+      "book_residual_usd": 10,
+      "useful_life_days": 4,
+      "retired_equipment_sale_usd": 0
+    },
+    {
+      "date": "2027-01-04",
+      "id": "MODEL-UNIT-B",
+      "productive_capacity_units": 3,
+      "rated_active_kw": 1.5,
+      "standby_kw": 0.1,
+      "capex_usd": 80,
+      "book_residual_usd": 10,
+      "useful_life_days": 5,
+      "retired_equipment_sale_usd": 40
+    }
+  ],
+  "operating_days": [
+    {
+      "date": "2027-01-01",
+      "available_fraction": 1,
+      "curtailment_of_available_fraction": 0,
+      "cooling_load_fraction": 0.1,
+      "tariff_usd_kwh": 0.1,
+      "declared_billing_peak_kw": 3,
+      "fixed_cost_usd": 1,
+      "maintenance_cost_usd": 0,
+      "other_cost_usd": 0,
+      "stipulated_curtailment_credit_usd": 0
+    },
+    {
+      "date": "2027-01-02",
+      "available_fraction": 0.75,
+      "curtailment_of_available_fraction": 0.5,
+      "cooling_load_fraction": 0.25,
+      "tariff_usd_kwh": 0.1,
+      "declared_billing_peak_kw": 2,
+      "fixed_cost_usd": 1,
+      "maintenance_cost_usd": 3,
+      "other_cost_usd": 0,
+      "stipulated_curtailment_credit_usd": 2
+    },
+    {
+      "date": "2027-01-03",
+      "available_fraction": 1,
+      "curtailment_of_available_fraction": 0,
+      "cooling_load_fraction": 0.1,
+      "tariff_usd_kwh": 0.2,
+      "declared_billing_peak_kw": 4,
+      "fixed_cost_usd": 1,
+      "maintenance_cost_usd": 0,
+      "other_cost_usd": 1,
+      "stipulated_curtailment_credit_usd": 0
+    },
+    {
+      "date": "2027-01-04",
+      "available_fraction": 0.5,
+      "curtailment_of_available_fraction": 0.5,
+      "cooling_load_fraction": 0.2,
+      "tariff_usd_kwh": 0.1,
+      "declared_billing_peak_kw": 3,
+      "fixed_cost_usd": 1,
+      "maintenance_cost_usd": 2,
+      "other_cost_usd": 0,
+      "stipulated_curtailment_credit_usd": 1
+    },
+    {
+      "date": "2027-01-05",
+      "available_fraction": 1,
+      "curtailment_of_available_fraction": 0,
+      "cooling_load_fraction": 0.1,
+      "tariff_usd_kwh": 0.15,
+      "declared_billing_peak_kw": 3.5,
+      "fixed_cost_usd": 1,
+      "maintenance_cost_usd": 0,
+      "other_cost_usd": 0,
+      "stipulated_curtailment_credit_usd": 0
+    },
+    {
+      "date": "2027-01-06",
+      "available_fraction": 1,
+      "curtailment_of_available_fraction": 0.25,
+      "cooling_load_fraction": 0.1,
+      "tariff_usd_kwh": 0.15,
+      "declared_billing_peak_kw": 2,
+      "fixed_cost_usd": 1,
+      "maintenance_cost_usd": 0,
+      "other_cost_usd": 0,
+      "stipulated_curtailment_credit_usd": 1
+    }
+  ],
+  "billing_cycles": [
+    {
+      "cycle_start": "2027-01-01",
+      "cycle_end": "2027-01-03",
+      "demand_usd_per_kw": 2,
+      "fixed_billing_usd": 1
+    },
+    {
+      "cycle_start": "2027-01-04",
+      "cycle_end": "2027-01-06",
+      "demand_usd_per_kw": 2,
+      "fixed_billing_usd": 1
+    }
+  ],
+  "debt": {
+    "initial_draw_usd": 60,
+    "annual_simple_interest_rate": 0.365,
+    "principal_repayments": [
+      {
+        "date": "2027-01-03",
+        "principal_usd": 20
+      },
+      {
+        "date": "2027-01-06",
+        "principal_usd": 40
+      }
+    ]
+  },
+  "terminal_equipment_sale_proceeds_usd": 30,
+  "market_paths": [
+    {
+      "id": "MODEL-REFERENCE",
+      "days": [
+        {
+          "date": "2027-01-01",
+          "height_start": 0,
+          "height_end_exclusive": 10,
+          "difficulty_multiplier": 1,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 1,
+          "stipulated_payout_multiplier": 1,
+          "payout_delay_days": 1
+        },
+        {
+          "date": "2027-01-02",
+          "height_start": 10,
+          "height_end_exclusive": 20,
+          "difficulty_multiplier": 1,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 2,
+          "stipulated_payout_multiplier": 1.2,
+          "payout_delay_days": 0
+        },
+        {
+          "date": "2027-01-03",
+          "height_start": 20,
+          "height_end_exclusive": 30,
+          "difficulty_multiplier": 1,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 1,
+          "stipulated_payout_multiplier": 0.5,
+          "payout_delay_days": 2
+        },
+        {
+          "date": "2027-01-04",
+          "height_start": 30,
+          "height_end_exclusive": 40,
+          "difficulty_multiplier": 1.25,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 0.5,
+          "stipulated_payout_multiplier": 1,
+          "payout_delay_days": 0
+        },
+        {
+          "date": "2027-01-05",
+          "height_start": 40,
+          "height_end_exclusive": 50,
+          "difficulty_multiplier": 1.25,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 3,
+          "stipulated_payout_multiplier": 1,
+          "payout_delay_days": 1
+        },
+        {
+          "date": "2027-01-06",
+          "height_start": 50,
+          "height_end_exclusive": 60,
+          "difficulty_multiplier": 1.25,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 1,
+          "stipulated_payout_multiplier": 0.9,
+          "payout_delay_days": 0
+        }
+      ]
+    },
+    {
+      "id": "MODEL-STRESS",
+      "days": [
+        {
+          "date": "2027-01-01",
+          "height_start": 0,
+          "height_end_exclusive": 4,
+          "difficulty_multiplier": 1,
+          "reward_unit_price_usd": 20,
+          "fee_units_per_block": 1,
+          "stipulated_payout_multiplier": 1,
+          "payout_delay_days": 1
+        },
+        {
+          "date": "2027-01-02",
+          "height_start": 4,
+          "height_end_exclusive": 8,
+          "difficulty_multiplier": 1,
+          "reward_unit_price_usd": 18,
+          "fee_units_per_block": 2,
+          "stipulated_payout_multiplier": 0.5,
+          "payout_delay_days": 2
+        },
+        {
+          "date": "2027-01-03",
+          "height_start": 8,
+          "height_end_exclusive": 12,
+          "difficulty_multiplier": 2,
+          "reward_unit_price_usd": 8,
+          "fee_units_per_block": 2,
+          "stipulated_payout_multiplier": 0,
+          "payout_delay_days": 1
+        },
+        {
+          "date": "2027-01-04",
+          "height_start": 12,
+          "height_end_exclusive": 20,
+          "difficulty_multiplier": 2,
+          "reward_unit_price_usd": 8,
+          "fee_units_per_block": 0.5,
+          "stipulated_payout_multiplier": 0.7,
+          "payout_delay_days": 1
+        },
+        {
+          "date": "2027-01-05",
+          "height_start": 20,
+          "height_end_exclusive": 28,
+          "difficulty_multiplier": 3,
+          "reward_unit_price_usd": 6,
+          "fee_units_per_block": 3,
+          "stipulated_payout_multiplier": 1,
+          "payout_delay_days": 3
+        },
+        {
+          "date": "2027-01-06",
+          "height_start": 28,
+          "height_end_exclusive": 40,
+          "difficulty_multiplier": 3,
+          "reward_unit_price_usd": 6,
+          "fee_units_per_block": 1,
+          "stipulated_payout_multiplier": 0.4,
+          "payout_delay_days": 2
+        }
+      ]
+    }
+  ]
+}

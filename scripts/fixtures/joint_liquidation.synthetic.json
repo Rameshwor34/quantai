@@ -1,0 +1,18 @@
+{
+ "scope":"fictional_joint_liquidation","currency":"USD","opening_cash_minor":100,
+ "holdings":[{"asset":"A","lots":10,"opening_mark_minor":100},{"asset":"B","lots":8,"opening_mark_minor":100}],
+ "days":[
+  {"day":0,"obligation_minor":600,"quotes":[
+   {"asset":"A","mark_minor":50,"bid_minor":40,"displayed_lots":3,"fee_per_lot_minor":2},
+   {"asset":"B","mark_minor":80,"bid_minor":null,"displayed_lots":0,"fee_per_lot_minor":0}
+  ]},
+  {"day":1,"obligation_minor":100,"quotes":[
+   {"asset":"A","mark_minor":null,"bid_minor":null,"displayed_lots":0,"fee_per_lot_minor":0},
+   {"asset":"B","mark_minor":70,"bid_minor":60,"displayed_lots":2,"fee_per_lot_minor":1}
+  ]},
+  {"day":2,"obligation_minor":0,"quotes":[
+   {"asset":"A","mark_minor":55,"bid_minor":52,"displayed_lots":7,"fee_per_lot_minor":1},
+   {"asset":"B","mark_minor":75,"bid_minor":70,"displayed_lots":6,"fee_per_lot_minor":2}
+  ]}
+ ]
+}

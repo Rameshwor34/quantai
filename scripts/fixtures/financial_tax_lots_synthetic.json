@@ -1,0 +1,16 @@
+{
+  "scope": "fictional_tax_sensitivity",
+  "currency": "USD",
+  "valuation_date": "2026-12-27",
+  "lots": [
+    {"id": "OLD", "acquisition_date": "2024-01-02", "observed_date": "2024-01-03", "units": 4, "cost_minor": 2400},
+    {"id": "RECENT", "acquisition_date": "2026-08-02", "observed_date": "2026-08-03", "units": 4, "cost_minor": 3600},
+    {"id": "LOSS", "acquisition_date": "2026-10-02", "observed_date": "2026-10-03", "units": 2, "cost_minor": 2300}
+  ],
+  "sale_units": 5,
+  "sale_unit_price_minor": 1000,
+  "sale_fee_minor": 50,
+  "short_rate_bps": 3000,
+  "long_rate_bps": 500,
+  "long_holding_days": 365
+}

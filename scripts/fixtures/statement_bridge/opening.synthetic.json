@@ -1,0 +1,33 @@
+{
+  "schema": "quantai.statement-snapshot.v1",
+  "role": "opening",
+  "source_id": "OPENING_EXPORT",
+  "account": "ACCOUNT_DEMO",
+  "currency": "USD",
+  "captured_at": "2026-01-02T00:00:01Z",
+  "coverage": "complete_declared",
+  "as_of": "2026-01-02T00:00:00Z",
+  "settled_cash_minor": 100000,
+  "settled_units": {
+    "ALPHA": 10,
+    "BETA": 10
+  },
+  "reserved_cash_minor": 500,
+  "reserved_units": {
+    "ALPHA": 2,
+    "BETA": 0
+  },
+  "pending": [
+    {
+      "fill_id": "CARRIED_SELL",
+      "instrument": "ALPHA",
+      "side": "sell",
+      "quantity_atomic": 2,
+      "price_minor_per_major": 1200,
+      "gross_minor": 2400,
+      "fee_minor": 20,
+      "trade_at": "2026-01-01T23:59:50Z",
+      "due_at": "2026-01-02T00:00:10Z"
+    }
+  ]
+}

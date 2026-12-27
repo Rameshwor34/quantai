@@ -1,0 +1,44 @@
+{
+  "schema": "quantai.statement-bridge-manifest.v1",
+  "mode": "generated_fixture",
+  "account": "ACCOUNT_DEMO",
+  "currency": "USD",
+  "minor_digits": 2,
+  "opened_at": "2026-01-02T00:00:00Z",
+  "closed_at": "2026-01-02T00:01:00Z",
+  "review_at": "2026-01-02T00:01:10Z",
+  "instruments": [
+    {
+      "id": "ALPHA",
+      "quantity_digits": 0
+    },
+    {
+      "id": "BETA",
+      "quantity_digits": 1
+    }
+  ],
+  "sources": [
+    {
+      "role": "opening",
+      "source_id": "OPENING_EXPORT",
+      "sha256": "b7ee63e4ab70b842f442b531f4acc5117ed3431b21d7c10557c50505aa83eb85"
+    },
+    {
+      "role": "closing",
+      "source_id": "CLOSING_EXPORT",
+      "sha256": "f5e63596e01d5ec2be571072b8c90fb2d8b0c155ee0a0bea643b6982854f7824"
+    },
+    {
+      "role": "fills",
+      "source_id": "EXECUTION_EXPORT",
+      "sha256": "4cc88dc8c35f86e8c65073c4d805b08125745e478bbf1385e770e2b1aecf4d20"
+    },
+    {
+      "role": "activity",
+      "source_id": "ACTIVITY_EXPORT",
+      "sha256": "3b9de764d75cdb247f11dab6236aa90db6901243b785662a8d993b12be672e9d"
+    }
+  ],
+  "rights_review_sha256": null,
+  "reservation_scope": "declared_nonoverlapping_pending_trade_obligations"
+}
