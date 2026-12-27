@@ -11,14 +11,14 @@ Timeline convention (one-bar delay):
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 import numpy as np
 import pandas as pd
 
 from quantai.backtest.costs import CostModel
-from quantai.backtest.metrics import summarize
+from quantai.backtest.metrics import _dated_support, reconciled_summary, summarize
 
 
 @dataclass
@@ -215,3 +215,87 @@ def equal_weight_weights(
     w = active.gt(0).astype(float).div(counts, axis=0).fillna(0.0)
     w.loc[~is_rebal] = np.nan
     return w
+
+
+def run_financial_backtest(
+    weights: pd.DataFrame,
+    returns: pd.DataFrame,
+    *,
+    benchmark_returns: pd.Series,
+    benchmark_coverage: pd.Series,
+    risk_free_returns: pd.Series,
+    returns_basis: str,
+    benchmark_basis: str,
+    benchmark_source: str,
+    benchmark_currency: str,
+    risk_free_source: str,
+    risk_free_currency: str,
+    currency: str,
+    sampling: str,
+    periods_per_year: float,
+    initial_valuation_time: pd.Timestamp,
+    cost_model: CostModel,
+    sigma: pd.DataFrame | None = None,
+    adv: pd.DataFrame | None = None,
+) -> BacktestResult:
+    """Strict, research-only replay on explicitly declared matched reference data.
+
+    Weights define the supplied evaluation calendar (including the one-bar
+    initial cash period). The benchmark must be a separately supplied
+    point-in-time, total-return reference with full eligible-weight coverage
+    on each date; the caller is responsible for establishing these claims.
+    No synthetic equal-weight substitute, missing held-return imputation, or
+    implicit impact omission is admitted. The risk-free series is for metric
+    subtraction only, not simulated interest on cash or financing.
+    """
+    _validate_frame(weights, "weights")
+    idx = weights.index
+    if not isinstance(idx, pd.DatetimeIndex):
+        raise ValueError("financial audit requires a declared dated evaluation calendar")
+    if not isinstance(benchmark_source, str) or not benchmark_source.strip():
+        raise ValueError("external benchmark source must be specified")
+    if returns_basis != "total_return" or benchmark_basis != "total_return":
+        raise ValueError("strategy and benchmark must use declared total-return inputs")
+    if benchmark_currency != currency or risk_free_currency != currency:
+        raise ValueError("benchmark and risk-free currency must match the strategy currency")
+    _, bench_support = _dated_support(benchmark_returns, idx, "benchmark")
+    if bench_support["admitted"] != len(idx):
+        raise ValueError("benchmark returns must cover every evaluation date without missing or rejected values")
+    if not isinstance(benchmark_coverage, pd.Series) or not benchmark_coverage.index.equals(idx):
+        raise ValueError("benchmark eligible-weight coverage must align with every evaluation date")
+    coverage = benchmark_coverage.to_numpy(dtype=float)
+    if not np.isfinite(coverage).all() or not np.equal(coverage, 1.0).all():
+        raise ValueError("benchmark eligible-weight coverage is incomplete or invalid")
+    _, rf_support = _dated_support(risk_free_returns, idx, "risk-free returns")
+    # Fail before calculating a headline if the reference leaves any period out.
+    if rf_support["admitted"] != len(idx):
+        raise ValueError("risk-free returns must cover every evaluation date without missing or rejected values")
+    strict_cost = replace(cost_model, require_impact_inputs=True)
+    out = run_backtest(weights, returns, strict_cost, sigma=sigma, adv=adv,
+                       benchmark_returns=benchmark_returns, periods_per_year=periods_per_year,
+                       eval_start=idx[0], missing_returns="raise_held")
+    if not all(np.isfinite(curve.to_numpy()).all() for curve in (out.equity_gross, out.equity_net, out.equity_benchmark)):
+        raise ValueError("non-finite cumulative NAV; replay cannot report a matched path")
+    if (out.equity_benchmark.iloc[:-1] <= 0).any():
+        raise ValueError("benchmark returns after complete capital loss are not a cashflow-free path")
+    kwargs = dict(expected_dates=idx, risk_free_returns=risk_free_returns, currency=currency,
+                  sampling=sampling, risk_free_source=risk_free_source, risk_free_currency=risk_free_currency,
+                  periods_per_year=periods_per_year,
+                  initial_valuation_time=initial_valuation_time)
+    raw_panel = returns.reindex(index=idx, columns=weights.columns).to_numpy(dtype=float)
+    out.metrics = {
+        "profile": "financial-audit-v1", "scope": "offline research only; no claim of commercial clearance or executable fills",
+        "gross": reconciled_summary(out.gross_returns, **kwargs),
+        "net": reconciled_summary(out.net_returns, **kwargs),
+        "benchmark": reconciled_summary(out.benchmark_returns, **kwargs),
+        "returns_basis": returns_basis, "benchmark_basis": benchmark_basis,
+        "benchmark_source": benchmark_source, "benchmark_currency": benchmark_currency, "benchmark_support": bench_support,
+        "benchmark_min_eligible_weight_coverage": float(coverage.min()),
+        "missing_returns_policy": "raise_held", "missing_held_asset_observations": 0,
+        "asset_panel_cells": int(raw_panel.size), "missing_unheld_asset_cells": int(np.isnan(raw_panel).sum()),
+        "cost_model": strict_cost.to_dict(), "cost_fraction_sum": float(out.costs.sum()),
+        "cost_fraction_sum_definition": "sum of per-period assumed portfolio-value fractions, not dollars",
+        "gross_traded_weight_mean": float(out.turnover.mean()),
+        "gross_traded_weight_definition": "mean sum of absolute traded weight changes against drifted holdings per date",
+    }
+    return out

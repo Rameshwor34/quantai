@@ -158,3 +158,116 @@ def summarize(
         "total_return": float(np.prod(1.0 + r) - 1.0),
         "n_obs": int(n),
     }
+
+
+def _dated_support(values: pd.Series, expected: pd.DatetimeIndex, label: str) -> tuple[np.ndarray, dict]:
+    """Return aligned observations and disjoint support counts, without imputation."""
+    if not isinstance(values, pd.Series) or not isinstance(values.index, pd.DatetimeIndex):
+        raise ValueError(f"{label} must be a dated series")
+    if values.index.hasnans or not values.index.is_unique or not values.index.is_monotonic_increasing:
+        raise ValueError(f"{label} dates must be present, unique and increasing")
+    if not values.index.isin(expected).all():
+        raise ValueError(f"{label} contains dates outside the declared evaluation calendar")
+    x = values.reindex(expected).to_numpy(dtype=float)
+    missing = np.isnan(x)
+    rejected = ~missing & (~np.isfinite(x) | (x < -1.0))
+    return x, {"expected": len(expected), "admitted": int((~missing & ~rejected).sum()),
+               "missing": int(missing.sum()), "rejected": int(rejected.sum())}
+
+
+def reconciled_summary(
+    returns: pd.Series,
+    *,
+    expected_dates: pd.DatetimeIndex,
+    risk_free_returns: pd.Series,
+    currency: str,
+    sampling: str,
+    risk_free_source: str,
+    risk_free_currency: str,
+    periods_per_year: float,
+    initial_valuation_time: pd.Timestamp,
+) -> dict:
+    """Cash-flow-free, dated performance summary for the financial audit lane.
+
+    Inputs are simple holding-period returns on the same calendar, frequency and
+    currency. The caller must establish those facts and the risk-free source's
+    as-known lineage; this function cannot certify data rights or availability.
+    Missing/rejected strategy observations withhold all performance metrics;
+    incomplete risk-free observations withhold only excess-return statistics.
+    No legacy metrics or historical artifacts are silently reinterpreted.
+    """
+    if (not isinstance(expected_dates, pd.DatetimeIndex) or expected_dates.empty
+            or expected_dates.hasnans or not expected_dates.is_unique
+            or not expected_dates.is_monotonic_increasing):
+        raise ValueError("expected dates must be a nonempty, unique, increasing DatetimeIndex")
+    if not isinstance(currency, str) or len(currency) != 3 or not currency.isascii() or not currency.isalpha() or currency != currency.upper():
+        raise ValueError("currency must be a three-letter uppercase code")
+    if risk_free_currency != currency:
+        raise ValueError("risk-free currency must match the strategy currency")
+    if not isinstance(sampling, str) or not sampling.strip() or not isinstance(risk_free_source, str) or not risk_free_source.strip():
+        raise ValueError("sampling and risk-free source must be specified")
+    if not np.isfinite(periods_per_year) or periods_per_year <= 0:
+        raise ValueError("periods_per_year must be positive and finite")
+    start = pd.Timestamp(initial_valuation_time)
+    if pd.isna(start) or (start.tz is None) != (expected_dates.tz is None) or start >= expected_dates[0]:
+        raise ValueError("initial valuation time must precede the first return, with compatible timezone")
+    r, support = _dated_support(returns, expected_dates, "returns")
+    rf, rf_support = _dated_support(risk_free_returns, expected_dates, "risk-free returns")
+    elapsed_years = (expected_dates[-1] - start).total_seconds() / (365.2425 * 86400)
+    out = {
+        "definition": "cashflow-free simple returns; period-end dates; arithmetic Sharpe with sample SD",
+        "currency": currency, "sampling": sampling, "periods_per_year": float(periods_per_year),
+        "risk_free_source": risk_free_source, "risk_free_currency": risk_free_currency, "risk_free_definition": "matched same-currency period simple returns",
+        "initial_valuation_time": start.isoformat(), "end_time": expected_dates[-1].isoformat(),
+        "elapsed_years_act3652425": elapsed_years, "returns_support": support, "risk_free_support": rf_support,
+        "raw_sharpe": None, "excess_sharpe": None, "total_return": None, "cagr_elapsed": None,
+        "annual_volatility": None, "max_drawdown": None, "withheld": [],
+    }
+    if support["admitted"] != support["expected"]:
+        out["withheld"].append("incomplete or rejected strategy returns; no missing-value assumption")
+        return out
+    # A -100% observation ends an unlevered NAV; subsequent returns would
+    # require recapitalization, which is outside this cashflow-free summary.
+    if (r[:-1] == -1).any():
+        out["withheld"].append("returns after complete capital loss require a cashflow ledger")
+        return out
+    # Log wealth handles a finite endpoint even if interim wealth would
+    # overflow in ordinary cumulative products. Initial capital is a peak.
+    with np.errstate(divide="ignore"):
+        log_path = np.cumsum(np.log1p(r))
+    log_growth = float(log_path[-1])
+    with np.errstate(over="ignore"):
+        wealth = float(np.exp(log_growth))
+    if not np.isfinite(wealth):
+        out["withheld"].append("non-finite compounded wealth")
+        return out
+    with np.errstate(over="ignore"):
+        annual_growth = float(np.expm1(log_growth / elapsed_years))
+    log_peak = np.maximum(np.maximum.accumulate(log_path), 0.)
+    drawdown = float(np.max(-np.expm1(log_path - log_peak)))
+    out.update(total_return=wealth - 1, cagr_elapsed=annual_growth if np.isfinite(annual_growth) else None,
+               max_drawdown=drawdown)
+    if out["cagr_elapsed"] is None:
+        out["withheld"].append("non-finite elapsed CAGR")
+    if len(r) < 2:
+        out["withheld"].append("fewer than two returns; volatility and Sharpe undefined")
+        return out
+    sd = float(r.std(ddof=1))
+    factor = float(np.sqrt(periods_per_year))
+    out["annual_volatility"] = sd * factor if np.isfinite(sd * factor) else None
+    if np.isfinite(sd) and sd > 1e-15:
+        raw = float(r.mean() / sd * factor)
+        out["raw_sharpe"] = raw if np.isfinite(raw) else None
+    if out["raw_sharpe"] is None:
+        out["withheld"].append("raw Sharpe undefined: degenerate or non-finite sample")
+    if rf_support["admitted"] != rf_support["expected"]:
+        out["withheld"].append("excess Sharpe withheld: risk-free period support incomplete")
+    else:
+        excess = r - rf
+        sd_excess = float(excess.std(ddof=1))
+        if np.isfinite(sd_excess) and sd_excess > 1e-15:
+            ratio = float(excess.mean() / sd_excess * factor)
+            out["excess_sharpe"] = ratio if np.isfinite(ratio) else None
+        if out["excess_sharpe"] is None:
+            out["withheld"].append("excess Sharpe undefined: degenerate or non-finite sample")
+    return out
