@@ -2233,17 +2233,17 @@
       "id": "Q282",
       "priority": "P1",
       "audit_class": "C",
-      "state": "reviewed_implementation_pending",
-      "remaining": "First define product need and trust boundary; if hosting justified, per-tenant identity/authorization, tenant-bound job/store IDs, quotas, immutable access log and delete policy; reject cross-tenant read/write/export attempts. Keep current product local until a separate release decision. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "B36 local-first future identity/tenant boundary, action-specific scopes, authoritative job/archive binding, quota examples, minimal audit/retention/deletion threat review and synthetic denial matrix verified; no actual authentication, tenant store/worker, concurrency or release/security review.",
+      "milestone": "B36"
     },
     {
       "id": "Q283",
       "priority": "P1",
       "audit_class": "C",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Explicit exact origin and method/header policy in separate private configuration, no wildcard credential path, fail closed on absent tenant scope, preflight/CSRF review. Public demo compatibility preserved or clearly versioned; no hosting now. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "B36 separate future exact HTTPS origin/port, allowed method/header and no ambient credentials design; synthetic preflight and cross-tenant/malformed-origin refusal verified. Public anonymous wildcard unchanged; real adapter, CORS responses, CSRF/XSS testing and independent threat review remain.",
+      "milestone": "B36"
     },
     {
       "id": "Q284",
@@ -2313,9 +2313,9 @@
       "id": "Q292",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Keep keys out of local pilot. If separately approved provider integration, define read-only minimum scopes, OS credential store or managed secrets, owner/rotation/revocation, no plaintext logs/backups, explicit exposure/incident procedures. No account access now. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "B36 future controlled read-only reference metadata, tenant/owner/provider/scope, protected-store class, UTC rotation/expiry/revocation and exposure response design; synthetic refusal verified. No credentials, integration, actual provider permissions, custody or independent review.",
+      "milestone": "B36"
     },
     {
       "id": "Q293",
