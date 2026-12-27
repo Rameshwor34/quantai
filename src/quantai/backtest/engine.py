@@ -237,6 +237,10 @@ def run_financial_backtest(
     cost_model: CostModel,
     sigma: pd.DataFrame | None = None,
     adv: pd.DataFrame | None = None,
+    tail_alpha: float = 0.95,
+    downside_target_return: float = 0.0,
+    regular_periods: bool = False,
+    hac_lag: int | None = None,
 ) -> BacktestResult:
     """Strict, research-only replay on explicitly declared matched reference data.
 
@@ -281,7 +285,8 @@ def run_financial_backtest(
     kwargs = dict(expected_dates=idx, risk_free_returns=risk_free_returns, currency=currency,
                   sampling=sampling, risk_free_source=risk_free_source, risk_free_currency=risk_free_currency,
                   periods_per_year=periods_per_year,
-                  initial_valuation_time=initial_valuation_time)
+                  initial_valuation_time=initial_valuation_time, tail_alpha=tail_alpha,
+                  downside_target_return=downside_target_return, regular_periods=regular_periods, hac_lag=hac_lag)
     raw_panel = returns.reindex(index=idx, columns=weights.columns).to_numpy(dtype=float)
     out.metrics = {
         "profile": "financial-audit-v1", "scope": "offline research only; no claim of commercial clearance or executable fills",

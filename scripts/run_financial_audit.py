@@ -16,11 +16,12 @@ _REQUIRED = {
     "benchmark_currency", "risk_free_source", "risk_free_currency", "currency", "sampling", "periods_per_year",
     "initial_valuation_time", "cost_model",
 }
+_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag"}
 _COST_REQUIRED = {"fee_bps", "half_spread_bps", "impact_kappa", "capital"}
 
 
 def audit(payload: dict) -> dict:
-    if not isinstance(payload, dict) or not _REQUIRED <= payload.keys() or payload.keys() - _REQUIRED - {"sigma", "adv"}:
+    if not isinstance(payload, dict) or not _REQUIRED <= payload.keys() or payload.keys() - _REQUIRED - _OPTIONAL:
         raise ValueError("financial-audit-input-v1 requires the documented fields and no unknown fields")
     if payload["schema"] != "financial-audit-input-v1" or payload["data_scope"] not in {"synthetic", "locally_authorized_research"}:
         raise ValueError("input scope must be synthetic or locally authorized research; rights are not certified here")
@@ -57,6 +58,7 @@ def audit(payload: dict) -> dict:
         benchmark_coverage=series("benchmark_coverage"), risk_free_returns=series("risk_free_returns"),
         cost_model=CostModel(**payload["cost_model"]), sigma=matrix("sigma") if "sigma" in payload else None,
         adv=matrix("adv") if "adv" in payload else None, **{k: payload[k] for k in keys},
+        **{k: payload[k] for k in _OPTIONAL - {"sigma", "adv"} if k in payload},
     )
     return {"schema": "financial-audit-report-v1", "data_scope_declared_by_caller": payload["data_scope"],
             "rights_verified": False, "data_lineage_verified": False, "metrics": result.metrics}
@@ -73,7 +75,16 @@ def main(argv=None):
         def reject_constant(value):
             raise ValueError(f"non-JSON numeric constant {value}")
 
-        payload = json.loads(args.input.read_text(encoding="utf-8"), parse_constant=reject_constant)
+        def unique_object(pairs):
+            out = {}
+            for key, value in pairs:
+                if key in out:
+                    raise ValueError(f"duplicate JSON field {key}")
+                out[key] = value
+            return out
+
+        payload = json.loads(args.input.read_text(encoding="utf-8"), parse_constant=reject_constant,
+                             object_pairs_hook=unique_object)
         print(json.dumps(audit(payload), allow_nan=False, indent=2))
     except (TypeError, ValueError, KeyError) as exc:
         parser.error(str(exc))

@@ -50,7 +50,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 
 ## Financial validity audit (new offline lane)
 
-The [Phase A financial validity milestone](reports/financial_validity_milestone_a1.md) documents strict dated return, benchmark and impact admission with matched risk-free metrics and a local synthetic arithmetic example. This is a separate offline research path, not a real-market campaign rerun or evidence of commercial readiness.
+The [Phase A financial validity milestone](reports/financial_validity_milestone_a1.md) and [risk-conventions follow-up](reports/financial_validity_milestone_a2.md) document strict dated return, benchmark and impact admission with matched risk-free metrics and a local synthetic arithmetic example. This is a separate offline research path, not a real-market campaign rerun or evidence of commercial readiness.
 
 ## Research evidence revision
 

@@ -7,6 +7,9 @@ import pandas as pd
 from scipy.stats import kurtosis as _kurtosis
 from scipy.stats import skew as _skew
 
+from quantai.validate.empirical_tail import historical_loss_tail
+from quantai.validate.spa import newey_west_var
+
 
 def _arr(returns) -> np.ndarray:
     r = np.asarray(returns, dtype=float).ravel()
@@ -186,6 +189,10 @@ def reconciled_summary(
     risk_free_currency: str,
     periods_per_year: float,
     initial_valuation_time: pd.Timestamp,
+    tail_alpha: float = 0.95,
+    downside_target_return: float = 0.0,
+    regular_periods: bool = False,
+    hac_lag: int | None = None,
 ) -> dict:
     """Cash-flow-free, dated performance summary for the financial audit lane.
 
@@ -208,6 +215,16 @@ def reconciled_summary(
         raise ValueError("sampling and risk-free source must be specified")
     if not np.isfinite(periods_per_year) or periods_per_year <= 0:
         raise ValueError("periods_per_year must be positive and finite")
+    if not np.isfinite(tail_alpha) or not 0 < tail_alpha < 1:
+        raise ValueError("tail_alpha must be strictly between zero and one")
+    if not np.isfinite(downside_target_return) or downside_target_return < -1:
+        raise ValueError("downside target must be a finite simple period return >= -1")
+    if type(regular_periods) is not bool:
+        raise ValueError("regular_periods must be an explicit boolean declaration")
+    if hac_lag is not None and (not regular_periods or isinstance(hac_lag, bool)
+                               or not isinstance(hac_lag, (int, np.integer))
+                               or not 1 <= hac_lag <= len(expected_dates) - 2):
+        raise ValueError("HAC lag must be an integer from 1 through n-2 with declared regular periods")
     start = pd.Timestamp(initial_valuation_time)
     if pd.isna(start) or (start.tz is None) != (expected_dates.tz is None) or start >= expected_dates[0]:
         raise ValueError("initial valuation time must precede the first return, with compatible timezone")
@@ -221,7 +238,19 @@ def reconciled_summary(
         "initial_valuation_time": start.isoformat(), "end_time": expected_dates[-1].isoformat(),
         "elapsed_years_act3652425": elapsed_years, "returns_support": support, "risk_free_support": rf_support,
         "raw_sharpe": None, "excess_sharpe": None, "total_return": None, "cagr_elapsed": None,
-        "annual_volatility": None, "max_drawdown": None, "withheld": [],
+        "annual_volatility": None, "max_drawdown": None,
+        "tail_risk": {"alpha": float(tail_alpha), "definition": "signed loss inverse ECDF VaR; exact fractional worst-tail probability ES",
+                      "signed_var": None, "signed_es": None, "loss_magnitude_var": None, "loss_magnitude_es": None,
+                      "fractional_tail_observation_mass": None},
+        "downside": {"target_period_return": float(downside_target_return), "all_period_target_semideviation": None,
+                     "conditional_downside_rms": None, "target_sortino_annualized": None,
+                     "below_target_count": None, "support": None},
+        "period_outcome": {"positive_count": None, "zero_count": None, "negative_count": None,
+                           "positive_fraction": None, "mean_period_return": None, "payoff_ratio": None},
+        "hac": {"regular_periods_declared": regular_periods, "lag": int(hac_lag) if hac_lag is not None else None,
+                "definition": "Bartlett Newey-West long-run variance, observation lags; descriptive, not a confidence interval",
+                "raw_annual_volatility": None, "raw_sharpe": None, "excess_sharpe": None},
+        "withheld": [],
     }
     if support["admitted"] != support["expected"]:
         out["withheld"].append("incomplete or rejected strategy returns; no missing-value assumption")
@@ -249,6 +278,30 @@ def reconciled_summary(
                max_drawdown=drawdown)
     if out["cagr_elapsed"] is None:
         out["withheld"].append("non-finite elapsed CAGR")
+    def finite_or_none(value):
+        return float(value) if value is not None and np.isfinite(value) else None
+
+    signed_var, signed_es = historical_loss_tail(r, float(tail_alpha))
+    out["tail_risk"].update(signed_var=finite_or_none(signed_var), signed_es=finite_or_none(signed_es),
+                            loss_magnitude_var=max(0., signed_var) if np.isfinite(signed_var) else None,
+                            loss_magnitude_es=max(0., signed_es) if np.isfinite(signed_es) else None,
+                            fractional_tail_observation_mass=float((1. - tail_alpha) * len(r)))
+    downside = np.minimum(r - downside_target_return, 0.)
+    negative = downside[downside < 0]
+    all_rms = float(np.sqrt(np.mean(downside**2)))
+    conditional_rms = float(np.sqrt(np.mean(negative**2))) if len(negative) else None
+    downside_ratio = float((r.mean() - downside_target_return) / all_rms * np.sqrt(periods_per_year)) if all_rms > 1e-15 else None
+    out["downside"].update(all_period_target_semideviation=finite_or_none(all_rms),
+                           conditional_downside_rms=finite_or_none(conditional_rms),
+                           target_sortino_annualized=finite_or_none(downside_ratio) if len(r) >= 2 else None,
+                           below_target_count=len(negative), support=len(r))
+    positive, losses = r[r > 0], r[r < 0]
+    payoff = positive.mean() / -losses.mean() if len(positive) and len(losses) else None
+    out["period_outcome"].update(positive_count=len(positive), zero_count=int((r == 0).sum()),
+                                 negative_count=len(losses), positive_fraction=len(positive)/len(r),
+                                 mean_period_return=finite_or_none(r.mean()), payoff_ratio=finite_or_none(payoff))
+    if hac_lag is None:
+        out["withheld"].append("HAC metrics require declared regular periods and an explicit observation lag")
     if len(r) < 2:
         out["withheld"].append("fewer than two returns; volatility and Sharpe undefined")
         return out
@@ -260,6 +313,13 @@ def reconciled_summary(
         out["raw_sharpe"] = raw if np.isfinite(raw) else None
     if out["raw_sharpe"] is None:
         out["withheld"].append("raw Sharpe undefined: degenerate or non-finite sample")
+    elif hac_lag is not None:
+        lrv = newey_west_var(r, lag=hac_lag)
+        # The legacy NW helper floors its variance for studentisation; do not
+        # turn that floor into a large financial ratio.
+        if np.isfinite(lrv) and lrv > 1e-18:
+            out["hac"]["raw_annual_volatility"] = finite_or_none(np.sqrt(lrv) * factor)
+            out["hac"]["raw_sharpe"] = finite_or_none(r.mean() / np.sqrt(lrv) * factor)
     if rf_support["admitted"] != rf_support["expected"]:
         out["withheld"].append("excess Sharpe withheld: risk-free period support incomplete")
     else:
@@ -268,6 +328,10 @@ def reconciled_summary(
         if np.isfinite(sd_excess) and sd_excess > 1e-15:
             ratio = float(excess.mean() / sd_excess * factor)
             out["excess_sharpe"] = ratio if np.isfinite(ratio) else None
+            if hac_lag is not None:
+                lrv = newey_west_var(excess, lag=hac_lag)
+                if np.isfinite(lrv) and lrv > 1e-18:
+                    out["hac"]["excess_sharpe"] = finite_or_none(excess.mean() / np.sqrt(lrv) * factor)
         if out["excess_sharpe"] is None:
             out["withheld"].append("excess Sharpe undefined: degenerate or non-finite sample")
     return out
