@@ -1119,9 +1119,9 @@
       "id": "Q139",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Prespecify observable event (e.g. next fixed-window realized volatility exceeds development threshold), issue/horizon clocks, fixed calibration development set, future era split and Brier/log loss/reliability with bin counts and abstention; report prevalence baseline, no policy signal claim. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed prior-only volatility event calibration on disjoint blocks uses identical supported rows for smoothed conditional estimates and prevalence baseline, with exact Brier, log loss, bin counts and abstention. Conditional metric worse here; actual macro/event definition, statistically sufficient source-clock future evaluation and economic validation remain. Evidence: reports/financial_volatility_regime_probability_guide.md.",
+      "milestone": "DOT-regime-probability"
     },
     {
       "id": "Q140",
@@ -1831,9 +1831,9 @@
       "id": "Q231",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/multi_paper_tca/core.py` and [TCA](multi_paper_tca_guide.md) compute side-signed decision/arrival/quote midpoint and residual benchmark; BASE generated executed shortfall 91 half-cents for 9 lots, final residual unmarked. `src/quantai/backtest/depth_cost_audit.py` uses displayed depth and arrival benchmark. Neither is volume-weighted executed trade VWAP or time-weighted observed-price TWAP over a declared eligible schedule. Need complete licensed intraday trades/quote time intervals, auction/session eligibility, volume/interval weight definitions, missing-support withholding and comparable actual fill schedule. Review: reports/financial_validity_q221_q260_crosswalk.md.",
-      "milestone": "DOT-review-execution"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated support-gated market trade VWAP and elapsed-time quote-midpoint TWAP with exact signed filled-only costs, explicit gap/late withholding and unmarked whole-intent residual. Authorized intraday trade/quote coverage, session/auction conventions and independent fill records remain. Evidence: reports/financial_intraday_benchmark_guide.md.",
+      "milestone": "DOT-intraday-benchmark"
     },
     {
       "id": "Q232",
