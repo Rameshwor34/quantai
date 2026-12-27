@@ -1259,8 +1259,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "C1 + DOT-F9",
-      "remaining": "Explicit known-variance AR(1) prospective precision/power grid and sample-size cap tested; realistic trial-specific margin, dependence and development estimate remain. | Documented prospective finance study design, fixed estimand/candidate/clock, equivalence planning, inference, all-cell reporting and primary-literature grid; actual rights-cleared cohort, independent freeze/custody, dependence calibration, untouched evaluation and novelty remain."
+      "milestone": "C1 + DOT-F9 + B48",
+      "remaining": "Explicit known-variance AR(1) prospective precision/power grid and sample-size cap tested; realistic trial-specific margin, dependence and development estimate remain. | Documented prospective finance study design, fixed estimand/candidate/clock, equivalence planning, inference, all-cell reporting and primary-literature grid; actual rights-cleared cohort, independent freeze/custody, dependence calibration, untouched evaluation and novelty remain. | B48 actual 18 matched contiguous BLS CPI archive proxy development errors anchor exact mean 5/27bp, sample SD 13.258bp and descriptive lag-1; all 24 finite stationary known-variance AR(1) precision scenarios with 5/10bp illustrative targets and 360-month cap, one exceeds cap. At historical SD and 5bp, assumed phi 0/0.5/0.75 requires 28/80/186 complete months. Not calibrated covariance, economic margin, realized CI, sufficient prospective sample or modified B45 freeze. See reports/financial_bls_proxy_precision.md."
     },
     {
       "id": "Q158",
