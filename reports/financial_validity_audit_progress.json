@@ -1000,8 +1000,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Choose benchmark per intended product: buy/hold total-return equity benchmark, spot crypto buy/hold with same quote/venue, FX carry only with matched tradable forward/roll data and financing, duration-matched rate comparator only with total return/roll. Freeze comparable clocks/costs and include cash/no action. No comparison of executable P&L to indicative reference series. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "Choose benchmark per intended product: buy/hold total-return equity benchmark, spot crypto buy/hold with same quote/venue, FX carry only with matched tradable forward/roll data and financing, duration-matched rate comparator only with total return/roll. Freeze comparable clocks/costs and include cash/no action. No comparison of executable P&L to indicative reference series. Review: reports/financial_remaining_research_product_gaps.md. | B43 exact pre-evaluation comparator definitions and required evidence for equity total return, duration-matched bond, matched-tenor FX carry, collateralized rolled commodity futures, market-neutral factor portfolio and separate FX/yield/commodity/crypto reference forecasting; fixed cash/no-action vs prior-fit-mean comparator, matching type/measure/currency/horizon/calendar/economic basis/mandate/cost declarations and missing evidence fail closed. No actual benchmark series, verified prior freeze, real economics, rights or performance; see reports/financial_asset_class_benchmark_plan_review.md.",
+      "milestone": "DOT-review-research + B43"
     },
     {
       "id": "Q125",
