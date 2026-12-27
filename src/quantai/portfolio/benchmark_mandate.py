@@ -15,7 +15,13 @@ import cvxpy as cp
 import numpy as np
 import pandas as pd
 
-from quantai.portfolio._inputs import aligned_weights, finite_returns, positive_integer
+from quantai.portfolio._inputs import (
+    admitted_prior_returns,
+    aligned_weights,
+    finite_returns,
+    positive_integer,
+)
+from quantai.portfolio._inputs import utc_timestamp as _utc
 from quantai.portfolio.allocation import AllocationPlan
 from quantai.portfolio.cvar import _validate, shrunk_covariance
 
@@ -58,16 +64,6 @@ class MandateLimits:
     group_min: pd.Series
     group_max: pd.Series
     group_max_active: pd.Series
-
-
-def _utc(value, name: str) -> pd.Timestamp:
-    try:
-        stamp = pd.Timestamp(value)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError(f"{name} must be an explicit UTC timestamp") from exc
-    if pd.isna(stamp) or stamp.tz is None or str(stamp.tz) != "UTC":
-        raise ValueError(f"{name} must be an explicit UTC timestamp")
-    return stamp
 
 
 def _clocks(decision, effective, observed, receipt, name):
@@ -126,22 +122,11 @@ def solve_benchmark_mandate(
     expected calendar. The annualization frequency assumes regular economic
     periods; these caller declarations do not verify source/calendar truth.
     """
-    x = finite_returns(training, min_rows=3)
-    if not isinstance(x.index, pd.DatetimeIndex) or str(x.index.tz) != "UTC":
-        raise ValueError("training requires ordered UTC return labels")
-    if not isinstance(expected_return_labels, pd.DatetimeIndex) or not x.index.equals(expected_return_labels):
-        raise ValueError("training labels must match the declared complete observation calendar")
     decision = _utc(snapshot.decision_at, "decision")
-    if x.index[-1] >= decision:
-        raise ValueError("training labels must be strictly prior to decision")
-    if (not isinstance(return_observed_at, pd.Series)
-            or not return_observed_at.index.equals(x.index)):
-        raise ValueError("return observation clocks must match the entire training index")
-    observed = pd.DatetimeIndex([_utc(v, "return observed") for v in return_observed_at])
-    if (observed <= x.index).any() or (observed >= decision).any():
-        raise ValueError("training returns must be observed after their start and strictly before decision")
-    if (x.to_numpy() < -1).any():
-        raise ValueError("simple returns cannot be below -100%")
+    x, observed = admitted_prior_returns(
+        training, decision_at=decision, expected_return_labels=expected_return_labels,
+        return_observed_at=return_observed_at,
+    )
     _clocks(decision, snapshot.weights_effective_at, snapshot.weights_observed_at,
             snapshot.weights_receipt_sha256, "benchmark weights")
     _clocks(decision, snapshot.classifications_effective_at, snapshot.classifications_observed_at,

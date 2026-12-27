@@ -51,3 +51,42 @@ def positive_finite(value: float, name: str) -> float:
 def confidence(alpha: float) -> None:
     if not np.isfinite(alpha) or not 0 < alpha < 1:
         raise ValueError("alpha must be in (0, 1)")
+
+
+def utc_timestamp(value, name: str) -> pd.Timestamp:
+    """An explicit UTC timestamp; never infer a timezone from a date label."""
+    try:
+        stamp = pd.Timestamp(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} must be an explicit UTC timestamp") from exc
+    if pd.isna(stamp) or stamp.tz is None or str(stamp.tz) != "UTC":
+        raise ValueError(f"{name} must be an explicit UTC timestamp")
+    return stamp
+
+
+def admitted_prior_returns(
+    training: pd.DataFrame, *, decision_at, expected_return_labels: pd.DatetimeIndex,
+    return_observed_at: pd.Series, min_rows: int = 3,
+) -> tuple[pd.DataFrame, pd.DatetimeIndex]:
+    """Complete caller-declared calendar and strictly prior observation receipts.
+
+    The index is the start of each simple-return observation. This establishes
+    causal admissibility of the supplied claims, not authenticity of the
+    calendar, returns, base currency or observation timestamps.
+    """
+    x = finite_returns(training, min_rows=min_rows)
+    if not isinstance(x.index, pd.DatetimeIndex) or str(x.index.tz) != "UTC":
+        raise ValueError("training requires ordered UTC return labels")
+    if not isinstance(expected_return_labels, pd.DatetimeIndex) or not x.index.equals(expected_return_labels):
+        raise ValueError("training labels must match the declared complete observation calendar")
+    decision = utc_timestamp(decision_at, "decision")
+    if x.index[-1] >= decision:
+        raise ValueError("training labels must be strictly prior to decision")
+    if not isinstance(return_observed_at, pd.Series) or not return_observed_at.index.equals(x.index):
+        raise ValueError("return observation clocks must match the entire training index")
+    observed = pd.DatetimeIndex([utc_timestamp(v, "return observed") for v in return_observed_at])
+    if (observed <= x.index).any() or (observed >= decision).any():
+        raise ValueError("training returns must be observed after their start and strictly before decision")
+    if (x.to_numpy() < -1).any():
+        raise ValueError("simple returns cannot be below -100%")
+    return x, observed

@@ -1216,7 +1216,9 @@
       "id": "Q185",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B16",
+      "remaining": "Prior-only signed Euler marginal/component variance and volatility, explicit target risk shares and budget deviations, feasible alternatives and numerically checked positive-budget/bounded log allocation; real investor mandate, authorized total returns and untouched evaluation remain."
     },
     {
       "id": "Q186",
