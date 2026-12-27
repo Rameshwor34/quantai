@@ -117,7 +117,9 @@
       "id": "Q014",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B13",
+      "remaining": "Explicit as-declared listing effective/observed timestamps, 252-return contiguous support, membership-intersected tabular features and abstention tested; actual independently sourced security listing/identity/access remains."
     },
     {
       "id": "Q015",

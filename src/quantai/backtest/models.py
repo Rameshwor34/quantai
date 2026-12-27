@@ -191,6 +191,7 @@ def make_long_frame(
     liquidity_basis: str = "legacy",
     raw_liquidity_close: pd.DataFrame | None = None,
     liquidity_currency: str | None = None,
+    seasoning_eligible: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Tidy (row = date x ticker) frame with features, label, sigma, adv and time index.
 
@@ -211,8 +212,21 @@ def make_long_frame(
     }
     # Features are standardised across assets each day (no time-series information is used).
     inside = None if member is None else _membership(member, close)
+    if seasoning_eligible is not None:
+        if dates.tz is None or any(t.utcoffset().total_seconds()!=0 for t in dates):
+            raise ValueError("strict seasoning requires an explicit UTC decision calendar")
+        if (not isinstance(seasoning_eligible,pd.DataFrame) or not seasoning_eligible.index.equals(close.index)
+                or not seasoning_eligible.columns.equals(close.columns) or not all(pd.api.types.is_bool_dtype(d) for d in seasoning_eligible.dtypes)
+                or seasoning_eligible.isna().any().any()):
+            raise ValueError("explicit seasoning eligibility must match exact ordered axes")
+        season=seasoning_eligible.to_numpy(dtype=bool)
+        inside=season if inside is None else inside&season
+        data["seasoning_eligible"]=season.ravel()
+        data["decision_eligible"]=inside.ravel()
+        data["decision_at_utc"]=np.repeat([d.isoformat() for d in dates],m_len)
+    effective_member=None if inside is None else pd.DataFrame(inside,index=close.index,columns=close.columns)
     for col in FEATURE_COLUMNS:
-        z = cross_sectional_z(feats[col], member).to_numpy(dtype=float)
+        z = cross_sectional_z(feats[col], effective_member).to_numpy(dtype=float)
         data[col] = (z if inside is None else np.where(inside, z, np.nan)).ravel()
     data["label"] = label.to_numpy(dtype=float).ravel()
     data["sigma"] = sigma.to_numpy(dtype=float).ravel()
@@ -529,8 +543,8 @@ def run_ml_oof(
             raise ValueError("overlapping training or duplicate test observations")
         seen.update(te.tolist())
     if model_name == "lstm":
-        if "liquidity_basis" in long_df:
-            raise ValueError("strict liquidity sequence support not implemented; do not recompute legacy LSTM features")
+        if "liquidity_basis" in long_df or "seasoning_eligible" in long_df:
+            raise ValueError("strict liquidity/seasoning sequence support not implemented; do not recompute legacy LSTM features")
         if close is None:
             raise ValueError("LSTM needs the wide close frame")
         return _run_lstm_oof(model_name, long_df, folds, close=close, volume=volume, seed=seed, max_train=max_lstm_train, label_horizon=label_horizon, member=member)
@@ -538,6 +552,13 @@ def run_ml_oof(
     y = long_df["label"].to_numpy(dtype=float)
     t_all = long_df["time_idx"].to_numpy(dtype=int)
     valid = np.isfinite(X).all(axis=1)
+    if "seasoning_eligible" in long_df:
+        season=long_df["seasoning_eligible"]
+        decision=long_df.get("decision_eligible")
+        if (not pd.api.types.is_bool_dtype(season) or season.isna().any() or decision is None
+                or not pd.api.types.is_bool_dtype(decision) or decision.isna().any()):
+            raise ValueError("explicit boolean seasoning and decision support required")
+        valid &= season.to_numpy(dtype=bool)&decision.to_numpy(dtype=bool)
     if "liquidity_basis" in long_df and "adv_z" in feature_cols:
         required=long_df.get("liquidity_feature_support")
         if required is None or not pd.api.types.is_bool_dtype(required) or required.isna().any():
