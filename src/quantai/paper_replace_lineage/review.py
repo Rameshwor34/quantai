@@ -190,7 +190,7 @@ def study(data,fixture_pin):
             raise ArithmeticError("independent generated prefix differs from full replay")
         windows.append({"review_id":w["id"],"review_at":clock(w["at"])[1],"through_ordinal":w["through_ordinal"],
                         "coverage":w["coverage"],**prefix.summary(w["coverage"])})
-    body={"schema":"quantai.generated-replace-lineage.receipt.v1","scope":"generated supplied non-atomic cancel/replace claims only",
+    body={"schema":"quantai.generated-replace-lineage.receipt.v2","scope":"generated supplied non-atomic cancel/replace claims only",
           "fixture_file_sha256":fixture_pin,"windows":windows,"full_trace_sha256":sha(full.trace),
           "independent_prefix_replay_verified":True,"actual_order_or_fill_generated":False,
           "actual_account_access":False,"actual_order_authorized":False,"queue_priority_or_execution_quality_inferred":False}

@@ -1,8 +1,11 @@
 """Generated-only interpretation cards, negative controls and local output safety."""
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.request import url2pathname
 
 import pytest
 
@@ -94,3 +97,64 @@ def test_stripped_cli():
     env={k:v for k,v in os.environ.items() if k.upper()!='PYTHONPATH'}
     p=subprocess.run([sys.executable,'-I','-S','-B',str(root/'scripts/build_pilot_interpretation_exercise.py'),'--help'],cwd=root,env=env,capture_output=True,timeout=15,check=False)
     assert p.returncode==0 and b'--navigation' in p.stdout
+
+
+@pytest.mark.parametrize('lanes,count',[(('return_audit',),4),(('risk_arithmetic',),3),(('return_audit','risk_arithmetic'),7)])
+def test_accessible_unique_task_names_and_focus_target(lanes,count):
+    files,pin=fixture(lanes)
+    html,_=m.render(files,pin,'browser-demo')
+    links=re.findall(rb'<a href="[^"]+">(.*?)</a>',html)
+    summaries=re.findall(rb'<summary>(.*?)</summary>',html)
+    assert len(links)==count+1 and len(set(links))==count+1 and len(set(summaries))==count
+    assert b'<main id="main" tabindex="-1">' in html
+    for i in range(1,count+1):
+        key=str(i).encode()
+        assert html.count(b'aria-labelledby="task-'+key+b'"')==1
+        assert html.count(b'id="task-'+key+b'"')==1
+        assert any(b'Open evidence for task '+key+b':' in x for x in links)
+        assert any(b'Reveal interpretation for task '+key+b':' in x for x in summaries)
+    legacy,_=m.render(files,pin,'browser-demo','legacy')
+    assert legacy.count(b'>Open exact generated evidence</a>')==count
+    assert legacy.count(b'>Reveal the supported interpretation</summary>')==count
+    assert b'tabindex="-1"' not in legacy
+
+
+def test_legacy_exact_verify_and_repinned_tamper(tmp_path,monkeypatch):
+    navigation=tmp_path/'browser-demo'
+    navigation.mkdir()
+    files,pin=fixture(('return_audit',))
+    monkeypatch.setattr(m,'compose',lambda *a:m.render(files,pin,'browser-demo',a[5] if len(a)>5 else 'accessible'))
+    output=tmp_path/m.NAME
+    legacy,count=m.render(files,pin,'browser-demo','legacy')
+    output.write_bytes(legacy)
+    args=(tmp_path/'archive.zip','a'*64,'b'*64,navigation,'c'*64,output)
+    assert m.verify(*args,m.paths._sha(legacy))['verified']
+    changed=legacy.replace(b'Open exact generated evidence',b'Unreviewed markup')
+    output.write_bytes(changed)
+    with pytest.raises(ValueError):
+        m.verify(*args,m.paths._sha(changed))
+
+
+def test_file_url_parent_spaces_and_fragment(tmp_path):
+    parent=tmp_path/'Pilot evaluation (local)'
+    parent.mkdir()
+    folder=parent/'browser-demo'
+    folder.mkdir()
+    demo=folder/'demo'
+    demo.mkdir()
+    files,pin=fixture(('return_audit','risk_arithmetic'))
+    for n,v in files.items():
+        (demo/n).write_bytes(v)
+    (folder/'index.html').write_bytes(b'index')
+    html,count=m.render(files,pin,'browser-demo')
+    page=parent/m.NAME
+    page.write_bytes(html)
+    assert '%20' in page.as_uri()
+    parser=m.nav.IndexParser()
+    parser.feed(html.decode())
+    assert len(parser.links)==count+2
+    for href in parser.links:
+        u=urlsplit(urljoin(page.as_uri(),href))
+        assert u.scheme=='file' and not u.netloc and Path(url2pathname(u.path)).is_file()
+        if href=='#main':
+            assert u.fragment=='main' and b'<main id="main" tabindex="-1">' in html

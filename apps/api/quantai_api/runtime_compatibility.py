@@ -13,7 +13,9 @@ from quantai_api.contract import canonical_json
 from quantai_api.offline_client import ClientContractError, _parse_json
 
 VERSION = "runtime-release-compatibility-v1"
-MAX_FILES = 512
+# Expanded source tree (535 reviewed paths, ~5.24 MB); retain independent
+# inventory-byte and 16 MiB source-byte limits and strict regular-blob checks.
+MAX_FILES = 768
 MAX_SOURCE_BYTES = 16 * 1024 * 1024
 MAX_REPORT_BYTES = 128 * 1024
 MAX_WITNESS_BYTES = 16 * 1024

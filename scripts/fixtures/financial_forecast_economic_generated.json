@@ -1,0 +1,613 @@
+{
+  "schema": "quantai-paired-forecast-economic-v1",
+  "mode": "generated_illustrative",
+  "permissions": {
+    "source_rights_evidence_sha256": null,
+    "outcome_access_evidence_sha256": null,
+    "frozen_design_sha256": null,
+    "calendar_sha256": null
+  },
+  "review_cutoff_utc": "2027-01-13T18:00:00Z",
+  "settings": {
+    "capital_usd": 100000,
+    "gross_limit": 1,
+    "max_asset_fraction": 0.5,
+    "max_adv_fraction": 0.1,
+    "confidence_min_bp": 6000,
+    "fee_bp": 1,
+    "impact_coeff_bp": 0,
+    "risk_penalty_per_bp": 0.01,
+    "factor_names": [
+      "fictional_sector"
+    ],
+    "calendar_id": "generated_sessions_only",
+    "holding_horizon_sessions": 1
+  },
+  "sessions": [
+    {
+      "session_id": 0,
+      "target_session_id": 1,
+      "decision_utc": "2027-01-04T14:00:00Z",
+      "entry_utc": "2027-01-04T14:30:00Z",
+      "exit_utc": "2027-01-04T21:00:00Z",
+      "factor_return_bp": [
+        5
+      ],
+      "factor_available_utc": "2027-01-04T21:01:00Z",
+      "rows": [
+        {
+          "asset": "F1",
+          "eligible": true,
+          "info_utc": "2027-01-04T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-04T21:01:00Z"
+        },
+        {
+          "asset": "F2",
+          "eligible": true,
+          "info_utc": "2027-01-04T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-04T21:01:00Z"
+        },
+        {
+          "asset": "F3",
+          "eligible": true,
+          "info_utc": "2027-01-04T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-04T21:01:00Z"
+        },
+        {
+          "asset": "F4",
+          "eligible": true,
+          "info_utc": "2027-01-04T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-04T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-04T21:01:00Z"
+        }
+      ]
+    },
+    {
+      "session_id": 1,
+      "target_session_id": 2,
+      "decision_utc": "2027-01-05T14:00:00Z",
+      "entry_utc": "2027-01-05T14:30:00Z",
+      "exit_utc": "2027-01-05T21:00:00Z",
+      "factor_return_bp": [
+        5
+      ],
+      "factor_available_utc": "2027-01-05T21:01:00Z",
+      "rows": [
+        {
+          "asset": "F1",
+          "eligible": true,
+          "info_utc": "2027-01-05T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 5000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-05T21:01:00Z"
+        },
+        {
+          "asset": "F2",
+          "eligible": true,
+          "info_utc": "2027-01-05T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 0,
+              "confidence_bp": 5000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-05T21:01:00Z"
+        },
+        {
+          "asset": "F3",
+          "eligible": true,
+          "info_utc": "2027-01-05T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 20,
+              "confidence_bp": 5000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-05T21:01:00Z"
+        },
+        {
+          "asset": "F4",
+          "eligible": true,
+          "info_utc": "2027-01-05T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 5000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-05T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-05T21:01:00Z"
+        }
+      ]
+    },
+    {
+      "session_id": 2,
+      "target_session_id": 3,
+      "decision_utc": "2027-01-06T14:00:00Z",
+      "entry_utc": "2027-01-06T14:30:00Z",
+      "exit_utc": "2027-01-06T21:00:00Z",
+      "factor_return_bp": [
+        5
+      ],
+      "factor_available_utc": "2027-01-06T21:01:00Z",
+      "rows": [
+        {
+          "asset": "F1",
+          "eligible": true,
+          "info_utc": "2027-01-06T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            }
+          },
+          "total_return_bp": null,
+          "price_return_bp": null,
+          "label_available_utc": null
+        },
+        {
+          "asset": "F2",
+          "eligible": true,
+          "info_utc": "2027-01-06T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-06T21:01:00Z"
+        },
+        {
+          "asset": "F3",
+          "eligible": true,
+          "info_utc": "2027-01-06T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-06T21:01:00Z"
+        },
+        {
+          "asset": "F4",
+          "eligible": true,
+          "info_utc": "2027-01-06T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-06T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-06T21:01:00Z"
+        }
+      ]
+    },
+    {
+      "session_id": 3,
+      "target_session_id": 4,
+      "decision_utc": "2027-01-07T14:00:00Z",
+      "entry_utc": "2027-01-07T14:30:00Z",
+      "exit_utc": "2027-01-07T21:00:00Z",
+      "factor_return_bp": [
+        5
+      ],
+      "factor_available_utc": "2027-01-07T21:01:00Z",
+      "rows": [
+        {
+          "asset": "F1",
+          "eligible": true,
+          "info_utc": "2027-01-07T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-07T21:01:00Z"
+        },
+        {
+          "asset": "F2",
+          "eligible": true,
+          "info_utc": "2027-01-07T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-07T21:01:00Z"
+        },
+        {
+          "asset": "F3",
+          "eligible": true,
+          "info_utc": "2027-01-07T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-07T21:01:00Z"
+        },
+        {
+          "asset": "F4",
+          "eligible": true,
+          "info_utc": "2027-01-07T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-07T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-07T21:01:00Z"
+        }
+      ]
+    },
+    {
+      "session_id": 4,
+      "target_session_id": 5,
+      "decision_utc": "2027-01-08T14:00:00Z",
+      "entry_utc": "2027-01-08T14:30:00Z",
+      "exit_utc": "2027-01-08T21:00:00Z",
+      "factor_return_bp": [
+        5
+      ],
+      "factor_available_utc": "2027-01-08T21:01:00Z",
+      "rows": [
+        {
+          "asset": "F1",
+          "eligible": true,
+          "info_utc": "2027-01-08T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": null,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 0,
+              "confidence_bp": 5000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-08T21:01:00Z"
+        },
+        {
+          "asset": "F2",
+          "eligible": true,
+          "info_utc": "2027-01-08T14:00:00Z",
+          "exposures": [
+            -1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 0,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-08T21:01:00Z"
+        },
+        {
+          "asset": "F3",
+          "eligible": true,
+          "info_utc": "2027-01-08T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            }
+          },
+          "total_return_bp": 100,
+          "price_return_bp": 100,
+          "label_available_utc": "2027-01-08T21:01:00Z"
+        },
+        {
+          "asset": "F4",
+          "eligible": true,
+          "info_utc": "2027-01-08T14:00:00Z",
+          "exposures": [
+            1
+          ],
+          "adv_usd": 10000000,
+          "half_spread_bp": 2,
+          "borrow_bp": 2,
+          "forecast": {
+            "candidate": {
+              "return_bp": 10,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            },
+            "baseline": {
+              "return_bp": 20,
+              "confidence_bp": 9000,
+              "issued_utc": "2027-01-08T14:00:00Z"
+            }
+          },
+          "total_return_bp": 0,
+          "price_return_bp": 0,
+          "label_available_utc": "2027-01-08T21:01:00Z"
+        }
+      ]
+    }
+  ]
+}

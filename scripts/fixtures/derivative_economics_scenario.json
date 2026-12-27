@@ -1,0 +1,418 @@
+{
+  "schema": "quantai-derivative-economics-scenario-v1",
+  "data_scope": "stipulated_model_scenario",
+  "options": [
+    {
+      "terms": {
+        "underlying": "MODEL-EQUITY",
+        "currency": "USD",
+        "as_of": "2027-01-01",
+        "expiration": "2028-01-01",
+        "spot": 100,
+        "strike": 100,
+        "rate_bp": 500,
+        "dividend_bp": 0,
+        "volatility": 0.2,
+        "contracts": 1,
+        "units_per_contract": 100,
+        "instrument": "MODEL-CALL",
+        "kind": "call",
+        "style": "european"
+      },
+      "tree_steps": null,
+      "quote": {
+        "bid": 10.4,
+        "ask": 10.5,
+        "source_at": "2027-01-01T12:00:00Z",
+        "observed_at": "2027-01-01T12:00:03Z",
+        "evaluation_at": "2027-01-01T12:00:10Z",
+        "max_age_seconds": 60
+      },
+      "scenarios": [
+        {
+          "label": "SPOT-UP",
+          "spot_return": 0.2,
+          "vol_change_pp": 5,
+          "rate_change_bp": 50
+        },
+        {
+          "label": "SPOT-DOWN",
+          "spot_return": -0.25,
+          "vol_change_pp": 10,
+          "rate_change_bp": -100
+        }
+      ]
+    },
+    {
+      "terms": {
+        "underlying": "MODEL-EQUITY",
+        "currency": "USD",
+        "as_of": "2027-01-01",
+        "expiration": "2028-01-01",
+        "spot": 100,
+        "strike": 100,
+        "rate_bp": 500,
+        "dividend_bp": 0,
+        "volatility": 0.2,
+        "contracts": -1,
+        "units_per_contract": 100,
+        "instrument": "MODEL-PUT",
+        "kind": "put",
+        "style": "european"
+      },
+      "tree_steps": null,
+      "quote": {
+        "bid": 5.5,
+        "ask": 5.6,
+        "source_at": "2027-01-01T11:58:00Z",
+        "observed_at": "2027-01-01T12:00:03Z",
+        "evaluation_at": "2027-01-01T12:00:10Z",
+        "max_age_seconds": 60
+      },
+      "scenarios": [
+        {
+          "label": "SPOT-UP",
+          "spot_return": 0.2,
+          "vol_change_pp": 5,
+          "rate_change_bp": 50
+        },
+        {
+          "label": "SPOT-DOWN",
+          "spot_return": -0.25,
+          "vol_change_pp": 10,
+          "rate_change_bp": -100
+        }
+      ]
+    },
+    {
+      "terms": {
+        "underlying": "MODEL-EQUITY",
+        "currency": "USD",
+        "as_of": "2027-01-01",
+        "expiration": "2028-01-01",
+        "spot": 100,
+        "strike": 100,
+        "rate_bp": 500,
+        "dividend_bp": 0,
+        "volatility": 0.2,
+        "contracts": 1,
+        "units_per_contract": 100,
+        "instrument": "MODEL-AM-PUT",
+        "kind": "put",
+        "style": "american"
+      },
+      "tree_steps": 100,
+      "quote": null,
+      "scenarios": [
+        {
+          "label": "SPOT-UP",
+          "spot_return": 0.2,
+          "vol_change_pp": 5,
+          "rate_change_bp": 50
+        },
+        {
+          "label": "SPOT-DOWN",
+          "spot_return": -0.25,
+          "vol_change_pp": 10,
+          "rate_change_bp": -100
+        }
+      ]
+    }
+  ],
+  "fx_forward": {
+    "base_currency": "USD",
+    "local_currency": "EUR",
+    "as_of": "2027-01-01",
+    "maturity": "2028-01-01",
+    "opening_spot_base_per_local": 1.1,
+    "base_rate_bp": 500,
+    "local_rate_bp": 200,
+    "opening_local_principal": 1000,
+    "hedge_ratio": 1,
+    "terminal_scenarios": [
+      {
+        "label": "FX-DOWN",
+        "terminal_spot_base_per_local": 1,
+        "local_total_return": 0.1,
+        "terminal_cost_base": 2
+      },
+      {
+        "label": "FX-UP",
+        "terminal_spot_base_per_local": 1.2,
+        "local_total_return": -0.1,
+        "terminal_cost_base": 2
+      }
+    ]
+  },
+  "futures": {
+    "currency": "USD",
+    "opening_collateral_minor": 20000,
+    "contracts": [
+      {
+        "id": "MODEL-NEAR",
+        "underlying": "MODEL-INDEX",
+        "minor_per_tick_per_contract": 100,
+        "first_notice": null,
+        "last_trade": "2027-02-01",
+        "expiry": "2027-02-01",
+        "settlement": "cash"
+      },
+      {
+        "id": "MODEL-FAR",
+        "underlying": "MODEL-INDEX",
+        "minor_per_tick_per_contract": 100,
+        "first_notice": null,
+        "last_trade": "2027-03-01",
+        "expiry": "2027-03-01",
+        "settlement": "cash"
+      }
+    ],
+    "calendar_spreads": [
+      {
+        "near": "MODEL-NEAR",
+        "deferred": "MODEL-FAR"
+      }
+    ],
+    "sessions": [
+      {
+        "date": "2027-01-01",
+        "marks": {
+          "MODEL-NEAR": 100,
+          "MODEL-FAR": 106
+        },
+        "margin": {
+          "MODEL-NEAR": {
+            "initial_minor_per_contract": 2500,
+            "maintenance_minor_per_contract": 2000
+          }
+        },
+        "market_state": {
+          "MODEL-NEAR": "open"
+        },
+        "trades": [
+          {
+            "contract": "MODEL-NEAR",
+            "delta_contracts": 2,
+            "execution_ticks": 101,
+            "fee_minor": 20
+          }
+        ]
+      },
+      {
+        "date": "2027-01-02",
+        "marks": {
+          "MODEL-NEAR": 104,
+          "MODEL-FAR": 110
+        },
+        "margin": {
+          "MODEL-NEAR": {
+            "initial_minor_per_contract": 2500,
+            "maintenance_minor_per_contract": 2000
+          },
+          "MODEL-FAR": {
+            "initial_minor_per_contract": 3000,
+            "maintenance_minor_per_contract": 2500
+          }
+        },
+        "market_state": {
+          "MODEL-NEAR": "open",
+          "MODEL-FAR": "open"
+        },
+        "trades": [
+          {
+            "contract": "MODEL-NEAR",
+            "delta_contracts": -2,
+            "execution_ticks": 104,
+            "fee_minor": 20
+          },
+          {
+            "contract": "MODEL-FAR",
+            "delta_contracts": 2,
+            "execution_ticks": 111,
+            "fee_minor": 20
+          }
+        ]
+      },
+      {
+        "date": "2027-01-03",
+        "marks": {
+          "MODEL-FAR": 107
+        },
+        "margin": {
+          "MODEL-FAR": {
+            "initial_minor_per_contract": 10000,
+            "maintenance_minor_per_contract": 9950
+          }
+        },
+        "market_state": {
+          "MODEL-FAR": "locked"
+        },
+        "trades": [
+          {
+            "contract": "MODEL-FAR",
+            "delta_contracts": 1,
+            "execution_ticks": 107,
+            "fee_minor": 20
+          }
+        ]
+      },
+      {
+        "date": "2027-01-04",
+        "marks": {
+          "MODEL-FAR": 108
+        },
+        "margin": {
+          "MODEL-FAR": {
+            "initial_minor_per_contract": 10000,
+            "maintenance_minor_per_contract": 9950
+          }
+        },
+        "market_state": {
+          "MODEL-FAR": "open"
+        },
+        "trades": [
+          {
+            "contract": "MODEL-FAR",
+            "delta_contracts": -2,
+            "execution_ticks": 108,
+            "fee_minor": 20
+          }
+        ]
+      }
+    ]
+  },
+  "credit": {
+    "risk_free_curve": {
+      "as_of": "2025-01-31",
+      "currency": "USD",
+      "frequency": 2,
+      "par_grid": [
+        {
+          "date": "2025-07-31",
+          "annual_par_bp": 400
+        },
+        {
+          "date": "2026-01-31",
+          "annual_par_bp": 400
+        },
+        {
+          "date": "2026-07-31",
+          "annual_par_bp": 400
+        },
+        {
+          "date": "2027-01-31",
+          "annual_par_bp": 400
+        }
+      ]
+    },
+    "bond": {
+      "currency": "USD",
+      "face": 100,
+      "annual_coupon_bp": 400,
+      "frequency": 2,
+      "coupon_boundaries": [
+        "2025-01-31",
+        "2025-07-31",
+        "2026-01-31",
+        "2026-07-31",
+        "2027-01-31"
+      ]
+    },
+    "annual_flat_hazard_bp": 200,
+    "recovery_fraction": 0.4,
+    "scenarios": [
+      {
+        "label": "DEFAULT-RISK-UP",
+        "annual_flat_hazard_bp": 1000,
+        "recovery_fraction": 0.4
+      },
+      {
+        "label": "RECOVERY-DOWN",
+        "annual_flat_hazard_bp": 200,
+        "recovery_fraction": 0.2
+      },
+      {
+        "label": "NO-DEFAULT",
+        "annual_flat_hazard_bp": 0,
+        "recovery_fraction": 0
+      }
+    ]
+  },
+  "swap": {
+    "discount_curve": {
+      "as_of": "2025-01-31",
+      "currency": "USD",
+      "frequency": 2,
+      "par_grid": [
+        {
+          "date": "2025-07-31",
+          "annual_par_bp": 400
+        },
+        {
+          "date": "2026-01-31",
+          "annual_par_bp": 400
+        },
+        {
+          "date": "2026-07-31",
+          "annual_par_bp": 400
+        },
+        {
+          "date": "2027-01-31",
+          "annual_par_bp": 400
+        }
+      ]
+    },
+    "projection_curve": {
+      "as_of": "2025-01-31",
+      "currency": "USD",
+      "frequency": 2,
+      "par_grid": [
+        {
+          "date": "2025-07-31",
+          "annual_par_bp": 500
+        },
+        {
+          "date": "2026-01-31",
+          "annual_par_bp": 500
+        },
+        {
+          "date": "2026-07-31",
+          "annual_par_bp": 500
+        },
+        {
+          "date": "2027-01-31",
+          "annual_par_bp": 500
+        }
+      ]
+    },
+    "payment_boundaries": [
+      "2025-01-31",
+      "2025-07-31",
+      "2026-01-31",
+      "2026-07-31",
+      "2027-01-31"
+    ],
+    "fixed_day_count": "30E/360",
+    "floating_day_count": "ACT/360",
+    "notional": 1000000,
+    "fixed_rate_bp": 400,
+    "direction": "pay_fixed",
+    "scenarios": [
+      {
+        "label": "DISCOUNT-UP",
+        "discount_curve_shock_bp": 100,
+        "projection_curve_shock_bp": 0
+      },
+      {
+        "label": "PROJECTION-UP",
+        "discount_curve_shock_bp": 0,
+        "projection_curve_shock_bp": 100
+      },
+      {
+        "label": "BOTH-UP",
+        "discount_curve_shock_bp": 100,
+        "projection_curve_shock_bp": 100
+      }
+    ]
+  }
+}

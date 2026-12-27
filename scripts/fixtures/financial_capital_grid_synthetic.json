@@ -1,0 +1,111 @@
+{
+  "schema": "financial-capital-grid-input-v1",
+  "base_financial_input": {
+    "schema": "financial-audit-input-v1",
+    "data_scope": "synthetic",
+    "dates": [
+      "2026-01-02",
+      "2026-01-03",
+      "2026-01-04"
+    ],
+    "assets": [
+      "FICTIONAL_A"
+    ],
+    "weights": [
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        null
+      ]
+    ],
+    "returns": [
+      [
+        0
+      ],
+      [
+        0.1
+      ],
+      [
+        0
+      ]
+    ],
+    "benchmark_returns": [
+      0,
+      0,
+      0
+    ],
+    "benchmark_coverage": [
+      1,
+      1,
+      1
+    ],
+    "risk_free_returns": [
+      0,
+      0,
+      0
+    ],
+    "returns_basis": "total_return",
+    "benchmark_basis": "total_return",
+    "benchmark_source": "Fictional flat comparator",
+    "benchmark_currency": "USD",
+    "risk_free_source": "Fictional zero cash reference",
+    "risk_free_currency": "USD",
+    "currency": "USD",
+    "sampling": "Fictional dated period observations",
+    "periods_per_year": 252,
+    "initial_valuation_time": "2026-01-01",
+    "cost_model": {
+      "fee_bps": 100,
+      "half_spread_bps": 0,
+      "impact_kappa": 0,
+      "capital": 50
+    },
+    "execution_policy": {
+      "participation_limit": 0.1,
+      "turnover_limit": 2
+    },
+    "sigma": [
+      [
+        0.02
+      ],
+      [
+        0.02
+      ],
+      [
+        0.02
+      ]
+    ],
+    "adv": [
+      [
+        1000
+      ],
+      [
+        1000
+      ],
+      [
+        1000
+      ]
+    ],
+    "eligible": [
+      [
+        true
+      ],
+      [
+        true
+      ],
+      [
+        true
+      ]
+    ]
+  },
+  "initial_capital_grid": [
+    50,
+    100,
+    500,
+    2000
+  ]
+}

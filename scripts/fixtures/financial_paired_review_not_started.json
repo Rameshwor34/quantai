@@ -1,0 +1,18 @@
+{
+  "schema": "quantai-paired-finance-review-v1",
+  "status": "not_started",
+  "protocol_sha256": "32209a818cc1060c0ed0ca36f9b49af35a721b94cf87411b1fa637753a504511",
+  "consent": {
+    "state": "unknown",
+    "evidence_sha256": null
+  },
+  "rights": {
+    "state": "unknown",
+    "evidence_sha256": null
+  },
+  "adjudicator": {
+    "state": "unknown",
+    "evidence_sha256": null
+  },
+  "rows": []
+}

@@ -60,8 +60,10 @@ def parse_fixture(d):
         identifier(w["id"])
         i=bounded_int(w["through_ordinal"],"review ordinal",1,len(rows))
         at=clock(w["at"])[0]
+        # A time-only review is the entire observed prefix through this instant.
+        # A same-clock omitted row cannot be hidden behind a local ordinal.
         if (i<=prev or w["id"] in names or clock(rows[i-1]["observed_at"])[0]>at
-                or (i<len(rows) and clock(rows[i]["observed_at"])[0]<at)):
+                or (i<len(rows) and clock(rows[i]["observed_at"])[0]<=at)):
             raise ValueError("review cut omits prior available observation or has invalid chronology")
         prev=i
         names.add(w["id"])

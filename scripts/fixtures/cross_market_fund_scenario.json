@@ -1,0 +1,316 @@
+{
+  "schema": "quantai-cross-market-fund-scenario-v1",
+  "data_scope": "stipulated_model_scenario",
+  "base_currency": "USD",
+  "comparison_start_at": "2027-01-01T16:00:00Z",
+  "comparison_end_at": "2027-02-01T16:00:00Z",
+  "report_at": "2027-02-01T18:00:00Z",
+  "max_mark_age_seconds": 30,
+  "funds": [
+    {
+      "instrument": "MODEL-EU-FUND",
+      "currency": "EUR",
+      "domicile": "MODEL-OFFSHORE",
+      "opening": {
+        "session_status": "regular_close",
+        "native_close_at": "2027-01-01T16:00:00Z",
+        "market": {
+          "value": 100,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "nav": {
+          "value": 98,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T17:00:00Z"
+        },
+        "fx_reference_base_per_local": {
+          "value": 1.2,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "market_bid_ask": {
+          "bid": 99,
+          "ask": 101,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "fx_bid_ask_base_per_local": {
+          "bid": 1.19,
+          "ask": 1.21,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        }
+      },
+      "closing": {
+        "session_status": "regular_close",
+        "native_close_at": "2027-02-01T16:00:00Z",
+        "market": {
+          "value": 108,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "nav": {
+          "value": 110,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T17:00:00Z"
+        },
+        "fx_reference_base_per_local": {
+          "value": 1.1,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "market_bid_ask": {
+          "bid": 107,
+          "ask": 109,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "fx_bid_ask_base_per_local": {
+          "bid": 1.09,
+          "ask": 1.11,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        }
+      },
+      "closing_units_per_opening_unit": 1,
+      "distribution_coverage": "complete_stipulated_entitlements",
+      "distributions": [
+        {
+          "id": "MODEL-INC-1",
+          "kind": "income",
+          "ex_at": "2027-01-10T10:00:00Z",
+          "pay_at": "2027-01-25T10:00:00Z",
+          "observed_at": "2027-01-05T10:00:00Z",
+          "gross_local_per_opening_unit": 3,
+          "stipulated_withholding_fraction": 0.2,
+          "stipulated_fee_local_per_opening_unit": 0.1
+        },
+        {
+          "id": "MODEL-CAP-1",
+          "kind": "capital_distribution",
+          "ex_at": "2027-01-30T10:00:00Z",
+          "pay_at": "2027-02-20T10:00:00Z",
+          "observed_at": "2027-01-28T10:00:00Z",
+          "gross_local_per_opening_unit": 1,
+          "stipulated_withholding_fraction": 0.1,
+          "stipulated_fee_local_per_opening_unit": 0.1
+        }
+      ],
+      "entry_fee_base_per_opening_unit": 0.5,
+      "exit_fee_base_per_opening_unit": 0.5
+    },
+    {
+      "instrument": "MODEL-US-FUND",
+      "currency": "USD",
+      "domicile": "MODEL-DOMESTIC",
+      "opening": {
+        "session_status": "regular_close",
+        "native_close_at": "2027-01-01T16:00:00Z",
+        "market": {
+          "value": 50,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "nav": {
+          "value": 50,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "fx_reference_base_per_local": {
+          "value": 1,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "market_bid_ask": {
+          "bid": 49.9,
+          "ask": 50.1,
+          "source_at": "2027-01-01T16:00:00Z",
+          "observed_at": "2027-01-01T16:00:00Z"
+        },
+        "fx_bid_ask_base_per_local": null
+      },
+      "closing": {
+        "session_status": "regular_close",
+        "native_close_at": "2027-02-01T16:00:00Z",
+        "market": {
+          "value": 51,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "nav": {
+          "value": 52,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "fx_reference_base_per_local": {
+          "value": 1,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "market_bid_ask": {
+          "bid": 50.9,
+          "ask": 51.1,
+          "source_at": "2027-02-01T16:00:00Z",
+          "observed_at": "2027-02-01T16:00:00Z"
+        },
+        "fx_bid_ask_base_per_local": null
+      },
+      "closing_units_per_opening_unit": 1,
+      "distribution_coverage": "complete_stipulated_entitlements",
+      "distributions": [],
+      "entry_fee_base_per_opening_unit": 0.05,
+      "exit_fee_base_per_opening_unit": 0.05
+    },
+    {
+      "instrument": "MODEL-ASIA-FUND",
+      "currency": "JPY",
+      "domicile": "MODEL-ASIA",
+      "opening": {
+        "session_status": "regular_close",
+        "native_close_at": "2027-01-01T06:00:00Z",
+        "market": {
+          "value": 1000,
+          "source_at": "2027-01-01T06:00:00Z",
+          "observed_at": "2027-01-01T06:00:00Z"
+        },
+        "nav": {
+          "value": 1000,
+          "source_at": "2027-01-01T06:00:00Z",
+          "observed_at": "2027-01-01T06:00:00Z"
+        },
+        "fx_reference_base_per_local": {
+          "value": 0.007,
+          "source_at": "2027-01-01T06:00:00Z",
+          "observed_at": "2027-01-01T06:00:00Z"
+        },
+        "market_bid_ask": {
+          "bid": 995,
+          "ask": 1005,
+          "source_at": "2027-01-01T06:00:00Z",
+          "observed_at": "2027-01-01T06:00:00Z"
+        },
+        "fx_bid_ask_base_per_local": {
+          "bid": 0.0069,
+          "ask": 0.0071,
+          "source_at": "2027-01-01T06:00:00Z",
+          "observed_at": "2027-01-01T06:00:00Z"
+        }
+      },
+      "closing": {
+        "session_status": "half_day_close",
+        "native_close_at": "2027-02-01T06:00:00Z",
+        "market": {
+          "value": 1050,
+          "source_at": "2027-02-01T06:00:00Z",
+          "observed_at": "2027-02-01T06:00:00Z"
+        },
+        "nav": {
+          "value": 1040,
+          "source_at": "2027-02-01T06:00:00Z",
+          "observed_at": "2027-02-01T06:00:00Z"
+        },
+        "fx_reference_base_per_local": {
+          "value": 0.0068,
+          "source_at": "2027-02-01T06:00:00Z",
+          "observed_at": "2027-02-01T06:00:00Z"
+        },
+        "market_bid_ask": {
+          "bid": 1045,
+          "ask": 1055,
+          "source_at": "2027-02-01T06:00:00Z",
+          "observed_at": "2027-02-01T06:00:00Z"
+        },
+        "fx_bid_ask_base_per_local": {
+          "bid": 0.0067,
+          "ask": 0.0069,
+          "source_at": "2027-02-01T06:00:00Z",
+          "observed_at": "2027-02-01T06:00:00Z"
+        }
+      },
+      "closing_units_per_opening_unit": 1,
+      "distribution_coverage": "complete_stipulated_entitlements",
+      "distributions": [],
+      "entry_fee_base_per_opening_unit": 0.05,
+      "exit_fee_base_per_opening_unit": 0.05
+    }
+  ],
+  "cash": {
+    "instrument": "MODEL-USD-CASH",
+    "annual_simple_rate_bp": 400,
+    "day_count": "ACT/365F",
+    "restriction": "unrestricted"
+  },
+  "benchmark": {
+    "allocation_policy": "fixed_opening_weights_no_intraperiod_rebalance",
+    "components": [
+      {
+        "instrument": "MODEL-EU-FUND",
+        "weight_bp": 5000,
+        "measure": "market_gross_base_return"
+      },
+      {
+        "instrument": "MODEL-US-FUND",
+        "weight_bp": 3000,
+        "measure": "market_gross_base_return"
+      },
+      {
+        "instrument": "MODEL-USD-CASH",
+        "weight_bp": 2000,
+        "measure": "stipulated_base_cash_return"
+      }
+    ]
+  },
+  "adr_comparisons": [
+    {
+      "instrument": "MODEL-ADR",
+      "home_underlying": "MODEL-HOMESHARE",
+      "adr_currency": "USD",
+      "home_currency": "EUR",
+      "ratio_numerator": 2,
+      "ratio_denominator": 1,
+      "ratio_effective_at": "2027-01-01T16:00:00Z",
+      "ratio_observed_at": "2027-01-01T16:00:00Z",
+      "adr_mark": {
+        "value": 23,
+        "source_at": "2027-02-01T16:00:00Z",
+        "observed_at": "2027-02-01T16:00:00Z"
+      },
+      "home_mark": {
+        "value": 10,
+        "source_at": "2027-02-01T16:00:00Z",
+        "observed_at": "2027-02-01T16:00:00Z"
+      },
+      "fx_reference_adr_per_home": {
+        "value": 1.1,
+        "source_at": "2027-02-01T16:00:00Z",
+        "observed_at": "2027-02-01T16:00:00Z"
+      }
+    },
+    {
+      "instrument": "MODEL-ASIA-ADR",
+      "home_underlying": "MODEL-ASIA-SHARE",
+      "adr_currency": "USD",
+      "home_currency": "JPY",
+      "ratio_numerator": 10,
+      "ratio_denominator": 1,
+      "ratio_effective_at": "2027-01-01T16:00:00Z",
+      "ratio_observed_at": "2027-01-01T16:00:00Z",
+      "adr_mark": {
+        "value": 74,
+        "source_at": "2027-02-01T16:00:00Z",
+        "observed_at": "2027-02-01T16:00:00Z"
+      },
+      "home_mark": {
+        "value": 1000,
+        "source_at": "2027-02-01T06:00:00Z",
+        "observed_at": "2027-02-01T06:00:00Z"
+      },
+      "fx_reference_adr_per_home": {
+        "value": 0.0068,
+        "source_at": "2027-02-01T16:00:00Z",
+        "observed_at": "2027-02-01T16:00:00Z"
+      }
+    }
+  ]
+}

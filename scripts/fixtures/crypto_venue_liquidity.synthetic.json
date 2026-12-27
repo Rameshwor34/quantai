@@ -1,0 +1,482 @@
+{
+  "schema": "quantai.generated-venue-liquidity.v1",
+  "mode": "generated-research-only",
+  "opened_at": "2026-01-01T00:00:00Z",
+  "reviews": [
+    "2026-01-01T00:00:08Z",
+    "2026-01-01T00:00:15Z",
+    "2026-01-01T00:00:30Z",
+    "2026-01-01T00:00:35Z",
+    "2026-01-01T00:00:39Z",
+    "2026-01-01T00:00:42Z",
+    "2026-01-01T00:00:47Z",
+    "2026-01-01T00:01:00Z",
+    "2026-01-01T00:01:20Z"
+  ],
+  "max_mark_age_seconds": 20,
+  "max_status_age_seconds": 40,
+  "max_pair_skew_seconds": 10,
+  "assets": [
+    {
+      "id": "USD",
+      "kind": "fiat_usd",
+      "network": "FICTIONAL_BOOK",
+      "decimals": 2,
+      "usd_mark_source": null
+    },
+    {
+      "id": "COIN",
+      "kind": "fictional_token",
+      "network": "TEST_CHAIN_C",
+      "decimals": 4,
+      "usd_mark_source": "REFERENCE_C"
+    },
+    {
+      "id": "USDQ",
+      "kind": "fictional_stable_token",
+      "network": "TEST_CHAIN_Q",
+      "decimals": 2,
+      "usd_mark_source": "REFERENCE_Q"
+    }
+  ],
+  "venues": [
+    {
+      "id": "VENUE_A",
+      "status_source": "VENUE_A_STATE"
+    },
+    {
+      "id": "VENUE_B",
+      "status_source": "VENUE_B_STATE"
+    }
+  ],
+  "opening": [
+    {
+      "venue": "VENUE_A",
+      "asset": "USD",
+      "atomic": 10000
+    },
+    {
+      "venue": "VENUE_A",
+      "asset": "USDQ",
+      "atomic": 50000
+    },
+    {
+      "venue": "VENUE_A",
+      "asset": "COIN",
+      "atomic": 20000
+    },
+    {
+      "venue": "VENUE_B",
+      "asset": "USD",
+      "atomic": 5000
+    },
+    {
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "atomic": 10000
+    },
+    {
+      "venue": "VENUE_B",
+      "asset": "COIN",
+      "atomic": 10000
+    }
+  ],
+  "status": [
+    {
+      "venue": "VENUE_A",
+      "source": "VENUE_A_STATE",
+      "source_at": "2026-01-01T00:00:01Z",
+      "observed_at": "2026-01-01T00:00:02Z",
+      "market": "continuous",
+      "withdrawal": "open",
+      "custody": "normal",
+      "recovery_low_bps": 10000,
+      "recovery_high_bps": 10000
+    },
+    {
+      "venue": "VENUE_B",
+      "source": "VENUE_B_STATE",
+      "source_at": "2026-01-01T00:00:01Z",
+      "observed_at": "2026-01-01T00:00:02Z",
+      "market": "continuous",
+      "withdrawal": "open",
+      "custody": "normal",
+      "recovery_low_bps": 10000,
+      "recovery_high_bps": 10000
+    },
+    {
+      "venue": "VENUE_A",
+      "source": "VENUE_A_STATE",
+      "source_at": "2026-01-01T00:00:24Z",
+      "observed_at": "2026-01-01T00:00:25Z",
+      "market": "outage",
+      "withdrawal": "suspended",
+      "custody": "impaired",
+      "recovery_low_bps": 5000,
+      "recovery_high_bps": 8000
+    },
+    {
+      "venue": "VENUE_B",
+      "source": "VENUE_B_STATE",
+      "source_at": "2026-01-01T00:00:44Z",
+      "observed_at": "2026-01-01T00:00:45Z",
+      "market": "continuous",
+      "withdrawal": "open",
+      "custody": "normal",
+      "recovery_low_bps": 10000,
+      "recovery_high_bps": 10000
+    },
+    {
+      "venue": "VENUE_B",
+      "source": "VENUE_B_STATE",
+      "source_at": "2026-01-01T00:00:50Z",
+      "observed_at": "2026-01-01T00:00:51Z",
+      "market": "continuous",
+      "withdrawal": "open",
+      "custody": "normal",
+      "recovery_low_bps": 10000,
+      "recovery_high_bps": 10000
+    },
+    {
+      "venue": "VENUE_A",
+      "source": "VENUE_A_STATE",
+      "source_at": "2026-01-01T00:00:51Z",
+      "observed_at": "2026-01-01T00:00:52Z",
+      "market": "outage",
+      "withdrawal": "suspended",
+      "custody": "impaired",
+      "recovery_low_bps": 5000,
+      "recovery_high_bps": 8000
+    },
+    {
+      "venue": "VENUE_B",
+      "source": "VENUE_B_STATE",
+      "source_at": "2026-01-01T00:01:16Z",
+      "observed_at": "2026-01-01T00:01:17Z",
+      "market": "unknown",
+      "withdrawal": "unknown",
+      "custody": "unknown",
+      "recovery_low_bps": null,
+      "recovery_high_bps": null
+    }
+  ],
+  "usd_reference": [
+    {
+      "asset": "COIN",
+      "source": "REFERENCE_C",
+      "source_at": "2026-01-01T00:00:04Z",
+      "observed_at": "2026-01-01T00:00:05Z",
+      "usd_per_major": "100"
+    },
+    {
+      "asset": "USDQ",
+      "source": "REFERENCE_Q",
+      "source_at": "2026-01-01T00:00:04Z",
+      "observed_at": "2026-01-01T00:00:05Z",
+      "usd_per_major": "0.80"
+    },
+    {
+      "asset": "COIN",
+      "source": "REFERENCE_C",
+      "source_at": "2026-01-01T00:00:25Z",
+      "observed_at": "2026-01-01T00:00:26Z",
+      "usd_per_major": "100"
+    },
+    {
+      "asset": "USDQ",
+      "source": "REFERENCE_Q",
+      "source_at": "2026-01-01T00:00:25Z",
+      "observed_at": "2026-01-01T00:00:26Z",
+      "usd_per_major": "0.80"
+    },
+    {
+      "asset": "COIN",
+      "source": "REFERENCE_C",
+      "source_at": "2026-01-01T00:00:39Z",
+      "observed_at": "2026-01-01T00:00:40Z",
+      "usd_per_major": "100"
+    },
+    {
+      "asset": "USDQ",
+      "source": "REFERENCE_Q",
+      "source_at": "2026-01-01T00:00:39Z",
+      "observed_at": "2026-01-01T00:00:40Z",
+      "usd_per_major": "0.80"
+    },
+    {
+      "asset": "COIN",
+      "source": "REFERENCE_C",
+      "source_at": "2026-01-01T00:00:50Z",
+      "observed_at": "2026-01-01T00:00:51Z",
+      "usd_per_major": "100"
+    },
+    {
+      "asset": "USDQ",
+      "source": "REFERENCE_Q",
+      "source_at": "2026-01-01T00:00:50Z",
+      "observed_at": "2026-01-01T00:00:51Z",
+      "usd_per_major": "0.80"
+    },
+    {
+      "asset": "USDQ",
+      "source": "REFERENCE_Q",
+      "source_at": "2026-01-01T00:01:05Z",
+      "observed_at": "2026-01-01T00:01:06Z",
+      "usd_per_major": null
+    },
+    {
+      "asset": "COIN",
+      "source": "REFERENCE_C",
+      "source_at": "2026-01-01T00:01:16Z",
+      "observed_at": "2026-01-01T00:01:17Z",
+      "usd_per_major": "100"
+    }
+  ],
+  "pairs": [
+    {
+      "venue": "VENUE_A",
+      "base": "COIN",
+      "quote": "USDQ",
+      "source": "VENUE_A_QUOTE"
+    },
+    {
+      "venue": "VENUE_B",
+      "base": "COIN",
+      "quote": "USD",
+      "source": "VENUE_B_QUOTE"
+    }
+  ],
+  "quotes": [
+    {
+      "venue": "VENUE_A",
+      "base": "COIN",
+      "quote": "USDQ",
+      "source": "VENUE_A_QUOTE",
+      "source_at": "2026-01-01T00:00:05Z",
+      "observed_at": "2026-01-01T00:00:06Z",
+      "bid_quote_per_base": "120",
+      "ask_quote_per_base": "122"
+    },
+    {
+      "venue": "VENUE_B",
+      "base": "COIN",
+      "quote": "USD",
+      "source": "VENUE_B_QUOTE",
+      "source_at": "2026-01-01T00:00:06Z",
+      "observed_at": "2026-01-01T00:00:07Z",
+      "bid_quote_per_base": "100",
+      "ask_quote_per_base": "102"
+    },
+    {
+      "venue": "VENUE_A",
+      "base": "COIN",
+      "quote": "USDQ",
+      "source": "VENUE_A_QUOTE",
+      "source_at": "2026-01-01T00:00:25Z",
+      "observed_at": "2026-01-01T00:00:26Z",
+      "bid_quote_per_base": "120",
+      "ask_quote_per_base": "122"
+    },
+    {
+      "venue": "VENUE_B",
+      "base": "COIN",
+      "quote": "USD",
+      "source": "VENUE_B_QUOTE",
+      "source_at": "2026-01-01T00:00:25Z",
+      "observed_at": "2026-01-01T00:00:26Z",
+      "bid_quote_per_base": "100",
+      "ask_quote_per_base": "102"
+    },
+    {
+      "venue": "VENUE_B",
+      "base": "COIN",
+      "quote": "USD",
+      "source": "VENUE_B_QUOTE",
+      "source_at": "2026-01-01T00:00:50Z",
+      "observed_at": "2026-01-01T00:00:51Z",
+      "bid_quote_per_base": "100",
+      "ask_quote_per_base": "102"
+    },
+    {
+      "venue": "VENUE_A",
+      "base": "COIN",
+      "quote": "USDQ",
+      "source": "VENUE_A_QUOTE",
+      "source_at": "2026-01-01T00:00:51Z",
+      "observed_at": "2026-01-01T00:00:52Z",
+      "bid_quote_per_base": null,
+      "ask_quote_per_base": null
+    }
+  ],
+  "transfers": [
+    {
+      "id": "TOK_TRANSFER",
+      "from_venue": "VENUE_A",
+      "to_venue": "VENUE_B",
+      "asset": "USDQ",
+      "network": "TEST_CHAIN_Q",
+      "principal_atomic": 20000,
+      "fee_atomic": 200,
+      "due_at": "2026-01-01T00:00:40Z",
+      "required_confirmations": 3,
+      "inflight_recovery_low_bps": 5000,
+      "inflight_recovery_high_bps": 9000
+    },
+    {
+      "id": "COIN_TRANSFER",
+      "from_venue": "VENUE_B",
+      "to_venue": "VENUE_A",
+      "asset": "COIN",
+      "network": "TEST_CHAIN_C",
+      "principal_atomic": 5000,
+      "fee_atomic": 100,
+      "due_at": "2026-01-01T00:01:00Z",
+      "required_confirmations": 2,
+      "inflight_recovery_low_bps": 0,
+      "inflight_recovery_high_bps": 10000
+    }
+  ],
+  "observations": [
+    {
+      "id": "T_REQ",
+      "transfer": "TOK_TRANSFER",
+      "kind": "request",
+      "source_at": "2026-01-01T00:00:10Z",
+      "observed_at": "2026-01-01T00:00:11Z",
+      "atomic": 20000,
+      "confirmations": null
+    },
+    {
+      "id": "C_REQ",
+      "transfer": "COIN_TRANSFER",
+      "kind": "request",
+      "source_at": "2026-01-01T00:00:12Z",
+      "observed_at": "2026-01-01T00:00:13Z",
+      "atomic": 5000,
+      "confirmations": null
+    },
+    {
+      "id": "T_DEBIT",
+      "transfer": "TOK_TRANSFER",
+      "kind": "debit",
+      "source_at": "2026-01-01T00:00:20Z",
+      "observed_at": "2026-01-01T00:00:21Z",
+      "atomic": 20200,
+      "confirmations": null
+    },
+    {
+      "id": "C_DEBIT",
+      "transfer": "COIN_TRANSFER",
+      "kind": "debit",
+      "source_at": "2026-01-01T00:00:22Z",
+      "observed_at": "2026-01-01T00:00:23Z",
+      "atomic": 5100,
+      "confirmations": null
+    },
+    {
+      "id": "T_PROV",
+      "transfer": "TOK_TRANSFER",
+      "kind": "provisional",
+      "source_at": "2026-01-01T00:00:31Z",
+      "observed_at": "2026-01-01T00:00:32Z",
+      "atomic": 15000,
+      "confirmations": 1
+    },
+    {
+      "id": "T_REORG",
+      "transfer": "TOK_TRANSFER",
+      "kind": "reorg_provisional",
+      "source_at": "2026-01-01T00:00:36Z",
+      "observed_at": "2026-01-01T00:00:37Z",
+      "atomic": 15000,
+      "confirmations": null
+    },
+    {
+      "id": "T_CREDIT",
+      "transfer": "TOK_TRANSFER",
+      "kind": "credit",
+      "source_at": "2026-01-01T00:00:45Z",
+      "observed_at": "2026-01-01T00:00:46Z",
+      "atomic": 15000,
+      "confirmations": 3
+    },
+    {
+      "id": "C_RETURN",
+      "transfer": "COIN_TRANSFER",
+      "kind": "return",
+      "source_at": "2026-01-01T00:00:48Z",
+      "observed_at": "2026-01-01T00:00:49Z",
+      "atomic": 4000,
+      "confirmations": null
+    },
+    {
+      "id": "T_LOSS",
+      "transfer": "TOK_TRANSFER",
+      "kind": "loss",
+      "source_at": "2026-01-01T00:00:55Z",
+      "observed_at": "2026-01-01T00:00:56Z",
+      "atomic": 5000,
+      "confirmations": null
+    },
+    {
+      "id": "C_LOSS",
+      "transfer": "COIN_TRANSFER",
+      "kind": "loss",
+      "source_at": "2026-01-01T00:00:57Z",
+      "observed_at": "2026-01-01T00:00:58Z",
+      "atomic": 1000,
+      "confirmations": null
+    }
+  ],
+  "withdrawal_needs": [
+    {
+      "id": "BEFORE_DEBIT",
+      "review_at": "2026-01-01T00:00:15Z",
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "required_atomic": 25000
+    },
+    {
+      "id": "AFTER_DEBIT",
+      "review_at": "2026-01-01T00:00:30Z",
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "required_atomic": 25000
+    },
+    {
+      "id": "TRAPPED_USD",
+      "review_at": "2026-01-01T00:00:30Z",
+      "venue": "VENUE_A",
+      "asset": "USD",
+      "required_atomic": 2000
+    },
+    {
+      "id": "PROVISIONAL_ONLY",
+      "review_at": "2026-01-01T00:00:35Z",
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "required_atomic": 25000
+    },
+    {
+      "id": "AFTER_CREDIT",
+      "review_at": "2026-01-01T00:00:47Z",
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "required_atomic": 25000
+    },
+    {
+      "id": "AFTER_LOSS",
+      "review_at": "2026-01-01T00:01:00Z",
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "required_atomic": 25000
+    },
+    {
+      "id": "UNKNOWN_VENUE",
+      "review_at": "2026-01-01T00:01:20Z",
+      "venue": "VENUE_B",
+      "asset": "USDQ",
+      "required_atomic": 25000
+    }
+  ]
+}

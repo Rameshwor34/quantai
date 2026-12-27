@@ -97,15 +97,28 @@ def tasks(files,launch_pin):
     return result
 
 
-def render(files,launch_pin,folder):
+def render(files,launch_pin,folder,presentation='accessible'):
+    must(presentation in {'accessible','legacy'},'unknown exercise presentation')
     must(paths.DIRECTORY.fullmatch(folder) is not None and not paths.DEVICE.fullmatch(folder),'unsafe local sibling name')
     cards=tasks(files,launch_pin)
     sections=[]
     for i,t in enumerate(cards,1):
         target=escape(f'{folder}/demo/{t["source"]}',quote=True)
-        sections.append(f'<article class="card"><h2>{i}. {escape(t["title"])}</h2><p><a href="{target}">Open exact generated evidence</a></p><p><strong>Think before you reveal:</strong> {escape(t["prompt"])}</p><details><summary>Reveal the supported interpretation</summary><p><strong>{escape(t["correct"])}</strong></p><p>{escape(t["reason"])}</p><p class="notice">{escape(t["boundary"])}</p></details></article>')
+        if presentation=='accessible':
+            # Unique visible names remain useful when an assistive-technology link
+            # or control list is read out of the surrounding card context.
+            heading=f' id="task-{i}"'
+            landmark=f' aria-labelledby="task-{i}"'
+            link_text=f'Open evidence for task {i}: {t["title"]} ({t["source"].rsplit(".",1)[-1].upper()})'
+            reveal_text=f'Reveal interpretation for task {i}: {t["title"]}'
+        else:
+            heading=landmark=''
+            link_text='Open exact generated evidence'
+            reveal_text='Reveal the supported interpretation'
+        sections.append(f'<article class="card"{landmark}><h2{heading}>{i}. {escape(t["title"])}</h2><p><a href="{target}">{escape(link_text)}</a></p><p><strong>Think before you reveal:</strong> {escape(t["prompt"])}</p><details><summary>{escape(reveal_text)}</summary><p><strong>{escape(t["correct"])}</strong></p><p>{escape(t["reason"])}</p><p class="notice">{escape(t["boundary"])}</p></details></article>')
     body=''.join(sections)
-    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'"><title>QuantAI | Interpret generated outcomes</title><style>{nav.CSS}</style></head><body><a class="skip" href="#main">Skip to exercises</a><header><div><span class="badge">Private self-guided practice</span><h1>Interpret the pilot evidence</h1><p>Start with the exact generated example, choose your own interpretation, then reveal the supported answer. No answers are collected, timed or scored.</p></div></header><main id="main"><p><a href="{escape(folder,quote=True)}/index.html">Return to the pilot walkthrough</a></p><p class="notice">Generated examples only. This page distinguishes arithmetic agreement, expected refusal and negative synthetic outcomes. It does not demonstrate real customer adoption, financial advice, market performance or source rights.</p>{body}<footer>After practice, consult the original native reports. An actual evaluator and their feedback remain unobserved; rights and owner review remain separate. This page performs no new native source test.</footer></main></body></html>'''.encode()
+    focus=' tabindex="-1"' if presentation=='accessible' else ''
+    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'"><title>QuantAI | Interpret generated outcomes</title><style>{nav.CSS}</style></head><body><a class="skip" href="#main">Skip to exercises</a><header><div><span class="badge">Private self-guided practice</span><h1>Interpret the pilot evidence</h1><p>Start with the exact generated example, choose your own interpretation, then reveal the supported answer. No answers are collected, timed or scored.</p></div></header><main id="main"{focus}><p><a href="{escape(folder,quote=True)}/index.html">Return to the pilot walkthrough</a></p><p class="notice">Generated examples only. This page distinguishes arithmetic agreement, expected refusal and negative synthetic outcomes. It does not demonstrate real customer adoption, financial advice, market performance or source rights.</p>{body}<footer>After practice, consult the original native reports. An actual evaluator and their feedback remain unobserved; rights and owner review remain separate. This page performs no new native source test.</footer></main></body></html>'''.encode()
     must(0<len(html)<=CAP,'bounded exercise output required')
     parser=nav.IndexParser()
     parser.feed(html.decode())
@@ -114,11 +127,11 @@ def render(files,launch_pin,folder):
     return html,len(cards)
 
 
-def compose(archive,archive_pin,launch_pin,navigation,index_pin):
+def compose(archive,archive_pin,launch_pin,navigation,index_pin,presentation='accessible'):
     navigation=paths._output_path(navigation)
     must(nav.verify(archive,archive_pin,launch_pin,navigation,index_pin)['verified'],'exact navigation readback failed')
     _,files=handoff.archive_read(archive,archive_pin,launch_pin)
-    return render(files,launch_pin,navigation.name)
+    return render(files,launch_pin,navigation.name,presentation)
 
 
 def target(navigation,output,exists):
@@ -140,6 +153,11 @@ def create(archive,archive_pin,launch_pin,navigation,index_pin,output):
 
 def verify(archive,archive_pin,launch_pin,navigation,index_pin,output,expected):
     output=target(navigation,output,True)
+    observed=paths._read_pin(output,expected,CAP)
     html,count=compose(archive,archive_pin,launch_pin,navigation,index_pin)
-    must(paths._read_pin(output,expected,CAP)==html,'exercise result differs from independent rendering')
+    if observed!=html:
+        # Preserve exact previous v1 artifact verification; do not accept arbitrary
+        # altered markup or silently relabel an older saved artifact as accessible.
+        html,count=compose(archive,archive_pin,launch_pin,navigation,index_pin,'legacy')
+    must(observed==html,'exercise result differs from independent rendering')
     return {'verified':True,'exercise_sha256':expected,'guided_tasks':count,'human_results_collected':0,'native_source_replay_performed':False,'external_sharing':False}
