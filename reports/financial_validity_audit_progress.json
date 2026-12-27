@@ -308,9 +308,9 @@
       "id": "Q037",
       "priority": "P2",
       "audit_class": "V",
-      "state": "blocked_external_evidence",
-      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 actual H.10 February 2019 definition change and June 2019 rebase archive comparison: 8 fixed documents, 25 matched version movement diagnostics; explicitly refuses raw cross-identity splice and keeps base bridge conditional. Prior weights, actual equity methodology and causal constituent return attribution remain external. See reports/financial_h10_methodology_vintage_review.md.",
+      "milestone": "DOT-review-data + B49"
     },
     {
       "id": "Q038",
@@ -484,8 +484,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/macro_fx_alignment.py` explicit actual capture vs release-lag proxies, `src/quantai/data/bls_macro_source.py` native macro data. Implementation pending: per-event known scheduled release, actual publication and correction timestamps with immutable historical versions; source clock cannot be guessed from monthly label. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/macro_fx_alignment.py` explicit actual capture vs release-lag proxies, `src/quantai/data/bls_macro_source.py` native macro data. Implementation pending: per-event known scheduled release, actual publication and correction timestamps with immutable historical versions; source clock cannot be guessed from monthly label. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 eight official H.10 archive date/label records include a February 4 documented delay and later corrections; path, displayed release, footer and correction day kept distinct, all actual UTC receipt/revision unknown. See reports/financial_h10_methodology_vintage_review.md.",
+      "milestone": "DOT-followup + B49"
     },
     {
       "id": "Q060",
@@ -833,8 +833,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3 + B44 + B46 + B47",
-      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified. | B44 actual 11 additional BLS PDF/HTML matching release IDs, ET embargo clocks converted to UTC, distinct dated archive review and target horizon; 24 intact labels incl absent October and nonmonthly November. Not original receipt/publication authentication; provider ingest/revision and as-issued strategy evidence still external. | B46 10 actual preceding-release schedule announcements verified in BLS archived PDF/HTML, 9 aligned and September 2025 actual document embargo 9 days later than planned; two missing previous schedules retained, explicit original publication/ingest/revision UTC null, document-only boundary refuses premature schedule-based availability. See reports/financial_bls_2025_document_clock_review.md. | B47 actual 21 adjacent BLS same-unit prior statement comparisons with earlier/later document clock, one observed -10bp displayed vintage difference (Dec2023), no retroactive substitution at pre-document boundary. Not authenticated revision instant or original receipt."
+      "milestone": "A3 + B44 + B46 + B47 + B49",
+      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified. | B44 actual 11 additional BLS PDF/HTML matching release IDs, ET embargo clocks converted to UTC, distinct dated archive review and target horizon; 24 intact labels incl absent October and nonmonthly November. Not original receipt/publication authentication; provider ingest/revision and as-issued strategy evidence still external. | B46 10 actual preceding-release schedule announcements verified in BLS archived PDF/HTML, 9 aligned and September 2025 actual document embargo 9 days later than planned; two missing previous schedules retained, explicit original publication/ingest/revision UTC null, document-only boundary refuses premature schedule-based availability. See reports/financial_bls_2025_document_clock_review.md. | B47 actual 21 adjacent BLS same-unit prior statement comparisons with earlier/later document clock, one observed -10bp displayed vintage difference (Dec2023), no retroactive substitution at pre-document boundary. Not authenticated revision instant or original receipt. | B49 actual H.10 archive key January 6 displays January 30 release and correction; February 11 footer March 21 vs notice correction March 25; all original UTC clocks remain null. See reports/financial_h10_methodology_vintage_review.md."
     },
     {
       "id": "Q104",
@@ -881,8 +881,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/provider_attestation.py` hash pinned envelopes and `src/quantai/research/ci_source_policy_drift.py` source-policy identity, not observed outage history. Implementation pending: per-source outage/schema change/version event log, publish missingness and explicit semantic migration; verify real incident recovery without silently substituting history. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/provider_attestation.py` hash pinned envelopes and `src/quantai/research/ci_source_policy_drift.py` source-policy identity, not observed outage history. Implementation pending: per-source outage/schema change/version event log, publish missingness and explicit semantic migration; verify real incident recovery without silently substituting history. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 five official H.10/G.5 documentary operational events across HTML and DDP, separate dated source-version/rebase/correction and missing support; no measured uptime or independently observed restoration, broader event coverage remains. See reports/financial_h10_methodology_vintage_review.md.",
+      "milestone": "DOT-review-data + B49"
     },
     {
       "id": "Q110",
@@ -945,8 +945,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/provider_attestation.py` bounded envelope and `src/quantai/research/validation_change_control.py` revision handoff; no per-provider semantic migration catalogue. Implementation pending: source-specific schema/semantic version register and reproducible transformations with explicit break conditions and historical parser replay. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/provider_attestation.py` bounded envelope and `src/quantai/research/validation_change_control.py` revision handoff; no per-provider semantic migration catalogue. Implementation pending: source-specific schema/semantic version register and reproducible transformations with explicit break conditions and historical parser replay. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 explicit same mnemonic semantic switch, separate legacy/modern identity and two modern bases, documented exact conversion factor; refuse incompatible raw splice. Actual legacy/modern private source archive replays; full per-provider schema catalogue and historical authenticated input still external. See reports/financial_h10_methodology_vintage_review.md.",
+      "milestone": "DOT-review-data + B49"
     },
     {
       "id": "Q118",
@@ -961,8 +961,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/equity_membership_vintage.py`, `equity_restatement_footprint.py`, `crypto_volume_rank_robustness.py` source disagreements and support; `reports/source_coverage_web_guide.md` scoped display. Produce source-specific coverage, gap frequency, revision rates, measurement denominators and independent divergence; validate outages/schema drift and avoid conflating agreement with truth. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/equity_membership_vintage.py`, `equity_restatement_footprint.py`, `crypto_volume_rank_robustness.py` source disagreements and support; `reports/source_coverage_web_guide.md` scoped display. Produce source-specific coverage, gap frequency, revision rates, measurement denominators and independent divergence; validate outages/schema drift and avoid conflating agreement with truth. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 eight fixed H.10 archives, 40 native labels, 29 common numeric labels, 25 matched-method change pairs and explicit gap/absence/revision partitions; same-provider documentary variant sensitivity, not independent provider truth, confidence or complete history. See reports/financial_h10_methodology_vintage_review.md.",
+      "milestone": "DOT-review-data + B49"
     },
     {
       "id": "Q120",
