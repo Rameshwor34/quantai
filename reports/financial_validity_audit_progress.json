@@ -1831,9 +1831,9 @@
       "id": "Q231",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/multi_paper_tca/core.py` and [TCA](multi_paper_tca_guide.md) compute side-signed decision/arrival/quote midpoint and residual benchmark; BASE generated executed shortfall 91 half-cents for 9 lots, final residual unmarked. `src/quantai/backtest/depth_cost_audit.py` uses displayed depth and arrival benchmark. Neither is volume-weighted executed trade VWAP or time-weighted observed-price TWAP over a declared eligible schedule. Need complete licensed intraday trades/quote time intervals, auction/session eligibility, volume/interval weight definitions, missing-support withholding and comparable actual fill schedule. Review: reports/financial_validity_q221_q260_crosswalk.md.",
-      "milestone": "DOT-review-execution"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated support-gated market trade VWAP and elapsed-time quote-midpoint TWAP with exact signed filled-only costs, explicit gap/late withholding and unmarked whole-intent residual. Authorized intraday trade/quote coverage, session/auction conventions and independent fill records remain. Evidence: reports/financial_intraday_benchmark_guide.md.",
+      "milestone": "DOT-intraday-benchmark"
     },
     {
       "id": "Q232",
