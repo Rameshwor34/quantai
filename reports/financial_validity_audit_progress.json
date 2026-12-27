@@ -1700,7 +1700,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred. | B26 independently values fixed hypothetical selected target under post-selection instantaneous B21 collateral/mark shocks, exposes breached gross/net/collateral and cash-only gap without reoptimization or call/transfer; actual funding and temporal terms still external.",
+      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred. | B26 independently values fixed hypothetical selected target under post-selection instantaneous B21 collateral/mark shocks, exposes breached gross/net/collateral and cash-only gap without reoptimization or call/transfer; actual funding and temporal terms still external. B31 supplements with isolated fictional closeout and delayed recovery cash requirements, including due-outflow-before-receipt stress; no actual collateral terms or account funding.",
       "milestone": "DOT-F11 + B21 + B26"
     },
     {
@@ -1708,8 +1708,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "financial_validity_crypto_venue_liquidity.md models trapped custody and claim resolution; actual counterparty/default netting/recovery and legally verified claims not modeled. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "Separate generated isolated legal-entity default across all linked venues, exact custody/derivative receivable/payable and prior stipulated within-pool derivative netting vs gross, separate recovery fractions and dated conditional settlement, unknown nominal loss bounds and whole-mode netting withholding, fixed cumulative funding requirements and pre-/post-same-clock-receipt gaps without cross-pool/custody netting or fabricated recovery. Real legally supported claims, default/recovery evidence, contagion/wrong-way risk and actual cash remain external. See reports/financial_counterparty_recovery_review.md and prior generated venue-liquidity review.",
+      "milestone": "B31"
     },
     {
       "id": "Q216",
