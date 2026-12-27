@@ -107,7 +107,9 @@
       "id": "Q013",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B11",
+      "remaining": "Explicit generated cash distribution type, ex/record/payable clocks and separately stated basis reduction reconciliation tested; actual rights-cleared issuer/action and tax/lot basis source conditions unresolved."
     },
     {
       "id": "Q014",

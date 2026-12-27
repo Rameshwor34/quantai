@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from quantai.quote_stream.model import clock, rational, sha
 
-from .model import parse_fixture
+from .model import V2, parse_fixture
 
 COMPLETE="complete_generated_scope"
 
@@ -117,6 +117,40 @@ def _review(a,rows,w,c):
     else:
         refund_total=sum(r["credit_minor"] for r in refunds.values())
         refund_status="recorded_refunds_only"
+    classification_result={}
+    if "ex_at" in a:
+        classification,ce,cd=_one(rows,"classification")
+        basis,be,bd=_one(rows,"basis_statement")
+        class_status=ce or "declared_classification"
+        if c["classification"]!=COMPLETE:
+            class_status="partial_classification_scope"
+        if class_status=="declared_classification" and classification["distribution_type"]=="unclassified":
+            class_status="classification_unknown"
+        kind=classification["distribution_type"] if class_status=="declared_classification" else None
+        basis_status=be or "reconciled"
+        if c["basis"]!=COMPLETE:
+            basis_status="partial_basis_scope"
+        elif kind is None:
+            basis_status="classification_unknown"
+        elif statement_status!="reconciled" or payout_status!="matched":
+            basis_status="distribution_not_reconciled"
+        elif basis is not None:
+            if (clock(basis["source_at"])[0]<=clock(p["source_at"])[0]
+                    or clock(basis["source_at"])[0]<clock(classification["source_at"])[0]):
+                basis_status="basis_clock_unsupported"
+            elif basis["basis_before_minor"]-basis["basis_reduction_minor"]!=basis["basis_after_minor"]:
+                basis_status="basis_arithmetic_mismatch"
+            elif basis["basis_reduction_minor"]>gross or (kind!="return_of_capital" and basis["basis_reduction_minor"]!=0):
+                basis_status="basis_classification_or_amount_mismatch"
+        admitted=basis_status=="reconciled"
+        classification_result={"ex_at":a["ex_at"],"record_at":a["record_at"],"scheduled_pay_at":a["scheduled_pay_at"],
+                               "declared_distribution_type":kind,"classification_status":class_status,
+                               "basis_status":basis_status,"reconciled_basis_before_minor":basis["basis_before_minor"] if admitted else None,
+                               "reconciled_basis_reduction_minor":basis["basis_reduction_minor"] if admitted else None,
+                               "reconciled_basis_after_minor":basis["basis_after_minor"] if admitted else None,
+                               "unallocated_stated_capital_distribution_minor":gross-basis["basis_reduction_minor"] if admitted and kind=="return_of_capital" else None,
+                               "classification_and_basis_duplicates":{"classification":cd,"basis_statement":bd},
+                               "ex_date_eligibility_inferred":False,"tax_treatment_inferred":False}
     return {"action":a["id"],"symbol":a["symbol"],"entitlement_currency":a["entitlement_currency"],
             "payout_currency":a["payout_currency"],"coverage":c,"gross_entitlement_minor":gross,
             "gross_unknown_reason":gross_reason,"statement_status":statement_status,
@@ -129,7 +163,8 @@ def _review(a,rows,w,c):
             "payout_source_late":None if p is None else clock(p["source_at"])[0]>due,
             "refund_status":refund_status,"reconciled_recorded_refund_source_minor":refund_total,
             "withheld_less_recorded_refunds_source_minor":None if refund_total is None else s["withheld_minor"]-refund_total,
-            "duplicate_deliveries":{"holding":hd,"notice":nd,"statement":sd,"fx":fd,"payment":pd,"refund":refund_dup}}
+            "duplicate_deliveries":{"holding":hd,"notice":nd,"statement":sd,"fx":fd,"payment":pd,"refund":refund_dup},
+            **classification_result}
 
 
 def study(d,pin):
@@ -139,7 +174,7 @@ def study(d,pin):
         rows=d["events"][:w["through_ordinal"]]
         windows.append({"id":w["id"],"at":w["at"],"prefix_sha256":sha(rows),"actions":[
             _review(a,[r for r in rows if r["action"]==a["id"]],w,w["coverage"][a["id"]]) for a in d["actions"]]})
-    body={"schema":"quantai.generated-dividend-distribution.receipt.v1","mode":"offline-stated-claims-only",
+    body={"schema":"quantai.generated-dividend-distribution.receipt.v2" if d["schema"]==V2 else "quantai.generated-dividend-distribution.receipt.v1","mode":"offline-stated-claims-only",
           "fixture_sha256":pin,"tax_rule_inferred":False,"cash_transferred":False,"refund_entitlement_inferred":False,
           "reviews":windows}
     return {**body,"receipt_sha256":sha(body)}
