@@ -1,0 +1,69 @@
+{
+  "schema": "financial-horizon-risk-input-v1",
+  "data_scope": "synthetic",
+  "source": "Fictional cashflow-free net total return stream, stipulated independent arithmetic witness",
+  "currency": "USD",
+  "initial_valuation_time": "2026-01-01T21:00:00Z",
+  "dates": [
+    "2026-01-02T21:00:00Z",
+    "2026-01-03T21:00:00Z",
+    "2026-01-04T21:00:00Z",
+    "2026-01-05T21:00:00Z",
+    "2026-01-06T21:00:00Z",
+    "2026-01-07T21:00:00Z",
+    "2026-01-08T21:00:00Z",
+    "2026-01-09T21:00:00Z",
+    "2026-01-10T21:00:00Z",
+    "2026-01-11T21:00:00Z",
+    "2026-01-12T21:00:00Z",
+    "2026-01-13T21:00:00Z",
+    "2026-01-14T21:00:00Z",
+    "2026-01-15T21:00:00Z"
+  ],
+  "net_returns": [
+    0.04,
+    -0.1,
+    0.05,
+    -0.02,
+    0.03,
+    0.02,
+    -0.1,
+    0.1,
+    0.04,
+    0.02,
+    -0.06,
+    0.03,
+    -0.08,
+    0.01
+  ],
+  "return_basis": "cashflow_free_net_simple_base_currency",
+  "evaluation_start": "2026-01-08T21:00:00Z",
+  "horizons": [
+    {
+      "observations": 1,
+      "train_blocks": 4
+    },
+    {
+      "observations": 2,
+      "train_blocks": 3
+    },
+    {
+      "observations": 3,
+      "train_blocks": 2
+    }
+  ],
+  "alpha": 0.75,
+  "ewma_decay": 0.8,
+  "hypothetical_scenarios": [
+    {
+      "name": "stipulated two-observation crash",
+      "horizon_observations": 2,
+      "simple_return": -0.25
+    },
+    {
+      "name": "stipulated three-observation gain",
+      "horizon_observations": 3,
+      "simple_return": 0.1
+    }
+  ]
+}
