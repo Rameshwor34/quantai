@@ -1643,9 +1643,9 @@
       "id": "Q207",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "outside-support horizon stress isolates P&L shock; execution-depth and lock constraints exist separately; joint discontinuous shock and liquidation path not yet shown. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated joint discontinuous marks, constrained displayed sale capacity, bid/mark difference, fees, cash obligations and arrears; missing residual marks withhold total net wealth. No actual executable evidence, venue queue/impact/funding/settlement calibration or stress survival claim. Evidence: reports/financial_joint_liquidation_guide.md.",
+      "milestone": "DOT-joint-liquidation"
     },
     {
       "id": "Q208",

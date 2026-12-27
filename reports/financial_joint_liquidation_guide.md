@@ -1,0 +1,9 @@
+# Q207: Joint mark shock, liquidation slice and obligation accounting
+
+    python scripts/audit_joint_liquidation.py --input scripts/fixtures/joint_liquidation.synthetic.json
+
+A fictional long-only opening ledger, no margin or real orders. Each day stipulates discontinuous marks, independently supplied bid and limited displayed sale capacity, per-lot charge and due cash obligation. A missing bid has zero capacity; missing marks on a positive residual holding withhold total marked assets and net wealth. A declared lexicographic disposal policy sells no more inventory or displayed lots than needed to cover arrears, rounded to whole lots. This is a conditional arithmetic replay, not a recommended or optimal liquidation policy. Marks are distinct from bid proceeds; no replenishment, market response, queue, settlement or actual executable quote is presumed.
+
+Cash and due obligations reconcile exactly. In the example opening marked assets are 1,900 minor units. The first shock leaves 386 arrears after only three A lots fit stipulated depth; the second day has a missing A mark and 368 arrears after a two-lot B sale. On day 2, released stipulated capacity permits the remaining obligation payment. Total due/paid 700, actual *within the fictional replay* gross receipts 674, fees 17, cash 57 and five remaining B lots marked 375. Post-payment marked assets of 432 are not realized wealth or a strategy return. The ratio to opening assets incorporates the stipulated cash obligations, so it is deliberately not labeled NAV performance or drawdown.
+
+Real order/trade histories, calibrated discontinuous market impact and queue, funding and settlement constraints, independently observed executable capacity and eligible market rules remain unresolved. This deliberately exercises the accounting and failure boundary, not a claim of actual stress survival.
