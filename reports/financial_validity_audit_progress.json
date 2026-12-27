@@ -2306,8 +2306,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2",
-      "remaining": "Local input/output and customer retention/encryption/access/deletion review requirements documented; actual customer privacy lifecycle and security approval remain."
+      "milestone": "D2 + B42",
+      "remaining": "Local input/output and customer retention/encryption/access/deletion review requirements documented; actual customer privacy lifecycle and security approval remain. | B42 actual deterministic generated SDK archive identity plus pinned local privacy lifecycle declaration: 30-day copy deadlines, 7-day storage/consent bounds, owner-declared protected storage and separate evidence pins, known/unknown/deletion copy states, active/unknown legal hold and consent exact archive/classification/recipient/purpose/expiry/protected transport, explicit private-native opt-in; redacted CLI and private no-overwrite receipt. Export-review candidate never authorizes sharing; manual deletion review never deletes. Actual OS encryption/access, authentic consent, other copy/backup inventory/deletion/restore, rights and customer assurance remain external. See reports/financial_local_archive_lifecycle_review.md."
     },
     {
       "id": "Q292",
