@@ -293,8 +293,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain.",
-      "milestone": "DOT-F16"
+      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain. | B60 Actual historic TIPS contractual adjustment using nine retrospectively captured CPI-U NSA months. Distinct from real purchasing-power return; no actual account data. See reports/financial_treasury_tips_auction_review.md.",
+      "milestone": "DOT-F16 + B60"
     },
     {
       "id": "Q036",
@@ -348,8 +348,8 @@
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "B9 + B57 + B58 + B59",
-      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain. | B57 actual 11 public Treasury bill auction issue prices and single maturity cashflows reconciled against official PDFs, contractual cash yield distinct from quoted rates; no realized holding/secondary-market return. See reports/financial_treasury_bill_auction_review.md. | B58 Six actual coupon-bearing Treasury auction invoices reconcile clean and accrued price, with contractual principal/coupon flows, but no realized secondary-market/holding returns. See reports/financial_treasury_coupon_auction_review.md. | B59 Eleven actual delayed-original or reopening coupon auction invoices corroborated; cashflow model not actual investor return. See reports/financial_treasury_delayed_issue_review.md."
+      "milestone": "B9 + B57 + B58 + B59 + B60",
+      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain. | B57 actual 11 public Treasury bill auction issue prices and single maturity cashflows reconciled against official PDFs, contractual cash yield distinct from quoted rates; no realized holding/secondary-market return. See reports/financial_treasury_bill_auction_review.md. | B58 Six actual coupon-bearing Treasury auction invoices reconcile clean and accrued price, with contractual principal/coupon flows, but no realized secondary-market/holding returns. See reports/financial_treasury_coupon_auction_review.md. | B59 Eleven actual delayed-original or reopening coupon auction invoices corroborated; cashflow model not actual investor return. See reports/financial_treasury_delayed_issue_review.md. | B60 Eight actual TIPS real and adjusted clean/accrued invoice calculations, not secondary prices or realized returns. See reports/financial_treasury_tips_auction_review.md."
     },
     {
       "id": "Q043",
@@ -364,16 +364,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B4,B9 + DOT-F2 + B57 + B58 + B59",
-      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B57 actual 11 Treasury bill prices and coupon-equivalent yields match rule with ACT/360 discount, four 366-day annualization cases and three long-branch cases including 183 days; leap-day issue anniversary explicitly excluded. See reports/financial_treasury_bill_auction_review.md. | B58 Actual regular ACT/ACT periods of 182 days and 29/60-day reopenings; prescribed per-1000 accrued precision affects one six-decimal clean display; stubs remain excluded. See reports/financial_treasury_coupon_auction_review.md. | B59 181/184-day normal periods, original issue 2/3/13 days after accrual anchor, all eleven wrong-anchor invoice omissions quantified. See reports/financial_treasury_delayed_issue_review.md."
+      "milestone": "B4,B9 + DOT-F2 + B57 + B58 + B59 + B60",
+      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B57 actual 11 Treasury bill prices and coupon-equivalent yields match rule with ACT/360 discount, four 366-day annualization cases and three long-branch cases including 183 days; leap-day issue anniversary explicitly excluded. See reports/financial_treasury_bill_auction_review.md. | B58 Actual regular ACT/ACT periods of 182 days and 29/60-day reopenings; prescribed per-1000 accrued precision affects one six-decimal clean display; stubs remain excluded. See reports/financial_treasury_coupon_auction_review.md. | B59 181/184-day normal periods, original issue 2/3/13 days after accrual anchor, all eleven wrong-anchor invoice omissions quantified. See reports/financial_treasury_delayed_issue_review.md. | B60 Actual three-calendar-month CPI reference interpolation and fixed regulatory precisions; coupon reset distinct from fixed inflation base. See reports/financial_treasury_tips_auction_review.md."
     },
     {
       "id": "Q045",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B9 + B58 + B59",
-      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain. | B58 Six actual original/reopening auction invoices across note and bond cohorts, full regular 20/60 coupon schedules and 12 official price/accrual matches; ex-coupon, business-day and actual transaction settlement evidence remain. See reports/financial_treasury_coupon_auction_review.md. | B59 Five delayed-original and six reopened invoices, 121 PDF field comparisons and 22 exact price/accrual checks; dated date and actual original issue labels separately validated; still no stub or actual account settlement. See reports/financial_treasury_delayed_issue_review.md."
+      "milestone": "B9 + B58 + B59 + B60",
+      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain. | B58 Six actual original/reopening auction invoices across note and bond cohorts, full regular 20/60 coupon schedules and 12 official price/accrual matches; ex-coupon, business-day and actual transaction settlement evidence remain. See reports/financial_treasury_coupon_auction_review.md. | B59 Five delayed-original and six reopened invoices, 121 PDF field comparisons and 22 exact price/accrual checks; dated date and actual original issue labels separately validated; still no stub or actual account settlement. See reports/financial_treasury_delayed_issue_review.md. | B60 Eight regular-period TIPS invoices, including one reopening during second coupon period; 56 exact reconstructed fields, 112 independent PDF facts. Moving CPI base or premature floor causes invoice errors; stubs and actual account settlement remain. See reports/financial_treasury_tips_auction_review.md."
     },
     {
       "id": "Q046",
@@ -468,8 +468,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain.",
-      "milestone": "DOT-F16"
+      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain. | B60 Eight actual TIPS real-yield/real/adjusted price and ratio witnesses using retrospective CPI-U; no matched nominal/real zero curves, past receipt clocks, forward expectation or premia decomposition. See reports/financial_treasury_tips_auction_review.md.",
+      "milestone": "DOT-F16 + B60"
     },
     {
       "id": "Q058",
@@ -2322,8 +2322,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2 + B51 + B53",
-      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA. | B51 actual isolated source CLI import failures in six review operators reproduced and repaired with explicit checkout src; all 20 added CLI standalone help probes tested. 369 passing selected integration cases after first four fixes, two further import-only fixes tested separately; one mandatory LSTM case unresolved in cloud due absent torch, no CI policy change or support SLA. See reports/financial_review_integration_b51.md. | B53 exact existing locked CPU torch and missing companion wheels installed only in isolated cloud venv, previously blocked unchanged LSTM membership leakage case now passed; 411/411 local integration tests pass (385 changed-module + all 26 mandatory leakage, no deselection); no hosted CI or SLA claim. See reports/financial_review_runtime_verification_b53.md."
+      "milestone": "D2 + B51 + B53 + B60",
+      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA. | B51 actual isolated source CLI import failures in six review operators reproduced and repaired with explicit checkout src; all 20 added CLI standalone help probes tested. 369 passing selected integration cases after first four fixes, two further import-only fixes tested separately; one mandatory LSTM case unresolved in cloud due absent torch, no CI policy change or support SLA. See reports/financial_review_integration_b51.md. | B53 exact existing locked CPU torch and missing companion wheels installed only in isolated cloud venv, previously blocked unchanged LSTM membership leakage case now passed; 411/411 local integration tests pass (385 changed-module + all 26 mandatory leakage, no deselection); no hosted CI or SLA claim. See reports/financial_review_runtime_verification_b53.md. | B60 Reproduced and corrected existing DOT-F16 standalone source import failure; isolated CLI help and prior fixture output current-runtime identical; prior historical stdout differs, numerical wealth check maintained. See reports/financial_treasury_tips_auction_review.md."
     },
     {
       "id": "Q294",
