@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from quantai.backtest import CostModel, run_financial_backtest
+from quantai.backtest.currency_returns import translate_total_returns
 from quantai.backtest.financial_execution import run_cash_funded_financial_audit
 from quantai.backtest.source_admission import review_source_contract
 
@@ -18,7 +19,7 @@ _REQUIRED = {
     "benchmark_currency", "risk_free_source", "risk_free_currency", "currency", "sampling", "periods_per_year",
     "initial_valuation_time", "cost_model",
 }
-_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract", "execution_policy", "eligible"}
+_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract", "execution_policy", "eligible", "currency_conversion", "fx_open", "fx_close"}
 _COST_REQUIRED = {"fee_bps", "half_spread_bps", "impact_kappa", "capital"}
 
 
@@ -61,6 +62,19 @@ def audit(payload: dict) -> dict:
                   risk_free_returns=series("risk_free_returns"), cost_model=CostModel(**payload["cost_model"]),
                   sigma=matrix("sigma") if "sigma" in payload else None, adv=matrix("adv") if "adv" in payload else None,
                   **{k: payload[k] for k in keys}, **extra)
+    returns = matrix("returns")
+    bridge = None
+    fx_fields = {"currency_conversion", "fx_open", "fx_close"}
+    if fx_fields & payload.keys():
+        if not fx_fields <= payload.keys():
+            raise ValueError("currency conversion requires both FX boundary matrices and its metadata")
+        meta = payload["currency_conversion"]
+        if (type(meta) is not dict or set(meta) != {"asset_currencies", "quote_direction", "cost_currency", "sigma_basis"}
+                or meta["quote_direction"] != "base_per_local" or meta["cost_currency"] != payload["currency"]
+                or meta["sigma_basis"] != "base_currency_period_return"):
+            raise ValueError("explicit base-per-local FX, common-currency costs/ADV and base-return volatility required")
+        returns, bridge = translate_total_returns(returns, matrix("fx_open"), matrix("fx_close"),
+                                                  asset_currencies=meta["asset_currencies"], base_currency=payload["currency"])
     if "execution_policy" in payload:
         limits = payload["execution_policy"]
         flags = payload.get("eligible")
@@ -71,14 +85,15 @@ def audit(payload: dict) -> dict:
         if (type(flags) is not list or len(flags) != len(dates) or not all(type(row) is list and len(row) == len(assets)
                                                                      and all(type(x) is bool for x in row) for row in flags)):
             raise ValueError("cash-funded execution eligibility needs a complete boolean matrix")
-        metrics = run_cash_funded_financial_audit(matrix("weights"), matrix("returns"),
+        metrics = run_cash_funded_financial_audit(matrix("weights"), returns,
                                                   eligible=pd.DataFrame(flags, index=dates, columns=assets), **kwargs, **limits)
     else:
         if "eligible" in payload:
             raise ValueError("eligibility matrix requires an explicit cash-funded execution policy")
-        metrics = run_financial_backtest(matrix("weights"), matrix("returns"), **kwargs).metrics
+        metrics = run_financial_backtest(matrix("weights"), returns, **kwargs).metrics
     return {"schema": "financial-audit-report-v1", "data_scope_declared_by_caller": payload["data_scope"],
-            "rights_verified": False, "data_lineage_verified": False, "source_admission": source_admission, "metrics": metrics}
+            "rights_verified": False, "data_lineage_verified": False, "source_admission": source_admission, "metrics": metrics,
+            **({"currency_bridge": bridge} if bridge is not None else {})}
 
 
 def main(argv=None):

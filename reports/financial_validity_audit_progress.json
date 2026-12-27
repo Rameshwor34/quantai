@@ -160,7 +160,9 @@
       "id": "Q023",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B3",
+      "remaining": "Matched local and unhedged base return translation tested in offline replay; real non-US equity cohort and independently evidenced hedge payoff/cost remain."
     },
     {
       "id": "Q024",
@@ -190,7 +192,9 @@
       "id": "Q028",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B3",
+      "remaining": "Reference valuation explicitly separated from executable FX; native ECB capture hashes rechecked locally; bid/ask and venue/settlement evidence remain."
     },
     {
       "id": "Q029",
