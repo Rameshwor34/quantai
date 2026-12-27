@@ -452,8 +452,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cpi_commodity_delay.py` actual CPI/commodity delayed proxy; `src/quantai/research/cpi_regime_negative_control.py` negative-control context, not consensus. Implement frozen prior-only simple CPI expectation and vintage actuals, or licensed contemporaneous consensus; independently score surprise with publication times, separate revised CPI. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cpi_commodity_delay.py` actual CPI/commodity delayed proxy; `src/quantai/research/cpi_regime_negative_control.py` negative-control context, not consensus. Implement frozen prior-only simple CPI expectation and vintage actuals, or licensed contemporaneous consensus; independently score surprise with publication times, separate revised CPI. Review: reports/financial_data_evidence_review_q001_q120.md. | B44 24 fixed 2024–2025 native reference months with 11 newly verified official BLS PDF/HTML documents and explicit Oct25 absent/Nov25 two-month-only; release-only prior-day document-clock proxy persistence vs preceding three contiguous monthly archive values, 18 matched errors per arm; 2025 MAE ranking differs from 2024 and MSE, preserve full results. Actual licensed consensus, first availability and prospective macro/economic validation remain. See reports/financial_bls_2025_release_gap_surprise.md.",
+      "milestone": "DOT-followup + B44"
     },
     {
       "id": "Q056",
@@ -833,16 +833,16 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3",
-      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified."
+      "milestone": "A3 + B44",
+      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified. | B44 actual 11 additional BLS PDF/HTML matching release IDs, ET embargo clocks converted to UTC, distinct dated archive review and target horizon; 24 intact labels incl absent October and nonmonthly November. Not original receipt/publication authentication; provider ingest/revision and as-issued strategy evidence still external."
     },
     {
       "id": "Q104",
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cross_session_alignment.py` exposes `carry_audit` and separate prior available labels, previous actual 118 false-fresh carry discrepancy preserved. Integrate explicit native age/stale flags into all decision features, withhold stale behavior by per-source policy and independently replay source outages. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cross_session_alignment.py` exposes `carry_audit` and separate prior available labels, previous actual 118 false-fresh carry discrepancy preserved. Integrate explicit native age/stale flags into all decision features, withhold stale behavior by per-source policy and independently replay source outages. Review: reports/financial_data_evidence_review_q001_q120.md. | B44 actual 2025 absent October and two-month November BLS headlines retained as native gaps, no one-month ffill; prior-only documented proxy cutoff and explicit prior document age, December monthly target withheld from both contiguous forecast comparisons; external source-native first-availability coverage remains.",
+      "milestone": "DOT-followup + B44"
     },
     {
       "id": "Q105",
@@ -921,8 +921,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/equity_causal_dataset.py` causal feature/label separation with local fixtures; `cross_session_alignment.py` carry falsification. Make campaign-wide imputation a frozen, explicit past-only rule; fit any imputer on development data, show missing feature flags and historical as-observed boundaries. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/equity_causal_dataset.py` causal feature/label separation with local fixtures; `cross_session_alignment.py` carry falsification. Make campaign-wide imputation a frozen, explicit past-only rule; fit any imputer on development data, show missing feature flags and historical as-observed boundaries. Review: reports/financial_data_evidence_review_q001_q120.md. | B44 actual 24 native archive month labels and document-clock-gated contiguous prior persistence/3-mean proxy, no later revised data/backfill/interpolation or two-month substitution, October/November gaps and December forecast abstention verified; authentic prospective data/custody still external.",
+      "milestone": "DOT-followup + B44"
     },
     {
       "id": "Q115",
