@@ -15,7 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantai.data.treasury_bill_auction_review import _pin  # noqa: E402
 from quantai.research.fixed_income import FixedCouponBond  # noqa: E402
-from quantai.research.treasury_coupon import regular_auction_invoice, reinvest_to_maturity  # noqa: E402
+from quantai.research.treasury_coupon import (  # noqa: E402
+    regular_auction_invoice,
+    reinvest_to_maturity,
+    validate_auction_dates,
+)
 
 API_SHA = "1c04a995e80a234a134474910b66674251c37b06b2423c6419fad4b1415ae4d8"
 PINS = {
@@ -78,14 +82,17 @@ def calc(row):
                                               "first_int_payment_date", "auction_date")]
     require(auction < issue < maturity, "auction date chronology")
     original = row["original_issue_date"]
-    require((row["reopening"] == "No" and original == "null" and dated == issue) or
-            (row["reopening"] == "Yes" and original == row["dated_date"] and dated < issue),
-            "inconsistent original versus reopening dates")
+    require(row["reopening"] in ("Yes", "No"), "unknown reopening state")
+    timing = validate_auction_dates(dated=dated, auction=auction, settlement=issue,
+                                    original_issue=None if original == "null" else date.fromisoformat(original),
+                                    reopening=row["reopening"] == "Yes")
     invoice = regular_auction_invoice(dated=dated, settlement=issue, maturity=maturity,
                                       first_payment=first, coupon_percent=F(row["int_rate"]),
                                       yield_percent=F(row["high_yield"]))
-    require(row["reopening"] == "No" or row["accrued_int_per1000"] != "null",
-            "reopening requires explicitly published accrued interest")
+    require(issue == dated or row["accrued_int_per1000"] != "null",
+            "positive accrual period requires explicitly published accrued interest")
+    require(invoice["elapsed_days"] == timing["preissue_accrued_days"] + timing["postissue_elapsed_days"],
+            "accrual day partition disagreement")
     require((invoice["accrued_per1000"] == 0 if row["accrued_int_per1000"] == "null"
              else invoice["accrued_per1000"] == F(row["accrued_int_per1000"])),
             "declared accrued interest disagreement")
@@ -147,7 +154,8 @@ def review(source: Path) -> dict:
     require(len(groups) == 2, "unexpected security cohort")
     for rows in groups.values():
         require(len(rows) == 3 and [r["reopening"] for r in rows] == ["No", "Yes", "Yes"]
-                and len({(r["dated_date"], r["maturity_date"], r["int_rate"]) for r in rows}) == 1,
+                and len({(r["dated_date"], r["maturity_date"], r["int_rate"]) for r in rows}) == 1
+                and all(r["original_issue_date"] == rows[0]["issue_date"] for r in rows[1:]),
                 "inconsistent original/reopening cohort")
     return {"status": "verified", "scope": "six public dated auction invoices; not actual trades or return series",
             "source_records": len(out), "pdf_facts_checked": facts, "coupon_cohorts": len(groups),

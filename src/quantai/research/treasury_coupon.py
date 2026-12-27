@@ -19,6 +19,31 @@ def round_cash(value: F, places: int) -> F:
     return F(scaled.numerator // scaled.denominator, 10**places)
 
 
+def validate_auction_dates(*, dated: date, auction: date, settlement: date,
+                           original_issue: date | None, reopening: bool) -> dict:
+    """Resolve the legal issue date without moving the original coupon anchor.
+
+    A delayed original issue may have positive accrued interest (even if its
+    auction occurred after the dated date). On reopening the earlier actual
+    original issue must be evidenced separately from that accrual anchor.
+    """
+    if any(type(x) is not date for x in (dated, auction, settlement)) or type(reopening) is not bool:
+        raise ValueError("explicit auction dates and reopening boolean required")
+    if dated > settlement or auction >= settlement:
+        raise ValueError("inconsistent auction, dated and settlement chronology")
+    if reopening:
+        if type(original_issue) is not date or not dated <= original_issue < auction:
+            raise ValueError("reopening needs earlier evidenced original issue date")
+        origin = original_issue
+    else:
+        if original_issue is not None and (type(original_issue) is not date or original_issue != settlement):
+            raise ValueError("original issue must equal settlement for new security")
+        origin = settlement
+    return {"dated": dated, "original_issue": origin, "settlement": settlement,
+            "preissue_accrued_days": (origin - dated).days,
+            "postissue_elapsed_days": (settlement - origin).days}
+
+
 def regular_auction_invoice(*, dated: date, settlement: date, maturity: date,
                             first_payment: date, coupon_percent: F, yield_percent: F) -> dict:
     """Full regular coupons, with original coupon anchor retained on reopening.
