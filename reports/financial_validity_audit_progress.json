@@ -1405,14 +1405,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B4 + DOT-F11 + B19",
-      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain. | Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B19 additionally verifies exact simulated free/unsettled distinction, explicit partial settlement, and no spending unsettled sales; actual reserved/collateral/accrual/settlement evidence remains external."
+      "milestone": "B4 + DOT-F11 + B19 + B21",
+      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain. | Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B19 additionally verifies exact simulated free/unsettled distinction, explicit partial settlement, and no spending unsettled sales; actual reserved/collateral/accrual/settlement evidence remains external. | B21 adds disjoint opening free/reserved/restricted proceeds/posted collateral/receivable/payable/debt/accrued cost pockets and explicit per-pocket and stock-loan simple accrual, withheld unless complete dated claims; not posted or spendable; actual balances, rates and rights remain external."
     },
     {
       "id": "Q193",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B21",
+      "remaining": "Fictional fixed signed opening book, exact equity NAV deducting marked short liability, separately measured gross/net risky and debt ratios, strict prior ledger/mark/stock-loan claims, scenario caps, collateral eligibility and cash-only gap diagnostics tested; real position/financing terms, lender, liquidity and jurisdiction remain external."
     },
     {
       "id": "Q194",
@@ -1571,8 +1573,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain.",
-      "milestone": "DOT-F11"
+      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred.",
+      "milestone": "DOT-F11 + B21"
     },
     {
       "id": "Q215",

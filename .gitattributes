@@ -172,3 +172,6 @@ scripts/fixtures/financial_discrete_portfolio_synthetic.json -text whitespace=cr
 
 # Exact private synthetic issuer intake/mapping content pins.
 scripts/fixtures/issuer_*_synthetic.json text eol=lf
+
+# Exact fictional signed financing input receipts.
+scripts/fixtures/financial_financing_exposure*_synthetic.json text eol=lf
