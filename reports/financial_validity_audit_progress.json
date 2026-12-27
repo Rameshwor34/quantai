@@ -125,8 +125,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B13",
-      "remaining": "Explicit as-declared listing effective/observed timestamps, 252-return contiguous support, membership-intersected tabular features and abstention tested; actual independently sourced security listing/identity/access remains."
+      "milestone": "B13 + B53",
+      "remaining": "Explicit as-declared listing effective/observed timestamps, 252-return contiguous support, membership-intersected tabular features and abstention tested; actual independently sourced security listing/identity/access remains. | B53 previously environment-blocked unchanged LSTM members-only OOF leakage case passes with exact locked CPU torch in local runtime; generated test only, no actual listing/identity or historical access claim."
     },
     {
       "id": "Q015",
@@ -2322,8 +2322,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2 + B51",
-      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA. | B51 actual isolated source CLI import failures in six review operators reproduced and repaired with explicit checkout src; all 20 added CLI standalone help probes tested. 369 passing selected integration cases after first four fixes, two further import-only fixes tested separately; one mandatory LSTM case unresolved in cloud due absent torch, no CI policy change or support SLA. See reports/financial_review_integration_b51.md."
+      "milestone": "D2 + B51 + B53",
+      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA. | B51 actual isolated source CLI import failures in six review operators reproduced and repaired with explicit checkout src; all 20 added CLI standalone help probes tested. 369 passing selected integration cases after first four fixes, two further import-only fixes tested separately; one mandatory LSTM case unresolved in cloud due absent torch, no CI policy change or support SLA. See reports/financial_review_integration_b51.md. | B53 exact existing locked CPU torch and missing companion wheels installed only in isolated cloud venv, previously blocked unchanged LSTM membership leakage case now passed; 411/411 local integration tests pass (385 changed-module + all 26 mandatory leakage, no deselection); no hosted CI or SLA claim. See reports/financial_review_runtime_verification_b53.md."
     },
     {
       "id": "Q294",
