@@ -1,0 +1,22 @@
+{
+ "scope":"fictional_dated_classification","taxonomy_version":"FICT-v1","rating_provider":"FICT-provider",
+ "rating_scale":["A","B","C"],"minimum_rating":"B","watch_policy":"withhold_negative_watch",
+ "decisions":[
+  {"issue":100,"holdings":[{"asset":"x","opening_value_minor":600},{"asset":"y","opening_value_minor":400}]},
+  {"issue":200,"holdings":[{"asset":"x","opening_value_minor":600},{"asset":"y","opening_value_minor":400}]},
+  {"issue":300,"holdings":[{"asset":"x","opening_value_minor":600},{"asset":"y","opening_value_minor":400}]}
+ ],
+ "classifications":[
+  {"id":"C1","asset":"x","version":"FICT-v1","effective":0,"available":1,"country":"A","sector":"industrial","status":"classified"},
+  {"id":"C2","asset":"y","version":"FICT-v1","effective":0,"available":1,"country":"B","sector":"technology","status":"classified"},
+  {"id":"C3","asset":"x","version":"FICT-v1","effective":150,"available":200,"country":"B","sector":"technology","status":"classified"},
+  {"id":"C4","asset":"y","version":"FICT-v1","effective":250,"available":260,"country":null,"sector":null,"status":"withdrawn"}
+ ],
+ "rating_events":[
+  {"id":"R1","asset":"x","provider":"FICT-provider","effective":0,"available":1,"rating":"A","watch":"none","status":"rated"},
+  {"id":"R2","asset":"y","provider":"FICT-provider","effective":0,"available":1,"rating":"B","watch":"none","status":"rated"},
+  {"id":"R3","asset":"x","provider":"FICT-provider","effective":180,"available":180,"rating":"A","watch":"negative","status":"rated"},
+  {"id":"R4","asset":"x","provider":"FICT-provider","effective":220,"available":230,"rating":"C","watch":"none","status":"rated"},
+  {"id":"R5","asset":"y","provider":"FICT-provider","effective":240,"available":250,"rating":null,"watch":null,"status":"withdrawn"}
+ ]
+}

@@ -300,9 +300,9 @@
       "id": "Q036",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/data/security_master.py` dated security mapping; `src/quantai/research/ff_industry_weighting_context.py` aggregate industry context, no security-level taxonomy migration. Implementation pending: versioned country/sector assignments with validity and publication clocks; actual licensed taxonomy history, unknown-weight and migration exposure results. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-version country/sector classification state replay gates effective and publication clocks, distinguishes migration and withdrawal, preserves full opening-value unknown weights. Actual licensed historical taxonomy, security identity and source-clock evidence remain. Evidence: reports/financial_dated_classification_guide.md.",
+      "milestone": "DOT-dated-classification"
     },
     {
       "id": "Q037",
@@ -316,9 +316,9 @@
       "id": "Q038",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`reports/financial_validity_milestone_b7.md` compatible raw liquidity support; `src/quantai/research/cross_market_fund_economics.py` valuation/FX distinctions. Implementation pending: bind raw local price\u00d7shares volume to currency-specific prior-available FX marks; disclose stale/missing conversion coverage and verify local/base notional ranking changes. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated exact raw-close x share-volume local/base notional proxy with currency minor units, direction, source/availability FX clocks, stale and missing gates and full-roster withholding. Actual historical global price/volume and contemporaneously available FX source rights and provenance remain. Evidence: reports/financial_cross_currency_turnover_guide.md.",
+      "milestone": "DOT-cross-currency-turnover"
     },
     {
       "id": "Q039",
@@ -419,9 +419,9 @@
       "id": "Q051",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/research/credit_swap_economics.py` stipulated spread/default economics, not ratings migrations. Implementation pending: chronological rating agency events, watchlist/downgrade/withdrawal and eligibility rule transitions, transaction-cost scenario; actual rating history rights required. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated dated rating scale, watch, downgrade and withdrawal states admit only prior-available events; eligibility threshold and withheld weight explicit. Actual rating provider history rights, vintage data, transaction and mandate-transition cost scenario remain. Evidence: reports/financial_dated_classification_guide.md.",
+      "milestone": "DOT-dated-classification"
     },
     {
       "id": "Q052",
@@ -1587,9 +1587,9 @@
       "id": "Q200",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "B14 fixes mandate per run, does not implement dynamic dated change and predecessor decisions. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated explicitly versioned mandate transition uses existing prior-only target optimizer and independent constraint checks; late/same-clock version withholds retrospective schedule support, gap resets predecessor target distance. Signed mandate/position provenance and costs remain absent. Evidence: reports/financial_dated_mandate_guide.md.",
+      "milestone": "DOT-dated-mandate"
     },
     {
       "id": "Q201",
@@ -1643,9 +1643,9 @@
       "id": "Q207",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "outside-support horizon stress isolates P&L shock; execution-depth and lock constraints exist separately; joint discontinuous shock and liquidation path not yet shown. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated joint discontinuous marks, constrained displayed sale capacity, bid/mark difference, fees, cash obligations and arrears; missing residual marks withhold total net wealth. No actual executable evidence, venue queue/impact/funding/settlement calibration or stress survival claim. Evidence: reports/financial_joint_liquidation_guide.md.",
+      "milestone": "DOT-joint-liquidation"
     },
     {
       "id": "Q208",
