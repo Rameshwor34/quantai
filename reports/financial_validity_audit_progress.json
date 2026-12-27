@@ -325,8 +325,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed parquet and `src/quantai/btcx/structural_drift.py` bounded graph audit do not establish global tick scalability. Implementation pending: one-region month-partitioned price/quote inventory, lazy predicate/column scans, measured peak RSS/storage and rebuild on 16 GB laptop. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed parquet and `src/quantai/btcx/structural_drift.py` bounded graph audit do not establish global tick scalability. Implementation pending: one-region month-partitioned price/quote inventory, lazy predicate/column scans, measured peak RSS/storage and rebuild on 16 GB laptop. Review: reports/financial_data_evidence_review_q001_q120.md. | B52 exact one-region month partition Parquet archive and bounded predicate/projection batches; two generated 2,000-instrument cloud runs, 570,000 current rows, 4,096 max scan batch, max fresh-worker 115,196KiB. Actual global tick scalability and 16GB laptop measurement remain unresolved. See reports/financial_monthly_partition_archive.md.",
+      "milestone": "DOT-review-data + B52"
     },
     {
       "id": "Q040",
@@ -937,8 +937,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed snapshots, `src/quantai/data/manifest.py` SHA-256 admission. Implementation pending: incremental partition/source-version manifest with dedupe, retention and recovery; measure disk bytes, peak RSS and deterministic rebuild before deletion of anything. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed snapshots, `src/quantai/data/manifest.py` SHA-256 admission. Implementation pending: incremental partition/source-version manifest with dedupe, retention and recovery; measure disk bytes, peak RSS and deterministic rebuild before deletion of anything. Review: reports/financial_data_evidence_review_q001_q120.md. | B52 exact original Parquet content objects with immutable parent snapshots, explicit changed months, physical byte/count caps including orphans, no deletion. 12+13 full captures vs 14 retained unique objects; 44.24% generated comparator object-byte saving, independently rebuilt exact pins and offline recovery. Actual data growth, permissions and operation still unresolved. See reports/financial_monthly_partition_archive.md.",
+      "milestone": "DOT-review-data + B52"
     },
     {
       "id": "Q117",
@@ -969,8 +969,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/private_market_ohlcv.py` bounded user-owned local input, `reports/source_rights_review_guide.md`, `reports/stdlib_source_portability.md` local alternatives. Authorized independently restorable source export with exact hashes, source contract and access expiry plus fallback semantics; reproduce after simulated endpoint loss without new unauthorized access. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/private_market_ohlcv.py` bounded user-owned local input, `reports/source_rights_review_guide.md`, `reports/stdlib_source_portability.md` local alternatives. Authorized independently restorable source export with exact hashes, source contract and access expiry plus fallback semantics; reproduce after simulated endpoint loss without new unauthorized access. Review: reports/financial_data_evidence_review_q001_q120.md. | B52 explicit client-owned local source/version/units, opaque rights reference, local-use expiry/export-permitted gate; verified exact-byte history export to new local archive and restored queries after original generated source path disconnected. No network, automatic source substitution, actual client data/rights or operational continuity established. See reports/financial_monthly_partition_archive.md.",
+      "milestone": "DOT-review-data + B52"
     },
     {
       "id": "Q121",
