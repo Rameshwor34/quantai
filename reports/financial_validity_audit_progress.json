@@ -1428,8 +1428,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "validate/bootstrap.py and A2/Horizon diagnostics: uncertainty machinery not complete confidence intervals for all financial report metrics under dependence. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "validate/bootstrap.py and A2/Horizon diagnostics: uncertainty machinery not complete confidence intervals for all financial report metrics under dependence. Review: reports/financial_remaining_risk_review.md. | B38 fixed explicit matched-date reported-net cohort (168–4096), paired non-circular moving blocks of 1/5/21/63, pointwise percentile scenario intervals for arithmetic mean, SD, zero-rf Sharpe, compound return, drawdown, signed one-session empirical VaR/ES and active mean/tracking error/information ratio; all lengths, thin tail/long-block and undefined draws withheld. Generated negative active point and dependence-widened range retained; not inferential confidence, prospective coverage or every metric. See reports/financial_paired_metric_interval_review.md.",
+      "milestone": "DOT-review-risk + B38"
     },
     {
       "id": "Q181",
