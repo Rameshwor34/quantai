@@ -1111,9 +1111,9 @@
       "id": "Q138",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Only after baseline and rights gates, review one small model's exact license, data overlap and weight provenance; pin weights/tokenizer and cost, freeze zero-shot task and compare simple benchmark on permitted prospective holdout. Skip if no credible hypothesis or resource headroom. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "One proposed lightweight Chronos-Bolt tiny candidate exact publisher revision, Apache-2.0 metadata/weight pointer SHA and displayed architecture review; local opt-in bytes-only preflight and pinned caller config/runtime inventory, no execution or approval/rights/overlap certification. Fixed prior-context quantile scoring and matched simple baselines exercised only with explicitly generated mock predictions; no actual pretrained comparison or economic efficacy. Actual approved model artifact/runtime, training-overlap/source rights, genuinely prospective as-issued data and real inference/evaluation remain external. See reports/financial_pretrained_candidate_boundary.md.",
+      "milestone": "B35"
     },
     {
       "id": "Q139",
