@@ -1104,8 +1104,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "After safe CPU/runtime gate, cap input/sample/grid; compare one ridge and one candidate model with measured wall time, peak RSS and GPU VRAM if actually used, same data and fixed seeds. Report incremental development metric per resource and failed runs; no paid cloud. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "After safe CPU/runtime gate, cap input/sample/grid; compare one ridge and one candidate model with measured wall time, peak RSS and GPU VRAM if actually used, same data and fixed seeds. Report incremental development metric per resource and failed runs; no paid cloud. Review: reports/financial_remaining_research_product_gaps.md. | B41 fixed single-thread ridge vs shallow forest with matched prior-only held cohorts, 3 fresh workers per arm per run, measured fit/predict wall and CPU, whole-process high water and separate Python allocation trace. Two actual cloud CPU size-matched generated profiles (12 workers) identical stable scores, forest improves only one generated slice at higher compute cost. Actual pinned B39 local mode requires original exact receipt, laptop offline, no actual laptop/RTX or source outcome measured; real prospective economic value still absent. See reports/financial_reference_compute_tradeoff_review.md.",
+      "milestone": "DOT-review-research + B41"
     },
     {
       "id": "Q138",
