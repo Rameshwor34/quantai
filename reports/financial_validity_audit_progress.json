@@ -284,9 +284,9 @@
       "id": "Q034",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`reports/global_factor_source_pilot.md` aggregate factor data and `src/quantai/research/cross_market_fund_economics.py` generic stipulated distributions. Implementation pending: REIT-specific dated universe, distribution types, leverage and rate exposures, named income-inclusive REIT benchmark and independent rate-sensitivity evaluation. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated prior-known dated equity/mortgage REIT roster, exact same-currency fixed raw-unit paid ordinary/special/capital distribution return and complete distinct income-inclusive benchmark with missing-mass withholding; prior-block conditional rate association with later matched baselines and separately stipulated annual debt repricing expense. Real dated REIT membership, legal designations, lifecycle, raw marks/distributions, benchmark source rights, actual rates and debt terms remain external. See reports/financial_reit_rate_sensitivity.md.",
+      "milestone": "B28"
     },
     {
       "id": "Q035",

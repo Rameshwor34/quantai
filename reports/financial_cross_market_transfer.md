@@ -170,3 +170,51 @@ inputs with authentic feature availability, explicit comparable
 currency/return units, real native session calendars, independently
 frozen source/target outcomes, economic evaluations and transfer
 stability remain unverified. No actual transferability claim.
+
+## B28 CI portability correction (2026-12-27)
+
+Review PR CI run 114 passed secret-scan, web-build, lint and the
+source-pinned preflight, but failed the one unit assertion equating
+a floating-point result hash with the original local hash. The GitHub
+runner installed NumPy 2.5.5/Pandas 3.1.2; the original local run used
+NumPy 2.3.5/Pandas 2.2.3. Both independently repeated their own JSON
+exactly. The runner's v1 receipt was
+`c24d9278d5c3175c480888f0524641f851deeead61d0b0a5792c5ddf8ab4e504`,
+not the original local v1 receipt recorded above. This is a raw numerical
+fingerprint portability defect; the CI log does not establish equality
+of all numerical contents across environments.
+
+Keep the exact v1 body digest, exact source-byte pins, full floating
+outputs, exact fit/model/prediction digests, independently checked
+normal-equation residual, and repeated-run equality. Do not change
+the prior model, data, support, negative findings or historical v1
+receipt. The CLI now emits a separately versioned reproducibility
+extension outside that v1 body (hence the augmented JSON file itself
+has a different byte hash). It includes numerical stack versions and
+a portable witness digest which binds all causal fit/calibration/
+evaluation feature and label arrays, feature-only issue support,
+and **each** prediction array with exact dimensions, clocks, IDs and
+numeric quantization. Floating return/model/array fractions are
+quantized at 8 decimal places (0.0001 bp for a return), score bp at
+6, and squared loss bp² at 4; discrete counts, source pins, dates
+and IDs remain exact. At binary half-grid ties, a tiny explicitly
+defined tolerance (max 1e-6 scaled grid units or 64 ULPs) selects
+half-to-even. The raw residual is still required below 1e-10;
+quantization is solely for reproducibility evidence, never model
+calibration or score calculation. Other stack-dependent hashes
+remain in the exact v1 body and are not treated as portable; the
+witness independently binds their underlying arrays and summary
+fields at the stated precision.
+
+The portable witness expected on the fixed public synthetic pins is
+`1300d1c605d40c0f5dec53ffe0380ec52e843382ac4d5946cc6dcdf0dcd75e39`.
+The exact local v1 digest remains
+`fc71e630561b1dea2109a010b40421d29dfbfc6437b3186048a8986eb84bb071`.
+Local independent repeated CLI with different BLAS settings produced
+the same v1 and portable receipts; tests verify exact raw body and
+witness self-reconciliation, pinned quantized payload, independently
+fit and frozen negative outcomes, one-ULP input perturbation preserving
+the quantized witness while changing the exact input digest, and
+meaningful perturbation changing the relevant portable array hash.
+The runner's next CI result is required before declaring cross-stack
+verification successful; no scans, tests or source checks were disabled.

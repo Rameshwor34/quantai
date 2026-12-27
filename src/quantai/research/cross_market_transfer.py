@@ -10,6 +10,7 @@ forecast interval start after every input observation.
 from __future__ import annotations
 
 import hashlib
+import math
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -341,6 +342,73 @@ def _batch_digest(b, *, labels=True):
     return sha(content)
 
 
+# The exact v1 floating-point receipt is a runtime-specific fingerprint.
+# A distinct versioned numerical witness binds every feature, label and
+# forecast at explicit sub-basis-point precision without depending on
+# BLAS reduction order. Never substitute it for the raw data byte pins.
+PORTABLE_SCHEMA = "quantai-cross-market-numeric-witness-v1"
+PORTABLE_PRECISION = {
+    "array_and_model_fraction_decimal_places": 8,
+    "score_decimal_places": 6,
+    "squared_loss_bp2_decimal_places": 4,
+    "counts_dates_ids_source_bytes": "exact",
+    "half_grid_tie": "round half to even; snap within max(1e-6 scaled units, 64 scaled-value ULPs)",
+    "normal_equation_residual": "raw residual independently checked against 1e-10; quantized for witness",
+}
+
+
+def _scaled(value, places):
+    if not math.isfinite(value):
+        raise ValueError("finite numerical witness value required")
+    scaled = value * 10**places
+    lower = math.floor(scaled)
+    # Decimal-grid half ties may arrive on either side after binary math.
+    if abs(scaled - lower - 0.5) <= max(1e-6, 64 * math.ulp(scaled)):
+        return lower + (lower % 2)
+    return round(scaled)
+
+
+def _array_witness(array):
+    shape = tuple(array.shape)
+    return sha({"shape": shape, "scaled_values": [
+        _scaled(float(x), 8) for x in array.ravel(order="C")]})
+
+
+def _portable_batch(b, *, labels=True):
+    content = {
+        "domain": b.domain,
+        "assets": b.assets,
+        "issue": [_z(t) for t in b.issue],
+        "feature_end": [_z(t) for t in b.feature_end],
+        "feature_observed": [_z(t) for t in b.feature_observed],
+        "label_end": [_z(t) for t in b.label_end],
+        "label_observed": [_z(t) for t in b.label_observed],
+        "x_scaled_sha256": _array_witness(b.x),
+    }
+    if labels:
+        content["y_scaled_sha256"] = _array_witness(b.y)
+    return sha(content)
+
+
+def _portable_summary(value, key=""):
+    """Preserve exact discrete/clock/design values; quantize only float numerics.
+
+    Stack-specific hashes are not portable evidence. The separate exact
+    v1 receipt retains them; the portable direction witness independently
+    binds the underlying arrays on all fixed supports.
+    """
+    if isinstance(value, dict):
+        return {k: _portable_summary(v, k) for k, v in value.items()
+                if not k.endswith("_sha256")}
+    if isinstance(value, (list, tuple)):
+        return [_portable_summary(v, key) for v in value]
+    if type(value) is float:
+        places = (4 if "bp2" in key else 6 if key.endswith("_bp")
+                  or key == "direction_accuracy_including_exact_zero" else 8)
+        return {"scaled_integer": _scaled(value, places), "decimal_places": places}
+    return value
+
+
 @dataclass(frozen=True)
 class Fit:
     domain: str
@@ -458,7 +526,7 @@ def _support(b, withheld=()):
     }
 
 
-def _direction(source, target):
+def _direction(source, target, *, portable=None):
     if source.domain == target.domain or set(source.assets) & set(target.assets):
         raise ValueError("distinct declared source/target domains and asset axes required")
     src, sp = _fit_block(source, _t("source_fit_start"), _t("source_freeze"))
@@ -482,6 +550,15 @@ def _direction(source, target):
     }
     if list(predictions) != DESIGN["models"]:
         raise ArithmeticError("fixed comparator set differs")
+    if portable is not None:
+        portable.update({
+            "source_domain": source.domain, "target_domain": target.domain,
+            "source_fit_scaled_sha256": _portable_batch(src),
+            "target_calibration_scaled_sha256": _portable_batch(cal),
+            "target_evaluation_scaled_sha256": _portable_batch(ev),
+            "evaluation_features_scaled_sha256": _portable_batch(target_features, labels=False),
+            "prediction_scaled_sha256": {k: _array_witness(v) for k, v in predictions.items()},
+        })
     days = (ev.label_end - ev.issue).days.to_numpy()
     metrics = {}
     for k, v in predictions.items():
@@ -553,6 +630,7 @@ def audit(equity_raw, crypto_raw):
     c, cc = _examples("crypto_majors", _admit_panel(crypto_raw, "crypto_majors"), common)
     if not e.issue.equals(c.issue) or not e.label_end.equals(c.label_end):
         raise ArithmeticError("common horizon differs across domains")
+    portable_directions = [{}, {}]
     body = {
         "schema": SCHEMA,
         "scope": "already examined published synthetic returns; chronology and transfer method only",
@@ -566,7 +644,8 @@ def audit(equity_raw, crypto_raw):
             "intervals_multiple_calendar_days": int(((common[1:] - common[:-1]).days > 1).sum()),
             "native_to_common_log_wealth_reconciliation_passed": True,
         },
-        "directions": [_direction(e, c), _direction(c, e)],
+        "directions": [_direction(e, c, portable=portable_directions[0]),
+                       _direction(c, e, portable=portable_directions[1])],
         "limitations": [
             "No actual as-issued clocks, common currency, prices, market access, market return or deployment evidence.",
             "Both published panels are known generated data; date splits are fixed descriptive methodology, not independently preregistered or untouched holdout.",
@@ -576,4 +655,13 @@ def audit(equity_raw, crypto_raw):
         ],
         "actual_market_transfer_validated": False,
     }
-    return {**body, "receipt_sha256": sha(body)}
+    witness = {
+        "schema": PORTABLE_SCHEMA, "quantization": PORTABLE_PRECISION,
+        "quantized_array_support": portable_directions,
+        "quantized_summary_sha256": sha(_portable_summary(body)),
+    }
+    return {**body, "receipt_sha256": sha(body),
+            "reproducibility": {"raw_receipt_scope": "exact runtime-dependent v1 body bytes, excludes this extension",
+                                "numpy_version": np.__version__, "pandas_version": pd.__version__,
+                                "portable_numeric_witness": witness,
+                                "portable_numeric_witness_sha256": sha(witness)}}

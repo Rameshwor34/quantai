@@ -12,11 +12,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantai.multicurrency.model import sha
 from quantai.research.cross_market_transfer import (
     DESIGN,
     FEATURES,
     PINS,
     _admit_panel,
+    _array_witness,
     _batch_digest,
     _calendar,
     _common_returns,
@@ -28,7 +30,9 @@ from quantai.research.cross_market_transfer import (
     _fit_block,
     _measure,
     _paired,
+    _portable_summary,
     _predict,
+    _scaled,
     _t,
     _validate,
     audit,
@@ -301,9 +305,16 @@ def test_cli_json_and_markdown_byte_repeat(result):
     b = subprocess.run(cmd, check=True, capture_output=True).stdout
     assert a == b
     assert json.loads(a) == result
-    assert (
-        json.loads(a)["receipt_sha256"] == "fc71e630561b1dea2109a010b40421d29dfbfc6437b3186048a8986eb84bb071"
-    )
+    # Preserve exact self-verification in every runtime. The original
+    # v1 digest remains an exact runtime fingerprint, not a portable pin.
+    decoded = json.loads(a)
+    runtime_receipt = decoded.pop("receipt_sha256")
+    repro = decoded.pop("reproducibility")
+    assert sha(decoded) == runtime_receipt
+    witness = repro["portable_numeric_witness"]
+    assert sha(witness) == repro["portable_numeric_witness_sha256"]
+    assert witness["quantized_summary_sha256"] == sha(_portable_summary(decoded))
+    assert repro["portable_numeric_witness_sha256"] == "1300d1c605d40c0f5dec53ffe0380ec52e843382ac4d5946cc6dcdf0dcd75e39"
     md = subprocess.run(cmd + ["--format", "markdown"], check=True, capture_output=True, text=True).stdout
     assert "synthetic" in md and "crypto_majors" in md and "source_only_ridge_zero_shot" in md
 
@@ -355,3 +366,33 @@ def test_negative_zero_shot_outcomes_are_retained_both_directions(result):
             ]
             > 0
         )
+
+
+
+def test_numeric_witness_ties_and_real_perturbation():
+    assert _scaled(2.5e-8, 8) == _scaled(np.nextafter(2.5e-8, np.inf), 8) == 2
+    assert _scaled(-2.5e-8, 8) == _scaled(np.nextafter(-2.5e-8, -np.inf), 8) == -2
+    x = np.array([[0.01, -0.02], [0.03, 0.04]])
+    assert _array_witness(x) == _array_witness(np.nextafter(x, np.inf))
+    y = x.copy()
+    y[0, 0] += 0.0000001
+    assert _array_witness(x) != _array_witness(y)
+    assert _array_witness(x) != _array_witness(x.reshape(4))
+
+
+def test_quantized_witness_survives_sub_ulp_noise_without_hiding_meaningful_change(batches):
+    source, target = batches.values()
+    p, pp = {}, {}
+    original = _direction(source, target, portable=p)
+    # Many different stack-specific floating operations can perturb
+    # binary results. All original exact hashes still bind raw values.
+    noisy = replace(target, x=np.nextafter(target.x, np.inf), y=np.nextafter(target.y, np.inf))
+    variant = _direction(source, noisy, portable=pp)
+    assert original["target_calibration"]["batch_sha256"] != variant["target_calibration"]["batch_sha256"]
+    assert p == pp
+    assert sha(_portable_summary(original)) == sha(_portable_summary(variant))
+    perturbed = noisy.x.copy()
+    perturbed[-1, 0, 0] += 1e-5
+    changed = {}
+    _direction(source, replace(noisy, x=perturbed), portable=changed)
+    assert changed["evaluation_features_scaled_sha256"] != p["evaluation_features_scaled_sha256"]

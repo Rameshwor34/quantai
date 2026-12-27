@@ -64,7 +64,8 @@ def markdown(result):
             "",
             *(f"- {v}" for v in result["limitations"]),
             "",
-            f"Canonical receipt: `{result['receipt_sha256']}`",
+            f"Exact runtime receipt: `{result['receipt_sha256']}`",
+            f"Quantized numerical witness: `{result['reproducibility']['portable_numeric_witness_sha256']}`",
         ]
     )
     return "\n".join(lines)
