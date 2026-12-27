@@ -30,8 +30,9 @@
       "id": "Q002",
       "priority": "P0",
       "audit_class": "D",
-      "state": "blocked_external_evidence",
-      "remaining": "Authorized delisting consideration, recovery and tradability evidence required."
+      "state": "partial_evidence_gate",
+      "remaining": "Generated untradeable exit with unknown recovery and separately observed final distribution/settlement verified; real authorized delisting action, tradability, recovery and initial holdings remain unresolved.",
+      "milestone": "B10"
     },
     {
       "id": "Q003",
@@ -92,7 +93,9 @@
       "id": "Q011",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B10",
+      "remaining": "Generated mixed merger/tender exchanged units, exact ratio, fractional/cash entitlement and separate settlement tested; actual issuer/security action, terms and settlement remain."
     },
     {
       "id": "Q012",
