@@ -792,9 +792,9 @@
       "id": "Q098",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/research/crypto_perpetual_economics.py` discrete supplied funding/collateral, distinct from DeFi loans. Implementation pending: historical authorized protocol lending/rate panel, accrued debt/collateral, liquidation threshold, gas and smart-contract exposure; research-only simulation. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated-only fixed separate claim/pledged collateral/debt units, strict prior dated annual supply/debt rate terms, exact simple or boundary-compounding accrual, distinct paid fictional fee and exact mark/equity bridge, conditional impairment/threshold gaps and stop at unknown resolution. Historical authorized protocol rates, data rights, contract/index conventions, actual liquidation/fees, settlement and recovery evidence remain external. See reports/financial_fictional_lending_economics.md.",
+      "milestone": "B29"
     },
     {
       "id": "Q099",

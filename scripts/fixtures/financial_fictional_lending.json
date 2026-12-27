@@ -1,0 +1,227 @@
+{
+  "schema": "quantai-fictional-lending-economics-v1",
+  "classification": "generated_research_only",
+  "fictional_book_id": "FICTION-LOAN",
+  "report_utc": "2025-02-01T00:00:00Z",
+  "day_count": "ACT/360",
+  "accrual_convention": "compound_at_declared_interval_boundaries",
+  "opening": {
+    "effective_utc": "2025-01-01T00:00:00Z",
+    "published_utc": "2024-12-31T00:00:00Z",
+    "observed_utc": "2024-12-31T00:00:00Z",
+    "source_ref": "fictional-book",
+    "collateral_id": "FICTION-COLLATERAL",
+    "supply_id": "FICTION-SEPARATE-CLAIM",
+    "debt_id": "FICTION-LIABILITY",
+    "collateral_units": "10",
+    "supply_principal_units": "100",
+    "debt_principal_units": "400",
+    "free_reference_cash": "20",
+    "collateral_haircut": "0.2",
+    "threshold_ratio": "1.5",
+    "opening_marks": {
+      "collateral": {
+        "source_utc": "2025-01-01T00:00:00Z",
+        "value": "100",
+        "published_utc": "2025-01-01T00:00:00Z",
+        "observed_utc": "2025-01-01T00:00:00Z",
+        "source_ref": "fictional-endpoint-reference"
+      },
+      "supply": {
+        "source_utc": "2025-01-01T00:00:00Z",
+        "value": "1.2",
+        "published_utc": "2025-01-01T00:00:00Z",
+        "observed_utc": "2025-01-01T00:00:00Z",
+        "source_ref": "fictional-endpoint-reference"
+      },
+      "debt": {
+        "source_utc": "2025-01-01T00:00:00Z",
+        "value": "1",
+        "published_utc": "2025-01-01T00:00:00Z",
+        "observed_utc": "2025-01-01T00:00:00Z",
+        "source_ref": "fictional-endpoint-reference"
+      }
+    }
+  },
+  "periods": [
+    {
+      "period_id": "P1",
+      "start_utc": "2025-01-01T00:00:00Z",
+      "end_utc": "2025-01-11T00:00:00Z",
+      "supply_rate": {
+        "effective_from_utc": "2025-01-01T00:00:00Z",
+        "effective_until_utc": "2025-01-11T00:00:00Z",
+        "annual_rate_bp": 360,
+        "published_utc": "2024-12-31T00:00:00Z",
+        "observed_utc": "2024-12-31T00:00:00Z",
+        "source_ref": "fictional-rate-term"
+      },
+      "debt_rate": {
+        "effective_from_utc": "2025-01-01T00:00:00Z",
+        "effective_until_utc": "2025-01-11T00:00:00Z",
+        "annual_rate_bp": 720,
+        "published_utc": "2024-12-31T00:00:00Z",
+        "observed_utc": "2024-12-31T00:00:00Z",
+        "source_ref": "fictional-rate-term"
+      },
+      "closing_marks": {
+        "collateral": {
+          "source_utc": "2025-01-11T00:00:00Z",
+          "value": "99",
+          "published_utc": "2025-01-11T00:00:00Z",
+          "observed_utc": "2025-01-11T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        },
+        "supply": {
+          "source_utc": "2025-01-11T00:00:00Z",
+          "value": "1.2",
+          "published_utc": "2025-01-11T00:00:00Z",
+          "observed_utc": "2025-01-11T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        },
+        "debt": {
+          "source_utc": "2025-01-11T00:00:00Z",
+          "value": "1",
+          "published_utc": "2025-01-11T00:00:00Z",
+          "observed_utc": "2025-01-11T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        }
+      },
+      "hypothetical_fee": {
+        "stipulated_units": "2",
+        "unit_reference_cost": "1.5",
+        "published_utc": "2025-01-11T00:00:00Z",
+        "observed_utc": "2025-01-11T00:00:00Z",
+        "source_ref": "fictional-fictional-fee"
+      }
+    },
+    {
+      "period_id": "P2",
+      "start_utc": "2025-01-11T00:00:00Z",
+      "end_utc": "2025-01-21T00:00:00Z",
+      "supply_rate": {
+        "effective_from_utc": "2025-01-11T00:00:00Z",
+        "effective_until_utc": "2025-01-21T00:00:00Z",
+        "annual_rate_bp": 720,
+        "published_utc": "2025-01-10T00:00:00Z",
+        "observed_utc": "2025-01-10T00:00:00Z",
+        "source_ref": "fictional-rate-term"
+      },
+      "debt_rate": {
+        "effective_from_utc": "2025-01-11T00:00:00Z",
+        "effective_until_utc": "2025-01-21T00:00:00Z",
+        "annual_rate_bp": 1440,
+        "published_utc": "2025-01-10T00:00:00Z",
+        "observed_utc": "2025-01-10T00:00:00Z",
+        "source_ref": "fictional-rate-term"
+      },
+      "closing_marks": {
+        "collateral": {
+          "source_utc": "2025-01-21T00:00:00Z",
+          "value": "98",
+          "published_utc": "2025-01-21T00:00:00Z",
+          "observed_utc": "2025-01-21T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        },
+        "supply": {
+          "source_utc": "2025-01-21T00:00:00Z",
+          "value": "1.1",
+          "published_utc": "2025-01-21T00:00:00Z",
+          "observed_utc": "2025-01-21T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        },
+        "debt": {
+          "source_utc": "2025-01-21T00:00:00Z",
+          "value": "1.02",
+          "published_utc": "2025-01-21T00:00:00Z",
+          "observed_utc": "2025-01-21T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        }
+      },
+      "hypothetical_fee": {
+        "stipulated_units": "2",
+        "unit_reference_cost": "1.5",
+        "published_utc": "2025-01-21T00:00:00Z",
+        "observed_utc": "2025-01-21T00:00:00Z",
+        "source_ref": "fictional-fictional-fee"
+      }
+    },
+    {
+      "period_id": "P3",
+      "start_utc": "2025-01-21T00:00:00Z",
+      "end_utc": "2025-01-31T00:00:00Z",
+      "supply_rate": {
+        "effective_from_utc": "2025-01-21T00:00:00Z",
+        "effective_until_utc": "2025-01-31T00:00:00Z",
+        "annual_rate_bp": 360,
+        "published_utc": "2025-01-20T00:00:00Z",
+        "observed_utc": "2025-01-20T00:00:00Z",
+        "source_ref": "fictional-rate-term"
+      },
+      "debt_rate": {
+        "effective_from_utc": "2025-01-21T00:00:00Z",
+        "effective_until_utc": "2025-01-31T00:00:00Z",
+        "annual_rate_bp": 1080,
+        "published_utc": "2025-01-20T00:00:00Z",
+        "observed_utc": "2025-01-20T00:00:00Z",
+        "source_ref": "fictional-rate-term"
+      },
+      "closing_marks": {
+        "collateral": {
+          "source_utc": "2025-01-31T00:00:00Z",
+          "value": "100",
+          "published_utc": "2025-01-31T00:00:00Z",
+          "observed_utc": "2025-01-31T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        },
+        "supply": {
+          "source_utc": "2025-01-31T00:00:00Z",
+          "value": "1.2",
+          "published_utc": "2025-01-31T00:00:00Z",
+          "observed_utc": "2025-01-31T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        },
+        "debt": {
+          "source_utc": "2025-01-31T00:00:00Z",
+          "value": "1",
+          "published_utc": "2025-01-31T00:00:00Z",
+          "observed_utc": "2025-01-31T00:00:00Z",
+          "source_ref": "fictional-endpoint-reference"
+        }
+      },
+      "hypothetical_fee": {
+        "stipulated_units": "2",
+        "unit_reference_cost": "1.5",
+        "published_utc": "2025-01-31T00:00:00Z",
+        "observed_utc": "2025-01-31T00:00:00Z",
+        "source_ref": "fictional-fictional-fee"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "COLLATERAL-DROP",
+      "collateral_mark_factor": "0.7",
+      "supply_mark_factor": "1",
+      "debt_mark_factor": "1",
+      "collateral_recovery_fraction": "1",
+      "supply_recovery_fraction": "1"
+    },
+    {
+      "id": "CLAIM-IMPAIRMENT",
+      "collateral_mark_factor": "1",
+      "supply_mark_factor": "1",
+      "debt_mark_factor": "1",
+      "collateral_recovery_fraction": "1",
+      "supply_recovery_fraction": "0.25"
+    },
+    {
+      "id": "JOINT-IMPAIRMENT",
+      "collateral_mark_factor": "0.8",
+      "supply_mark_factor": "0.9",
+      "debt_mark_factor": "1.1",
+      "collateral_recovery_fraction": "0.8",
+      "supply_recovery_fraction": "0.5"
+    }
+  ]
+}
