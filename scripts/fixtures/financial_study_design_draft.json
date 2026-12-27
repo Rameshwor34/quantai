@@ -1,0 +1,92 @@
+{
+  "schema": "quantai-financial-study-design-v1",
+  "status": "draft",
+  "study": "Do timing, membership and modeled execution-cost constraints change the paired net-return gap between fixed LightGBM and ridge policies?",
+  "revision": "3ca2a2c7e98f8e514081fd8a6828e04ce3272fe0",
+  "market": "candidate US-listed equities, separately authorized prospective crypto only as independently frozen future extension",
+  "base_currency": "USD",
+  "return_basis": "Per-session total return in USD with explicitly dated cash distributions and no external deposits in strategy replay",
+  "session_calendar": null,
+  "decision_clock": "As-issued information at regular session close; position changes only at next eligible session boundary",
+  "holding_horizon_sessions": 1,
+  "primary_estimand": "date_balanced_paired_net_return_gap_bp",
+  "primary_margin_bp": null,
+  "candidate_family": [
+    "lightgbm",
+    "ridge",
+    "equal_weight",
+    "cash"
+  ],
+  "comparisons": [
+    {
+      "id": "primary",
+      "model": "lightgbm",
+      "comparator": "ridge",
+      "role": "primary"
+    },
+    {
+      "id": "baseline1",
+      "model": "lightgbm",
+      "comparator": "equal_weight",
+      "role": "secondary"
+    },
+    {
+      "id": "baseline2",
+      "model": "ridge",
+      "comparator": "cash",
+      "role": "secondary"
+    }
+  ],
+  "windows": {
+    "development_start_utc": null,
+    "development_end_utc": null,
+    "calibration_start_utc": null,
+    "calibration_end_utc": null,
+    "test_start_utc": null,
+    "test_end_utc": null,
+    "freeze_time_utc": null,
+    "earliest_outcome_access_utc": null,
+    "purge_embargo_sessions": 1
+  },
+  "cost_assumptions": {
+    "fee": null,
+    "spread": null,
+    "impact": null,
+    "missing_cost": "withhold_not_zero",
+    "cash_reference": null,
+    "total_return_adjustments": null,
+    "fx_alignment": "No FX conversion for first USD-only lane; future multi-currency lane must match both boundary observations",
+    "capacity_limit": null
+  },
+  "inference": {
+    "method": "Paired date-level interval; choose exact dependence-aware procedure from independent development/calibration evidence before freezing",
+    "alpha_bps": 500,
+    "block_rule": null,
+    "multiplicity": "Single primary; all secondary family tests Holm-adjusted; exploratory cells descriptive only",
+    "power_reference": null,
+    "regime_definition": null,
+    "seed_rule": "Freeze all candidate configurations and seeds; report conditional algorithmic variation separately from date variation",
+    "report_all_windows": true,
+    "no_optional_stopping": true
+  },
+  "commitments": {
+    "development_manifest_sha256": null,
+    "calibration_manifest_sha256": null,
+    "universe_rule_sha256": null,
+    "calendar_sha256": null,
+    "all_trials_registry_sha256": null,
+    "pipeline_source_sha256": null,
+    "independent_timestamp_evidence_sha256": null
+  },
+  "rights": {
+    "data_review_sha256": null,
+    "research_authorized": false,
+    "output_review_required": true
+  },
+  "custodian": {
+    "independent_review_sha256": null,
+    "sealed_until_utc": null,
+    "developer_has_outcome_access": null
+  },
+  "outcome_access": []
+}

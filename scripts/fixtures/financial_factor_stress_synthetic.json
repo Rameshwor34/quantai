@@ -1,0 +1,106 @@
+{
+  "schema": "financial-factor-stress-input-v1",
+  "data_scope": "synthetic",
+  "source": "Fictional common-currency marks and stipulated factor loadings",
+  "base_currency": "USD",
+  "valuation_time": "2026-01-01T21:00:00Z",
+  "max_mark_age_seconds": 120,
+  "cash_base": 1000,
+  "positions": [
+    {
+      "id": "ALPHA",
+      "issuer": "A",
+      "sector": "Industrial",
+      "currency": "USD",
+      "marked_value_base": 6000,
+      "mark_time": "2026-01-01T20:59:00Z",
+      "mark_available_time": "2026-01-01T20:59:01Z",
+      "classification_effective": "2025-12-31T00:00:00Z",
+      "classification_available": "2025-12-30T00:00:00Z",
+      "factor_response_per_unit": [
+        1,
+        0.5
+      ],
+      "daily_adv_base": 10000,
+      "adv_observed_time": "2025-12-31T21:00:00Z",
+      "adv_available_time": "2025-12-31T21:05:00Z"
+    },
+    {
+      "id": "BETA",
+      "issuer": "B",
+      "sector": "Financial",
+      "currency": "EUR",
+      "marked_value_base": 3000,
+      "mark_time": "2026-01-01T20:59:00Z",
+      "mark_available_time": "2026-01-01T20:59:01Z",
+      "classification_effective": "2025-12-31T00:00:00Z",
+      "classification_available": "2025-12-30T00:00:00Z",
+      "factor_response_per_unit": [
+        0.5,
+        -0.5
+      ],
+      "daily_adv_base": 4000,
+      "adv_observed_time": "2025-12-31T21:00:00Z",
+      "adv_available_time": "2025-12-31T21:05:00Z"
+    },
+    {
+      "id": "GAMMA",
+      "issuer": "A",
+      "sector": "Industrial",
+      "currency": "USD",
+      "marked_value_base": -1000,
+      "mark_time": "2026-01-01T20:59:00Z",
+      "mark_available_time": "2026-01-01T20:59:01Z",
+      "classification_effective": "2025-12-31T00:00:00Z",
+      "classification_available": "2025-12-30T00:00:00Z",
+      "factor_response_per_unit": [
+        1,
+        0
+      ],
+      "daily_adv_base": null,
+      "adv_observed_time": null,
+      "adv_available_time": null
+    }
+  ],
+  "factors": [
+    {
+      "id": "market",
+      "unit": "fractional_market_return",
+      "lower": -0.3,
+      "upper": 0.3,
+      "severity_scale": 0.1
+    },
+    {
+      "id": "rate_proxy",
+      "unit": "stipulated_fractional_rate_factor",
+      "lower": -0.1,
+      "upper": 0.1,
+      "severity_scale": 0.05
+    }
+  ],
+  "joint_constraints": [
+    {
+      "id": "coupled_downside_budget",
+      "coefficients": [
+        -1,
+        -1
+      ],
+      "upper": 0.35
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "market_down_rate_proxy_up",
+      "shocks": [
+        -0.1,
+        0.02
+      ]
+    }
+  ],
+  "loss_limit_nav_fraction": 0.1,
+  "liquidity_policy": {
+    "basis": "declared_base_currency_daily_dollar_adv_proxy",
+    "participation_fraction": 0.1,
+    "max_adv_age_seconds": 172800
+  }
+}

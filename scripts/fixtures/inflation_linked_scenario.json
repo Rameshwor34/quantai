@@ -1,0 +1,114 @@
+{
+  "schema": "quantai-inflation-linked-scenario-v1",
+  "data_scope": "stipulated_model_scenario",
+  "bond": {
+    "currency": "USD",
+    "face": 100,
+    "annual_coupon_bp": 200,
+    "frequency": 2,
+    "coupon_boundaries": [
+      "2025-01-15",
+      "2025-07-15",
+      "2026-01-15"
+    ]
+  },
+  "reference_index_label": "MODEL-LINKER-CPI",
+  "index_lag_months": 3,
+  "issue_at": "2025-01-15T12:00:00Z",
+  "opening_at": "2025-01-15T12:00:00Z",
+  "ending_at": "2026-01-15T12:00:00Z",
+  "report_at": "2026-02-15T18:00:00Z",
+  "cpi_vintages": [
+    {
+      "month": "2024-10",
+      "value": 100,
+      "published_at": "2024-11-15T08:00:00Z",
+      "observed_at": "2024-11-15T08:00:00Z"
+    },
+    {
+      "month": "2024-10",
+      "value": 102,
+      "published_at": "2025-02-01T08:00:00Z",
+      "observed_at": "2025-02-01T08:00:00Z"
+    },
+    {
+      "month": "2024-11",
+      "value": 100,
+      "published_at": "2024-12-15T08:00:00Z",
+      "observed_at": "2024-12-15T08:00:00Z"
+    },
+    {
+      "month": "2025-04",
+      "value": 103,
+      "published_at": "2025-05-15T08:00:00Z",
+      "observed_at": "2025-05-15T08:00:00Z"
+    },
+    {
+      "month": "2025-05",
+      "value": 105,
+      "published_at": "2025-06-15T08:00:00Z",
+      "observed_at": "2025-06-15T08:00:00Z"
+    },
+    {
+      "month": "2025-04",
+      "value": 110,
+      "published_at": "2025-07-10T08:00:00Z",
+      "observed_at": "2025-07-16T08:00:00Z"
+    },
+    {
+      "month": "2025-10",
+      "value": 99,
+      "published_at": "2025-11-15T08:00:00Z",
+      "observed_at": "2025-11-15T08:00:00Z"
+    },
+    {
+      "month": "2025-11",
+      "value": 99,
+      "published_at": "2025-12-15T08:00:00Z",
+      "observed_at": "2025-12-15T08:00:00Z"
+    }
+  ],
+  "payment_cutoffs": [
+    {
+      "date": "2025-07-15",
+      "cutoff_at": "2025-07-15T12:00:00Z"
+    },
+    {
+      "date": "2026-01-15",
+      "cutoff_at": "2026-01-15T12:00:00Z"
+    }
+  ],
+  "opening_quote": {
+    "real_clean_price_per_100_indexed_face": 100,
+    "source_at": "2025-01-15T12:00:00Z",
+    "observed_at": "2025-01-15T12:00:00Z"
+  },
+  "ending_quote": null,
+  "principal_floor_at_maturity": true,
+  "nominal_reinvestment_annual_effective_bp": 400,
+  "purchasing_power": {
+    "index_label": "MODEL-CONSUMER-PRICE-LEVEL",
+    "opening_price_level": {
+      "economic_date": "2025-01-15",
+      "price_level": 100,
+      "published_at": "2025-02-15T08:00:00Z",
+      "observed_at": "2025-02-15T08:00:00Z"
+    },
+    "ending_price_level": {
+      "economic_date": "2026-01-15",
+      "price_level": 98,
+      "published_at": "2026-02-15T08:00:00Z",
+      "observed_at": "2026-02-15T08:00:00Z"
+    }
+  },
+  "inflation_compensation": {
+    "currency": "USD",
+    "maturity": "2031-01-15",
+    "nominal_zero_continuous_bp": 450,
+    "real_zero_continuous_bp": 180,
+    "nominal_source_at": "2026-01-15T12:00:00Z",
+    "nominal_observed_at": "2026-01-15T12:00:00Z",
+    "real_source_at": "2026-01-15T12:00:00Z",
+    "real_observed_at": "2026-01-15T12:00:00Z"
+  }
+}

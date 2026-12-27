@@ -1,0 +1,126 @@
+{
+  "schema": "financial-discrete-portfolio-input-v1",
+  "source": "Fictional opening holdings, dated marks and prior simple returns",
+  "data_scope": "synthetic",
+  "currency": "USD",
+  "decision_time": "2026-01-07T21:00:00Z",
+  "opening_cash_minor": 1000,
+  "max_quote_age_seconds": 120,
+  "assets": [
+    {
+      "id": "ALPHA",
+      "issuer": "A",
+      "lot_units": 2,
+      "opening_lots": 4,
+      "mark_minor_per_unit": 50,
+      "mark_time": "2026-01-07T20:59:00Z",
+      "mark_available_time": "2026-01-07T20:59:01Z",
+      "issuer_effective_time": "2025-12-31T00:00:00Z",
+      "issuer_available_time": "2025-12-31T00:00:00Z",
+      "adv_minor": 10000,
+      "sigma_fraction": "0.02",
+      "liquidity_observed_time": "2026-01-07T20:59:00Z",
+      "liquidity_available_time": "2026-01-07T20:59:01Z",
+      "fixed_order_fee_minor": 2,
+      "fee_minor_per_lot": 1,
+      "half_spread_bp": "10",
+      "impact_kappa": "0.1"
+    },
+    {
+      "id": "BETA",
+      "issuer": "B",
+      "lot_units": 4,
+      "opening_lots": 2,
+      "mark_minor_per_unit": 50,
+      "mark_time": "2026-01-07T20:59:00Z",
+      "mark_available_time": "2026-01-07T20:59:01Z",
+      "issuer_effective_time": "2025-12-31T00:00:00Z",
+      "issuer_available_time": "2025-12-31T00:00:00Z",
+      "adv_minor": 8000,
+      "sigma_fraction": "0.02",
+      "liquidity_observed_time": "2026-01-07T20:59:00Z",
+      "liquidity_available_time": "2026-01-07T20:59:01Z",
+      "fixed_order_fee_minor": 2,
+      "fee_minor_per_lot": 1,
+      "half_spread_bp": "10",
+      "impact_kappa": "0.1"
+    }
+  ],
+  "benchmark": {
+    "axis": [
+      "ALPHA",
+      "BETA",
+      "CASH"
+    ],
+    "weights": [
+      "0.5",
+      "0.4",
+      "0.1"
+    ],
+    "effective_time": "2026-01-07T20:00:00Z",
+    "available_time": "2026-01-07T20:30:00Z"
+  },
+  "prior_returns": {
+    "axis": [
+      "ALPHA",
+      "BETA",
+      "CASH"
+    ],
+    "return_basis": "common_base_simple_total_returns_with_cash",
+    "observations": [
+      {
+        "period_end": "2026-01-02T21:00:00Z",
+        "available_time": "2026-01-02T21:01:00Z",
+        "returns": [
+          "0.02",
+          "0.01",
+          "0"
+        ]
+      },
+      {
+        "period_end": "2026-01-03T21:00:00Z",
+        "available_time": "2026-01-03T21:01:00Z",
+        "returns": [
+          "-0.01",
+          "0.02",
+          "0"
+        ]
+      },
+      {
+        "period_end": "2026-01-04T21:00:00Z",
+        "available_time": "2026-01-04T21:01:00Z",
+        "returns": [
+          "0.03",
+          "-0.01",
+          "0"
+        ]
+      },
+      {
+        "period_end": "2026-01-05T21:00:00Z",
+        "available_time": "2026-01-05T21:01:00Z",
+        "returns": [
+          "-0.02",
+          "-0.02",
+          "0"
+        ]
+      }
+    ]
+  },
+  "mandate": {
+    "effective_time": "2026-01-07T20:00:00Z",
+    "available_time": "2026-01-07T20:10:00Z",
+    "min_cash_weight": "0.05",
+    "max_security_weight": "0.6",
+    "max_issuer_weight": "0.65",
+    "max_active_name_weight": "0.8",
+    "max_period_tracking_volatility": "0.1",
+    "max_gross_turnover": "0.7",
+    "participation_fraction": "0.1",
+    "minimum_trade_lots": 1
+  },
+  "cost_budget_bp_grid": [
+    0,
+    100,
+    300
+  ]
+}

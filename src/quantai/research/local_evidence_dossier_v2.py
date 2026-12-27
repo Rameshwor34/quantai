@@ -51,7 +51,10 @@ SOURCE_PINS = {
     # exact clipped binary64 input. Historical producer pin remains in the
     # prior revision; this pin admits only the reviewed corrected bytes.
     "research/external_forecast_validation.py": "c47b70f160281659b006078225f3bb3de676a0d0c3f1497b34e149320815662b",
-    "research/commercial_sources.py": "e815ba46aff9739c3a9c623496e250cf641e219220cefc0bea555f1f31caae12",
+    # Explicit policy-identity review: direct lineage assessment now rechecks
+    # the exact registered parsed policy, not a mutable caller declaration.
+    # Historical v2 receipts retain their historical source commitments.
+    "research/commercial_sources.py": "1c82b29a64f14790c47034aeaca644b6ac37a0329dc6c0f5b50ac48b74480900",
     "paper/replay.py": "a9444e005b96bd4061f7f97840d48476cd8ebf81c75353303eb20e69aa69fe3a",
     "multicurrency/replay.py": "e99c52bd53486590bae385ea4c9d7630cb93a474f1fd770c9351dfdc78cac2a3",
     "multicurrency/model.py": "d495aae94492928d1356e03bdc365abf9e0d26b412f3438bf2d29a49e8daa923",

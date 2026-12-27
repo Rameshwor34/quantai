@@ -1,0 +1,100 @@
+{
+  "schema": "quantai.generated-linear-perpetual-economics.v1",
+  "mode": "generated-research-only",
+  "opened_at": "2026-01-01T00:00:00Z",
+  "review_at": "2026-01-01T16:00:00Z",
+  "max_quote_age_seconds": 60,
+  "contract": {
+    "id": "fictional-X-perpetual",
+    "quote_asset": "FICTIONAL-USD-TOKEN",
+    "signed_contracts": "2",
+    "base_units_per_contract": "0.5",
+    "entry_price": "1000",
+    "opening_quote_cash": "200",
+    "quote_cash_haircut": "0.05",
+    "maintenance_fraction": "0.10"
+  },
+  "quotes": {
+    "mark": {
+      "value": "950",
+      "source_at": "2026-01-01T15:59:58Z",
+      "observed_at": "2026-01-01T15:59:59Z"
+    },
+    "index": {
+      "value": "960",
+      "source_at": "2026-01-01T15:59:58Z",
+      "observed_at": "2026-01-01T15:59:59Z"
+    },
+    "last": {
+      "value": "945",
+      "source_at": "2026-01-01T15:59:58Z",
+      "observed_at": "2026-01-01T15:59:59Z"
+    },
+    "quote_usd": {
+      "value": "0.98",
+      "source_at": "2026-01-01T15:59:58Z",
+      "observed_at": "2026-01-01T15:59:59Z"
+    }
+  },
+  "collateral": [
+    {
+      "asset": "FICTIONAL-COLLATERAL",
+      "units": "2",
+      "haircut": "0.25",
+      "usd_mark": {
+        "value": "50",
+        "source_at": "2026-01-01T15:59:57Z",
+        "observed_at": "2026-01-01T15:59:58Z"
+      }
+    }
+  ],
+  "funding": {
+    "coverage": "complete_generated_scope",
+    "expected_event_times": [
+      "2026-01-01T08:00:00Z",
+      "2026-01-01T16:00:00Z"
+    ],
+    "observations": [
+      {
+        "event_at": "2026-01-01T08:00:00Z",
+        "observed_at": "2026-01-01T08:00:01Z",
+        "reference_mark": "1000",
+        "interval_rate": "0.001",
+        "settlement_quote_cash": "-1"
+      },
+      {
+        "event_at": "2026-01-01T16:00:00Z",
+        "observed_at": "2026-01-01T16:00:00Z",
+        "reference_mark": "950",
+        "interval_rate": "-0.002",
+        "settlement_quote_cash": "1.9"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "joint-price-and-depeg",
+      "mark_factor": "0.8",
+      "quote_usd_factor": "0.9",
+      "collateral_usd_factors": {
+        "FICTIONAL-COLLATERAL": "0.5"
+      }
+    },
+    {
+      "id": "depeg-only",
+      "mark_factor": "1",
+      "quote_usd_factor": "0.9",
+      "collateral_usd_factors": {
+        "FICTIONAL-COLLATERAL": "1"
+      }
+    },
+    {
+      "id": "mark-up",
+      "mark_factor": "1.1",
+      "quote_usd_factor": "1",
+      "collateral_usd_factors": {
+        "FICTIONAL-COLLATERAL": "1"
+      }
+    }
+  ]
+}

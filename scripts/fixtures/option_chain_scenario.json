@@ -1,0 +1,66 @@
+{
+  "schema": "quantai-option-chain-scenario-v1",
+  "data_scope": "stipulated_deterministic_carry_scenario",
+  "underlying": "MODEL-CHAIN",
+  "currency": "USD",
+  "as_of": "2027-01-01",
+  "evaluation_at": "2027-01-01T12:00:10Z",
+  "max_age_seconds": 60,
+  "forward_moneyness": [
+    0.8,
+    1,
+    1.2
+  ],
+  "maturities": [
+    {
+      "expiry": "2027-07-01",
+      "stipulated_forward": 100,
+      "stipulated_discount_factor": 1,
+      "call_quotes": [
+        {
+          "bid": 20.5,
+          "ask": 21.5,
+          "source_at": "2027-01-01T12:00:00Z",
+          "observed_at": "2027-01-01T12:00:03Z"
+        },
+        {
+          "bid": 9,
+          "ask": 11,
+          "source_at": "2027-01-01T12:00:00Z",
+          "observed_at": "2027-01-01T12:00:03Z"
+        },
+        {
+          "bid": 1.5,
+          "ask": 2.5,
+          "source_at": "2027-01-01T12:00:00Z",
+          "observed_at": "2027-01-01T12:00:03Z"
+        }
+      ]
+    },
+    {
+      "expiry": "2028-01-01",
+      "stipulated_forward": 100,
+      "stipulated_discount_factor": 1,
+      "call_quotes": [
+        {
+          "bid": 22,
+          "ask": 24,
+          "source_at": "2027-01-01T12:00:00Z",
+          "observed_at": "2027-01-01T12:00:03Z"
+        },
+        {
+          "bid": 8,
+          "ask": 10,
+          "source_at": "2027-01-01T12:00:00Z",
+          "observed_at": "2027-01-01T12:00:03Z"
+        },
+        {
+          "bid": 3,
+          "ask": 5,
+          "source_at": "2027-01-01T12:00:00Z",
+          "observed_at": "2027-01-01T12:00:03Z"
+        }
+      ]
+    }
+  ]
+}

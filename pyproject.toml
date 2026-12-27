@@ -50,7 +50,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src", "apps/api"]
+pythonpath = [".", "src", "apps/api"]
 addopts = "-q"
 markers = ["slow: long-running tests"]
 
