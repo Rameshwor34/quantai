@@ -15,7 +15,8 @@
     "blocked_external_evidence": "Requires authorized data, source rights, prospective evidence or consent; no fabricated completion.",
     "nonengineering_boundary": "Inherent/scope boundary, not a software defect.",
     "existing_negative_result_preserved": "Historical negative result stays visible; no new result.",
-    "not_yet_reviewed": "Not yet independently checked in this implementation pass."
+    "not_yet_reviewed": "Not yet independently checked in this implementation pass.",
+    "reviewed_implementation_pending": "Source and current scope reviewed; specific engineering implementation remains open. Not completed."
   },
   "entries": [
     {
@@ -68,14 +69,16 @@
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "B6",
-      "remaining": "Daily full-candidate count and positive-volume coverage locally verified on common observed-session labels; no authentic dated index-weight source, so weight coverage withheld."
+      "milestone": "DOT-followup",
+      "remaining": "Generated constituent and fund lifecycle replay preserves unsupported weight and payout states; authorized real historical terms and observations remain. Evidence: reports/financial_benchmark_constituent_replay_guide.md. Prior review: Daily full-candidate count and positive-volume coverage locally verified on common observed-session labels; no authentic dated index-weight source, so weight coverage withheld."
     },
     {
       "id": "Q008",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/equity_restatement_footprint.py` measures mechanical cutoff reconstruction, not as-issued levels; `equity_asof_replay.py` uses attested capture time only. Authorized native raw prices and dated independent action terms must be joined into exact historically available level reconstruction; prove against source-vintage events and exclude unresolved adjustments. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q009",
@@ -153,15 +156,17 @@
       "id": "Q018",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`src/quantai/data/security_master.py` captures dated security identities, not dated outstanding/float shares; `reports/sec_fundamentals_admission_guide.md` documents missing SEC acquisition. Rights-cleared class-specific dated shares and float publication/revision observations, issuer/share-class reconciliation and historical weights; implement denominator replay (do not substitute present shares). Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q019",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B6",
-      "remaining": "Exact-date complete normalized weights distinguished from separately declared daily replication proxy, no carry/renormalization; authorized actual index weight source remains unavailable."
+      "milestone": "DOT-followup",
+      "remaining": "Generated constituent and fund lifecycle replay preserves unsupported weight and payout states; authorized real historical terms and observations remain. Evidence: reports/financial_benchmark_constituent_replay_guide.md. Prior review: Exact-date complete normalized weights distinguished from separately declared daily replication proxy, no carry/renormalization; authorized actual index weight source remains unavailable."
     },
     {
       "id": "Q020",
@@ -175,13 +180,17 @@
       "id": "Q021",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`reports/global_factor_source_pilot.md` documents aggregate regional factors; these are not security-level transfer cohorts. Acquire one independent authorized non-US historical member/security-level return cohort with currency, listing and action coverage and freeze transfer split before scoring. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q022",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`reports/financial_validity_milestone_b6.md` covers existing constituent coverage, not microcaps. Separately authorized historical small-cap universe including delisted names, liquidity/spreads, membership and first-seen times; no pooled ranking until independent evaluation. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q023",
@@ -195,13 +204,17 @@
       "id": "Q024",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated constituent and fund lifecycle replay preserves unsupported weight and payout states; authorized real historical terms and observations remain. Evidence: reports/financial_benchmark_constituent_replay_guide.md. Prior review: `reports/financial_benchmark_constituent_replay_guide.md` generated access-qualified reference holding, plus `src/quantai/research/cross_market_fund_economics.py` explicit access/FX assumptions. Verify dated jurisdiction/market access rules and participant-specific lawful eligibility, currency settlement and executable conversion evidence. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q025",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Generated dated constituent lifecycle cash and missing-weight support replay; not actual market/index evidence. Evidence: reports/financial_benchmark_constituent_replay_guide.md. Prior review: `reports/financial_benchmark_constituent_replay_guide.md` generated fund launch/closure/paid terminal proceeds, archive header review lacked these fields. Acquire independent historical full fund-universe lifecycle and NAV observations, actual closure liquidations, settlement and reinvestment, calibrate/evaluate on survivors and failures. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q026",
@@ -215,7 +228,9 @@
       "id": "Q027",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/futures_economics.py` stipulated signed ticks, margin and roll; `reports/worldbank_commodity_pilot.md` physical monthly references, not tradable. Rights-cleared named futures contract quotes, multiplier, roll calendar, settlement/collateral and costs; reconcile realized contract return separately from physical reference. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q028",
@@ -229,7 +244,9 @@
       "id": "Q029",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`src/quantai/data/asia_pacific_reference_quality.py` explicitly retains RBA blocked and examines ECB/BIS alternatives. Genuine authorized comparable RBA series with definitions and publication vintage, or retain missing source and decline coverage claim. No retry/bypass. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q030",
@@ -267,7 +284,9 @@
       "id": "Q034",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`reports/global_factor_source_pilot.md` aggregate factor data and `src/quantai/research/cross_market_fund_economics.py` generic stipulated distributions. Implementation pending: REIT-specific dated universe, distribution types, leverage and rate exposures, named income-inclusive REIT benchmark and independent rate-sensitivity evaluation. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q035",
@@ -281,25 +300,33 @@
       "id": "Q036",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`src/quantai/data/security_master.py` dated security mapping; `src/quantai/research/ff_industry_weighting_context.py` aggregate industry context, no security-level taxonomy migration. Implementation pending: versioned country/sector assignments with validity and publication clocks; actual licensed taxonomy history, unknown-weight and migration exposure results. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q037",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q038",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`reports/financial_validity_milestone_b7.md` compatible raw liquidity support; `src/quantai/research/cross_market_fund_economics.py` valuation/FX distinctions. Implementation pending: bind raw local price\u00d7shares volume to currency-specific prior-available FX marks; disclose stale/missing conversion coverage and verify local/base notional ranking changes. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q039",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed parquet and `src/quantai/btcx/structural_drift.py` bounded graph audit do not establish global tick scalability. Implementation pending: one-region month-partitioned price/quote inventory, lazy predicate/column scans, measured peak RSS/storage and rebuild on 16 GB laptop. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q040",
@@ -376,7 +403,9 @@
       "id": "Q049",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/credit_swap_economics.py` stipulated credit/dual-curve economics; government curves in `reports/treasury_macro_pilot.md`. Obtain licensed dated aggregate OAS series with composition/methodology, align publication availability and distinguish market spreads from bond fills or default forecasts. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q050",
@@ -390,7 +419,9 @@
       "id": "Q051",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`src/quantai/research/credit_swap_economics.py` stipulated spread/default economics, not ratings migrations. Implementation pending: chronological rating agency events, watchlist/downgrade/withdrawal and eligibility rule transitions, transaction-cost scenario; actual rating history rights required. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q052",
@@ -404,25 +435,33 @@
       "id": "Q053",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/bis_policy_rate.py` pinned native source, metadata and no as-issued claim; `reports/bis_policy_rate_pilot.md` actual latest-capture diagnostic. Classify intervention instruments/floor/corridor regime vintage and compare only justified economic definitions; separately validate historical publication clock. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q054",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/cross_session_alignment.py` four-source endpoint falsification; `src/quantai/data/macro_fx_alignment.py` hypothetical lags vs actual capture. Capture true observation endpoints, venue sessions and historical publication windows; re-evaluate common support and preserve direction conflicts, not impute same-day synchrony. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q055",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cpi_commodity_delay.py` actual CPI/commodity delayed proxy; `src/quantai/research/cpi_regime_negative_control.py` negative-control context, not consensus. Implement frozen prior-only simple CPI expectation and vintage actuals, or licensed contemporaneous consensus; independently score surprise with publication times, separate revised CPI. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q056",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`reports/financial_sec_annual_asset_turnover_guide.md` same accession annual tagged numerator/denominator and conservative acceptance/capture gate; no actual SEC retrieval. Authorized issuer accession-level annual and quarterly earnings, as-observed submission/acceptance clock, restatements and amendments; no inference from fiscal reporting date. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q057",
@@ -444,13 +483,17 @@
       "id": "Q059",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/macro_fx_alignment.py` explicit actual capture vs release-lag proxies, `src/quantai/data/bls_macro_source.py` native macro data. Implementation pending: per-event known scheduled release, actual publication and correction timestamps with immutable historical versions; source clock cannot be guessed from monthly label. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q060",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/cftc_macro_ridge_exploratory.py` and `macro_evidence_calibration.py` finite-cohort fixed examined model; `reports/cpi_commodity_delay_guide.md` descriptive sensitivity. Preregister new model/hypotheses, common sample, placebo dates and event identification assumptions; independently hold out future data and refrain from causal inference without design. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q061",
@@ -552,19 +595,25 @@
       "id": "Q073",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`reports/paper_option_expiry_guide.md`, `src/quantai/paper_option_expiry/replay.py` generated expiry/settlement, not full market assignment process. Actual contract style, exercise/assignment notice and settlement rules with dated events, early assignment, corporate actions and no unsubstantiated netting. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q074",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`reports/paper_cash_funding_review_guide.md`, `reports/paper_borrow_evidence_guide.md` separated fictional financing lanes. Integrate dated accruals, margin/deleveraging, borrow and recall into portfolio-level net NAV and reconcile independent broker evidence; no real leveraged accounting established. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q075",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`reports/paper_borrow_evidence_guide.md` generated borrow evidence/eligibility, not actual stock access. Authorized venue/security-specific lendable quantity, locate/borrow fees, recalls and time-varying availability; withhold shorts absent evidence. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q076",
@@ -602,7 +651,9 @@
       "id": "Q080",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`reports/paper_collateral_haircut_guide.md`, `src/quantai/paper_collateral_haircut/replay.py` generated collateral haircut scenarios. Actual account agreement eligible currency/instrument, FX marks, concentration and segregation rules, independent margin reconciliation and no unstated collateral fungibility. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q081",
@@ -637,7 +688,9 @@
       "id": "Q085",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/crypto_volume_rank_robustness.py` reported-volume sensitivity, `src/quantai/research/crypto_venue_liquidity.py` fictional venue separation, not wash-trade detection. Authentic permissible order-book and trade evidence with sequence provenance, independent venue quality evidence; report volume separately from executable depth and never infer wash trading from discrepancy alone. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q086",
@@ -659,13 +712,17 @@
       "id": "Q088",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`src/quantai/data/crypto_source_identity_sensitivity.py` source identity sensitivity, not native chain contract/migration ledger. Implementation pending: stable chain-contract-token unit registry with effective migration/redenomination ratio, proof of entitlement and historical publication, independent reconciliation. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q089",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`reports/financial_validity_crypto_venue_liquidity.md` fictional venue capital separation, not fork and airdrop entitlement. Implementation pending: dated chain snapshot, wallet/venue-entitlement policy, settlement and observed realizability, no invented distribution prices; rights-cleared historical records needed. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q090",
@@ -735,19 +792,25 @@
       "id": "Q098",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`src/quantai/research/crypto_perpetual_economics.py` discrete supplied funding/collateral, distinct from DeFi loans. Implementation pending: historical authorized protocol lending/rate panel, accrued debt/collateral, liquidation threshold, gas and smart-contract exposure; research-only simulation. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q099",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/option_chain_calibration.py` stipulated European normalized no-arbitrage grid, not actual crypto volatility. Authorized timestamped crypto option quotes, underlying, exercise/settlement terms and fees; calibrate market subset with bid/ask uncertainty and out-of-sample diagnostics. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q100",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/crypto_joint_rank_availability.py` fixed top-40 rank/clock sensitivity; `src/quantai/data/crypto_source_identity_sensitivity.py` existing fixed source variants. Freeze explicit venue/universe regime rules before prospective later evaluation and retain closures/delisting and transfer uncertainty; no historical model selection promoted. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q101",
@@ -777,7 +840,9 @@
       "id": "Q104",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cross_session_alignment.py` exposes `carry_audit` and separate prior available labels, previous actual 118 false-fresh carry discrepancy preserved. Integrate explicit native age/stale flags into all decision features, withhold stale behavior by per-source policy and independently replay source outages. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q105",
@@ -791,13 +856,17 @@
       "id": "Q106",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/backtest/depth_cost_audit.py` scoped hypothetical depth/cost; `src/quantai/research/crypto_venue_liquidity.py` stipulated quote/balance clocks. Rights-cleared ordered exchange quote/event sequence with native clock error, receipt times, sequence gaps and simultaneous support; bind fills only to executable synchronized state. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q107",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/private_market_ohlcv.py` validates declared bar support, `src/quantai/backtest/financial_execution.py` hypothetical execution not intrabar path. Implementation pending: distinguish ambiguous same-bar high/low stop versus limit ordering with interval P&L/fill bounds or licensed event sequence; no guessed optimistic ordering. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q108",
@@ -811,7 +880,9 @@
       "id": "Q109",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/provider_attestation.py` hash pinned envelopes and `src/quantai/research/ci_source_policy_drift.py` source-policy identity, not observed outage history. Implementation pending: per-source outage/schema change/version event log, publish missingness and explicit semantic migration; verify real incident recovery without silently substituting history. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q110",
@@ -825,7 +896,9 @@
       "id": "Q111",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`src/quantai/data/coinmetrics.py` native noncommercial crypto archive and `src/quantai/data/crypto_source_identity_sensitivity.py` source sensitivity; no independent numerator/denominator vintage register. Rights-cleared native circulating supply and price vintage plus rounding, units, coverage and token identity; implement prior-observed rank using original denominator, never revised supply backfill. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q112",
@@ -847,49 +920,65 @@
       "id": "Q114",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/equity_causal_dataset.py` causal feature/label separation with local fixtures; `cross_session_alignment.py` carry falsification. Make campaign-wide imputation a frozen, explicit past-only rule; fit any imputer on development data, show missing feature flags and historical as-observed boundaries. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q115",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q116",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed snapshots, `src/quantai/data/manifest.py` SHA-256 admission. Implementation pending: incremental partition/source-version manifest with dedupe, retention and recovery; measure disk bytes, peak RSS and deterministic rebuild before deletion of anything. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q117",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/provider_attestation.py` bounded envelope and `src/quantai/research/validation_change_control.py` revision handoff; no per-provider semantic migration catalogue. Implementation pending: source-specific schema/semantic version register and reproducible transformations with explicit break conditions and historical parser replay. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q118",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/futures_economics.py` explicitly signed ticks, `src/quantai/data/bis_policy_rate.py` native rates; equity parser has different positive-price domain. Validate signed futures/rates with asset-specific cash-P&L convention, prohibit log/simple return on zero crossing when undefined, and integrate asset type before admission. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q119",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/equity_membership_vintage.py`, `equity_restatement_footprint.py`, `crypto_volume_rank_robustness.py` source disagreements and support; `reports/source_coverage_web_guide.md` scoped display. Produce source-specific coverage, gap frequency, revision rates, measurement denominators and independent divergence; validate outages/schema drift and avoid conflating agreement with truth. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q120",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/data/private_market_ohlcv.py` bounded user-owned local input, `reports/source_rights_review_guide.md`, `reports/stdlib_source_portability.md` local alternatives. Authorized independently restorable source export with exact hashes, source contract and access expiry plus fallback semantics; reproduce after simulated endpoint loss without new unauthorized access. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "milestone": "DOT-review-data"
     },
     {
       "id": "Q121",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated issue-clock joint price/filing/macro feature panel; no fitted model or rights-cleared historical panel. Evidence: reports/financial_issue_clock_feature_panel_guide.md. Prior review: Freeze a versioned as-of feature family (prior-value/market, accession asset-turnover and publication-aware macro); bind security/issuer and session clocks; compare price-only, price+fundamental, price+macro and full on identical admitted cohorts. Report missing/late features, net economics and costs. Use generated interfaces until rights and historical source clocks are established; SEC previously refused access. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q122",
@@ -910,7 +999,9 @@
       "id": "Q124",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Choose benchmark per intended product: buy/hold total-return equity benchmark, spot crypto buy/hold with same quote/venue, FX carry only with matched tradable forward/roll data and financing, duration-matched rate comparator only with total return/roll. Freeze comparable clocks/costs and include cash/no action. No comparison of executable P&L to indicative reference series. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q125",
@@ -940,7 +1031,9 @@
       "id": "Q128",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Generated prior-only frozen feature drift support and missingness review; no empirical monitoring calibration or outcome degradation claim. Evidence: reports/financial_issue_clock_feature_panel_guide.md. Prior review: Per feature/instrument type, freeze development quantile bins, missingness and scaling; track issue-clock coverage, PSI or distance with fixed zero-bin smoothing, counts and effective support per future window. Distinguish drift magnitude from outcome degradation, quarantine unsupported features, never refit bins on future evaluation. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q129",
@@ -962,7 +1055,9 @@
       "id": "Q131",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Register fixed era/calendar splits, pre-era train/calibration and separate outcomes. Report all windows including support/warmup and net return uncertainty; no best-era selection or causal claim. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q132",
@@ -976,7 +1071,9 @@
       "id": "Q133",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "Define common causally available feature units and two source/target clocks, freeze source-only scaler/model, measure target zero-shot vs target simple baseline and separately labeled adaptation. No pooled target retraining, no reopened crypto holdout or inference across mismatched currencies. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q134",
@@ -990,31 +1087,41 @@
       "id": "Q135",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "Start one separately approved 10-K/8-K accession feature using acceptance + conservative availability, source/issuer match, section coverage and declared text-use rights. Freeze small vocabulary/negation or lightweight model; compare incremental economic utility and lag placebo on development only. No article scraping or LLM-driven return claim. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q136",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "On a frozen admitted model, issue-time feature store and versioned scaler/model, report local sensitivity and global grouped conditional permutation with dependence-aware uncertainty and repeatability, economic hypothesis and off-manifold flags. Association is not causality. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q137",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "After safe CPU/runtime gate, cap input/sample/grid; compare one ridge and one candidate model with measured wall time, peak RSS and GPU VRAM if actually used, same data and fixed seeds. Report incremental development metric per resource and failed runs; no paid cloud. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q138",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "Only after baseline and rights gates, review one small model's exact license, data overlap and weight provenance; pin weights/tokenizer and cost, freeze zero-shot task and compare simple benchmark on permitted prospective holdout. Skip if no credible hypothesis or resource headroom. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q139",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed prior-only volatility event calibration on disjoint blocks uses identical supported rows for smoothed conditional estimates and prevalence baseline, with exact Brier, log loss, bin counts and abstention. Conditional metric worse here; actual macro/event definition, statistically sufficient source-clock future evaluation and economic validation remain. Evidence: reports/financial_volatility_regime_probability_guide.md.",
+      "milestone": "DOT-regime-probability"
     },
     {
       "id": "Q140",
@@ -1135,7 +1242,9 @@
       "id": "Q155",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Once owner authorizes, give a qualified independent reviewer the version-pinned minimal rights-cleared packet and separately released outcomes; reviewer records environment, reproduction disagreements, assumptions, independent conclusions and consent. No manufactured signoff. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q156",
@@ -1287,13 +1396,17 @@
       "id": "Q176",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "financial_forecast_economic_guide.md: paired forecast and conditional net utility, prospective market execution support remains. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q177",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "backtest/attribution.py and financial_factor_stress_audit.md: regression and conditional factor/issuer P&L distinct from complete realized factor, selection, FX, cash and execution bridge. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q178",
@@ -1314,19 +1427,25 @@
       "id": "Q180",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "validate/bootstrap.py and A2/Horizon diagnostics: uncertainty machinery not complete confidence intervals for all financial report metrics under dependence. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q181",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Risk Studio fit metrics explicitly labeled; independent prior-only generated allocation comparison; actual market backtest remains gated. Evidence: reports/financial_fit_vs_prior_allocation.md. Prior review: Risk Studio labels plus separate causal allocation must be verified surfaced together; no out-of-sample claim from selected weights on fit data. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q182",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "signed risk-budget B16 and signed factor stress do not produce separately governed causal long/short funded targets with actual positions. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q183",
@@ -1412,19 +1531,25 @@
       "id": "Q193",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "financial_factor_stress_audit.md reports signed gross/net exposures; dated financing limits and integrated leverage path remain. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q194",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "factor_stress_audit.py aggregates declared issuer/sector/currency; actual economic issuer links and concentration against mandate not verified. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q195",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "B15 withholds unsupported NAV and gaps; actual stale marking of held portfolio and data-age/valuation policy remain. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q196",
@@ -1454,13 +1579,17 @@
       "id": "Q199",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Bounded hypothetical tax-lot charge comparison retains separate stated assumptions; jurisdiction, actual tax, holdings and account evidence remain. Evidence: reports/financial_remaining_risk_review.md. Prior review: Bounded lot sensitivity herein for positive-gain-only fictional rates; actual tax basis, fee ladder, jurisdiction, netting, holding periods and multi-period allocation remain. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q200",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "B14 fixes mandate per run, does not implement dynamic dated change and predecessor decisions. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q201",
@@ -1514,13 +1643,17 @@
       "id": "Q207",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "outside-support horizon stress isolates P&L shock; execution-depth and lock constraints exist separately; joint discontinuous shock and liquidation path not yet shown. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q208",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "PSD stress and regime sensitivity; no prospective validation of crisis correlation. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q209",
@@ -1574,7 +1707,9 @@
       "id": "Q215",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "financial_validity_crypto_venue_liquidity.md models trapped custody and claim resolution; actual counterparty/default netting/recovery and legally verified claims not modeled. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q216",
@@ -1588,7 +1723,9 @@
       "id": "Q217",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "signed factor polytope and B17 regime scenarios; no calibrated joint crisis distribution or actual factor correlations. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q218",
@@ -1602,7 +1739,9 @@
       "id": "Q219",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "educational mapping to Basel market-risk terms remains documentation work, but no research software metric can establish prudential approval, model approval or regulatory capital compliance. Review: reports/financial_remaining_risk_review.md.",
+      "milestone": "DOT-review-risk"
     },
     {
       "id": "Q220",
@@ -1652,7 +1791,9 @@
       "id": "Q226",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/portfolio/multibar_execution.py`, `src/quantai/paper_session_tif_evidence/review.py`; [M760](extension_760_milestones.md) reports 120 static prefix brackets and 18 fresh-target paths; 1/3/5 refresh bars reached tracking tolerance 0/24, 17/24, 22/24. [Session/TIF](paper_session_tif_evidence_guide.md) records overnight DAY partial2/residual3 unresolved until explicit terminal, and GTC across sessions. B2 cash-funded model still explicitly expires unfilled orders after one bar. Repeated targets are not surviving fixed orders. Integrate one causal multi-session order/reservation lifecycle under consistent policy and dated venue calendars; real fill evidence remains missing. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q227",
@@ -1666,7 +1807,9 @@
       "id": "Q228",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "`src/quantai/backtest/costs.py` uses aggregate square-root participation impact; `src/quantai/backtest/depth_cost_audit.py` independently isolates displayed spread/depth/fees, but static consumption is not price response. [Execution depth](financial_validity_execution_depth.md) documents conditional synthetic comparator only. Fit distinct temporary execution concession and permanent mid-price response plus decay/carryover on rights-cleared timestamped trade/order/market histories; validate out-of-sample alternative impact forms with predeclared controls. No calibrated causal decomposition currently evidenced. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q229",
@@ -1688,7 +1831,9 @@
       "id": "Q231",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated support-gated market trade VWAP and elapsed-time quote-midpoint TWAP with exact signed filled-only costs, explicit gap/late withholding and unmarked whole-intent residual. Authorized intraday trade/quote coverage, session/auction conventions and independent fill records remain. Evidence: reports/financial_intraday_benchmark_guide.md.",
+      "milestone": "DOT-intraday-benchmark"
     },
     {
       "id": "Q232",
@@ -1702,7 +1847,9 @@
       "id": "Q233",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/research/crypto_venue_liquidity.py`, `src/quantai/paper_cross_venue_exposure/review.py`; [venue example](financial_validity_crypto_venue_liquidity.md) normalizes quote pair denominations, initially apparent USD 2.40 reference gap is not arbitrage; local withdrawal shortfall 150 USDQ despite assets elsewhere. [Cross-venue exposure](paper_cross_venue_exposure_guide.md) withholds global scope on stale/contradictory claims and duplicate logical intent. No constrained competing venue order allocation/routing on same economic intent with simultaneity, independent capacity, fee tiers, local cash, latency, order identities and no instantaneous fungibility. Need legally authorized synchronized venue data and fee/rule evidence even for research replay. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q234",
@@ -1780,34 +1927,40 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B1",
-      "remaining": "Separate opening commitment; independent actual balance evidence still needed."
+      "milestone": "DOT-followup",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: Separate opening commitment; independent actual balance evidence still needed."
     },
     {
       "id": "Q244",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B2",
-      "remaining": "Cash-funded modeled balances; real receivables/payables/reservations require account source."
+      "milestone": "DOT-followup",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: Cash-funded modeled balances; real receivables/payables/reservations require account source."
     },
     {
       "id": "Q245",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: `src/quantai/paper_settlement_boundary/review.py`, `src/quantai/research/account_statement_bridge.py`; [M2160](paper_settlement_boundary_guide.md) has explicit different fictional calendars ALPHA due Jan7 vs BETA Jan6, failed 502-cent obligation remains pending until separate payment. [Statement bridge](financial_validity_account_statement_bridge.md) independently retains due/observed clocks and overdue payable. Actual effective-dated instrument/venue/jurisdiction convention and holiday/exception calendars, source contract and custodian settlement records; never auto-settle on contractual due date. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q246",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: `src/quantai/research/account_statement_bridge.py`, `scripts/reconcile_account_statement.py`; [statement bridge](financial_validity_account_statement_bridge.md) four independently pinned fictional role exports; two actual local CLI receipts 7,362 bytes, SHA256 41c78cf96cf1e727f286b9470d8775a7645aa20feec09eef8db27efd2995de8f; adverse receipt detects five exceptions rather than balancing them. Source-role separation and hashes do not establish independent issuer. Need authorized real executed-fill, activity and opening/closing account statements with independent source ownership, coverage, event IDs and actual reconciliation sign-off. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q247",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: `src/quantai/research/account_statement_bridge.py`; same [statement witness](financial_validity_account_statement_bridge.md) reconciles separate -2-cent cash fee adjustment after matched settlement, keeps original execution fee and correction IDs. `src/quantai/paper_statement_revision/review.py` [M1920](paper_statement_revision_guide.md) preserves prior 3,467-cent fictional receipt despite new changed fee and unsupported notices. Complete actual broker correction/commission scheme, including partial trade bust, cross-currency adjustment, multiple effective/observed dates and native original/revised statement views; authorization and real examples. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q248",
@@ -1821,25 +1974,33 @@
       "id": "Q249",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/paper_fx_cash_settlement/review.py`, [M2504 guide](paper_fx_cash_settlement_guide.md) supplied USD debit and delayed JPY credit remain separate; final USD12,725 cents, EUR2,495 cents, JPY16,000 only after matching each observed leg. No netting and no executable FX valuation. Statement bridge is single-currency. Integrate attributable trade-time vs settlement-time realized conversion, reporting-currency translation/P&L and funding costs on actual separately captured FX and account clocks, fees and currency obligations. Current lane does not compute FX value/risk; rates are fictional. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q250",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/paper_action_entitlement/review.py`, `src/quantai/paper_dividend_distribution/review.py`; [M2120](paper_action_entitlement_guide.md) 30-cent dividend receivable remains pending until separate payment; 17-cent fractional cash-in-lieu received separately. [Distribution](paper_dividend_distribution_guide.md) separates gross1,000, withheld150, fee10, payout840 and later refund50. Independent actual action notices, ownership at record date/settlement convention, ex/pay/capture clocks, custodian cash evidence and treatment of withholding/revisions and complex actions; current hypothetical source lanes not merged into actual trade ledger. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q251",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/paper_stock_lot_evidence/review.py`; [M2744](paper_stock_lot_evidence_guide.md) exact supplied allocations: acquired7/disposed4/remaining3, cost501, allocated201, retained300 cents; net proceeds458, difference257; over-disposal withholds. Actual acquisition and disposal statements, elected allocation method and documented jurisdiction-specific tax/holding-period/wash-sale/split/fees/FX adjustments reviewed by qualified party; no tax liability or filing claim. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q252",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: `src/quantai/research/account_statement_bridge.py`, `src/quantai/paper_settlement_revisions/review.py`; [statement witness](financial_validity_account_statement_bridge.md) full observed reversal/rebook of 3,030 cents, distinct fee correction and exact event identities; [M2400](paper_settlement_revisions_guide.md) restores BETA payable502 then removes only on observed rebook, preserving original economic obligation. Native real fill bust/reversal/partial correction lineage and independent immutable audit of opening/closing snapshots and activity; equal aggregate cash alone must not settle contradictory history. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q253",
@@ -1854,38 +2015,48 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
-      "milestone": "DOT-F14"
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q255",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/forward_paper/schedule.py`, `src/quantai/paper_microstructure/engine.py`, `src/quantai/backtest/depth_cost_audit.py`; [forward paper](forward_paper_guide.md) requires prior exact timestamped source evidence, only later observed quote can fill; [microstructure](paper_microstructure_guide.md) generated queue debit3, filled10, cancelled2, rejected108; depth comparator is fictional. Prospective preregistered non-transacting shadow study on authorized read-only observed market data, venue fee and rule schedules, independent order/reject/fill evidence or defensible queue bounds; no matching engine connectivity/live capital. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q256",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/paper_incident_recovery/review.py`, `src/quantai/paper_risk_audit/audit.py`, `src/quantai/paper_status_reconciliation/ledger.py`; [M1544](paper_incident_recovery_guide.md) reservation case wire36 has three known open/reserved lots and ambiguous intent; later observed zero reservation plus exact closure is narrow evidence, risk remains held. [Operational review](paper_operational_acceptance_guide.md) all six generated scenarios withheld. Actual independently observed cancel acknowledgement/terminal residual and all-venue sequence coverage, source recovery, actor sign-off and reconciliation of unknown pending exposure; no automatic restart or execution authority. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q257",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/forward_checkpoint/core.py`, `src/quantai/research/pilot_output_handoff.py`, `scripts/backup_private_pilot_outputs.py`; [M1216](forward_checkpoint_guide.md) records prefix/append replay equivalence, exact source pins, no overwrite; [handoff](pilot_output_handoff_guide.md) canonical archive restore verifies a strictly scoped generated output inventory and explicitly withholds current-source replay without original evidence. Separate durable authorized storage including source/version, dependencies, real input pins, and data rights; actual disaster-restore drill from independent failure domain with measured recovery objectives and completeness \u2014 local generated output-only backup is not full project continuity. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q258",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated independent opening/closing/fill/cash statement reconciliation with exact exceptions; no external operational review or live account. Evidence: reports/financial_validity_account_statement_bridge.md. Prior review: `src/quantai/research/account_statement_bridge.py`; [statement bridge](financial_validity_account_statement_bridge.md) generated adverse CLI produced five exceptions (fee mismatch, cash delta, reservation delta, missing pending record, partial activity), with issue category/severity, owner role and hashed reference; complete result withheld. Assign actual accountable person with response deadlines, issue disposition, documented resolution evidence, review/approval and follow-up on authorized real exceptions; role label alone is not a completed remediation. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q259",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "`src/quantai/paper_operational_acceptance/evaluate.py`; [M1760](paper_operational_acceptance_guide.md) six generated interruption cases all withheld; pure all-true test oracle grants manual evidence-review eligibility only, never trading permission. [Statement bridge](financial_validity_account_statement_bridge.md) local generated comparison is not external review. Authorized independent domain reviewer must perform supervised offline reconciliation against anonymized actual sample statements, document failure/recovery and exceptions and sign scope-specific acceptance. No such review is currently evidenced. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "milestone": "DOT-review-execution"
     },
     {
       "id": "Q260",
@@ -1951,7 +2122,9 @@
       "id": "Q268",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Require independently authorized pseudonymous entity groups with provenance and linkage-error limits; cluster split/inference or bound across plausible groupings, count transaction and entity support separately. Never reconstruct personal identity, and do not use community membership as proof of common owner. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q269",
@@ -1965,67 +2138,89 @@
       "id": "Q270",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Freeze chain-specific task ontology, native clocks, transaction/contract/entity units and known/unknown label rules on separate licensed data, compare chain-specific baselines and source-only transfer. Bitcoin metrics must not become Ethereum claims. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q271",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "A genuinely future-period authorized cohort with independently documented feature/label clocks, frozen score threshold and review capacity. Unknown labels remain unknown; fixed-budget performance and analyst cost uncertainty per period, not current detection claim. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q272",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "existing_negative_result_preserved",
+      "remaining": "Existing H4 historical negative remains; no new difficulty/price forecast or claimed performance. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q273",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Alternative supplied price paths include discontinuous jumps; no fitted fat-tailed distributions or calibrated volatility regimes. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q274",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Alternative supplied difficulty paths; no independent-period model fit or error bands. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q275",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Separate supplied fee reward per block and subsidy; observed time-aligned fee distributions remain absent. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q276",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Explicit integer height-based subsidy boundaries, differing supplied scenario dates; not actual Bitcoin block-time forecast. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q277",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Conditional cooling, idle power, uptime, curtailment, supplied peak demand and tariff/fixed costs; no actual metering, facility or tax evidence. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q278",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Separately discounted project versus financed cash flow, capex, stipulated replacement/resale, depreciation and completeness gate; no actual equipment or tax evidence. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q279",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Stipulated payout multiplier, delay, pending reward, haircut and ownership/cash separation; no calibrated probability or live pool. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q280",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Isolated offline research-only lane, not marketed as product or operational mining. Independent buyer demand and market/energy relevance remain unverified. Evidence: reports/financial_validity_mine_lifecycle_economics.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q281",
@@ -2038,25 +2233,33 @@
       "id": "Q282",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "First define product need and trust boundary; if hosting justified, per-tenant identity/authorization, tenant-bound job/store IDs, quotas, immutable access log and delete policy; reject cross-tenant read/write/export attempts. Keep current product local until a separate release decision. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q283",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "Explicit exact origin and method/header policy in separate private configuration, no wildcard credential path, fail closed on absent tenant scope, preflight/CSRF review. Public demo compatibility preserved or clearly versioned; no hosting now. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q284",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Keep catalog and local jobs clearly separate. If customer proof justifies service, implement scoped job admission/queue/cancellation, durable idempotence, resource/time quota and private artifact handling. Never train on arbitrary untrusted payload in public request. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q285",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Voluntary pseudonymous analyst tasks with comparable baseline/candidate, frozen packets, both task orders, observed errors/time/aborts and withdrawal. Independent review, no personal or account data; user-approved contact only. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q286",
@@ -2078,7 +2281,9 @@
       "id": "Q288",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "First obtain consented schema and terms from an actual pilot; map one local CSV schema with unit/currency, null, time and corporate-action behavior; reconcile exact source totals and rejects. Parquet only if requested and lawful; no broker/provider credential integration. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q289",
@@ -2092,7 +2297,9 @@
       "id": "Q290",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Scoped local-first threat model (untrusted files, paths, archive expansion, sensitive output, software supply chain), prioritized OWASP controls and independent review of actual supported distribution. No public assurance label from tests or scan counts. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q291",
@@ -2106,7 +2313,9 @@
       "id": "Q292",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "reviewed_implementation_pending",
+      "remaining": "Keep keys out of local pilot. If separately approved provider integration, define read-only minimum scopes, OS credential store or managed secrets, owner/rotation/revocation, no plaintext logs/backups, explicit exposure/incident procedures. No account access now. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q293",
@@ -2120,19 +2329,25 @@
       "id": "Q294",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fresh scoped exact installed/pinned version review and vendor-fixed artifacts when authorized; verify candidate wheel and reachability, isolated runtime smoke, preserve old receipts and block affected optional stack until supported. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q295",
       "priority": "P2",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Observed successful hosted Linux CPU dependency profile pinned; no hash-locked full supply-chain assurance, unresolved advisories. Evidence: reports/financial_ci_cpu_profile.md. Prior review: Narrow supported CPU profile, exact artifact hashes/platform conditional pins and lock-constrained CI installation, isolated reproducible environment receipt. GPU graph stack separate; do not replace active environment or assume version pin equals artifact identity. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q296",
       "priority": "P2",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "CI actions pinned to immutable resolved commits; no deployment or external security assurance. New pin verification awaits normal hosted CI. Evidence: reports/financial_ci_cpu_profile.md. Prior review: Verify each official upstream commit SHA belongs to its own repo and matches reviewed release; pin all uses, document release comments/update mechanism and minimal workflow permissions. Validate in separately approved CI; avoid guessed SHAs or changing workflow triggers. GitHub [secure use guidance](https://docs.github.com/en/actions/reference/security/secure-use) explicitly recommends full-length pins. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-followup"
     },
     {
       "id": "Q297",
@@ -2146,7 +2361,9 @@
       "id": "Q298",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Target one onboarding + result interpretation task with Windows Narrator/NVDA, accessible chart alternatives, focus order and live error/status; consented analyst feedback where possible. Record actual observations and limitations, not WCAG certification. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q299",
@@ -2236,7 +2453,9 @@
       "id": "Q310",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Consented pilot starts/completions/repeat use, genuine time/error savings and actual willingness-to-pay evidence; record declined/withdrawn pilots too. Use real revenue only if truly received and legally authorized. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q311",
@@ -2258,7 +2477,9 @@
       "id": "Q313",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "blocked_external_evidence",
+      "remaining": "Independent finance/econometrics reviewer documents total-return/benchmark, inventory, leverage/financing, execution, inference and unknown-label assumptions, objections and agreed changes; separately distinguish software QA and regulated compliance. Review: reports/financial_remaining_research_product_gaps.md.",
+      "milestone": "DOT-review-research"
     },
     {
       "id": "Q314",

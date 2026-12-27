@@ -329,7 +329,7 @@ export default function RiskStudioPage() {
         right={
           <>
             <Badge tone="teal">synthetic returns</Badge>
-            <Badge tone="muted">{API_BASE ? "live API" : "static demo"}</Badge>
+            <Badge tone="muted">{API_BASE ? "connected API" : "static demo"}</Badge>
           </>
         }
       >
@@ -337,10 +337,12 @@ export default function RiskStudioPage() {
         weight heat-map. HRP links assets by √((1−ρ)/2) and splits capital by inverse cluster variance; min-CVaR solves
         the Rockafellar–Uryasev linear programme.
       </PageIntro>
-      <SnapshotNotice>Static Risk Studio results use synthetic return-set snapshots. API portfolio requests use the connected server implementation; neither mode provides live market forecasts.</SnapshotNotice>
+      <SnapshotNotice>Static Risk Studio results use synthetic return-set snapshots. The fitted portfolio, frontier, risk, Sharpe and stress-window metrics below use the same full return sample as weight selection. They are in-sample descriptions, not held-out investment performance or live forecasts. A separate prior-only allocation replay is documented in the local research guide.</SnapshotNotice>
+
+      <p className="mb-4 text-xs"><a className="text-money underline" href="https://github.com/Rameshwor34/quantai/blob/main/reports/financial_fit_vs_prior_allocation.md">Read the separate, local prior-only allocation methodology and synthetic replay</a></p>
 
       {index ? <div className="mb-4"><EvidenceVersion index={index} section="risk"/></div> : null}
-      {currentSet ? <p className="mb-4 text-xs"><a href="#risk-forecast-diagnostics" className="text-money underline">Explore prior-only risk forecast diagnostics</a></p> : null}
+      {currentSet ? <p className="mb-4 text-xs"><a href="#risk-forecast-diagnostics" className="text-money underline">Explore separate prior-only equal-weight risk forecasts</a></p> : null}
       {currentSet ? <p className="mb-4 text-xs"><a href="#execution-capacity-workbench" className="text-money underline">Explore hypothetical execution capacity</a></p> : null}
       {indexError ? (
         <div className="mb-4">
@@ -416,9 +418,9 @@ export default function RiskStudioPage() {
                 {loading ? " Updating requested settings." : error ? " Latest request failed; retry to update." : " Results do not match selected settings."}
               </div> : null}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-                <StatTile label="Exp. return / yr" value={fmtPct(payload.metrics.ann_return, 1, true)} tone="amber" hint={`${METHOD_LABELS[payload.config.method] || payload.config.method} · α ${payload.config.alpha.toFixed(2)}`} />
-                <StatTile label="Volatility / yr" value={fmtPct(payload.metrics.ann_vol, 1)} tone="teal" hint={`${payload.n_obs} observations`} />
-                <StatTile label="Sharpe" value={fmtNum(payload.metrics.sharpe, 2)} tone="amber" hint={`Max drawdown ${fmtPct(-payload.metrics.max_drawdown, 1)}`} />
+                <StatTile label="Fit mean / yr" value={fmtPct(payload.metrics.ann_return, 1, true)} tone="amber" hint={`${METHOD_LABELS[payload.config.method] || payload.config.method} · α ${payload.config.alpha.toFixed(2)}`} />
+                <StatTile label="Fit vol / yr" value={fmtPct(payload.metrics.ann_vol, 1)} tone="teal" hint={`${payload.n_obs} observations`} />
+                <StatTile label="Fit Sharpe" value={fmtNum(payload.metrics.sharpe, 2)} tone="amber" hint={`Max drawdown ${fmtPct(-payload.metrics.max_drawdown, 1)}`} />
                 <StatTile label={`VaR ${Math.round(payload.config.alpha * 100)}%`} value={fmtPct(payload.VaR, 2)} tone="teal" hint={`VaR 95% ${fmtPct(payload.var_95, 2)}`} />
                 <StatTile label={`CVaR ${Math.round(payload.config.alpha * 100)}%`} value={fmtPct(payload.CVaR, 2)} tone="teal" hint={`CVaR 95% ${fmtPct(payload.cvar_95, 2)} · daily`} />
                 <StatTile
@@ -439,7 +441,7 @@ export default function RiskStudioPage() {
                 </Panel>
               </div>
 
-              <Panel title="Method comparison" subtitle="Same returns set, same bounds and α. Highlighted row = current method.">
+              <Panel title="Fitted method comparison" subtitle="Same full fit sample, same bounds and α. Highlighted row = current method.">
                 <div className="overflow-x-auto">
                   <table className="data">
                     <thead>
@@ -479,7 +481,7 @@ export default function RiskStudioPage() {
                 <Panel title="Rolling VaR / CVaR" subtitle={`60-day trailing historical window · ${Math.round(payload.config.alpha * 100)}% confidence`}>
                   {rollingOption ? <EChart label="Line chart of rolling VaR and CVaR" option={rollingOption as EChartsCoreOption} height={250} /> : <p className="text-xs text-muted">Not enough observations.</p>}
                 </Panel>
-                <Panel title="Stress windows" subtitle="Worst non-overlapping 20-day windows of the weighted portfolio.">
+                <Panel title="Stress windows" subtitle="Worst non-overlapping 20-day windows of the full-sample fitted portfolio (descriptive, not forward risk).">
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     {payload.stress.length === 0 ? <p className="text-xs text-muted">Not enough observations.</p> : null}
                     {payload.stress.map((s, i) => (

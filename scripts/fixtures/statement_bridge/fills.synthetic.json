@@ -1,0 +1,52 @@
+{
+  "schema": "quantai.statement-fills-export.v1",
+  "role": "fills",
+  "source_id": "EXECUTION_EXPORT",
+  "account": "ACCOUNT_DEMO",
+  "currency": "USD",
+  "captured_at": "2026-01-02T00:01:02Z",
+  "coverage": "complete_declared",
+  "from_at": "2026-01-02T00:00:00Z",
+  "through_at": "2026-01-02T00:01:00Z",
+  "rows": [
+    {
+      "fill_id": "BUY_A",
+      "instrument": "ALPHA",
+      "side": "buy",
+      "quantity_atomic": 3,
+      "price_minor_per_major": 1000,
+      "gross_minor": 3000,
+      "fee_minor": 30,
+      "trade_at": "2026-01-02T00:00:10Z",
+      "due_at": "2026-01-02T00:00:15Z",
+      "sequence": 1,
+      "observed_at": "2026-01-02T00:00:11Z"
+    },
+    {
+      "fill_id": "SELL_A",
+      "instrument": "ALPHA",
+      "side": "sell",
+      "quantity_atomic": 1,
+      "price_minor_per_major": 1100,
+      "gross_minor": 1100,
+      "fee_minor": 10,
+      "trade_at": "2026-01-02T00:00:20Z",
+      "due_at": "2026-01-02T00:00:25Z",
+      "sequence": 2,
+      "observed_at": "2026-01-02T00:00:21Z"
+    },
+    {
+      "fill_id": "BUY_B",
+      "instrument": "BETA",
+      "side": "buy",
+      "quantity_atomic": 5,
+      "price_minor_per_major": 2000,
+      "gross_minor": 1000,
+      "fee_minor": 10,
+      "trade_at": "2026-01-02T00:00:50Z",
+      "due_at": "2026-01-02T00:01:20Z",
+      "sequence": 3,
+      "observed_at": "2026-01-02T00:00:51Z"
+    }
+  ]
+}

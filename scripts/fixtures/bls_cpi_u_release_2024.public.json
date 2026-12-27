@@ -1,0 +1,105 @@
+{
+  "schema": "quantai.bls-archived-headline-cpi-u-sa-2024-v1",
+  "source": "U.S. Bureau of Labor Statistics",
+  "transcription_review_date": "2026-12-27",
+  "rights_source": "https://www.bls.gov/opub/copyright-information.htm",
+  "series": "CPI-U, all items, U.S. city average, seasonally adjusted one-month change; reported to 0.1 percentage point",
+  "rows": [
+    {
+      "month": "2024-01",
+      "embargo_et": "2024-02-13T08:30:00-05:00",
+      "release_id": "USDL-24-0265",
+      "headline_mom_bp": 30,
+      "source": "https://www.bls.gov/news.release/archives/cpi_02132024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-02",
+      "embargo_et": "2024-03-12T08:30:00-04:00",
+      "release_id": "USDL-24-0483",
+      "headline_mom_bp": 40,
+      "source": "https://www.bls.gov/news.release/archives/cpi_03122024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-03",
+      "embargo_et": "2024-04-10T08:30:00-04:00",
+      "release_id": "USDL-24-0653",
+      "headline_mom_bp": 40,
+      "source": "https://www.bls.gov/news.release/archives/cpi_04102024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-04",
+      "embargo_et": "2024-05-15T08:30:00-04:00",
+      "release_id": "USDL-24-0944",
+      "headline_mom_bp": 30,
+      "source": "https://www.bls.gov/news.release/archives/cpi_05152024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-05",
+      "embargo_et": "2024-06-12T08:30:00-04:00",
+      "release_id": "USDL-24-1123",
+      "headline_mom_bp": 0,
+      "source": "https://www.bls.gov/news.release/archives/cpi_06122024.pdf#page=1",
+      "reissue_note": "same_day_reissued_cpi_w_not_headline"
+    },
+    {
+      "month": "2024-06",
+      "embargo_et": "2024-07-11T08:30:00-04:00",
+      "release_id": "USDL-24-1325",
+      "headline_mom_bp": -10,
+      "source": "https://www.bls.gov/news.release/archives/cpi_07112024.pdf#page=1",
+      "reissue_note": "same_day_reissued_inpatient_hospital_not_headline"
+    },
+    {
+      "month": "2024-07",
+      "embargo_et": "2024-08-14T08:30:00-04:00",
+      "release_id": "USDL-24-1662",
+      "headline_mom_bp": 20,
+      "source": "https://www.bls.gov/news.release/archives/cpi_08142024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-08",
+      "embargo_et": "2024-09-11T08:30:00-04:00",
+      "release_id": "USDL-24-1864",
+      "headline_mom_bp": 20,
+      "source": "https://www.bls.gov/news.release/archives/cpi_09112024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-09",
+      "embargo_et": "2024-10-10T08:30:00-04:00",
+      "release_id": "USDL-24-2101",
+      "headline_mom_bp": 20,
+      "source": "https://www.bls.gov/news.release/archives/cpi_10102024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-10",
+      "embargo_et": "2024-11-13T08:30:00-05:00",
+      "release_id": "USDL-24-2303",
+      "headline_mom_bp": 20,
+      "source": "https://www.bls.gov/news.release/archives/cpi_11132024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-11",
+      "embargo_et": "2024-12-11T08:30:00-05:00",
+      "release_id": "USDL-24-2516",
+      "headline_mom_bp": 30,
+      "source": "https://www.bls.gov/news.release/archives/cpi_12112024.pdf#page=1",
+      "reissue_note": "not_noted"
+    },
+    {
+      "month": "2024-12",
+      "embargo_et": "2025-01-15T08:30:00-05:00",
+      "release_id": "USDL-25-0021",
+      "headline_mom_bp": 40,
+      "source": "https://www.bls.gov/news.release/archives/cpi_01152025.pdf#page=1",
+      "reissue_note": "not_noted"
+    }
+  ]
+}

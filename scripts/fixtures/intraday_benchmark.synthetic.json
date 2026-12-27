@@ -1,0 +1,19 @@
+{
+  "scope": "fictional_intraday_benchmark",
+  "venue": "FICTIONAL", "instrument": "A", "currency": "USD",
+  "start_ms": 0, "end_ms": 1000, "cut_ms": 1100,
+  "observation_complete": true, "trade_complete": true, "quote_complete": true,
+  "auction_excluded": true, "side": "BUY", "intent_lots": 10,
+  "trades": [
+    {"id":"T1","time_ms":100,"observed_ms":101,"price_minor":100,"lots":2},
+    {"id":"T2","time_ms":500,"observed_ms":502,"price_minor":110,"lots":8}
+  ],
+  "quotes": [
+    {"id":"Q1","start_ms":0,"end_ms":250,"observed_ms":251,"bid_minor":98,"ask_minor":102},
+    {"id":"Q2","start_ms":250,"end_ms":1000,"observed_ms":1001,"bid_minor":106,"ask_minor":110}
+  ],
+  "fills": [
+    {"id":"F1","time_ms":200,"observed_ms":201,"price_minor":103,"lots":2,"fee_minor":1},
+    {"id":"F2","time_ms":900,"observed_ms":901,"price_minor":109,"lots":4,"fee_minor":2}
+  ]
+}
