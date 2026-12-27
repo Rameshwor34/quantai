@@ -178,3 +178,6 @@ scripts/fixtures/statement_bridge/fills.synthetic.json -text whitespace=cr-at-eo
 scripts/fixtures/statement_bridge/manifest.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/statement_bridge/opening.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_tax_lots_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/issue_clock_fundamentals_generated.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/issue_clock_macro_generated.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/issue_clock_panel_generated.json -text whitespace=cr-at-eol,-blank-at-eof
