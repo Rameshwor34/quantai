@@ -1468,7 +1468,9 @@
       "id": "Q200",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B23",
+      "remaining": "Fictional strictly prior observed and effective version chain with declared source/revision/decision/predecessor digests, exact known-head vs active policy, native B19 changed mandate replay from prior held units and cash including stipulated settlement and withdrawal from prior free cash, no retroactive substitution or relaxation, withheld uncertifiable target. Actual signed mandate, held account, revision availability, liquidity, settlement and execution evidence remain."
     },
     {
       "id": "Q201",

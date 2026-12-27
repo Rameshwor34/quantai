@@ -596,6 +596,51 @@ def compare_lot_friction(payload: dict) -> dict:
     return body | {"receipt_sha256": sha(body)}
 
 
+def _replay_transition(payload, model, settled, previous, *, withdrawn=0):
+    """Exact common opening-state bridge; a stipulated withdrawal uses prior free cash only."""
+    settled = _integer(settled, "explicit prior receivable settlement")
+    withdrawn = _integer(withdrawn, "explicit hypothetical free cash withdrawal")
+    if previous is None:
+        if settled:
+            raise ValueError("first replay step cannot settle an unobserved previous claim")
+        if withdrawn:
+            raise ValueError("first replay step cannot withdraw from unobserved previous free cash")
+        return None
+    state = previous["closing_state"]
+    if clock(payload["decision_at"]) <= clock(previous["decision_at"]):
+        raise ValueError("replay decisions must be strictly increasing")
+    if payload["currency"] != previous["currency"] or payload["minor_digits"] != previous["minor_digits"]:
+        raise ValueError("replay common monetary unit cannot change")
+    if payload["opening_state_receipt_sha256"] != previous["closing_state_sha256"]:
+        raise ValueError("next opening claim must identify the previous simulated closing state")
+    if settled > state["unsettled_minor"]:
+        raise ValueError("cannot settle more than prior outstanding claim")
+    # Without a separately observed ordering, do not allow a withdrawal to
+    # rely on the stipulated intervening settlement or new sale proceeds.
+    if withdrawn > state["free_cash_minor"]:
+        raise ValueError("withdrawal exceeds prior free cash; cannot assume settlement ordering")
+    if (
+        {a["symbol"]: a["opening_units"] for a in model["assets"]} != state["units"]
+        or payload["opening_free_cash_minor"] != state["free_cash_minor"] + settled - withdrawn
+        or payload["opening_unsettled_minor"] != state["unsettled_minor"] - settled
+    ):
+        raise ValueError(
+            "opening holdings/cash do not reconcile to prior simulated ledger and explicit settlement"
+            + ("/withdrawal" if withdrawn else "")
+        )
+    prior_marks = {r["symbol"]: r["mark_minor_per_unit"] for r in previous["ledger"]["assets"]}
+    mark_pnl = sum(
+        a["opening_units"] * (a["mark_minor_per_unit"] - prior_marks[a["symbol"]]) for a in model["assets"]
+    )
+    if model["nav"] != previous["ledger"]["postcost_nav_minor"] + mark_pnl - withdrawn:
+        raise ArithmeticError(
+            "mark drift/settlement"
+            + ("/withdrawal" if withdrawn else "")
+            + " bridge fails exact prior NAV reconciliation"
+        )
+    return mark_pnl
+
+
 def replay_lot_rebalances(entries: list) -> dict:
     """Chain exact modeled closing holdings to next opening marks/cash.
 
@@ -611,38 +656,7 @@ def replay_lot_rebalances(entries: list) -> dict:
         payload = entry["case"]
         settled = _integer(entry["settled_previous_minor"], "explicit prior receivable settlement")
         model = _admit(payload)
-        if previous is None:
-            if settled:
-                raise ValueError("first replay step cannot settle an unobserved previous claim")
-            mark_pnl = None
-        else:
-            state = previous["closing_state"]
-            if clock(payload["decision_at"]) <= clock(previous["decision_at"]):
-                raise ValueError("replay decisions must be strictly increasing")
-            if (
-                payload["currency"] != previous["currency"]
-                or payload["minor_digits"] != previous["minor_digits"]
-            ):
-                raise ValueError("replay common monetary unit cannot change")
-            if payload["opening_state_receipt_sha256"] != previous["closing_state_sha256"]:
-                raise ValueError("next opening claim must identify the previous simulated closing state")
-            if settled > state["unsettled_minor"]:
-                raise ValueError("cannot settle more than prior outstanding claim")
-            if (
-                {a["symbol"]: a["opening_units"] for a in model["assets"]} != state["units"]
-                or payload["opening_free_cash_minor"] != state["free_cash_minor"] + settled
-                or payload["opening_unsettled_minor"] != state["unsettled_minor"] - settled
-            ):
-                raise ValueError(
-                    "opening holdings/cash do not reconcile to prior simulated ledger and explicit settlement"
-                )
-            prior_marks = {r["symbol"]: r["mark_minor_per_unit"] for r in previous["ledger"]["assets"]}
-            mark_pnl = sum(
-                a["opening_units"] * (a["mark_minor_per_unit"] - prior_marks[a["symbol"]])
-                for a in model["assets"]
-            )
-            if model["nav"] != previous["ledger"]["postcost_nav_minor"] + mark_pnl:
-                raise ArithmeticError("mark drift/settlement bridge fails exact prior NAV reconciliation")
+        mark_pnl = _replay_transition(payload, model, settled, previous)
         report = optimize_lot_rebalance(payload)
         records.append(
             {

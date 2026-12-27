@@ -179,3 +179,6 @@ scripts/fixtures/financial_financing_exposure*_synthetic.json text eol=lf
 # Exact B19 case and fictional Q199 overlay byte pins.
 scripts/fixtures/lot_rebalance_synthetic.json text eol=lf
 scripts/fixtures/financial_tax_lot_synthetic.json text eol=lf
+
+# Exact generated dated mandate replay fixture.
+scripts/fixtures/financial_dated_mandate_synthetic.json text eol=lf
