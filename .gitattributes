@@ -169,3 +169,6 @@ scripts/fixtures/financial_capital_grid_synthetic.json -text whitespace=cr-at-eo
 scripts/fixtures/inflation_linked_scenario.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/aggregate_review_economics_generated.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_discrete_portfolio_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+
+# Exact private synthetic issuer intake/mapping content pins.
+scripts/fixtures/issuer_*_synthetic.json text eol=lf

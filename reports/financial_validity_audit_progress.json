@@ -1418,13 +1418,17 @@
       "id": "Q194",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B20 + DOT-F08",
+      "remaining": "Reuse declared strict-prior stable security/issuer mapping for ordinary classes and ADR/home, separate dated issuer-sector claims, exact full-NAV issuer/sector aggregation with unmapped mass and cap bounds; source-cleared real parent/borrower and cross-asset mapping remain."
     },
     {
       "id": "Q195",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B20 + DOT-F08",
+      "remaining": "Native valuation reconciled to position-level known current subtotal, explicit stale obsolete local/current-FX reference separate from absent and unconverted marks, full NAV/group weights/cap status withheld when incomplete. Actual authorized contemporaneous marks/FX and current unpriced mass remain unverified."
     },
     {
       "id": "Q196",
