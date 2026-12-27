@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from quantai.backtest.costs import CostModel  # noqa: E402
 from quantai.backtest.engine import buy_and_hold_weights, equal_weight_weights, run_backtest  # noqa: E402
 from quantai.backtest.ladder import LadderCell, ladder_loss_decomposition, verdict_gate  # noqa: E402
+from quantai.backtest.metrics import validated_nav_path  # noqa: E402
 from quantai.backtest.models import (  # noqa: E402
     ML_MODELS,
     MODEL_NAMES,
@@ -49,6 +50,7 @@ from quantai.backtest.models import (  # noqa: E402
     run_ml_oof,
     scores_to_weights,
 )
+from quantai.chart_contract import CHART_SCHEMA, validate_gap_aware_chart  # noqa: E402
 from quantai.config import (  # noqa: E402
     ARTIFACTS_DIR,
     DATA_DIR,
@@ -328,8 +330,18 @@ def _backtest(U: dict, weights: pd.DataFrame, eval_idx: pd.DatetimeIndex, cost_m
         periods_per_year=float(ppy),
         eval_start=eval_idx[0],
     )
+    raw = U["rets"].reindex(index=eval_idx, columns=cols)
+    member = U["member"].reindex(index=eval_idx, columns=cols)
+    # The original benchmark mean skips missing members. A finite mean is
+    # not complete equal-weight benchmark support. Preserve the legacy result
+    # but withhold its unsupported chart path.
+    benchmark_support = (member.notna().all(axis=1) & member.eq(True).any(axis=1)
+                         & ((~member.eq(True)) | (np.isfinite(raw) & raw.ge(-1))).all(axis=1)
+                         & U["bench"].reindex(eval_idx).notna())
     return {
         "metrics": res.metrics,
+        "strategy_chart_support": res.missing_held_by_date.reindex(eval_idx).eq(0),
+        "benchmark_chart_support": benchmark_support.astype(bool),
         "net": res.net_returns.reindex(eval_idx),
         "gross": res.gross_returns.reindex(eval_idx),
         "costs": res.costs.reindex(eval_idx),
@@ -508,19 +520,24 @@ def build_run_record(
     m = r["metrics"]
     rid = make_run_id(market, model, split, cost, seed)
 
-    eq_gross = (1.0 + r["gross"].fillna(0.0)).cumprod()
-    eq_net = (1.0 + r["net"].fillna(0.0)).cumprod()
-    eq_bench = (1.0 + r["bench"].fillna(0.0)).cumprod()
-    dd_net = eq_net / eq_net.cummax() - 1.0
-
-    d_dates, d_net = weekly_sample(eq_net)
-    _, d_gross = weekly_sample(eq_gross)
-    _, d_bench = weekly_sample(eq_bench)
-    dd_dates, dd_vals = weekly_sample(dd_net)
+    # Use every expected label: sampling could hide a gap or missed peak.
+    # Older recovery records without per-date support cannot prove a complete path.
+    strategy_support = r.get("strategy_chart_support", pd.Series(False, index=eval_idx))
+    benchmark_support = r.get("benchmark_chart_support", pd.Series(False, index=eval_idx))
+    paths = {
+        "gross": validated_nav_path(r["gross"], expected_index=eval_idx, support=strategy_support),
+        "net": validated_nav_path(r["net"], expected_index=eval_idx, support=strategy_support),
+        "benchmark": validated_nav_path(r["bench"], expected_index=eval_idx, support=benchmark_support),
+    }
+    dates = [pd.Timestamp(d).date().isoformat() for d in eval_idx]
+    def nullable(series):
+        return [float(v) if np.isfinite(v) else None for v in series]
+    validated_dd = (max(0., -float(paths["net"]["drawdown"].min()))
+                    if paths["net"]["status"].eq("validated").all() else None)
 
     cost_model = cost_models()[cost]
     lad = ladder[model][str(seed)]
-    return {
+    record = {
         "run_id": rid,
         "config": {
             "universe": market,
@@ -568,8 +585,11 @@ def build_run_record(
             "sharpe_per_period": float(m["sharpe_per_period"]),
             "n_obs": int(m["n_obs"]),
         },
-        "equity": {"dates": d_dates, "gross": d_gross, "net": d_net, "benchmark": d_bench},
-        "drawdown": {"dates": dd_dates, "net": dd_vals},
+        "equity": {"dates": dates, **{k: nullable(p["nav"]) for k, p in paths.items()}},
+        "drawdown": {"dates": dates, "net": nullable(paths["net"]["drawdown"])},
+        "chart_path": {"schema": CHART_SCHEMA,
+                       "status": {k: p["status"].tolist() for k, p in paths.items()},
+                       "validated_net_max_drawdown": validated_dd},
         "ladder": {
             "cells": lad["cells"],
             "decomposition": lad["decomposition"],
@@ -577,6 +597,8 @@ def build_run_record(
             "highlight_key": "costs|split|universe" if (split == "pwf" and cost == HONEST_COST_BPS) else _key_for(split, cost),
         },
     }
+    validate_gap_aware_chart(record)
+    return record
 
 
 def _key_for(split: str, cost: int) -> str:
@@ -809,12 +831,14 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
     hold_dates = prep["hold_dates"]
     out: dict = {"market": market, "models": {}}
     series: dict[str, pd.Series] = {}
+    support: dict[str, pd.Series] = {}
     for model in MODEL_NAMES:
         folds = None if model in BASELINES else [fold]
         w = _weights_for(U, model, folds, hold_dates, SEEDS[0])
         r = _backtest(U, w, hold_dates, cmodel[HONEST_COST_BPS], ppy)
         m = r["metrics"]
         series[model] = r["net"]
+        support[model] = r["strategy_chart_support"]
         out["models"][model] = {
             "net_sharpe": float(m["sharpe"]),
             "gross_sharpe": float(m["gross_sharpe"]),
@@ -826,8 +850,9 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
         }
     best_model = max(out["models"], key=lambda k: out["models"][k]["net_sharpe"])
     out["best_model"] = best_model
-    eq_net = (1.0 + series[best_model].fillna(0.0)).cumprod()
-    dates, net = weekly_sample(eq_net)
+    nav = validated_nav_path(series[best_model], expected_index=hold_dates, support=support[best_model])
+    dates = [d.date().isoformat() for d in hold_dates]
+    net = [float(v) if np.isfinite(v) else None for v in nav["nav"]]
     out.update(
         {
             "start": hold_dates[0].date().isoformat(),
@@ -843,7 +868,8 @@ def run_holdout(prep: dict, cmodel: dict[int, CostModel], commit: str | None) ->
                 if prep.get("data_source", "synthetic") == "synthetic"
                 else "Real-data panels. The 18-month holdout is sealed during model development and opened once here."
             ),
-            "equity": {"dates": dates, "net": net, "model": best_model},
+            "equity": {"dates": dates, "net": net, "model": best_model,
+                       "schema": CHART_SCHEMA, "status": nav["status"].tolist()},
             "git_commit": commit,
         }
     )

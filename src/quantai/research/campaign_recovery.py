@@ -26,7 +26,7 @@ from quantai.data.loaders import load_membership, load_price_panel
 from quantai.data.pit import PointInTimeUniverse
 from quantai.validate.purge import freeze_holdout
 
-SCHEMA = "registered_development_recovery_v1"
+SCHEMA = "registered_development_recovery_v2"
 
 
 def _canonical(obj: dict) -> bytes:
@@ -68,7 +68,7 @@ def _source(campaign) -> dict:
     paths = [Path(__file__), script]
     for folder in ("backtest", "validate", "data"):
         paths.extend(sorted((pkg/folder).glob("*.py")))
-    paths.extend([pkg/"__init__.py",pkg/"config.py"])
+    paths.extend([pkg/"__init__.py",pkg/"config.py",pkg/"chart_contract.py"])
     root = pkg.parents[1]
     return {str(p.relative_to(root)).replace(os.sep,"/"):_sha(p) for p in paths}
 
@@ -170,7 +170,8 @@ def _compute(prep: dict, unit: tuple, spec: dict, campaign) -> dict:
     for cost in spec["config"]["costs"]:
         r = campaign._backtest(u,w,index,costs[cost],prep["ppy"])
         records[str(cost)] = {"metrics":campaign.native(r["metrics"]),
-             **{k:r[k].astype(float).tolist() for k in ("net","gross","costs","turnover","bench")}}
+             **{k:r[k].astype(float).tolist() for k in ("net","gross","costs","turnover","bench")},
+             **{k:r[k].astype(bool).tolist() for k in ("strategy_chart_support","benchmark_chart_support")}}
     body = {"identity_sha256":_digest(spec),"unit":list(unit),
             "dates":[d.date().isoformat() for d in index],
             "holdout_start_metadata_only":prep["holdout_start"],
@@ -192,6 +193,10 @@ def _read_unit(path: Path, unit: tuple, spec: dict) -> dict:
         series = [np.asarray(record[k],dtype=float) for k in ("net","gross","costs","turnover","bench")]
         if any(v.shape!=(len(dates),) or not np.isfinite(v).all() for v in series):
             raise ValueError("work-unit invalid series")
+        for key in ("strategy_chart_support","benchmark_chart_support"):
+            support = record.get(key)
+            if not isinstance(support,list) or len(support)!=len(dates) or any(type(v) is not bool for v in support):
+                raise ValueError("work-unit invalid chart support")
         net,gross,cost,turn,_ = series
         if (cost<0).any() or (turn<0).any() or not np.allclose(gross-net,cost,atol=1e-12,rtol=1e-10):
             raise ValueError("work-unit cost identity mismatch")
@@ -256,7 +261,8 @@ def materialize_results(directory: Path,spec: dict,campaign) -> dict:
         index = pd.DatetimeIndex(obj["dates"],name="date")
         for cost,record in obj["records"].items():
             result = {"metrics":record["metrics"],**{
-                k:pd.Series(record[k],index=index,dtype=float) for k in ("net","gross","costs","turnover","bench")}}
+                k:pd.Series(record[k],index=index,dtype=float) for k in ("net","gross","costs","turnover","bench")},
+                **{k:pd.Series(record[k],index=index,dtype=bool) for k in ("strategy_chart_support","benchmark_chart_support")}}
             out[market][(model,universe,split,int(cost),seed)] = result
             if model in campaign.BASELINES:
                 out[market][(model,universe,"kfold",int(cost),seed)] = result

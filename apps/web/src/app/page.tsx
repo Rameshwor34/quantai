@@ -18,7 +18,7 @@ import {
   StatTile,
   SnapshotNotice,
 } from "@/components/Ui";
-import { API_BASE, loadIndex, runBacktest, sameRunConfig } from "@/lib/data";
+import { API_BASE, displayedMaxDrawdown, drawdownChartPercent, loadIndex, runBacktest, sameRunConfig } from "@/lib/data";
 import type { IndexData, LadderCell, RunConfig, RunRecord } from "@/lib/data";
 import {
   COLORS,
@@ -106,6 +106,7 @@ export default function BacktestLabPage() {
   const trials = Number(index?.protocol?.trials_logged ?? 0);
 
   const onRun = () => execute(cfg);
+  const maxDrawdown = run ? displayedMaxDrawdown(run) : null;
 
   // ---- chart options ----
   const equityOption = useMemo(() => {
@@ -130,6 +131,7 @@ export default function BacktestLabPage() {
           name: "Net (after costs)",
           type: "line",
           data: run.equity.net,
+          connectNulls: false,
           showSymbol: false,
           lineStyle: { width: 2, color: COLORS.amber },
           itemStyle: { color: COLORS.amber },
@@ -139,6 +141,7 @@ export default function BacktestLabPage() {
           name: "Gross (before costs)",
           type: "line",
           data: run.equity.gross,
+          connectNulls: false,
           showSymbol: false,
           lineStyle: { width: 1.2, type: "dashed", color: COLORS.muted },
           itemStyle: { color: COLORS.muted },
@@ -147,6 +150,7 @@ export default function BacktestLabPage() {
           name: "Benchmark (equal-weight)",
           type: "line",
           data: run.equity.benchmark,
+          connectNulls: false,
           showSymbol: false,
           lineStyle: { width: 1.3, color: COLORS.teal },
           itemStyle: { color: COLORS.teal },
@@ -157,14 +161,14 @@ export default function BacktestLabPage() {
 
   const drawdownOption = useMemo(() => {
     if (!run) return null;
-    const dd = run.drawdown.net.map((v) => Number((v * 100).toFixed(2)));
+    const dd = run.drawdown.net.map(drawdownChartPercent);
     return {
       animation: false,
       grid: baseGrid({ top: 18, bottom: 26, left: 48 }),
       tooltip: {
         trigger: "axis",
         ...TOOLTIP,
-        valueFormatter: (v: number) => `${Number(v).toFixed(2)}%`,
+        valueFormatter: (v: number | null) => v==null ? "Unknown" : `${Number(v).toFixed(2)}%`,
       },
       xAxis: xCategory(run.drawdown.dates),
       yAxis: yValue({ axisLabel: axisLabel({ formatter: (v: number) => `${v}%` }) }),
@@ -173,6 +177,7 @@ export default function BacktestLabPage() {
           name: "Drawdown (net)",
           type: "line",
           data: dd,
+          connectNulls: false,
           showSymbol: false,
           lineStyle: { width: 1.5, color: COLORS.teal },
           itemStyle: { color: COLORS.teal },
@@ -451,9 +456,9 @@ export default function BacktestLabPage() {
                 />
                 <StatTile
                   label="Max drawdown"
-                  value={fmtPct(-run.metrics.max_drawdown, 1)}
+                  value={maxDrawdown===null ? "Withheld" : fmtPct(-maxDrawdown, 1)}
                   tone="teal"
-                  hint={`Annual vol ${fmtPct(run.metrics.annual_volatility, 1)} · hit rate ${fmtPct(run.metrics.hit_rate, 0)}`}
+                  hint={run.chart_path ? "Validated NAV path; incomplete maximum withheld" : `Historical metric · annual vol ${fmtPct(run.metrics.annual_volatility, 1)} · hit rate ${fmtPct(run.metrics.hit_rate, 0)}`}
                 />
                 <StatTile
                   label="CVaR 95%"
@@ -515,16 +520,24 @@ export default function BacktestLabPage() {
               <Panel
                 title="Equity curve — gross vs net vs benchmark"
                 subtitle={`Growth of 1 · ${run.meta.universe_title} · weights decided at t trade at t+1 · ${run.meta.cost_label}`}
-                right={<Badge tone="muted">weekly points</Badge>}
+                right={<Badge tone="muted">{run.chart_path ? "all expected observations" : "historical weekly points"}</Badge>}
               >
+                {run.chart_path ? <p className="mb-2 text-xs text-muted">
+                  Net, gross and benchmark NAV stop at the first unsupported observation or after total loss.
+                  Missing wealth and drawdown are unknown, not zero; legacy summary metrics are not re-certified by this chart.
+                  {Object.entries(run.chart_path.status).map(([name, states])=>{
+                    const i=states.findIndex(state=>state!=="validated");
+                    return i<0 ? null : <span key={name} className="block capitalize">{name}: unknown from {run.equity.dates[i]} ({states[i].replace(/_/g," ")}).</span>;
+                  })}
+                </p> : <p className="mb-2 text-xs text-muted">Frozen legacy chart: weekly display points and historical return imputation may hide gaps or troughs; not a validated full NAV path.</p>}
                 {equityOption ? <EChart label="Line chart of gross, net and benchmark equity curves" option={equityOption as EChartsCoreOption} height={300} /> : null}
-                <EvidenceTable title="equity curve observations" columns={["Date", "Net", "Gross", "Benchmark"]}
-                  rows={run.equity.dates.map((date, i) => [date, fmtNum(run.equity.net[i], 6), fmtNum(run.equity.gross[i], 6), fmtNum(run.equity.benchmark[i], 6)])} />
+                <EvidenceTable title="equity curve observations" columns={["Date", "Net", "Gross", "Benchmark", ...(run.chart_path ? ["Net status", "Gross status", "Benchmark status"] : [])]}
+                  rows={run.equity.dates.map((date, i) => [date, fmtNum(run.equity.net[i], 6), fmtNum(run.equity.gross[i], 6), fmtNum(run.equity.benchmark[i], 6), ...(run.chart_path ? [run.chart_path.status.net[i], run.chart_path.status.gross[i], run.chart_path.status.benchmark[i]] : [])])} />
                 <div className="mt-2 border-t border-white/[0.06] pt-3">
                   <div className="mb-1 text-[10px] uppercase tracking-[0.12em] text-faint">Drawdown (net)</div>
                   {drawdownOption ? <EChart label="Area chart of net drawdown" option={drawdownOption as EChartsCoreOption} height={150} /> : null}
-                  <EvidenceTable title="drawdown observations" columns={["Date", "Net drawdown"]}
-                    rows={run.drawdown.dates.map((date, i) => [date, fmtPct(run.drawdown.net[i], 4)])} />
+                  <EvidenceTable title="drawdown observations" columns={["Date", "Net drawdown", ...(run.chart_path ? ["Status"] : [])]}
+                    rows={run.drawdown.dates.map((date, i) => [date, fmtPct(run.drawdown.net[i], 4), ...(run.chart_path ? [run.chart_path.status.net[i]] : [])])} />
                 </div>
               </Panel>
 

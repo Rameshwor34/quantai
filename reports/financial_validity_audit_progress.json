@@ -117,7 +117,9 @@
       "id": "Q014",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B13",
+      "remaining": "Explicit as-declared listing effective/observed timestamps, 252-return contiguous support, membership-intersected tabular features and abstention tested; actual independently sourced security listing/identity/access remains."
     },
     {
       "id": "Q015",
@@ -1138,7 +1140,9 @@
       "id": "Q174",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B15",
+      "remaining": "Gap-aware cashflow-free NAV/drawdown, actual held-missing and benchmark support masks, full-calendar export and Python/API/browser null and no-restart contract; legacy stored artifacts preserved without retrospective validation; actual authorized complete return/NAV evidence remains."
     },
     {
       "id": "Q175",
@@ -1196,37 +1200,49 @@
       "id": "Q183",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B14",
+      "remaining": "Hypothetical causal prior-only benchmark-relative optimizer has complete declared weights, active name caps, annual model tracking-error constraints and independent feasibility/objective checks; actual authorized benchmark weights and realized active performance remain."
     },
     {
       "id": "Q184",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B14",
+      "remaining": "Explicit dated sector/country/currency classification claims, complete constraint matrix with group absolute and active limits, unknown-group rejection; actual dated source-cleared classifications and look-through currency exposure remain."
     },
     {
       "id": "Q185",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B16",
+      "remaining": "Prior-only signed Euler marginal/component variance and volatility, explicit target risk shares and budget deviations, feasible alternatives and numerically checked positive-budget/bounded log allocation; real investor mandate, authorized total returns and untouched evaluation remain."
     },
     {
       "id": "Q186",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B18",
+      "remaining": "Explicit dated common-currency prior and arithmetic mean shrinkage, stipulated ellipsoidal mean uncertainty with worst-mean witness and independent objective/box verification; all fixed variants evaluated on matched known synthetic later blocks separately from modeled costs. Real prior calibration, authorized as-of returns and genuine untouched evaluation remain."
     },
     {
       "id": "Q187",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B17",
+      "remaining": "Fixed prior-only covariance estimator family, disjoint equal chronological half comparisons, prior tail reweight and stipulated PSD correlation/volatility stresses; common reference risk and feasible diagnostic target changes reported on pinned synthetic inputs. Actual regime calibration and authorized prospective data remain."
     },
     {
       "id": "Q188",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B17",
+      "remaining": "Frozen 60/120/252 observation horizons on a common exact decision calendar; pairwise target half-L1/max-name overlap and common-covariance risk differences reported. No horizon chosen on realized outcomes; genuine real OOS stability and execution remain."
     },
     {
       "id": "Q189",

@@ -12,9 +12,13 @@ import hashlib
 import json
 import math
 import re
+import sys
 from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from quantai.chart_contract import validate_gap_aware_chart  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "apps" / "web" / "public" / "data"
 RUN_ID = re.compile(r"[a-zA-Z0-9_-]+")
@@ -126,9 +130,12 @@ def check_catalogue(payloads: dict[str, Any]) -> dict:
         require(obj["run_id"] == ident and obj["config"] == run["config"], f"run identity mismatch: {ident}")
         for key in METRIC_FIELDS:
             require(scalar_equal(obj["metrics"][key], run[key]), f"run summary mismatch: {ident}/{key}")
-        check_series(obj["equity"], "dates", ("gross", "net", "benchmark"), f"{ident}/equity")
-        check_series(obj["drawdown"], "dates", ("net",), f"{ident}/drawdown")
-        require(obj["equity"]["dates"] == obj["drawdown"]["dates"], f"{ident}: equity and drawdown dates differ")
+        if "chart_path" in obj:
+            validate_gap_aware_chart(obj)
+        else:
+            check_series(obj["equity"], "dates", ("gross", "net", "benchmark"), f"{ident}/equity")
+            check_series(obj["drawdown"], "dates", ("net",), f"{ident}/drawdown")
+            require(obj["equity"]["dates"] == obj["drawdown"]["dates"], f"{ident}: equity and drawdown dates differ")
     expected.add("risk/index.json")
     risk = payloads["risk/index.json"]
     for key in ("sets", "methods", "alphas", "bounds"):

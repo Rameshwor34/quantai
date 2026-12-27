@@ -8,6 +8,7 @@ from scipy.stats import kurtosis as _kurtosis
 from scipy.stats import skew as _skew
 
 from quantai.validate.empirical_tail import historical_loss_tail
+from quantai.validate.inputs import validate_index
 from quantai.validate.spa import newey_west_var
 
 
@@ -44,17 +45,78 @@ def cagr(returns, periods_per_year: float = 252.0) -> float:
     return float(growth ** (periods_per_year / len(r)) - 1.0)
 
 
-def equity_curve(returns) -> pd.Series:
-    if isinstance(returns, pd.Series):
-        return (1.0 + returns.fillna(0.0)).cumprod()
-    r = np.asarray(returns, dtype=float)
-    return pd.Series(np.cumprod(1.0 + np.nan_to_num(r, nan=0.0)))
+def validated_nav_path(returns, *, expected_index: pd.Index | None = None,
+                       support: pd.Series | None = None) -> pd.DataFrame:
+    """Cashflow-free unit NAV and negative drawdown, with explicit gaps.
+
+    A missing/rejected return or unsupported observation makes absolute wealth
+    and its running peak unknown from that point. Later returns cannot restart
+    wealth; a separate independently reconciled anchor/ledger is needed.
+    A known zero NAV is reported exactly; subsequent observations require
+    recapitalization and are withheld. Without expected_index only supplied
+    labels can be checked; callers must declare the intended calendar.
+    """
+    values = returns.copy() if isinstance(returns, pd.Series) else pd.Series(returns)
+    validate_index(values.index, "returns")
+    index = values.index if expected_index is None else expected_index
+    validate_index(index, "expected returns")
+    if not values.index.isin(index).all():
+        raise ValueError("return labels lie outside expected calendar")
+    r = values.reindex(index).to_numpy(dtype=float)
+    if support is None:
+        admitted = np.ones(len(index), dtype=bool)
+    else:
+        if (not isinstance(support, pd.Series) or not support.index.equals(index)
+                or support.isna().any() or not pd.api.types.is_bool_dtype(support.dtype)):
+            raise ValueError("support requires one explicit boolean per expected observation")
+        admitted = support.to_numpy(dtype=bool)
+    nav = np.full(len(index), np.nan)
+    dd = np.full(len(index), np.nan)
+    states = []
+    current, peak = 1., 1.
+    stopped = None
+    for i, value in enumerate(r):
+        if stopped:
+            states.append(stopped)
+            continue
+        if np.isnan(value):
+            states.append("missing_return")
+            stopped = "prior_gap"
+        elif not np.isfinite(value) or value < -1:
+            states.append("rejected_return")
+            stopped = "prior_gap"
+        elif not admitted[i]:
+            states.append("unsupported_return")
+            stopped = "prior_gap"
+        else:
+            with np.errstate(over="ignore", under="ignore"):
+                candidate = current * (1. + value)
+            if not np.isfinite(candidate) or (candidate == 0. and value != -1.):
+                states.append("numerical_range")
+                stopped = "prior_gap"
+                continue
+            current = float(candidate)
+            peak = max(peak, current)
+            nav[i] = current
+            dd[i] = current / peak - 1.
+            states.append("validated")
+            if current == 0.:
+                stopped = "after_ruin"
+    return pd.DataFrame({"nav": nav, "drawdown": dd, "status": states}, index=index)
 
 
-def drawdown_series(returns) -> pd.Series:
-    eq = equity_curve(returns)
-    peak = eq.cummax().clip(lower=1.0)
-    return eq / peak - 1.0
+def equity_curve(returns, *, expected_index: pd.Index | None = None,
+                 support: pd.Series | None = None) -> pd.Series:
+    """Cashflow-free NAV chart; gaps and later unanchored wealth remain NaN."""
+    nav = validated_nav_path(returns, expected_index=expected_index, support=support)["nav"]
+    return nav.rename(returns.name if isinstance(returns, pd.Series) else None)
+
+
+def drawdown_series(returns, *, expected_index: pd.Index | None = None,
+                    support: pd.Series | None = None) -> pd.Series:
+    """Negative drawdown from the same validated NAV and initial unit peak."""
+    dd = validated_nav_path(returns, expected_index=expected_index, support=support)["drawdown"]
+    return dd.rename(returns.name if isinstance(returns, pd.Series) else None)
 
 
 def max_drawdown(returns) -> float:
