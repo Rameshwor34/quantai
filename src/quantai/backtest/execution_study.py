@@ -105,6 +105,7 @@ def aggregate_execution(result: ExecutionResult, adv: pd.DataFrame, policy: Exec
     total_cost = float(ledger.total_cost.sum())
     market_pnl = float(ledger.market_pnl.sum())
     terminal_nav = float(ledger.end_nav.iloc[-1])
+    interest = float(ledger.cash_interest.sum()) if "cash_interest" in ledger else 0.
     return {
         "observations": len(ledger), "order_bars": n_order_bars, "requested_asset_orders": order_n,
         "participation_cap_hit_count": int(cap_hit.to_numpy().sum()),
@@ -123,7 +124,8 @@ def aggregate_execution(result: ExecutionResult, adv: pd.DataFrame, policy: Exec
         "market_pnl": market_pnl, "terminal_nav": terminal_nav,
         "stale_positions": int(ledger.stale_positions.sum()),
         "stale_mark_value_bar_sum": float(ledger.stale_mark_value.sum()),
-        "net_pnl_identity_error": terminal_nav-policy.initial_cash-market_pnl+total_cost,
+        "net_pnl_identity_error": terminal_nav-policy.initial_cash-market_pnl-interest+total_cost,
+        **({"cash_interest": interest} if "cash_interest" in ledger else {}),
         "reconciliation": reconcile_execution(result, tolerance=1e-6),
     }
 
@@ -136,11 +138,15 @@ def aligned_attribution(a: ExecutionResult, b: ExecutionResult) -> dict:
     nav_delta = float(x.end_nav.iloc[-1]-y.end_nav.iloc[-1])
     pnl_delta = float((x.market_pnl-y.market_pnl).sum())
     cost_delta = float((x.total_cost-y.total_cost).sum())
+    if ("cash_interest" in x) != ("cash_interest" in y):
+        raise ValueError("paired execution paths must use the same cash-interest scope")
+    cash_delta = float((x.cash_interest-y.cash_interest).sum()) if "cash_interest" in x else 0.
     return {
         "nav_delta": nav_delta, "market_pnl_delta": pnl_delta, "cost_delta": cost_delta,
         "filled_notional_delta": float((x.filled_notional-y.filled_notional).sum()),
         "mean_turnover_delta": float((x.turnover-y.turnover).mean()),
-        "bridge_error": nav_delta-pnl_delta+cost_delta,
+        "bridge_error": nav_delta-pnl_delta-cash_delta+cost_delta,
+        **({"cash_interest_delta": cash_delta} if "cash_interest" in x else {}),
     }
 
 

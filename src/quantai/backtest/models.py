@@ -17,6 +17,7 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from quantai.multicurrency.model import code
 from quantai.validate.purge import inner_purged_splits
 
 FEATURE_COLUMNS: list[str] = [
@@ -68,8 +69,39 @@ def _membership(member: pd.DataFrame, frame: pd.DataFrame) -> np.ndarray:
     return aligned.to_numpy(dtype=bool)
 
 
-def compute_features(close: pd.DataFrame, volume: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
-    """Causal feature frames. Row t uses close/volume data up to and including t."""
+def _strict_notional(close: pd.DataFrame, volume: pd.DataFrame | None,
+                     raw_close: pd.DataFrame | None, liquidity_basis: str,liquidity_currency: str | None) -> pd.DataFrame:
+    """Declared contemporaneous close times reported shares; not actual turnover."""
+    _validate_panel(close)
+    if liquidity_basis == "unavailable":
+        if volume is not None or raw_close is not None or liquidity_currency is not None:
+            raise ValueError("unavailable liquidity must not supply unverified operands or currency")
+        return pd.DataFrame(np.nan,index=close.index,columns=close.columns)
+    if liquidity_basis != "raw_close_share_volume" or raw_close is None or volume is None:
+        raise ValueError("strict liquidity requires separate contemporaneous raw close and reported share volume")
+    code(liquidity_currency)
+    for name, frame in (("raw close",raw_close),("reported volume",volume)):
+        if not isinstance(frame,pd.DataFrame) or not frame.index.equals(close.index) or not frame.columns.equals(close.columns):
+            raise ValueError(f"{name} must match exact ordered feature axes")
+    _validate_panel(raw_close)
+    v=volume.to_numpy(dtype=float)
+    if np.isinf(v).any() or (v<0).any() or (np.isfinite(v)&(v!=np.floor(v))).any():
+        raise ValueError("reported share volume must be nonnegative whole units or missing")
+    with np.errstate(over="ignore",invalid="ignore"):
+        proxy=raw_close.astype(float)*volume.astype(float)
+    if np.isinf(proxy.to_numpy()).any():
+        raise ValueError("nonfinite close-price notional proxy")
+    return proxy
+
+
+def compute_features(close: pd.DataFrame, volume: pd.DataFrame | None = None, *,
+                     liquidity_basis: str = "legacy", raw_liquidity_close: pd.DataFrame | None = None,
+                     liquidity_currency: str | None = None) -> dict[str, pd.DataFrame]:
+    """Causal feature frames. Nonlegacy ADV-z uses supplied raw same-currency price and share volume.
+
+    The default preserves historical evidence. Strict availability requires a complete
+    63-session positive notional window; no volume means unknown, not zero.
+    """
     _validate_panel(close)
     close = close.astype(float)
     ret = close.pct_change(fill_method=None)
@@ -83,6 +115,13 @@ def compute_features(close: pd.DataFrame, volume: pd.DataFrame | None = None) ->
         "vol_63d": ret.rolling(63, min_periods=30).std(),
         "ma_gap_21": close / close.rolling(21, min_periods=10).mean() - 1.0,
     }
+    if liquidity_basis != "legacy":
+        dollar = _strict_notional(close,volume,raw_liquidity_close,liquidity_basis,liquidity_currency).where(lambda x:x>0)
+        logdv = np.log(dollar)
+        feats["adv_z"] = logdv-logdv.rolling(63,min_periods=63).mean()
+        return feats
+    if raw_liquidity_close is not None or liquidity_currency is not None:
+        raise ValueError("raw liquidity close and currency require an explicit nonlegacy basis")
     if volume is not None:
         dollar = (close * volume.reindex_like(close)).where(lambda x: x > 0)
         logdv = np.log(dollar)
@@ -117,13 +156,24 @@ def compute_labels(close: pd.DataFrame, horizon: int = 1) -> pd.DataFrame:
     return close.shift(-horizon) / close - 1.0
 
 
-def cost_inputs(close: pd.DataFrame, volume: pd.DataFrame | None) -> tuple[pd.DataFrame, pd.DataFrame]:
+def cost_inputs(close: pd.DataFrame, volume: pd.DataFrame | None, *,
+                liquidity_basis: str = "legacy", raw_liquidity_close: pd.DataFrame | None = None,
+                     liquidity_currency: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Causal volatility and ADV frames for the cost model.
 
     Row t is known before trading at the start of period t: rolling stats through t-1.
+    Nonlegacy ADV requires 21 preceding supported positive close-price notional proxies.
     """
     ret = close.pct_change(fill_method=None)
     sigma = ret.rolling(21, min_periods=10).std().shift(1)
+    if liquidity_basis != "legacy":
+        proxy=_strict_notional(close,volume,raw_liquidity_close,liquidity_basis,liquidity_currency)
+        # All 21 preceding expected bars must have positive notionals. Zero
+        # observed share volume and missing values are distinct but neither
+        # can support a positive executable ADV assumption.
+        return sigma,proxy.where(proxy.gt(0)).rolling(21,min_periods=21).mean().shift(1)
+    if raw_liquidity_close is not None or liquidity_currency is not None:
+        raise ValueError("raw liquidity close and currency require an explicit nonlegacy basis")
     if volume is not None:
         dollar = (close * volume.reindex_like(close)).where(lambda x: x > 0)
         adv = dollar.rolling(21, min_periods=10).mean().shift(1)
@@ -137,6 +187,10 @@ def make_long_frame(
     volume: pd.DataFrame | None = None,
     horizon: int = 1,
     member: pd.DataFrame | None = None,
+    *,
+    liquidity_basis: str = "legacy",
+    raw_liquidity_close: pd.DataFrame | None = None,
+    liquidity_currency: str | None = None,
 ) -> pd.DataFrame:
     """Tidy (row = date x ticker) frame with features, label, sigma, adv and time index.
 
@@ -147,9 +201,9 @@ def make_long_frame(
     dates = pd.DatetimeIndex(close.index)
     tickers = [str(c) for c in close.columns]
     t_len, m_len = len(dates), len(tickers)
-    feats = compute_features(close, volume)
+    feats = compute_features(close, volume, liquidity_basis=liquidity_basis,raw_liquidity_close=raw_liquidity_close,liquidity_currency=liquidity_currency)
     label = compute_labels(close, horizon)
-    sigma, adv = cost_inputs(close, volume)
+    sigma, adv = cost_inputs(close, volume, liquidity_basis=liquidity_basis,raw_liquidity_close=raw_liquidity_close,liquidity_currency=liquidity_currency)
     data: dict[str, np.ndarray] = {
         "date": np.repeat(dates.values, m_len),
         "ticker": np.tile(np.asarray(tickers, dtype=object), t_len),
@@ -163,6 +217,14 @@ def make_long_frame(
     data["label"] = label.to_numpy(dtype=float).ravel()
     data["sigma"] = sigma.to_numpy(dtype=float).ravel()
     data["adv"] = adv.to_numpy(dtype=float).ravel()
+    if liquidity_basis != "legacy":
+        proxy=_strict_notional(close,volume,raw_liquidity_close,liquidity_basis,liquidity_currency)
+        data["liquidity_basis"]=np.repeat(liquidity_basis,t_len*m_len)
+        data["liquidity_currency"]=np.repeat(liquidity_currency,t_len*m_len)
+        data["liquidity_observed"]=proxy.notna().to_numpy().ravel()
+        data["liquidity_positive"]=proxy.gt(0).to_numpy().ravel()
+        data["liquidity_feature_support"]=feats["adv_z"].notna().to_numpy().ravel()
+        data["prior_adv_support"]=adv.notna().to_numpy().ravel()
     df = pd.DataFrame(data)
     df["date"] = pd.to_datetime(df["date"])
     df = df.sort_values(["date", "ticker"]).reset_index(drop=True)
@@ -467,6 +529,8 @@ def run_ml_oof(
             raise ValueError("overlapping training or duplicate test observations")
         seen.update(te.tolist())
     if model_name == "lstm":
+        if "liquidity_basis" in long_df:
+            raise ValueError("strict liquidity sequence support not implemented; do not recompute legacy LSTM features")
         if close is None:
             raise ValueError("LSTM needs the wide close frame")
         return _run_lstm_oof(model_name, long_df, folds, close=close, volume=volume, seed=seed, max_train=max_lstm_train, label_horizon=label_horizon, member=member)
@@ -474,6 +538,11 @@ def run_ml_oof(
     y = long_df["label"].to_numpy(dtype=float)
     t_all = long_df["time_idx"].to_numpy(dtype=int)
     valid = np.isfinite(X).all(axis=1)
+    if "liquidity_basis" in long_df and "adv_z" in feature_cols:
+        required=long_df.get("liquidity_feature_support")
+        if required is None or not pd.api.types.is_bool_dtype(required) or required.isna().any():
+            raise ValueError("strict volume-dependent model requires explicit feature support")
+        valid &= required.to_numpy(dtype=bool)
     parts: list[pd.DataFrame] = []
     chosen: list[dict] = []
     base_cols = long_df[["date", "ticker", "time_idx"]]

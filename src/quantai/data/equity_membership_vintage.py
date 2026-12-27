@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import numpy as np
@@ -122,11 +123,8 @@ def transition_summary(current: list, archived: list, calendar) -> dict:
             "interpretation": "Observed-session membership changes, not exact source announcement or publication timing; ambiguous repeated events remain unpaired."}
 
 
-def conditional_price_coverage(current: list, archived: list, calendar, panel: pd.DataFrame) -> dict:
-    """Same fixed price panel across universe scenarios; absent assets stay in denominators."""
+def _coverage_price_sets(calendar, panel: pd.DataFrame):
     cal = pd.DatetimeIndex(calendar)
-    if len(current) != len(cal) or len(archived) != len(cal):
-        raise ValueError("membership scenario lists must match calendar")
     p = panel[["date", "ticker", "close", "volume"]].copy()
     p["date"] = pd.to_datetime(p["date"])
     if p.duplicated(["date", "ticker"]).any() or not p["date"].isin(cal).all():
@@ -140,6 +138,15 @@ def conditional_price_coverage(current: list, archived: list, calendar, panel: p
     p["volume"] = volume
     observed = {d: set(g["ticker"]) for d, g in p.groupby("date")}
     liquid = {d: set(g["ticker"]) for d, g in p[p["volume"] > 0].groupby("date")}
+    return observed, liquid
+
+
+def conditional_price_coverage(current: list, archived: list, calendar, panel: pd.DataFrame) -> dict:
+    """Same fixed price panel across universe scenarios; absent assets stay in denominators."""
+    cal = pd.DatetimeIndex(calendar)
+    if len(current) != len(cal) or len(archived) != len(cal):
+        raise ValueError("membership scenario lists must match calendar")
+    observed, liquid = _coverage_price_sets(cal, panel)
     buckets = defaultdict(lambda: {k: [0, 0, 0] for k in SCENARIOS})
     for d, a, b in zip(cal, current, archived, strict=True):
         scenarios = {"current": a, "archived": b, "intersection": a & b, "union": a | b,
@@ -217,3 +224,81 @@ def audit_membership_vintages(bundle: Path, source_root: Path, archive_history: 
               "interpretation": "Both named files are retrospective source scenarios, not independent truth; intersection/union are conditional scenario sets, not certified bounds. Same existing panel was collected for current membership, so archive-only missing prices may reflect source-driven fetch scope. No source winner or prospective label."}
     report["aggregate_sha256"] = lineage_digest(report)
     return report
+
+
+def daily_member_weight_coverage(history: pd.DataFrame, calendar, panel: pd.DataFrame, *,
+                                 calendar_source: str, weight_basis: str | None = None,
+                                 weights: pd.DataFrame | None = None) -> dict:
+    """Private daily priced-count and benchmark-weight support, never renormalized.
+
+    Caller supplies independent explicit session labels and the full candidate
+    history, not a universe restricted to surviving priced securities. Daily
+    weights are optional *exact-date* declared fractions of a whole benchmark
+    or clearly labeled proxy. No inference from annual fund snapshots, prior
+    weights, share count, actual execution or publication time.
+    """
+    if type(calendar_source) is not str or not calendar_source.strip():
+        raise ValueError("explicit calendar source description required")
+    cal = pd.DatetimeIndex(calendar)
+    members = asof_membership_sets(history, cal)
+    observed, liquid = _coverage_price_sets(cal, panel)
+    if (weights is None) != (weight_basis is None):
+        raise ValueError("weight data and declared benchmark/proxy basis must be supplied together")
+    if weight_basis not in {None, "declared_daily_index_weight", "declared_daily_replication_proxy"}:
+        raise ValueError("daily benchmark or separately labeled daily proxy weight basis required")
+    weight_map = {}
+    members_by_day = dict(zip(cal, members, strict=True))
+    if weights is not None:
+        if not {"date","ticker","weight"}.issubset(weights.columns):
+            raise ValueError("weights require exact date, ticker and normalized fraction")
+        w = weights[["date","ticker","weight"]].copy()
+        w["date"] = pd.to_datetime(w["date"], errors="raise")
+        if w.duplicated(["date","ticker"]).any() or not w["date"].isin(cal).all():
+            raise ValueError("duplicate or off-calendar weight row")
+        for row in w.itertuples(index=False):
+            if row.ticker not in members_by_day[row.date]:
+                raise ValueError("weight row is not a declared member on that date")
+            try:
+                mass = Decimal(str(row.weight))
+            except InvalidOperation as exc:
+                raise ValueError("weight must be a normalized finite fraction") from exc
+            if not mass.is_finite() or not 0 <= mass <= 1 or mass.as_tuple().exponent < -18:
+                raise ValueError("weight must be a normalized finite fraction with at most 18 decimal places")
+            weight_map.setdefault(row.date, {})[row.ticker] = mass
+    days = []
+    for d, wanted in zip(cal, members, strict=True):
+        priced = wanted & observed.get(d,set())
+        positive = wanted & liquid.get(d,set())
+        known = weight_map.get(d,{})
+        total = sum(known.values(),Decimal(0))
+        if total > 1:
+            raise ValueError("supplied daily benchmark weight mass exceeds one")
+        priced_mass = sum((known[t] for t in priced & known.keys()),Decimal(0))
+        pos_mass = sum((known[t] for t in positive & known.keys()),Decimal(0))
+        complete = len(known) == len(wanted) and total == 1
+        if weights is None:
+            status = "not_supplied"
+        elif not known:
+            status = "no_same_date_weights"
+        elif len(known) != len(wanted):
+            status = "incomplete_member_weights"
+        elif not complete:
+            status = "weight_mass_not_one"
+        else:
+            status = "declared_complete_daily_weights"
+        days.append({"date":d.date().isoformat(),"expected_members":len(wanted),
+                     "priced_members":len(priced),"positive_reported_volume_members":len(positive),
+                     "missing_members": len(wanted)-len(priced),
+                     "priced_member_fraction":len(priced)/len(wanted),
+                     "positive_reported_volume_fraction":len(positive)/len(wanted),
+                     "weights_status":status,"declared_weight_members":len(known),
+                     "supplied_weight_mass":str(total) if weights is not None else None,
+                     "priced_supplied_weight_mass":str(priced_mass) if weights is not None else None,
+                     "benchmark_weight_coverage":float(priced_mass) if complete else None,
+                     "positive_volume_weight_coverage":float(pos_mass) if complete else None,
+                     "weight_coverage_is_proxy":weight_basis=="declared_daily_replication_proxy"})
+    return {"schema":"quantai-daily-equity-coverage-v1","calendar_source":calendar_source,
+            "declared_weight_basis":weight_basis,"days":days,
+            "sessions_with_complete_price_count":sum(r["missing_members"]==0 for r in days),
+            "sessions_with_complete_weight_contract":sum(r["benchmark_weight_coverage"] is not None for r in days),
+            "scope":"Retrospective exact-label observation support only; no independently verified weights, market clocks, rights, liquidity or tradability."}

@@ -12,24 +12,8 @@ import numpy as np
 import pandas as pd
 
 from quantai.portfolio._inputs import confidence, positive_integer
+from quantai.validate.empirical_tail import historical_loss_tail as historical_loss_tail
 from quantai.validate.inputs import bootstrap_settings, finite_vector, validate_index
-
-
-def historical_loss_tail(returns, alpha: float = 0.95) -> tuple[float, float]:
-    """Signed empirical quantile and upper-tail mean with fractional boundary mass."""
-    confidence(alpha)
-    losses = np.sort(-finite_vector(returns, "returns"))
-    if not len(losses):
-        raise ValueError("historical loss tail requires observations")
-    n = len(losses)
-    rank = math.ceil(alpha * n)
-    # Clamp to the nonempty empirical sample; no distributional extrapolation.
-    rank = max(1, min(rank, n))
-    mass = (1 - alpha) * n
-    whole = min(int(math.floor(mass)), n - 1)
-    fractional = mass - whole
-    es = (losses[n - whole :].sum() + fractional * losses[n - whole - 1]) / mass
-    return float(losses[rank - 1]), float(es)
 
 
 def rolling_loss_forecasts(

@@ -1,0 +1,75 @@
+{
+  "schema": "quantai-fixed-income-scenario-v1",
+  "data_scope": "stipulated_model_scenario",
+  "opening_curve": {
+    "as_of": "2025-01-31",
+    "currency": "USD",
+    "frequency": 2,
+    "par_grid": [
+      {
+        "date": "2025-07-31",
+        "annual_par_bp": 400
+      },
+      {
+        "date": "2026-01-31",
+        "annual_par_bp": 400
+      },
+      {
+        "date": "2026-07-31",
+        "annual_par_bp": 400
+      },
+      {
+        "date": "2027-01-31",
+        "annual_par_bp": 400
+      }
+    ]
+  },
+  "bond": {
+    "currency": "USD",
+    "face": 100.0,
+    "frequency": 2,
+    "annual_coupon_bp": 400.0,
+    "coupon_boundaries": [
+      "2025-01-31",
+      "2025-07-31",
+      "2026-01-31",
+      "2026-07-31",
+      "2027-01-31"
+    ]
+  },
+  "holding_end": "2025-10-31",
+  "closing_curve": {
+    "as_of": "2025-10-31",
+    "currency": "USD",
+    "frequency": 2,
+    "par_grid": [
+      {
+        "date": "2026-04-30",
+        "annual_par_bp": 500
+      },
+      {
+        "date": "2026-10-31",
+        "annual_par_bp": 500
+      },
+      {
+        "date": "2027-04-30",
+        "annual_par_bp": 500
+      },
+      {
+        "date": "2027-10-31",
+        "annual_par_bp": 500
+      }
+    ]
+  },
+  "annual_effective_reinvestment_bp": 300,
+  "risk_bump_bp": 1,
+  "parallel_scenario_bp": [
+    -100,
+    100
+  ],
+  "reinvestment_sensitivity_bp": [
+    0,
+    300,
+    600
+  ]
+}

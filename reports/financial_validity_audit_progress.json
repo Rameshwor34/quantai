@@ -1,0 +1,2065 @@
+{
+  "schema": "quantai-financial-validity-audit-progress-v1",
+  "baseline": "abc6dc0069f7513ffb72c69d5d5095a1e2997a60",
+  "audit_date": "2026-12-27",
+  "scope": "Roadmap traceability only; not proof of closure, financial validity, real returns or commercial readiness. Original audit classifications are not bug severity.",
+  "counts": {
+    "total": 320,
+    "P0": 36,
+    "P1": 224,
+    "P2": 60
+  },
+  "states": {
+    "scoped_implementation_verified": "Implemented/tested in a new research-only lane; existing evidence and external gates may remain.",
+    "partial_evidence_gate": "A code/definition gate exists; real-world evidence or additional integration remains.",
+    "blocked_external_evidence": "Requires authorized data, source rights, prospective evidence or consent; no fabricated completion.",
+    "nonengineering_boundary": "Inherent/scope boundary, not a software defect.",
+    "existing_negative_result_preserved": "Historical negative result stays visible; no new result.",
+    "not_yet_reviewed": "Not yet independently checked in this implementation pass."
+  },
+  "entries": [
+    {
+      "id": "Q001",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "remaining": "Strict single-period fixed opening-NAV value-weighted missing-outcome bounds tested, complement count-based cohort bounds; actual authorized missing recovery outcomes and opening position evidence remain.",
+      "milestone": "B8"
+    },
+    {
+      "id": "Q002",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "remaining": "Generated untradeable exit with unknown recovery and separately observed final distribution/settlement verified; real authorized delisting action, tradability, recovery and initial holdings remain unresolved.",
+      "milestone": "B10"
+    },
+    {
+      "id": "Q003",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Independent corporate action records or quarantine each affected event; B5 actual local candidate recheck does not establish event identity, terms, settlement or corrected total returns."
+    },
+    {
+      "id": "Q004",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "remaining": "Excluded opening-weight conditional return sensitivity available; actual independent PARA issuer identity/price and position weights remain unresolved.",
+      "milestone": "B8"
+    },
+    {
+      "id": "Q005",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "B6 private check of common candidate-history vintages still shows disagreement; two versions of one archive not independent truth. Authorized dated membership evidence required."
+    },
+    {
+      "id": "Q006",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "B7 local cache schema confirms no separate verified contemporaneous raw close; independent action/adjustment methodology, identity, rights and as-known vintage required."
+    },
+    {
+      "id": "Q007",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "B6",
+      "remaining": "Daily full-candidate count and positive-volume coverage locally verified on common observed-session labels; no authentic dated index-weight source, so weight coverage withheld."
+    },
+    {
+      "id": "Q008",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q009",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q010",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q011",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B10",
+      "remaining": "Generated mixed merger/tender exchanged units, exact ratio, fractional/cash entitlement and separate settlement tested; actual issuer/security action, terms and settlement remain."
+    },
+    {
+      "id": "Q012",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B12",
+      "remaining": "Generated separate exact rights/warrant holdings, explicit exercise allotment and subscription debit, sale credit, lapse and fractional settlement verified; actual issuer/security terms, execution and entitlement evidence remain."
+    },
+    {
+      "id": "Q013",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B11",
+      "remaining": "Explicit generated cash distribution type, ex/record/payable clocks and separately stated basis reduction reconciliation tested; actual rights-cleared issuer/action and tax/lot basis source conditions unresolved."
+    },
+    {
+      "id": "Q014",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q015",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q016",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q017",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q018",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q019",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B6",
+      "remaining": "Exact-date complete normalized weights distinguished from separately declared daily replication proxy, no carry/renormalization; authorized actual index weight source remains unavailable."
+    },
+    {
+      "id": "Q020",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q021",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q022",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q023",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B3",
+      "remaining": "Matched local and unhedged base return translation tested in offline replay; real non-US equity cohort and independently evidenced hedge payoff/cost remain."
+    },
+    {
+      "id": "Q024",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q025",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q026",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q027",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q028",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "B3",
+      "remaining": "Reference valuation explicitly separated from executable FX; native ECB capture hashes rechecked locally; bid/ask and venue/settlement evidence remain."
+    },
+    {
+      "id": "Q029",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q030",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q031",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q032",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q033",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q034",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q035",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q036",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q037",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q038",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q039",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q040",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q041",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Actual series-level rights and ALFRED vintage capture required; no duplicate download."
+    },
+    {
+      "id": "Q042",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "B9",
+      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain."
+    },
+    {
+      "id": "Q043",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B9",
+      "remaining": "Dated complete regular par-grid bootstrap, log-linear DF interpolation and continuous zero rates verified; native short-grid support rechecked privately; sparse longer tenor and actual market curve evidence remain."
+    },
+    {
+      "id": "Q044",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B4,B9",
+      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain."
+    },
+    {
+      "id": "Q045",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain."
+    },
+    {
+      "id": "Q046",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Explicit effective annual reinvestment sensitivity grid for conditional coupon cash; actual account/market reinvestment evidence unavailable."
+    },
+    {
+      "id": "Q047",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Frozen opening relative-tenor curve carry, clean-price roll, principal, reinvestment and closing-model repricing reconcile; no known future curve or realized return."
+    },
+    {
+      "id": "Q048",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B9",
+      "remaining": "Conditional continuous zero-node key-rate DV01, parallel duration/convexity and exact stress residual verified; no market par-yield or actual position risk claim."
+    },
+    {
+      "id": "Q049",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q050",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q051",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q052",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B4",
+      "remaining": "Stipulated free-cash interest separated from matched risk-free benchmark and native overnight quote references; entity-specific funding/discount curves remain."
+    },
+    {
+      "id": "Q053",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q054",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q055",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q056",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q057",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q058",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q059",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q060",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q061",
+      "priority": "P1",
+      "audit_class": "S",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q062",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q063",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q064",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q065",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q066",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q067",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q068",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q069",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q070",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q071",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q072",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q073",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q074",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q075",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q076",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q077",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q078",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q079",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q080",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q081",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Restricted crypto data remains research-only pending rights-cleared inputs."
+    },
+    {
+      "id": "Q082",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Need prospectively timestamped eligible ranks and new holdout."
+    },
+    {
+      "id": "Q083",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Fresh unexamined cohort registration required."
+    },
+    {
+      "id": "Q084",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q085",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q086",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q087",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q088",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q089",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q090",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q091",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q092",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q093",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q094",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q095",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q096",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q097",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q098",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q099",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q100",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q101",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "A3",
+      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved."
+    },
+    {
+      "id": "Q102",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "A3",
+      "remaining": "Pinned source graph and distinct rights declarations; no legal clearance."
+    },
+    {
+      "id": "Q103",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "A3",
+      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified."
+    },
+    {
+      "id": "Q104",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q105",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q106",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q107",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q108",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B5",
+      "remaining": "Every flagged historical equity candidate reviewed locally against matched native predecessor labels of existing secondary prices; limited overlap and independent corporate-action/issuer source evidence remain."
+    },
+    {
+      "id": "Q109",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q110",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q111",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q112",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B7",
+      "remaining": "Strict common-currency raw-close/share-volume proxy and prior-window ADV implemented; no separate verified contemporaneous raw close basis in inspected existing primary cache; executed notional and source evidence remain."
+    },
+    {
+      "id": "Q113",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q114",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q115",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q116",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q117",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q118",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q119",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q120",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q121",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q122",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "B7",
+      "remaining": "Strict nonlegacy volume/ADV support flags and tabular OOF abstention verified; strict LSTM unavailable rather than reuse legacy features; actual source support and new cohort remain."
+    },
+    {
+      "id": "Q123",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Corrected rights-cleared real panel required."
+    },
+    {
+      "id": "Q124",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q125",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q126",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q127",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q128",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q129",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q130",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q131",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q132",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q133",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q134",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q135",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q136",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q137",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q138",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q139",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q140",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q141",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Corrected rights-cleared equity study required."
+    },
+    {
+      "id": "Q142",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "New forward-only crypto cohort and rights required."
+    },
+    {
+      "id": "Q143",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "existing_negative_result_preserved"
+    },
+    {
+      "id": "Q144",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Requires a new independently time-registered, rights-cleared untouched sample and justified economic margin; C1 design-only precision does not establish equivalence."
+    },
+    {
+      "id": "Q145",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q146",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q147",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q148",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q149",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q150",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q151",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q152",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "D1,C1",
+      "remaining": "Matched net vs benchmark differences in bp and design-only economic margin precision; actual capacity and independently justified decision threshold/uncertainty require real prospective evidence."
+    },
+    {
+      "id": "Q153",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q154",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q155",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q156",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q157",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "C1",
+      "remaining": "Explicit known-variance AR(1) prospective precision/power grid and sample-size cap tested; realistic trial-specific margin, dependence and development estimate remain."
+    },
+    {
+      "id": "Q158",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q159",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q160",
+      "priority": "P2",
+      "audit_class": "I",
+      "state": "nonengineering_boundary"
+    },
+    {
+      "id": "Q161",
+      "priority": "P0",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A1"
+    },
+    {
+      "id": "Q162",
+      "priority": "P0",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A1"
+    },
+    {
+      "id": "Q163",
+      "priority": "P0",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A1"
+    },
+    {
+      "id": "Q164",
+      "priority": "P0",
+      "audit_class": "C",
+      "state": "partial_evidence_gate",
+      "milestone": "A1",
+      "remaining": "Independent point-in-time benchmark and rights must be verified on real data."
+    },
+    {
+      "id": "Q165",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "partial_evidence_gate",
+      "milestone": "A1",
+      "remaining": "Elapsed CAGR implemented; heterogeneous time scaling remains open."
+    },
+    {
+      "id": "Q166",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A2"
+    },
+    {
+      "id": "Q167",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A1"
+    },
+    {
+      "id": "Q168",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A2"
+    },
+    {
+      "id": "Q169",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A2"
+    },
+    {
+      "id": "Q170",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A2"
+    },
+    {
+      "id": "Q171",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "B2"
+    },
+    {
+      "id": "Q172",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "B2"
+    },
+    {
+      "id": "Q173",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A1,B1"
+    },
+    {
+      "id": "Q174",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q175",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A2"
+    },
+    {
+      "id": "Q176",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q177",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q178",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "scoped_implementation_verified",
+      "milestone": "B1"
+    },
+    {
+      "id": "Q179",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B1",
+      "remaining": "Declared fee basis, not an actual full fee/tax ladder."
+    },
+    {
+      "id": "Q180",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q181",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q182",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q183",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q184",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q185",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q186",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q187",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q188",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q189",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q190",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q191",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q192",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B4",
+      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain."
+    },
+    {
+      "id": "Q193",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q194",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q195",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q196",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q197",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q198",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q199",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q200",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q201",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q202",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q203",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q204",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q205",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q206",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q207",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q208",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q209",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q210",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q211",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q212",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q213",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q214",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q215",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q216",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q217",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q218",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q219",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q220",
+      "priority": "P1",
+      "audit_class": "I",
+      "state": "nonengineering_boundary"
+    },
+    {
+      "id": "Q221",
+      "priority": "P0",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "A1,B2"
+    },
+    {
+      "id": "Q222",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "B2"
+    },
+    {
+      "id": "Q223",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "partial_evidence_gate",
+      "milestone": "B2",
+      "remaining": "Explicit fee and spread scenario; actual venue calibration missing."
+    },
+    {
+      "id": "Q224",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "partial_evidence_gate",
+      "milestone": "B2",
+      "remaining": "Declared decision clock; no actual arrival/fill quote evidence."
+    },
+    {
+      "id": "Q225",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "partial_evidence_gate",
+      "milestone": "B2",
+      "remaining": "ADV labeled proxy, no authorized depth measurements."
+    },
+    {
+      "id": "Q226",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q227",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q228",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q229",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q230",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q231",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q232",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q233",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q234",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q235",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q236",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q237",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q238",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q239",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q240",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q241",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "milestone": "B1",
+      "remaining": "Anonymized authorized independent customer statements required."
+    },
+    {
+      "id": "Q242",
+      "priority": "P0",
+      "audit_class": "S",
+      "state": "blocked_external_evidence",
+      "remaining": "Authorization and terms review for read-only market observation; no brokerage."
+    },
+    {
+      "id": "Q243",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B1",
+      "remaining": "Separate opening commitment; independent actual balance evidence still needed."
+    },
+    {
+      "id": "Q244",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B2",
+      "remaining": "Cash-funded modeled balances; real receivables/payables/reservations require account source."
+    },
+    {
+      "id": "Q245",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q246",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q247",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q248",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "B4",
+      "remaining": "Single common-currency free-cash interest tested; separate currency deposit/debit schedules, borrowing and actual settlement evidence remain."
+    },
+    {
+      "id": "Q249",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q250",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q251",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q252",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q253",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q254",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q255",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q256",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q257",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q258",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q259",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q260",
+      "priority": "P0",
+      "audit_class": "I",
+      "state": "nonengineering_boundary"
+    },
+    {
+      "id": "Q261",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Independent authorized labels and selection analysis required."
+    },
+    {
+      "id": "Q262",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Independent causal feature availability evidence required."
+    },
+    {
+      "id": "Q263",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Fresh causal external comparison; preserve negative graph result."
+    },
+    {
+      "id": "Q264",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q265",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q266",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q267",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q268",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q269",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q270",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q271",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q272",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q273",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q274",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q275",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q276",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q277",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q278",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q279",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q280",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q281",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "D1 cohesive fictional report workflow tested; actual rights-cleared or buyer-owned financial pilot and independent review still required."
+    },
+    {
+      "id": "Q282",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q283",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q284",
+      "priority": "P1",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q285",
+      "priority": "P1",
+      "audit_class": "D",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q286",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "D1",
+      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed."
+    },
+    {
+      "id": "Q287",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "D1",
+      "remaining": "Private traceable portfolio/performance/cost Markdown built from verified numerical JSON; actual financial-domain template evaluation and consented real data remain."
+    },
+    {
+      "id": "Q288",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q289",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q290",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q291",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "D2",
+      "remaining": "Local input/output and customer retention/encryption/access/deletion review requirements documented; actual customer privacy lifecycle and security approval remain."
+    },
+    {
+      "id": "Q292",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q293",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "D2",
+      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA."
+    },
+    {
+      "id": "Q294",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q295",
+      "priority": "P2",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q296",
+      "priority": "P2",
+      "audit_class": "C",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q297",
+      "priority": "P2",
+      "audit_class": "C",
+      "state": "scoped_implementation_verified",
+      "milestone": "D2",
+      "remaining": "README Next.js architecture inventory corrected to actual matching package manifest/lock 15.5.29; not a dependency upgrade."
+    },
+    {
+      "id": "Q298",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q299",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "partial_evidence_gate",
+      "milestone": "D2",
+      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains."
+    },
+    {
+      "id": "Q300",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q301",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Ownership and reviewed license/notice decision required."
+    },
+    {
+      "id": "Q302",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Third-party obligations and properly licensed package review required."
+    },
+    {
+      "id": "Q303",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Source-specific legal review or authorized replacement required."
+    },
+    {
+      "id": "Q304",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "partial_evidence_gate",
+      "milestone": "A3",
+      "remaining": "Per-source rights declaration; permission and external review still required."
+    },
+    {
+      "id": "Q305",
+      "priority": "P0",
+      "audit_class": "D",
+      "state": "blocked_external_evidence",
+      "remaining": "Consenting reviewers/authorized buyer evaluation required; no outreach."
+    },
+    {
+      "id": "Q306",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q307",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q308",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q309",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q310",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q311",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q312",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q313",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q314",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q315",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q316",
+      "priority": "P1",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q317",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q318",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q319",
+      "priority": "P2",
+      "audit_class": "V",
+      "state": "not_yet_reviewed"
+    },
+    {
+      "id": "Q320",
+      "priority": "P0",
+      "audit_class": "I",
+      "state": "nonengineering_boundary"
+    }
+  ]
+}

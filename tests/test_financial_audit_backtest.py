@@ -138,3 +138,58 @@ def test_local_entry_point_emits_no_raw_series(inputs, tmp_path):
     path.write_text(json.dumps(payload, allow_nan=False))
     invalid = subprocess.run(cmd, env=env, capture_output=True, text=True)
     assert invalid.returncode != 0 and "declared total-return" in invalid.stderr
+
+
+def make_risk_summary(values, **options):
+    d = pd.date_range("2025-01-02", periods=len(values), freq="D")
+    r = pd.Series(values, index=d, dtype=float)
+    rf = pd.Series(.001, index=d)
+    out = reconciled_summary(r, expected_dates=d, risk_free_returns=rf, currency="USD", sampling="daily",
+                             risk_free_source="synthetic test reference", risk_free_currency="USD",
+                             periods_per_year=365., initial_valuation_time=pd.Timestamp("2025-01-01"), **options)
+    json.dumps(out, allow_nan=False)
+    return out
+
+
+def test_fractional_tail_matches_financial_audit_hand_calculation():
+    # Worst 1.5 of ten observations: 10% and half of 4% -> 8% ES.
+    out = make_risk_summary([-.10, -.04, 0, 0, 0, .01, .02, .03, .04, .05], tail_alpha=.85)
+    risk = out["tail_risk"]
+    assert risk["signed_var"] == pytest.approx(.04)
+    assert risk["signed_es"] == pytest.approx(.08)
+    assert risk["fractional_tail_observation_mass"] == pytest.approx(1.5)
+    gains = make_risk_summary([.01, .02, .03, .04], tail_alpha=.75)["tail_risk"]
+    assert gains["signed_var"] == pytest.approx(-.02)
+    assert gains["signed_es"] == pytest.approx(-.01)
+    assert gains["loss_magnitude_var"] == gains["loss_magnitude_es"] == 0.
+
+
+def test_sortino_denominator_and_outcomes_are_distinct():
+    result = make_risk_summary([-.02, .01, .03, .02])
+    downside = result["downside"]
+    assert downside["all_period_target_semideviation"] == pytest.approx(.01)
+    assert downside["conditional_downside_rms"] == pytest.approx(.02)
+    assert downside["target_sortino_annualized"] == pytest.approx(np.mean([-.02,.01,.03,.02])/.01*np.sqrt(365))
+    assert result["period_outcome"]["positive_count"] == 3
+    assert result["period_outcome"]["payoff_ratio"] == pytest.approx(1.)
+    gains = make_risk_summary([.01, .02, .03, .04])
+    assert gains["downside"]["target_sortino_annualized"] is None
+    assert gains["period_outcome"]["payoff_ratio"] is None
+    assert make_risk_summary([-.02, .01, .03, .02], downside_target_return=.01)["downside"]["all_period_target_semideviation"] == pytest.approx(.015)
+
+
+def test_hac_requires_declared_regular_periods_and_matches_bartlett_calculation():
+    returns = np.array([.01, .02, .02, .01, -.01, -.02, -.01, 0.])
+    out = make_risk_summary(returns.tolist(), regular_periods=True, hac_lag=1)
+    centered = returns - returns.mean()
+    gamma0 = np.dot(centered, centered) / len(returns)
+    gamma1 = np.dot(centered[1:], centered[:-1]) / len(returns)
+    lrv = gamma0 + gamma1  # two-sided covariance sum with lag-one Bartlett weight 1/2
+    assert out["hac"]["raw_annual_volatility"] == pytest.approx(np.sqrt(lrv * 365))
+    assert out["hac"]["raw_sharpe"] == pytest.approx(returns.mean()/np.sqrt(lrv)*np.sqrt(365))
+    assert out["hac"]["excess_sharpe"] == pytest.approx((returns.mean()-.001)/np.sqrt(lrv)*np.sqrt(365))
+    assert make_risk_summary(returns.tolist())["hac"]["raw_sharpe"] is None
+    with pytest.raises(ValueError, match="declared regular periods"):
+        make_risk_summary(returns.tolist(), hac_lag=1)
+    with pytest.raises(ValueError, match="HAC lag"):
+        make_risk_summary(returns.tolist(), regular_periods=True, hac_lag=7)

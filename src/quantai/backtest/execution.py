@@ -70,6 +70,7 @@ def simulate_execution(
     sigma: pd.DataFrame,
     eligible: pd.DataFrame,
     policy: ExecutionPolicy = ExecutionPolicy(),
+    *, free_cash_returns: pd.Series | None = None,
 ) -> ExecutionResult:
     """Dollar-ledger simulation with capped fills and causal one-bar decisions.
 
@@ -97,6 +98,12 @@ def simulate_execution(
     if np.isinf(a).any() or np.isinf(s).any() or (a < 0).any() or (s < 0).any():
         raise ValueError("invalid ADV or volatility")
     n, m = w.shape
+    if free_cash_returns is not None:
+        if not isinstance(free_cash_returns, pd.Series) or not free_cash_returns.index.equals(targets.index):
+            raise ValueError("free cash returns must match the complete replay calendar")
+        accrued_rates = free_cash_returns.to_numpy(dtype=float)
+        if not np.isfinite(accrued_rates).all() or (accrued_rates <= -1).any():
+            raise ValueError("free cash returns must be finite and greater than -100%")
     requests = np.zeros((n, m))
     fills = np.zeros((n, m))
     ending = np.zeros((n, m))
@@ -148,6 +155,11 @@ def simulate_execution(
             raise ValueError(f"missing held return at {targets.index[t]}")
         pnl = float(pos @ np.nan_to_num(r[t], nan=0.0))
         pos *= 1+np.nan_to_num(r[t], nan=0.0)
+        # Interest applies only to spendable cash remaining after fills and
+        # modeled fees, never risky notional, reserved cash or collateral.
+        if free_cash_returns is not None:
+            cash_interest = max(cash, 0.) * accrued_rates[t]
+            cash += cash_interest
         nav = cash+pos.sum()
         if not np.isfinite(nav) or nav <= 0 or cash < -1e-7 or (pos < -1e-7).any():
             raise ValueError("portfolio violates solvency or cash-funded constraint")
@@ -162,6 +174,7 @@ def simulate_execution(
             "net_return": float(nav/start_nav-1),
             "stale_mark_value": stale_value,
             "stale_positions": int(missing_held.sum()),
+            **({"cash_interest": float(cash_interest)} if free_cash_returns is not None else {}),
         })
     ledger = pd.DataFrame(rows, index=targets.index)
     return ExecutionResult(ledger, pd.DataFrame(requests, index=targets.index, columns=targets.columns),
@@ -175,7 +188,7 @@ def reconcile_execution(result: ExecutionResult, *, tolerance: float = 1e-7) -> 
         raise ValueError("positive finite tolerance required")
     ledger = result.ledger
     residuals = {
-        "wealth": ledger.end_nav-ledger.start_nav-ledger.market_pnl+ledger.total_cost,
+        "wealth": ledger.end_nav-ledger.start_nav-ledger.market_pnl-ledger.get("cash_interest", 0.)+ledger.total_cost,
         "cash_positions": ledger.end_nav-ledger.cash-result.ending_positions.sum(axis=1),
         "cost_components": ledger.total_cost-ledger.fees-ledger.spread-ledger.impact,
         "filled_turnover": ledger.filled_notional-ledger.start_nav*ledger.turnover,

@@ -217,6 +217,34 @@ def equal_weight_weights(
     return w
 
 
+def _financial_reference_support(
+    idx, *, benchmark_returns, benchmark_coverage, risk_free_returns, returns_basis,
+    benchmark_basis, benchmark_source, benchmark_currency, risk_free_currency, currency,
+):
+    """Shared strict reference admission for both offline finance replay lanes."""
+    if not isinstance(benchmark_source, str) or not benchmark_source.strip():
+        raise ValueError("external benchmark source must be specified")
+    if returns_basis != "total_return" or benchmark_basis != "total_return":
+        raise ValueError("strategy and benchmark must use declared total-return inputs")
+    if benchmark_currency != currency or risk_free_currency != currency:
+        raise ValueError("benchmark and risk-free currency must match the strategy currency")
+    _, bench_support = _dated_support(benchmark_returns, idx, "benchmark")
+    if bench_support["admitted"] != len(idx):
+        raise ValueError("benchmark returns must cover every evaluation date without missing or rejected values")
+    if (benchmark_returns.reindex(idx).iloc[:-1] == -1).any():
+        raise ValueError("benchmark returns after complete capital loss are not a cashflow-free path")
+    if not isinstance(benchmark_coverage, pd.Series) or not benchmark_coverage.index.equals(idx):
+        raise ValueError("benchmark eligible-weight coverage must align with every evaluation date")
+    coverage = benchmark_coverage.to_numpy(dtype=float)
+    if not np.isfinite(coverage).all() or not np.equal(coverage, 1.0).all():
+        raise ValueError("benchmark eligible-weight coverage is incomplete or invalid")
+    _, rf_support = _dated_support(risk_free_returns, idx, "risk-free returns")
+    # Fail before calculating a headline if the reference leaves any period out.
+    if rf_support["admitted"] != len(idx):
+        raise ValueError("risk-free returns must cover every evaluation date without missing or rejected values")
+    return bench_support, coverage
+
+
 def run_financial_backtest(
     weights: pd.DataFrame,
     returns: pd.DataFrame,
@@ -237,6 +265,10 @@ def run_financial_backtest(
     cost_model: CostModel,
     sigma: pd.DataFrame | None = None,
     adv: pd.DataFrame | None = None,
+    tail_alpha: float = 0.95,
+    downside_target_return: float = 0.0,
+    regular_periods: bool = False,
+    hac_lag: int | None = None,
 ) -> BacktestResult:
     """Strict, research-only replay on explicitly declared matched reference data.
 
@@ -252,24 +284,11 @@ def run_financial_backtest(
     idx = weights.index
     if not isinstance(idx, pd.DatetimeIndex):
         raise ValueError("financial audit requires a declared dated evaluation calendar")
-    if not isinstance(benchmark_source, str) or not benchmark_source.strip():
-        raise ValueError("external benchmark source must be specified")
-    if returns_basis != "total_return" or benchmark_basis != "total_return":
-        raise ValueError("strategy and benchmark must use declared total-return inputs")
-    if benchmark_currency != currency or risk_free_currency != currency:
-        raise ValueError("benchmark and risk-free currency must match the strategy currency")
-    _, bench_support = _dated_support(benchmark_returns, idx, "benchmark")
-    if bench_support["admitted"] != len(idx):
-        raise ValueError("benchmark returns must cover every evaluation date without missing or rejected values")
-    if not isinstance(benchmark_coverage, pd.Series) or not benchmark_coverage.index.equals(idx):
-        raise ValueError("benchmark eligible-weight coverage must align with every evaluation date")
-    coverage = benchmark_coverage.to_numpy(dtype=float)
-    if not np.isfinite(coverage).all() or not np.equal(coverage, 1.0).all():
-        raise ValueError("benchmark eligible-weight coverage is incomplete or invalid")
-    _, rf_support = _dated_support(risk_free_returns, idx, "risk-free returns")
-    # Fail before calculating a headline if the reference leaves any period out.
-    if rf_support["admitted"] != len(idx):
-        raise ValueError("risk-free returns must cover every evaluation date without missing or rejected values")
+    bench_support, coverage = _financial_reference_support(
+        idx, benchmark_returns=benchmark_returns, benchmark_coverage=benchmark_coverage, risk_free_returns=risk_free_returns,
+        returns_basis=returns_basis, benchmark_basis=benchmark_basis, benchmark_source=benchmark_source,
+        benchmark_currency=benchmark_currency, risk_free_currency=risk_free_currency, currency=currency,
+    )
     strict_cost = replace(cost_model, require_impact_inputs=True)
     out = run_backtest(weights, returns, strict_cost, sigma=sigma, adv=adv,
                        benchmark_returns=benchmark_returns, periods_per_year=periods_per_year,
@@ -281,7 +300,8 @@ def run_financial_backtest(
     kwargs = dict(expected_dates=idx, risk_free_returns=risk_free_returns, currency=currency,
                   sampling=sampling, risk_free_source=risk_free_source, risk_free_currency=risk_free_currency,
                   periods_per_year=periods_per_year,
-                  initial_valuation_time=initial_valuation_time)
+                  initial_valuation_time=initial_valuation_time, tail_alpha=tail_alpha,
+                  downside_target_return=downside_target_return, regular_periods=regular_periods, hac_lag=hac_lag)
     raw_panel = returns.reindex(index=idx, columns=weights.columns).to_numpy(dtype=float)
     out.metrics = {
         "profile": "financial-audit-v1", "scope": "offline research only; no claim of commercial clearance or executable fills",

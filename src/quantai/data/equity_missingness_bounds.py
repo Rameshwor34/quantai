@@ -218,3 +218,74 @@ def audit_missingness(bundle: Path, source_root: Path) -> dict:
               "assumptions": "Conditional long-only unlevered simple-return lower support -1; no universal finite upper bound. Caps apply only to unknown returns, not clipping known observations. Source adjustment basis and historical publication not independently verified."}
     result["aggregate_sha256"] = lineage_digest(result)
     return result
+
+
+def fixed_position_return_bounds(position_weights, observed_returns, *, cash_weight, cash_return,
+                                 missing_upper_caps=MISSING_CAPS) -> dict:
+    """One-period value-weighted partial identification, not a backtest.
+
+    Explicit nonnegative *opening* NAV weights (not target weights) and
+    same-currency total return claims. Missing long equity outcomes can
+    lose at most their opening exposure under limited liability, but have
+    no unconditional finite upper bound. No forced-sale or closing mark
+    inference, renormalization, trading/cost, leverage, or path compounding.
+    """
+    from decimal import Decimal, InvalidOperation, localcontext
+
+    def number(value):
+        if type(value) not in {int,float,str}:
+            raise ValueError("explicit numeric fraction required")
+        try:
+            d=Decimal(str(value))
+        except InvalidOperation as exc:
+            raise ValueError("invalid numeric fraction") from exc
+        if not d.is_finite() or d.as_tuple().exponent < -18 or abs(d)>Decimal("1e12"):
+            raise ValueError("finite bounded fractions of at most 18 decimal places required")
+        return d
+
+    if (type(position_weights) is not list or type(observed_returns) is not list
+            or not 1<=len(position_weights)<=10000 or len(observed_returns)!=len(position_weights)):
+        raise ValueError("one explicit opening weight per return cell required")
+    with localcontext() as ctx:
+        ctx.prec=60
+        weights=[number(x) for x in position_weights]
+        cw=number(cash_weight)
+        if min(*weights,cw)<0 or sum(weights,Decimal(0))+cw!=1:
+            raise ValueError("unlevered opening equity and cash weights must sum exactly to one")
+        if cw>0 and cash_return is None:
+            raise ValueError("positive opening cash requires its observed or stipulated period return")
+        cr=number(cash_return) if cash_return is not None else Decimal(0)
+        if cr < -1:
+            raise ValueError("cash return below minus one is unsupported")
+        if type(missing_upper_caps) not in {list,tuple} or not 1<=len(missing_upper_caps)<=50:
+            raise ValueError("explicit bounded missing-outcome upper cap grid required")
+        caps=[number(x) for x in missing_upper_caps]
+        if not caps or len(caps)>50 or len(set(caps))!=len(caps) or min(caps)<-1:
+            raise ValueError("explicit finite unique missing-outcome upper caps >= -1 required")
+        missing=Decimal(0)
+        contribution=cw*cr
+        held=held_missing=unheld_missing=0
+        for w, raw in zip(weights,observed_returns,strict=True):
+            held+=w>0
+            if raw is None:
+                if w>0:
+                    missing+=w
+                    held_missing+=1
+                else:
+                    unheld_missing+=1
+                continue
+            r=number(raw)
+            if r < -1:
+                raise ValueError("unlevered equity total return below minus one is unsupported")
+            contribution+=w*r
+        lower=contribution-missing
+        result={"schema":"quantai-fixed-position-return-bounds-v1",
+                "held_asset_count":held,"missing_held_asset_count":held_missing,"missing_unheld_asset_count":unheld_missing,
+                "opening_cash_weight":str(cw),"missing_opening_nav_weight":str(missing),
+                "known_contribution_to_full_opening_nav":str(contribution),
+                "conditional_gross_return_lower":str(lower),
+                "conditional_gross_return_upper":str(contribution) if not missing else None,
+                "upper_unbounded":bool(missing),
+                "upper_cap_sensitivity":[{"stipulated_missing_return_cap":str(cap),"conditional_upper":str(contribution+missing*cap)} for cap in caps],
+                "scope":"One unlevered long-equity opening allocation plus cash; missing equity outcome lower bound -100%, upper unbounded unless explicitly stipulated. Not realized performance or liquidation; do not compound across periods."}
+    return result
