@@ -1071,9 +1071,9 @@
       "id": "Q133",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Define common causally available feature units and two source/target clocks, freeze source-only scaler/model, measure target zero-shot vs target simple baseline and separately labeled adaptation. No pooled target retraining, no reopened crypto holdout or inference across mismatched currencies. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "Fixed bidirectional known-synthetic equity/crypto transfer methodology tested: common weekday endpoint compounding including native weekend returns, strict prior source-only scaler/ridge and outcome freeze, separately prior-calibrated target mean/native ridge and intercept-only adaptation, feature-only predictions, complete identical target issue/asset support and paired descriptive loss. Zero forecast had lower RMSE than zero-shot in both directions; preserve negative evidence. Actual rights-cleared cross-market data, authentic feature clocks, common currency/horizon and independent prospective transfer/economic validation remain.",
+      "milestone": "B24 + DOT-review-research"
     },
     {
       "id": "Q134",
@@ -1652,8 +1652,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "PSD stress and regime sensitivity; no prospective validation of crisis correlation. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "PSD stress and regime sensitivity; no prospective validation of crisis correlation. Review: reports/financial_remaining_risk_review.md. | B17 financial_validity_milestone_b17.md explicitly verifies the stipulated 50% positive-correlation PSD blend with unchanged marginals and separate 1.25x volatility sensitivity, synthetic 12 fixed dates, analytic/invalid PSD checks rerun during B24. No estimated actual crisis correlation or protection claim.",
+      "milestone": "DOT-review-risk + B17"
     },
     {
       "id": "Q209",
