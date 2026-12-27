@@ -1230,13 +1230,17 @@
       "id": "Q187",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B17",
+      "remaining": "Fixed prior-only covariance estimator family, disjoint equal chronological half comparisons, prior tail reweight and stipulated PSD correlation/volatility stresses; common reference risk and feasible diagnostic target changes reported on pinned synthetic inputs. Actual regime calibration and authorized prospective data remain."
     },
     {
       "id": "Q188",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B17",
+      "remaining": "Frozen 60/120/252 observation horizons on a common exact decision calendar; pairwise target half-L1/max-name overlap and common-covariance risk differences reported. No horizon chosen on realized outcomes; genuine real OOS stability and execution remain."
     },
     {
       "id": "Q189",

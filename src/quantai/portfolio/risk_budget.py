@@ -21,7 +21,11 @@ from quantai.portfolio._inputs import (
     utc_timestamp,
 )
 from quantai.portfolio.allocation import AllocationPlan
-from quantai.portfolio.covariance_stability import _matrix, certified_minimum_variance, variance_decomposition
+from quantai.portfolio.covariance_stability import (
+    scaled_certified_minimum_variance,
+    scaled_covariance,
+    variance_decomposition,
+)
 from quantai.portfolio.cvar import _project_to_bounds, _validate, shrunk_covariance
 from quantai.portfolio.hrp import hrp_weights
 
@@ -30,26 +34,6 @@ _RISK_SHARE_TOL = 1e-7
 _KKT_TOL = 2e-6
 _PD_RELATIVE_FLOOR = 1e-8
 _METHODS = ("equal_weight", "hrp_box_projection", "minimum_variance", "positive_risk_budget")
-
-
-def _scaled_covariance(covariance: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, float]:
-    """Analyze the PSD shape without an absolute covariance jitter or floor."""
-    if (not isinstance(covariance, pd.DataFrame) or not len(covariance)
-            or not covariance.index.is_unique or not covariance.columns.is_unique
-            or not covariance.index.equals(covariance.columns)):
-        raise ValueError("covariance requires identical ordered unique asset labels")
-    if np.iscomplexobj(covariance.to_numpy()):
-        raise ValueError("covariance must be real")
-    raw = covariance.to_numpy(dtype=float)
-    if not np.isfinite(raw).all():
-        raise ValueError("covariance must be finite")
-    scale = float(np.abs(raw).max())
-    normal = raw / scale if scale else raw
-    if not np.allclose(normal, normal.T, rtol=1e-10, atol=1e-12):
-        raise ValueError("covariance must be symmetric relative to its scale")
-    normalized = pd.DataFrame(normal, index=covariance.index, columns=covariance.columns)
-    matrix, eigen, _ = _matrix(normalized)
-    return matrix, eigen, scale
 
 
 def _weights_and_budget(weights, budget, assets):
@@ -76,7 +60,7 @@ def risk_budget_diagnostics(
     degree-one volatility gradient is Cw/sigma. Neither is a feasible
     trade or a causal forecast of the effect of buying an asset.
     """
-    c, eigen, scale = _scaled_covariance(covariance)
+    c, eigen, scale = scaled_covariance(covariance)
     assets = covariance.index
     w, b = _weights_and_budget(weights, budget, assets)
     normalized = pd.DataFrame(c, index=assets, columns=assets)
@@ -243,7 +227,7 @@ def positive_risk_budget_weights(
     Singular/ill-conditioned covariance or zero requested shares leave this
     solver unavailable; descriptive attribution still supports those cases.
     """
-    c, eig, scale = _scaled_covariance(covariance)
+    c, eig, scale = scaled_covariance(covariance)
     assets = covariance.index
     _, b = _weights_and_budget(pd.Series(np.full(len(assets), 1./len(assets)), index=assets), budget, assets)
     if (b <= 0).any():
@@ -340,19 +324,12 @@ def risk_budget_review(
             {"scope": "ordinary HRP projected onto declared box"})
     else:
         results["hrp_box_projection"] = {"status": "withheld_zero_sample_volatility", "weights": None}
-    # Existing supporting-plane certificate, using normalized C to avoid an
-    # absolute variance floor for small, but nonzero modeled covariances.
-    normal, _, scale = _scaled_covariance(covariance)
-    normalized = pd.DataFrame(normal, index=train.columns, columns=train.columns)
+    # Existing supporting-plane certificate, normalized without adding jitter.
     try:
-        m, cert = certified_minimum_variance(normalized, bounds=(lo, hi))
+        m, cert = scaled_certified_minimum_variance(covariance, bounds=(lo, hi))
     except (ValueError, ArithmeticError) as exc:
         results["minimum_variance"] = {"status": "withheld", "reason": str(exc), "weights": None}
     else:
-        for key in ("variance", "supporting_plane_lower_bound", "absolute_gap", "scale_mean_eigenvalue"):
-            if key in cert:
-                cert[key] *= scale
-        cert["covariance_scale"] = scale
         add("minimum_variance", m, cert)
     try:
         w, cert = positive_risk_budget_weights(covariance, budget, bounds=(lo, hi))
