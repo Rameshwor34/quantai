@@ -436,8 +436,8 @@
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/bis_policy_rate.py` pinned native source, metadata and no as-issued claim; `reports/bis_policy_rate_pilot.md` actual latest-capture diagnostic. Classify intervention instruments/floor/corridor regime vintage and compare only justified economic definitions; separately validate historical publication clock. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/bis_policy_rate.py` pinned native source, metadata and no as-issued claim; `reports/bis_policy_rate_pilot.md` actual latest-capture diagnostic. Classify intervention instruments/floor/corridor regime vintage and compare only justified economic definitions; separately validate historical publication clock. Review: reports/financial_data_evidence_review_q001_q120.md. | B55 six public official Fed/ECB settings with distinct instruments, announcement/effective dates and conservative regime gate; September 2024 ECB published −25bp DFR, −60bp MRO and −35bp gap change explain −75bp cross-instrument level arithmetic only. Optional exact local BIS selected-label/metadata witness gate, generated tests only for native path; actual native rerun when laptop available, remaining national definitions, source clocks and integration open. See reports/financial_policy_regime_review.md.",
+      "milestone": "DOT-review-data + B55"
     },
     {
       "id": "Q054",
