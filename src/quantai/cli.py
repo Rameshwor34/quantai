@@ -73,6 +73,12 @@ def parser() -> argparse.ArgumentParser:
     tests = sub.add_parser("verify-test-receipt", help="verify an aggregate test receipt without claiming test execution")
     tests.add_argument("file", type=Path)
     tests.add_argument("--expected-sha256", required=True)
+    from quantai.research.finance_workbench import KINDS
+
+    finance = sub.add_parser("finance-review", help="run one private offline finance model on independently pinned input")
+    finance.add_argument("--kind", choices=sorted(KINDS), required=True)
+    finance.add_argument("--input", type=Path, required=True)
+    finance.add_argument("--expected-input-sha256", required=True)
     return root
 
 
@@ -136,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
         from quantai.research.test_validation_receipt import verify_receipt
 
         result = verify_receipt(args.file, expected_sha256=args.expected_sha256)
+    elif command == "finance-review":
+        from quantai.research.finance_workbench import run_finance_review
+
+        result = run_finance_review(args.kind, args.input, args.expected_input_sha256)
     else:
         raise ValueError("unknown read-only command")
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
