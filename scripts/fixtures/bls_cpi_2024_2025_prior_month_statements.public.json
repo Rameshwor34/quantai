@@ -1,0 +1,232 @@
+{
+  "schema": "quantai.bls-cpi-archived-prior-month-statements-2024-2025-v1",
+  "source": "U.S. Bureau of Labor Statistics",
+  "rights_source": "https://www.bls.gov/opub/copyright-information.htm",
+  "transcription_review_date": "2026-12-27",
+  "seed": {
+    "month": "2023-12",
+    "headline_mom_bp": 30,
+    "embargo_et": "2024-01-11T08:30:00-05:00",
+    "release_id": "USDL-24-0019",
+    "source_pdf": "https://www.bls.gov/news.release/archives/cpi_01112024.pdf#page=1",
+    "source_html": "https://www.bls.gov/news.release/archives/cpi_01112024.htm"
+  },
+  "rows": [
+    {
+      "later_month": "2024-01",
+      "previous_month": "2023-12",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_02132024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_02132024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": true
+    },
+    {
+      "later_month": "2024-02",
+      "previous_month": "2024-01",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 30,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_03122024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_03122024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-03",
+      "previous_month": "2024-02",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 40,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_04102024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_04102024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-04",
+      "previous_month": "2024-03",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 40,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_05152024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_05152024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-05",
+      "previous_month": "2024-04",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 30,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_06122024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_06122024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-06",
+      "previous_month": "2024-05",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 0,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_07112024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-07",
+      "previous_month": "2024-06",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": -10,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_08142024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_08142024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-08",
+      "previous_month": "2024-07",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_09112024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_09112024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-09",
+      "previous_month": "2024-08",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_10102024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_10102024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-10",
+      "previous_month": "2024-09",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_11132024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_11132024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-11",
+      "previous_month": "2024-10",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_12112024.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_12112024.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2024-12",
+      "previous_month": "2024-11",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 30,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_01152025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_01152025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-01",
+      "previous_month": "2024-12",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 40,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_02122025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": true
+    },
+    {
+      "later_month": "2025-02",
+      "previous_month": "2025-01",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 50,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_03122025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_03122025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-03",
+      "previous_month": "2025-02",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_04102025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_04102025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-04",
+      "previous_month": "2025-03",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": -10,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_05132025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_05132025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-05",
+      "previous_month": "2025-04",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_06112025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_06112025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-06",
+      "previous_month": "2025-05",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 10,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_07152025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-07",
+      "previous_month": "2025-06",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 30,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_08122025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_08122025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-08",
+      "previous_month": "2025-07",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 20,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_09112025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_09112025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-09",
+      "previous_month": "2025-08",
+      "status": "prior_one_month_statement",
+      "previous_month_bp_as_stated": 40,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_10242025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-10",
+      "previous_month": "2025-09",
+      "status": "later_document_not_published",
+      "previous_month_bp_as_stated": null,
+      "later_source_pdf": null,
+      "later_source_html": "https://www.bls.gov/bls/news-release/cpi.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-11",
+      "previous_month": "2025-10",
+      "status": "later_two_month_only",
+      "previous_month_bp_as_stated": null,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_12182025.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    },
+    {
+      "later_month": "2025-12",
+      "previous_month": "2025-11",
+      "status": "preceding_one_month_target_unavailable",
+      "previous_month_bp_as_stated": null,
+      "later_source_pdf": "https://www.bls.gov/news.release/archives/cpi_01132026.pdf#page=1",
+      "later_source_html": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+      "annual_seasonal_revision_context_not_causal_proof": false
+    }
+  ]
+}

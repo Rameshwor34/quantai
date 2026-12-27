@@ -817,8 +817,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3",
-      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved."
+      "milestone": "A3 + B47",
+      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved. | B47 actual BLS consecutive archived same-provider one-month headline/prior statement crosswalk PDF/HTML: 21 comparable, 20 matching rounded values, one Dec2023 revised displayed +30 to +20bp in Feb2024 document; three gap/horizon cases withheld. Valid pinned values may differ by vintage, not proven error or independent provider truth; actual independent comparisons still needed."
     },
     {
       "id": "Q102",
@@ -833,8 +833,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3 + B44 + B46",
-      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified. | B44 actual 11 additional BLS PDF/HTML matching release IDs, ET embargo clocks converted to UTC, distinct dated archive review and target horizon; 24 intact labels incl absent October and nonmonthly November. Not original receipt/publication authentication; provider ingest/revision and as-issued strategy evidence still external. | B46 10 actual preceding-release schedule announcements verified in BLS archived PDF/HTML, 9 aligned and September 2025 actual document embargo 9 days later than planned; two missing previous schedules retained, explicit original publication/ingest/revision UTC null, document-only boundary refuses premature schedule-based availability. See reports/financial_bls_2025_document_clock_review.md."
+      "milestone": "A3 + B44 + B46 + B47",
+      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified. | B44 actual 11 additional BLS PDF/HTML matching release IDs, ET embargo clocks converted to UTC, distinct dated archive review and target horizon; 24 intact labels incl absent October and nonmonthly November. Not original receipt/publication authentication; provider ingest/revision and as-issued strategy evidence still external. | B46 10 actual preceding-release schedule announcements verified in BLS archived PDF/HTML, 9 aligned and September 2025 actual document embargo 9 days later than planned; two missing previous schedules retained, explicit original publication/ingest/revision UTC null, document-only boundary refuses premature schedule-based availability. See reports/financial_bls_2025_document_clock_review.md. | B47 actual 21 adjacent BLS same-unit prior statement comparisons with earlier/later document clock, one observed -10bp displayed vintage difference (Dec2023), no retroactive substitution at pre-document boundary. Not authenticated revision instant or original receipt."
     },
     {
       "id": "Q104",
