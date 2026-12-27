@@ -47,7 +47,7 @@ def _stamp(value, label):
     return t
 
 
-def _row_digest(role, date, assets, row, currency_conversion=None, base_currency=None):
+def _row_digest(role, date, assets, row, currency_conversion=None, base_currency=None, cash_accrual_policy=None):
     # Include axes and role so rows cannot be reassigned between periods,
     # instruments or distinct series while keeping a matching digest.
     value = {"role": role, "date": date,
@@ -56,6 +56,8 @@ def _row_digest(role, date, assets, row, currency_conversion=None, base_currency
     if currency_conversion is not None and role in {"returns", "fx_open", "fx_close", "adv", "sigma"}:
         value["currency_conversion"] = currency_conversion
         value["base_currency"] = base_currency
+    if cash_accrual_policy is not None and role == "cash_annual_bps":
+        value["cash_accrual_policy"] = cash_accrual_policy
     return content_sha256(value)
 
 
@@ -81,7 +83,7 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
     _fields(contract, {"schema", "evaluation_at", "roles", "rights"}, "source contract")
     if contract["schema"] != "quantai-finance-source-contract-v1":
         raise ValueError("unsupported source contract schema")
-    roles = list(BASE_ROLES) + [role for role in ("sigma", "adv", "eligible", "fx_open", "fx_close") if role in payload]
+    roles = list(BASE_ROLES) + [role for role in ("sigma", "adv", "eligible", "fx_open", "fx_close", "cash_annual_bps") if role in payload]
     _fields(contract["roles"], roles, "source roles")
     if type(contract["rights"]) is not dict:
         raise ValueError("source rights must be explicit by registered source ID")
@@ -142,10 +144,11 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
                 if ingest > cutoff:
                     label = "declared decision cutoff" if cash_funded else "prior decision cutoff"
                     raise ValueError(f"{role} was unavailable at the {label}")
-            elif role == "fx_open":
+            elif role in {"fx_open", "cash_annual_bps"}:
                 cutoff = dates[i-1] if i else initial
                 if event != cutoff or ingest > cutoff:
-                    raise ValueError("opening FX must be observed at the opening valuation cutoff")
+                    raise ValueError("opening FX must be observed at the opening valuation cutoff" if role == "fx_open"
+                                     else "cash annual quote must be observed at the opening valuation cutoff")
             elif role == "weights":
                 if event != dates[i] or ingest > dates[i]:
                     raise ValueError("weights require a decision receipt available at that period end")
@@ -154,7 +157,8 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
             _digest(record["source_receipt_sha256"], "source receipt")
             _digest(record["row_sha256"], "input row")
             if record["row_sha256"] != _row_digest(role, payload["dates"][i], payload["assets"], payload[role][i],
-                                                         payload.get("currency_conversion"), payload["currency"]):
+                                                         payload.get("currency_conversion"), payload["currency"],
+                                                         payload.get("cash_accrual_policy")):
                 raise ValueError(f"{role} input does not match its declared row receipt")
             counts["publication_unknown"] += publication is None
             counts["revisions_declared"] += revision is not None

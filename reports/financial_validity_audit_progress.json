@@ -291,7 +291,9 @@
       "id": "Q044",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B4",
+      "remaining": "Whole-day ACT/360 and ACT/365F simple stipulated free-cash accrual verified; other instruments, day counts and settlement/session conventions remain."
     },
     {
       "id": "Q045",
@@ -339,7 +341,9 @@
       "id": "Q052",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B4",
+      "remaining": "Stipulated free-cash interest separated from matched risk-free benchmark and native overnight quote references; entity-specific funding/discount curves remain."
     },
     {
       "id": "Q053",
@@ -1211,7 +1215,9 @@
       "id": "Q192",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B4",
+      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain."
     },
     {
       "id": "Q193",
@@ -1562,7 +1568,9 @@
       "id": "Q248",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B4",
+      "remaining": "Single common-currency free-cash interest tested; separate currency deposit/debit schedules, borrowing and actual settlement evidence remain."
     },
     {
       "id": "Q249",

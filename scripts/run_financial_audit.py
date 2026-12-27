@@ -10,7 +10,7 @@ import pandas as pd
 
 from quantai.backtest import CostModel, run_financial_backtest
 from quantai.backtest.currency_returns import translate_total_returns
-from quantai.backtest.financial_execution import run_cash_funded_financial_audit
+from quantai.backtest.financial_execution import cash_accrual_returns, run_cash_funded_financial_audit
 from quantai.backtest.source_admission import review_source_contract
 
 _REQUIRED = {
@@ -19,7 +19,7 @@ _REQUIRED = {
     "benchmark_currency", "risk_free_source", "risk_free_currency", "currency", "sampling", "periods_per_year",
     "initial_valuation_time", "cost_model",
 }
-_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract", "execution_policy", "eligible", "currency_conversion", "fx_open", "fx_close"}
+_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract", "execution_policy", "eligible", "currency_conversion", "fx_open", "fx_close", "cash_accrual_policy", "cash_annual_bps"}
 _COST_REQUIRED = {"fee_bps", "half_spread_bps", "impact_kappa", "capital"}
 
 
@@ -75,6 +75,19 @@ def audit(payload: dict) -> dict:
             raise ValueError("explicit base-per-local FX, common-currency costs/ADV and base-return volatility required")
         returns, bridge = translate_total_returns(returns, matrix("fx_open"), matrix("fx_close"),
                                                   asset_currencies=meta["asset_currencies"], base_currency=payload["currency"])
+    cash_meta = None
+    cash_fields = {"cash_accrual_policy", "cash_annual_bps"}
+    if cash_fields & payload.keys():
+        if not cash_fields <= payload.keys() or "execution_policy" not in payload:
+            raise ValueError("free cash accrual requires a complete cash-funded execution policy and annual quotes")
+        cash_meta = payload["cash_accrual_policy"]
+        if (type(cash_meta) is not dict or set(cash_meta) != {"currency", "day_count", "quote_basis", "source"}
+                or cash_meta["currency"] != payload["currency"]
+                or cash_meta["quote_basis"] != "stipulated_free_cash_simple_annual_bp"
+                or type(cash_meta["source"]) is not str or not cash_meta["source"].strip()):
+            raise ValueError("explicit stipulated free-cash source, day-count and matching currency required")
+        kwargs["free_cash_returns"] = cash_accrual_returns(series("cash_annual_bps"), payload["initial_valuation_time"],
+                                                           day_count=cash_meta["day_count"], currency=cash_meta["currency"])
     if "execution_policy" in payload:
         limits = payload["execution_policy"]
         flags = payload.get("eligible")
@@ -93,7 +106,9 @@ def audit(payload: dict) -> dict:
         metrics = run_financial_backtest(matrix("weights"), returns, **kwargs).metrics
     return {"schema": "financial-audit-report-v1", "data_scope_declared_by_caller": payload["data_scope"],
             "rights_verified": False, "data_lineage_verified": False, "source_admission": source_admission, "metrics": metrics,
-            **({"currency_bridge": bridge} if bridge is not None else {})}
+            **({"currency_bridge": bridge} if bridge is not None else {}),
+            **({"cash_accrual": {**cash_meta, "scope": "hypothetical post-fill free cash, no settlement delay, actual deposit or borrowing evidence",
+                                  "benchmark_risk_free_is_separate": True}} if cash_meta is not None else {})}
 
 
 def main(argv=None):
