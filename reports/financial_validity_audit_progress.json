@@ -1636,8 +1636,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated marked holdings with signed factor and issuer/sector/currency attribution, coupled factor polytope and conditional reverse-stress LP, dated ADV horizon proxy; actual holdings, correlations/market liquidity/calibration remain.",
-      "milestone": "DOT-F7"
+      "remaining": "Generated marked holdings with signed factor and issuer/sector/currency attribution, coupled factor polytope and conditional reverse-stress LP, dated ADV horizon proxy; actual holdings, correlations/market liquidity/calibration remain. | B37: separate strict capture-only pinned 21 complete declared sessions of native whole-share volume, mean/min and stressed fixed fractions, same-instrument gross shared pool instead of double-counted parallel capacity; zero/missing/stale/basis and calendar mismatch withheld with exact generated witness. Real authorized compatible share volumes/positions, verified calendar/rights, actual executable capacity, cross-instrument sharing and calibration remain. See reports/financial_shared_volume_horizon_review.md.",
+      "milestone": "DOT-F7 + B37"
     },
     {
       "id": "Q207",
