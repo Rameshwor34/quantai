@@ -65,6 +65,13 @@ The following additions are separate offline valuation/economic research lanes. 
 
 All current example outputs are mathematical/generated or clearly scoped existing research observations; no live orders, externally connected accounts, paid data, customer acceptance or Q1/A* publication are claimed.
 
+Further financial-model additions (local scope):
+
+- [Private noncommercial dollar-reference downside](reports/private_dollar_reference_stress_guide.md) and [venue custody, transfer and shortfall](reports/financial_validity_crypto_venue_liquidity.md). No restricted source or derived value is public.
+- [Cross-market fund/ADR and cash benchmark](reports/financial_validity_cross_market_fund_economics.md), [inflation-linked cashflows](reports/financial_validity_inflation_linked_economics.md), and [liability and cashflow gap](reports/financial_liability_gap_audit.md).
+- [Fixed capital-size grid](reports/financial_capital_grid_audit.md), [bounded discrete lot/cost frontier](reports/financial_discrete_portfolio_audit.md), and [forecast-to-economic utility](reports/financial_forecast_economic_guide.md).
+- [Fixed analyst-budget screening economics](reports/aggregate_screening_review_economics_guide.md) and [private package-level finance operator](reports/financial_review_operator.md).
+
 ## Research evidence revision
 
 Read [the scientific evidence revision companion](reports/research_evidence_revision.md) and [the source-pinned documentary claim ledger](reports/research_claim_registry.json) before interpreting the historical headline tables. They distinguish corrected real graph evidence, reopened synthetic results, local provenance sensitivities and controlled mathematical/engineering witnesses.

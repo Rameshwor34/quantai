@@ -136,8 +136,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated distinct share classes, halt/stale quote gate, ADR ratio/home/fee, announced versus effective membership and exact lot/cash-residual sizing verified in separate research lane; actual data and full campaign integration remain.",
-      "milestone": "DOT-F1"
+      "remaining": "Generated distinct share classes, halt/stale quote gate, ADR ratio/home/fee, announced versus effective membership and exact lot/cash-residual sizing verified in separate research lane; actual data and full campaign integration remain. | Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
+      "milestone": "DOT-F1 + DOT-F12"
     },
     {
       "id": "Q017",
@@ -205,7 +205,9 @@
       "id": "Q026",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established.",
+      "milestone": "DOT-F12"
     },
     {
       "id": "Q027",
@@ -218,8 +220,8 @@
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "B3",
-      "remaining": "Reference valuation explicitly separated from executable FX; native ECB capture hashes rechecked locally; bid/ask and venue/settlement evidence remain."
+      "milestone": "B3 + DOT-F12",
+      "remaining": "Reference valuation explicitly separated from executable FX; native ECB capture hashes rechecked locally; bid/ask and venue/settlement evidence remain. | Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven."
     },
     {
       "id": "Q029",
@@ -231,25 +233,33 @@
       "id": "Q030",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
+      "milestone": "DOT-F12"
     },
     {
       "id": "Q031",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
+      "milestone": "DOT-F12"
     },
     {
       "id": "Q032",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established.",
+      "milestone": "DOT-F12"
     },
     {
       "id": "Q033",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established.",
+      "milestone": "DOT-F12"
     },
     {
       "id": "Q034",
@@ -261,7 +271,9 @@
       "id": "Q035",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain.",
+      "milestone": "DOT-F16"
     },
     {
       "id": "Q036",
@@ -291,7 +303,9 @@
       "id": "Q040",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
+      "milestone": "DOT-F12"
     },
     {
       "id": "Q041",
@@ -412,7 +426,9 @@
       "id": "Q057",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain.",
+      "milestone": "DOT-F16"
     },
     {
       "id": "Q058",
@@ -611,7 +627,9 @@
       "id": "Q084",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q085",
@@ -623,15 +641,17 @@
       "id": "Q086",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Private existing noncommercial archive reference-stress comparison runs on exact captured daily observations, conditional gap-censored deficits and joint support; no verified issuer identity, tradable currency or independent provider/first-availability calibration. Derived values remain private.",
+      "milestone": "DOT-F10"
     },
     {
       "id": "Q087",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Fictional fixed-position linear perpetual, quote-token USD depeg, margin shortfall and haircut stress; actual token identity, market rates, tiered venue margin, physical transfer/liquidity and rights remain.",
-      "milestone": "DOT-F4"
+      "remaining": "Fictional fixed-position linear perpetual, quote-token USD depeg, margin shortfall and haircut stress; actual token identity, market rates, tiered venue margin, physical transfer/liquidity and rights remain. | Private existing noncommercial archive reference-stress comparison runs on exact captured daily observations, conditional gap-censored deficits and joint support; no verified issuer identity, tradable currency or independent provider/first-availability calibration. Derived values remain private.",
+      "milestone": "DOT-F4 + DOT-F10"
     },
     {
       "id": "Q088",
@@ -673,33 +693,41 @@
       "id": "Q093",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q094",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q095",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Fictional fixed-position linear perpetual, quote-token USD depeg, margin shortfall and haircut stress; actual token identity, market rates, tiered venue margin, physical transfer/liquidity and rights remain.",
-      "milestone": "DOT-F4"
+      "remaining": "Fictional fixed-position linear perpetual, quote-token USD depeg, margin shortfall and haircut stress; actual token identity, market rates, tiered venue margin, physical transfer/liquidity and rights remain. | Private existing noncommercial archive reference-stress comparison runs on exact captured daily observations, conditional gap-censored deficits and joint support; no verified issuer identity, tradable currency or independent provider/first-availability calibration. Derived values remain private. | Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F4 + DOT-F10 + DOT-F14"
     },
     {
       "id": "Q096",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q097",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q098",
@@ -753,7 +781,9 @@
       "id": "Q105",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Private existing noncommercial archive reference-stress comparison runs on exact captured daily observations, conditional gap-censored deficits and joint support; no verified issuer identity, tradable currency or independent provider/first-availability calibration. Derived values remain private.",
+      "milestone": "DOT-F10"
     },
     {
       "id": "Q106",
@@ -884,7 +914,9 @@
       "id": "Q125",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q126",
@@ -898,7 +930,9 @@
       "id": "Q127",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q128",
@@ -910,13 +944,17 @@
       "id": "Q129",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q130",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q131",
@@ -928,7 +966,9 @@
       "id": "Q132",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q133",
@@ -940,7 +980,9 @@
       "id": "Q134",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q135",
@@ -976,7 +1018,9 @@
       "id": "Q140",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fixed-clock ranking/MAE/sign, common factor-residual forecast and separate gated dollar/factor-neutral sleeves, modeled fee/spread/impact and abstention coverage/conditional net utility; genuine prospective labels, actual cost and exposure calibration, broader horizons and independent evaluator remain.",
+      "milestone": "DOT-F13"
     },
     {
       "id": "Q141",
@@ -1320,27 +1364,33 @@
       "id": "Q189",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Exact bounded multi-asset discrete enumeration of cost-budget/turnover/issuer/active-name constrained tracking-error frontier with cash and fees; no scalable universal optimum or real trading/capacity evidence.",
+      "milestone": "DOT-F19"
     },
     {
       "id": "Q190",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Integrated B2 fixed-target cash-funded capital grid compares same-support net NAV, cost and volume-proxy fill loss against same-cap zero-friction counterfactual. Actual market capacity, calibrated impact and executable orders remain unresolved.",
+      "milestone": "DOT-F15"
     },
     {
       "id": "Q191",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Generated whole-lot executable-portfolio semantics in a bounded fictional cash/cost problem; actual lot rules, order fills and market-source rights still required.",
+      "milestone": "DOT-F19"
     },
     {
       "id": "Q192",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B4",
-      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain."
+      "milestone": "B4 + DOT-F11",
+      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain. | Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain."
     },
     {
       "id": "Q193",
@@ -1364,19 +1414,25 @@
       "id": "Q196",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "Generated explicit dated funding and discounted liability versus asset duration gap integrated with modeled par curve; actual liabilities, curve validation and cashflow records remain.",
+      "milestone": "DOT-F11"
     },
     {
       "id": "Q197",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Exact bounded multi-asset discrete enumeration of cost-budget/turnover/issuer/active-name constrained tracking-error frontier with cash and fees; no scalable universal optimum or real trading/capacity evidence.",
+      "milestone": "DOT-F19"
     },
     {
       "id": "Q198",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Integrated B2 fixed-target cash-funded capital grid compares same-support net NAV, cost and volume-proxy fill loss against same-cap zero-friction counterfactual. Actual market capacity, calibrated impact and executable orders remain unresolved.",
+      "milestone": "DOT-F15"
     },
     {
       "id": "Q199",
@@ -1494,7 +1550,9 @@
       "id": "Q214",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain.",
+      "milestone": "DOT-F11"
     },
     {
       "id": "Q215",
@@ -1683,8 +1741,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Fictional displayed-depth same-intent comparator on matched support, shared capacity, spread/fee, signed timing/implementation shortfall and residual opportunity, passive queue bounds, adverse depth and session/tick withholding. Actual quote/depth/fill/venue/fee/ACK evidence and commercial rights remain.",
-      "milestone": "DOT-F8"
+      "remaining": "Fictional displayed-depth same-intent comparator on matched support, shared capacity, spread/fee, signed timing/implementation shortfall and residual opportunity, passive queue bounds, adverse depth and session/tick withholding. Actual quote/depth/fill/venue/fee/ACK evidence and commercial rights remain. | Integrated B2 fixed-target cash-funded capital grid compares same-support net NAV, cost and volume-proxy fill loss against same-cap zero-friction counterfactual. Actual market capacity, calibrated impact and executable orders remain unresolved.",
+      "milestone": "DOT-F8 + DOT-F15"
     },
     {
       "id": "Q241",
@@ -1771,13 +1829,17 @@
       "id": "Q253",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q254",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional segregated venue/denomination balances, status/quote clocks, trapped liquidity and recovery ranges, in-flight assets, provisional reorg/partial final settlement, fees and local obligations; no actual custody, exchange, chain finality, venue price or legal evidence.",
+      "milestone": "DOT-F14"
     },
     {
       "id": "Q255",
@@ -1820,7 +1882,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Independent authorized labels and selection analysis required."
+      "remaining": "Independent authorized labels and selection analysis required. | Fictional aggregate score-vs-equal-count random signed review-yield and cost bounds under shared unknown-label assignments; actual analyst time/error/cost and prospective prevalence/labels remain external.",
+      "milestone": "DOT-F18"
     },
     {
       "id": "Q262",
@@ -1840,25 +1903,33 @@
       "id": "Q264",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "New aggregate fixed-review-budget lane distinguishes AP and explicit trapezoidal PR area, no-positive class measures withheld, exact known/unknown label bounds; legacy H3 historical protocol unchanged, no actual AML deployment.",
+      "milestone": "DOT-F18"
     },
     {
       "id": "Q265",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "New aggregate fixed-review-budget lane distinguishes AP and explicit trapezoidal PR area, no-positive class measures withheld, exact known/unknown label bounds; legacy H3 historical protocol unchanged, no actual AML deployment.",
+      "milestone": "DOT-F18"
     },
     {
       "id": "Q266",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "remaining": "New aggregate fixed-review-budget lane distinguishes AP and explicit trapezoidal PR area, no-positive class measures withheld, exact known/unknown label bounds; legacy H3 historical protocol unchanged, no actual AML deployment.",
+      "milestone": "DOT-F18"
     },
     {
       "id": "Q267",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional aggregate score-vs-equal-count random signed review-yield and cost bounds under shared unknown-label assignments; actual analyst time/error/cost and prospective prevalence/labels remain external.",
+      "milestone": "DOT-F18"
     },
     {
       "id": "Q268",
@@ -1870,7 +1941,9 @@
       "id": "Q269",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Fictional aggregate score-vs-equal-count random signed review-yield and cost bounds under shared unknown-label assignments; actual analyst time/error/cost and prospective prevalence/labels remain external.",
+      "milestone": "DOT-F18"
     },
     {
       "id": "Q270",
@@ -1974,8 +2047,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D1",
-      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed."
+      "milestone": "D1 + DOT-F17",
+      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved."
     },
     {
       "id": "Q287",
@@ -1995,7 +2068,9 @@
       "id": "Q289",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved.",
+      "milestone": "DOT-F17"
     },
     {
       "id": "Q290",
@@ -2062,14 +2137,16 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2",
-      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains."
+      "milestone": "D2 + DOT-F17",
+      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved."
     },
     {
       "id": "Q300",
       "priority": "P2",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved.",
+      "milestone": "DOT-F17"
     },
     {
       "id": "Q301",
