@@ -1668,8 +1668,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated marked holdings with signed factor and issuer/sector/currency attribution, coupled factor polytope and conditional reverse-stress LP, dated ADV horizon proxy; actual holdings, correlations/market liquidity/calibration remain.",
-      "milestone": "DOT-F7"
+      "remaining": "Generated signed holdings/factor polytope and conditional reverse stress plus B32 actual already pinned Treasury nominal 2Y/10Y retrospective quote archive: four fixed 2008/2020/2022/2023 windows, all 166 observed same-date labels and 12 fictional exposure mappings supported; exact joint same-date path and equivalent level/slope attribution with missing/domain gating. Real current exposure, as-issued vintages, broader credit/FX/equity factors, nonlinear valuation, cashflows/actual liquidity and independent calibration remain. No realized portfolio return. See reports/financial_historical_curve_scenario_review.md.",
+      "milestone": "DOT-F7 + B32"
     },
     {
       "id": "Q211",
@@ -1724,7 +1724,7 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "signed factor polytope and B17 regime scenarios; no calibrated joint crisis distribution or actual factor correlations. Review: reports/financial_remaining_risk_review.md.",
+      "remaining": "signed factor polytope and B17 regime scenarios; no calibrated joint crisis distribution or actual factor correlations. Review: reports/financial_remaining_risk_review.md. B32 adds actual retrospective same-date Treasury 2Y/10Y joint quote vector mapped to fixed fictional exposures; not a multivariate cross-asset distribution or correlation estimate.",
       "milestone": "DOT-review-risk"
     },
     {
