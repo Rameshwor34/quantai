@@ -1668,7 +1668,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated signed holdings/factor polytope and conditional reverse stress plus B32 actual already pinned Treasury nominal 2Y/10Y retrospective quote archive: four fixed 2008/2020/2022/2023 windows, all 166 observed same-date labels and 12 fictional exposure mappings supported; exact joint same-date path and equivalent level/slope attribution with missing/domain gating. Real current exposure, as-issued vintages, broader credit/FX/equity factors, nonlinear valuation, cashflows/actual liquidity and independent calibration remain. No realized portfolio return. See reports/financial_historical_curve_scenario_review.md.",
+      "remaining": "Generated signed holdings/factor polytope and conditional reverse stress plus B32 actual already pinned Treasury nominal 2Y/10Y retrospective quote archive: four fixed 2008/2020/2022/2023 windows, all 166 observed same-date labels and 12 fictional exposure mappings supported; exact joint same-date path and equivalent level/slope attribution with missing/domain gating. Real current exposure, as-issued vintages, broader credit/FX/equity factors, nonlinear valuation, cashflows/actual liquidity and independent calibration remain. No realized portfolio return. See reports/financial_historical_curve_scenario_review.md. B33 extends actual source scenario with H.10 broad dollar reference, same-date three-factor support and explicit incomplete 2022 joint path withholding; actual held portfolio remains external.",
       "milestone": "DOT-F7 + B32"
     },
     {
@@ -1724,8 +1724,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "signed factor polytope and B17 regime scenarios; no calibrated joint crisis distribution or actual factor correlations. Review: reports/financial_remaining_risk_review.md. B32 adds actual retrospective same-date Treasury 2Y/10Y joint quote vector mapped to fixed fictional exposures; not a multivariate cross-asset distribution or correlation estimate.",
-      "milestone": "DOT-review-risk"
+      "remaining": "Existing signed factor polytope/B17 plus B32 and B33 actual pinned retrospective Treasury 2Y/10Y and H.10 broad dollar reference exact date joint shocks, fixed three-factor fictional exposure with alternate non-additive level/slope bridge; 12 endpoints supported, nine joint path extrema (2022 incomplete label withheld). Prior four disjoint date blocks, 1742 complete 1-day and 389 complete 3-day paired changes with explicit missing pair/no bridging, exact rational sample covariance PSD and separately rounded standardized correlation. Still no calibrated joint crisis or real portfolio distribution, as-issued synchronized clocks, actual exposures/broader equity/FX/credit factors and independent prospective tail evidence. See reports/financial_historical_joint_factor_review.md.",
+      "milestone": "DOT-review-risk + B32 + B33"
     },
     {
       "id": "Q218",
