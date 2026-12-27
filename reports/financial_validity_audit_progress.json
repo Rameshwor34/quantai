@@ -1140,7 +1140,9 @@
       "id": "Q174",
       "priority": "P1",
       "audit_class": "C",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B15",
+      "remaining": "Gap-aware cashflow-free NAV/drawdown, actual held-missing and benchmark support masks, full-calendar export and Python/API/browser null and no-restart contract; legacy stored artifacts preserved without retrospective validation; actual authorized complete return/NAV evidence remains."
     },
     {
       "id": "Q175",

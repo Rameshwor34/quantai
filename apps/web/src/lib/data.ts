@@ -60,15 +60,76 @@ const orderedDates=(dates:unknown):dates is string[]=>Array.isArray(dates)&&date
   typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&(i===0||dates[i-1]<d));
 const finiteFields=(row:unknown,keys:string[])=>row!==null&&typeof row==="object"&&keys.every(k=>Number.isFinite((row as Record<string,unknown>)[k]));
 
+const CHART_SCHEMA = "cashflow_free_nav_path_v1";
+const CHART_KEYS = ["gross", "net", "benchmark"] as const;
+const FIRST_GAP = new Set(["missing_return", "rejected_return", "unsupported_return", "numerical_range"]);
+type ChartStatus = "validated" | "missing_return" | "rejected_return" | "unsupported_return" |
+  "numerical_range" | "prior_gap" | "after_ruin";
+type ChartPath = {schema: typeof CHART_SCHEMA; status: Record<typeof CHART_KEYS[number], ChartStatus[]>;
+  validated_net_max_drawdown: number | null};
+
+export function validateGapAwareChart(run: RunRecord): void {
+  const chart = run.chart_path, equity = run.equity, dd = run.drawdown, dates = equity?.dates;
+  const bad = () => { throw new Error("Run response has invalid gap-aware chart observations."); };
+  if (!chart || chart.schema !== CHART_SCHEMA || Object.keys(chart).sort().join(",") !==
+      "schema,status,validated_net_max_drawdown" || !orderedDates(dates) || dates.length > 10000 || dates.some(d=>d.startsWith("0000-")) ||
+      !Array.isArray(dd?.dates) || dd.dates.length !== dates.length || dd.dates.some((d,i)=>d!==dates[i]) ||
+      run.meta.n_days !== dates.length || run.meta.eval_start !== dates[0] ||
+      run.meta.eval_end !== dates[dates.length-1] || !chart.status ||
+      Object.keys(chart.status).sort().join(",") !== "benchmark,gross,net" ||
+      !Array.isArray(dd.net) || dd.net.length !== dates.length) return bad();
+  const finite=(v:unknown):v is number=>typeof v==="number"&&Number.isFinite(v);
+  for (const key of CHART_KEYS) {
+    const values = equity[key], states = chart.status[key];
+    if (!Array.isArray(values) || !Array.isArray(states) ||
+        values.length !== dates.length || states.length !== dates.length) return bad();
+    let stopped: ChartStatus | null = null, peak = 1;
+    for (let i=0;i<dates.length;i++) {
+      const value=values[i], state=states[i];
+      if (stopped !== null) {
+        if (state!==stopped || value!==null) return bad();
+      } else if (state==="validated") {
+        if (!finite(value)||value<0) return bad();
+        peak=Math.max(peak,value);
+        if(value===0) stopped="after_ruin";
+      } else if (FIRST_GAP.has(state)&&value===null) stopped="prior_gap";
+      else return bad();
+      if (key==="net") {
+        const depth=dd.net[i];
+        if (value===null) {if(depth!==null) return bad();}
+        else if (!finite(depth)||depth < -1||depth>0||Math.abs(depth-(value/peak-1))>1e-12) return bad();
+      }
+    }
+  }
+  const reported=chart.validated_net_max_drawdown;
+  if (chart.status.net.every(s=>s==="validated")) {
+    const magnitude=dd.net.reduce<number>((max,x)=>Math.max(max,-(x as number)),0);
+    if (!finite(reported)||reported<0||reported>1||Math.abs(reported-magnitude)>1e-12||
+        !finite(run.metrics?.max_drawdown)||Math.abs(run.metrics.max_drawdown-reported)>1e-12) return bad();
+  } else if(reported!==null) return bad();
+}
+
+/** Preserve null; Number(null) would invent a zero drawdown. */
+export function drawdownChartPercent(value: number | null): number | null {
+  return value===null ? null : value*100;
+}
+
+export function displayedMaxDrawdown(run: RunRecord): number | null {
+  return run.chart_path ? run.chart_path.validated_net_max_drawdown : run.metrics.max_drawdown;
+}
+
 export function validateRunResponse(run: RunRecord, cfg: RunConfig, runId: string): RunRecord {
   if (run.run_id !== runId || !sameRunConfig(run.config, cfg) || !run.meta || !run.metrics || !run.dsr || !run.ladder) {
     throw new Error("Run response does not match the requested configuration.");
   }
-  const aligned = (dates: string[] | undefined, ...series: (number[] | undefined)[]) =>
+  const aligned = (dates: string[] | undefined, ...series: ((number | null)[] | undefined)[]) =>
     orderedDates(dates) && series.every((values) =>
       Array.isArray(values) && values.length === dates.length && values.every(Number.isFinite));
-  if (!aligned(run.equity?.dates, run.equity?.gross, run.equity?.net, run.equity?.benchmark) ||
-      !aligned(run.drawdown?.dates, run.drawdown?.net)) {
+  if (run.chart_path !== undefined) validateGapAwareChart(run);
+  else if (!aligned(run.equity?.dates, run.equity?.gross, run.equity?.net, run.equity?.benchmark) ||
+      !aligned(run.drawdown?.dates, run.drawdown?.net) ||
+      run.equity.dates.length !== run.drawdown.dates.length ||
+      run.equity.dates.some((date,i)=>date!==run.drawdown.dates[i])) {
     throw new Error("Run response has incomplete or invalid chart observations.");
   }
   if (!Array.isArray(run.ladder.cells)||!run.ladder.cells.length||!Array.isArray(run.ladder.path)||
@@ -322,8 +383,9 @@ export interface RunRecord {
     periods_per_year: number;
     pass: boolean;
   };
-  equity: { dates: string[]; gross: number[]; net: number[]; benchmark: number[] };
-  drawdown: { dates: string[]; net: number[] };
+  equity: { dates: string[]; gross: (number | null)[]; net: (number | null)[]; benchmark: (number | null)[] };
+  drawdown: { dates: string[]; net: (number | null)[] };
+  chart_path?: ChartPath;
   ladder: {
     cells: LadderCell[];
     decomposition: {

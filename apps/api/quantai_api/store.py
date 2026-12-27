@@ -23,6 +23,7 @@ from typing import Any
 import pandas as pd
 from pydantic import ValidationError
 
+from quantai.chart_contract import validate_gap_aware_chart
 from quantai_api.schemas import RunRequest
 
 RUN_ID_RE = re.compile(r"[a-z0-9][a-z0-9_-]{1,80}")
@@ -167,12 +168,19 @@ def _validate_run_evidence(row, payload):
         if "n_obs" in dsr:
             counts.append(dsr["n_obs"])
     days = None
-    if "equity" in payload:
-        days = _validate_series(payload["equity"], ("gross", "net", "benchmark"))
-    if "drawdown" in payload:
-        dd_days = _validate_series(payload["drawdown"], ("net",), drawdown=True)
-        if days is not None and days != dd_days:
-            raise StoreDataError("run display date grids disagree")
+    if "chart_path" in payload:
+        try:
+            validate_gap_aware_chart(payload)
+        except ValueError as exc:
+            raise StoreDataError("invalid gap-aware chart evidence") from exc
+        days = payload["equity"]["dates"]
+    else:
+        if "equity" in payload:
+            days = _validate_series(payload["equity"], ("gross", "net", "benchmark"))
+        if "drawdown" in payload:
+            dd_days = _validate_series(payload["drawdown"], ("net",), drawdown=True)
+            if days is not None and days != dd_days:
+                raise StoreDataError("run display date grids disagree")
     if "meta" in payload:
         meta = _object(payload["meta"])
         if "n_days" in meta:

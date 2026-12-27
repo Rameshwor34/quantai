@@ -93,6 +93,16 @@ def compare(left: dict, right: dict) -> dict:
     if (a_cfg["universe"] != b_cfg["universe"] or a_dates != b_dates
             or any(a_meta.get(k) != b_meta.get(k) for k in matching)):
         raise IncomparableRuns("runs must match universe, evidence family, vintage and published evaluation dates")
+    if ("chart_path" in left) != ("chart_path" in right):
+        raise IncomparableRuns("legacy and validated chart paths have different evidence scope")
+    # Do not compare legacy missing-value-dependent quantities across paths
+    # with an explicitly incomplete chart. Incomplete path evidence is still
+    # viewable on the run itself.
+    for run in (left, right):
+        contract = run.get("chart_path")
+        if contract is not None and any(
+                any(state != "validated" for state in states) for states in contract["status"].values()):
+            raise IncomparableRuns("incomplete chart path; comparison metrics withheld")
     metrics = {}
     for name in METRICS:
         a, b = left["metrics"].get(name), right["metrics"].get(name)

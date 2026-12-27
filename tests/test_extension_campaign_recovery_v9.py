@@ -55,6 +55,9 @@ def test_m329_grid_alias_and_no_duplicate_trials(raw,tmp_path):
     spec = cr.identity(raw,campaign=camp,**ARGS)
     materialized = cr.materialize_results(path,spec,camp)["equities"]
     assert len(materialized)==16
+    for value in materialized.values():
+        for key in ("strategy_chart_support", "benchmark_chart_support"):
+            assert value[key].dtype == bool and value[key].index.equals(value["net"].index)
     assert materialized["buy_and_hold","pit","pwf",5,42] is materialized["buy_and_hold","pit","kfold",5,42]
     assert sum(row["alias"] for row in receipt["lab_configurations"])==4
     assert cr.run_recovery(raw,path,**ARGS,max_new_units=20)==receipt
@@ -102,6 +105,9 @@ def test_m332_registered_function_arithmetic_witness(raw,tmp_path):
     weights=camp._weights_for(u,"buy_and_hold",None,prep["eval_idx"],42)
     direct=camp._backtest(u,weights,prep["eval_idx"],camp.cost_models()[5],prep["ppy"])
     np.testing.assert_array_equal(record["records"]["5"]["net"],direct["net"].to_numpy())
+    for key in ("strategy_chart_support", "benchmark_chart_support"):
+        assert record["records"]["5"][key] == direct[key].tolist()
+        assert all(type(value) is bool for value in record["records"]["5"][key])
     np.testing.assert_allclose(np.array(record["records"]["5"]["gross"])-record["records"]["5"]["net"],
                                record["records"]["5"]["costs"],atol=1e-12)
     cr.run_recovery(raw,tmp_path/"partial",**ARGS,max_new_units=1)
