@@ -159,3 +159,4 @@ scripts/fixtures/financial_horizon_risk_synthetic.json -text whitespace=cr-at-eo
 scripts/fixtures/financial_paired_review_not_started.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_study_design_draft.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/financial_factor_stress_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/option_chain_scenario.json -text whitespace=cr-at-eol,-blank-at-eof
