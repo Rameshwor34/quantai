@@ -1,0 +1,19 @@
+# Keep every default rule. PR 8 scan 52116851010 found four fictional accession
+# commitments, not credentials. All four values were checked at reported source
+# columns against the documented generated fixture. Restrict to exact values
+# AND exact fixture path AND the specific generic-api-key detector.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Four exact generated accession SHA256 commitments; not authentication keys"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['^(?:.*/)?scripts/fixtures/issue_clock_fundamentals_generated\.json$']
+regexTarget = "secret"
+regexes = [
+  '^1c9a4ded6132cd0b35dbd3b6f8e78f38b9c5c0ad06b874b3a311f04cfc6ed50a$',
+  '^dff7c2bc1b214085698ea2396f2daf285f7eb75fd9f760aae578690a74379ee6$',
+  '^0792b20570512bbd188228ea2acac61417532032126a2d0e24ab41f24c2a5bae$',
+  '^5c5931347313bffe694a3a9c95959b7b48496b2989649afd75aee48941f55d62$',
+]
