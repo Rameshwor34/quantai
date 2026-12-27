@@ -22,8 +22,9 @@
       "id": "Q001",
       "priority": "P0",
       "audit_class": "D",
-      "state": "blocked_external_evidence",
-      "remaining": "Existing conditional bounds must be checked against underlying authorized missing outcomes; no fresh data admitted."
+      "state": "partial_evidence_gate",
+      "remaining": "Strict single-period fixed opening-NAV value-weighted missing-outcome bounds tested, complement count-based cohort bounds; actual authorized missing recovery outcomes and opening position evidence remain.",
+      "milestone": "B8"
     },
     {
       "id": "Q002",
@@ -43,8 +44,9 @@
       "id": "Q004",
       "priority": "P0",
       "audit_class": "D",
-      "state": "blocked_external_evidence",
-      "remaining": "Authorized identity and dated benchmark weights required for excluded-weight sensitivity."
+      "state": "partial_evidence_gate",
+      "remaining": "Excluded opening-weight conditional return sensitivity available; actual independent PARA issuer identity/price and position weights remain unresolved.",
+      "milestone": "B8"
     },
     {
       "id": "Q005",
