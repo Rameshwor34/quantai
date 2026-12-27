@@ -48,6 +48,10 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **MineAI Desk** (`/mine`) | Sliders for BTC price, difficulty, tariff and rig; margin/day, break-even tariff, loss probability, halving scenario, readings A–D | `POST /mine/simulate` |
 | **Method & data** (`/method`) | Research question, H1–H4 verdicts, maths, leakage tests, dataset register, holdout, threats, references, legal line | — |
 
+## Financial validity audit (new offline lane)
+
+The [Phase A financial validity milestone](reports/financial_validity_milestone_a1.md) documents strict dated return, benchmark and impact admission with matched risk-free metrics and a local synthetic arithmetic example. This is a separate offline research path, not a real-market campaign rerun or evidence of commercial readiness.
+
 ## Research evidence revision
 
 Read [the scientific evidence revision companion](reports/research_evidence_revision.md) and [the source-pinned documentary claim ledger](reports/research_claim_registry.json) before interpreting the historical headline tables. They distinguish corrected real graph evidence, reopened synthetic results, local provenance sensitivities and controlled mathematical/engineering witnesses.
