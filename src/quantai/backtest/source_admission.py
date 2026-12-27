@@ -50,7 +50,7 @@ def _stamp(value, label):
 def _row_digest(role, date, assets, row):
     # Include axes and role so rows cannot be reassigned between periods,
     # instruments or distinct series while keeping a matching digest.
-    return content_sha256({"role": role, "date": date, "assets": assets if role in {"weights", "returns", "sigma", "adv"} else None,
+    return content_sha256({"role": role, "date": date, "assets": assets if role in {"weights", "returns", "sigma", "adv", "eligible"} else None,
                            "value": row})
 
 
@@ -58,8 +58,10 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
     """Admit a declared source contract; for real research it is mandatory.
 
     The date vector is the explicit, same-session end-of-period schedule.
-    Weights are decisions at those instants; cost inputs for bar t must be
-    available at the preceding decision cutoff. Return and rate outcomes
+    Weights are decisions at those instants. Static-weight cost inputs for
+    bar t must be available by the preceding decision cutoff; cash-funded
+    cost and eligibility inputs are indexed by the decision bar and must
+    be available then. Return and rate outcomes
     may be ingested after the bar, but no later than the evaluation cutoff.
     This narrow contract does not represent cross-session market clocks.
     """
@@ -74,7 +76,7 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
     _fields(contract, {"schema", "evaluation_at", "roles", "rights"}, "source contract")
     if contract["schema"] != "quantai-finance-source-contract-v1":
         raise ValueError("unsupported source contract schema")
-    roles = list(BASE_ROLES) + [role for role in ("sigma", "adv") if role in payload]
+    roles = list(BASE_ROLES) + [role for role in ("sigma", "adv", "eligible") if role in payload]
     _fields(contract["roles"], roles, "source roles")
     if type(contract["rights"]) is not dict:
         raise ValueError("source rights must be explicit by registered source ID")
@@ -127,11 +129,14 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
                 raise ValueError(f"{role} row chronology is impossible or exceeds evaluation cutoff")
             if revision is not None and (publication is None or not publication <= revision <= ingest):
                 raise ValueError(f"{role} revision cannot precede publication or follow ingestion")
-            if role in {"sigma", "adv"}:
-                # Align to the previous decision, never the bar being earned.
-                cutoff = dates[i-1] if i else initial
+            if role in {"sigma", "adv", "eligible"}:
+                # Static replay uses execution-bar inputs; the cash-funded
+                # engine instead consumes the preceding decision row.
+                cash_funded = "execution_policy" in payload
+                cutoff = dates[i] if cash_funded else (dates[i-1] if i else initial)
                 if ingest > cutoff:
-                    raise ValueError(f"{role} was unavailable at the prior decision cutoff")
+                    label = "declared decision cutoff" if cash_funded else "prior decision cutoff"
+                    raise ValueError(f"{role} was unavailable at the {label}")
             elif role == "weights":
                 if event != dates[i] or ingest > dates[i]:
                     raise ValueError("weights require a decision receipt available at that period end")

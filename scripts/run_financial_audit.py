@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from quantai.backtest import CostModel, run_financial_backtest
+from quantai.backtest.financial_execution import run_cash_funded_financial_audit
 from quantai.backtest.source_admission import review_source_contract
 
 _REQUIRED = {
@@ -17,7 +18,7 @@ _REQUIRED = {
     "benchmark_currency", "risk_free_source", "risk_free_currency", "currency", "sampling", "periods_per_year",
     "initial_valuation_time", "cost_model",
 }
-_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract"}
+_OPTIONAL = {"sigma", "adv", "tail_alpha", "downside_target_return", "regular_periods", "hac_lag", "source_contract", "execution_policy", "eligible"}
 _COST_REQUIRED = {"fee_bps", "half_spread_bps", "impact_kappa", "capital"}
 
 
@@ -55,15 +56,29 @@ def audit(payload: dict) -> dict:
     keys = ("returns_basis", "benchmark_basis", "benchmark_source", "benchmark_currency", "risk_free_source",
             "risk_free_currency", "currency", "sampling", "periods_per_year", "initial_valuation_time")
     source_admission = review_source_contract(payload, Path(__file__).resolve().parents[1] / "reports/commercial_source_policy.json")
-    result = run_financial_backtest(
-        matrix("weights"), matrix("returns"), benchmark_returns=series("benchmark_returns"),
-        benchmark_coverage=series("benchmark_coverage"), risk_free_returns=series("risk_free_returns"),
-        cost_model=CostModel(**payload["cost_model"]), sigma=matrix("sigma") if "sigma" in payload else None,
-        adv=matrix("adv") if "adv" in payload else None, **{k: payload[k] for k in keys},
-        **{k: payload[k] for k in _OPTIONAL - {"sigma", "adv", "source_contract"} if k in payload},
-    )
+    extra = {k: payload[k] for k in ("tail_alpha", "downside_target_return", "regular_periods", "hac_lag") if k in payload}
+    kwargs = dict(benchmark_returns=series("benchmark_returns"), benchmark_coverage=series("benchmark_coverage"),
+                  risk_free_returns=series("risk_free_returns"), cost_model=CostModel(**payload["cost_model"]),
+                  sigma=matrix("sigma") if "sigma" in payload else None, adv=matrix("adv") if "adv" in payload else None,
+                  **{k: payload[k] for k in keys}, **extra)
+    if "execution_policy" in payload:
+        limits = payload["execution_policy"]
+        flags = payload.get("eligible")
+        if type(limits) is not dict or set(limits) != {"participation_limit", "turnover_limit"}:
+            raise ValueError("cash-funded execution needs explicit participation and turnover caps")
+        if kwargs["sigma"] is None or kwargs["adv"] is None:
+            raise ValueError("cash-funded execution needs dated ADV and volatility inputs")
+        if (type(flags) is not list or len(flags) != len(dates) or not all(type(row) is list and len(row) == len(assets)
+                                                                     and all(type(x) is bool for x in row) for row in flags)):
+            raise ValueError("cash-funded execution eligibility needs a complete boolean matrix")
+        metrics = run_cash_funded_financial_audit(matrix("weights"), matrix("returns"),
+                                                  eligible=pd.DataFrame(flags, index=dates, columns=assets), **kwargs, **limits)
+    else:
+        if "eligible" in payload:
+            raise ValueError("eligibility matrix requires an explicit cash-funded execution policy")
+        metrics = run_financial_backtest(matrix("weights"), matrix("returns"), **kwargs).metrics
     return {"schema": "financial-audit-report-v1", "data_scope_declared_by_caller": payload["data_scope"],
-            "rights_verified": False, "data_lineage_verified": False, "source_admission": source_admission, "metrics": result.metrics}
+            "rights_verified": False, "data_lineage_verified": False, "source_admission": source_admission, "metrics": metrics}
 
 
 def main(argv=None):
