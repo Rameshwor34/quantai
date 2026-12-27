@@ -1,0 +1,105 @@
+{
+  "schema": "quantai.bls-cpi-preceding-archive-schedule-2025-v1",
+  "source": "U.S. Bureau of Labor Statistics",
+  "rights_source": "https://www.bls.gov/opub/copyright-information.htm",
+  "archive_index": "https://www.bls.gov/bls/news-release/cpi.htm",
+  "transcription_review_date": "2026-12-27",
+  "rows": [
+    {
+      "target_month": "2025-01",
+      "preceding_reference_month": "2024-12",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-02-12T08:30:00-05:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_01152025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_01152025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-02",
+      "preceding_reference_month": "2025-01",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-03-12T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_02122025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-03",
+      "preceding_reference_month": "2025-02",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-04-10T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_03122025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_03122025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-04",
+      "preceding_reference_month": "2025-03",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-05-13T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_04102025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_04102025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-05",
+      "preceding_reference_month": "2025-04",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-06-11T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_05132025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_05132025.pdf#page=5"
+    },
+    {
+      "target_month": "2025-06",
+      "preceding_reference_month": "2025-05",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-07-15T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_06112025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_06112025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-07",
+      "preceding_reference_month": "2025-06",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-08-12T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_07152025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-08",
+      "preceding_reference_month": "2025-07",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-09-11T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_08122025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_08122025.pdf#page=5"
+    },
+    {
+      "target_month": "2025-09",
+      "preceding_reference_month": "2025-08",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2025-10-15T08:30:00-04:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_09112025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_09112025.pdf#page=4"
+    },
+    {
+      "target_month": "2025-10",
+      "preceding_reference_month": "2025-09",
+      "schedule_status": "not_found_in_preceding_document_review",
+      "scheduled_et": null,
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_10242025.pdf"
+    },
+    {
+      "target_month": "2025-11",
+      "preceding_reference_month": "2025-10",
+      "schedule_status": "preceding_document_not_published",
+      "scheduled_et": null,
+      "source_html": "https://www.bls.gov/bls/news-release/cpi.htm",
+      "source_pdf": null
+    },
+    {
+      "target_month": "2025-12",
+      "preceding_reference_month": "2025-11",
+      "schedule_status": "declared_in_preceding_document",
+      "scheduled_et": "2026-01-13T08:30:00-05:00",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_12182025.pdf#page=4"
+    }
+  ]
+}
