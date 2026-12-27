@@ -1807,9 +1807,9 @@
       "id": "Q228",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/backtest/costs.py` uses aggregate square-root participation impact; `src/quantai/backtest/depth_cost_audit.py` independently isolates displayed spread/depth/fees, but static consumption is not price response. [Execution depth](financial_validity_execution_depth.md) documents conditional synthetic comparator only. Fit distinct temporary execution concession and permanent mid-price response plus decay/carryover on rights-cleared timestamped trade/order/market histories; validate out-of-sample alternative impact forms with predeclared controls. No calibrated causal decomposition currently evidenced. Review: reports/financial_validity_q221_q260_crosswalk.md.",
-      "milestone": "DOT-review-execution"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated isolated event counterfactual and explicit prior fit/evaluation clocks conditionally fit exact nonnegative linear persistent finite-horizon response and linear/sqrt temporary concession net of spread, all forms scored on identical later synthetic observations. Separate fixed path exact signed cash/inventory/mark and shortfall attribution, persistent vs temporary and explicit half-carryover sensitivity, cash/inventory/price failures withheld with same completed-prefix comparison. Real market/fill/counterfactual evidence, causal calibration, liquidity and prospective economic validation remain unavailable.",
+      "milestone": "B27 + DOT-review-execution"
     },
     {
       "id": "Q229",
