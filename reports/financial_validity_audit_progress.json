@@ -929,8 +929,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md. | B54 versioned exact rational economic-unit registry with 12 typed kinds, explicit native/canonical/transformed scale and context, rejects incompatible horizon/basis/currency/FX orientation and inexact integral target. Actual pinned BLS retrospective CPI unit view preserves 22 one-month + one distinct two-month + one unavailable label; legacy output migration and independent financial source meaning remain. See reports/financial_economic_unit_registry.md.",
+      "milestone": "DOT-review-data + B54"
     },
     {
       "id": "Q116",
