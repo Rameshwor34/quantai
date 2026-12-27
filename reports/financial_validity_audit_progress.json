@@ -51,7 +51,7 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Independent authorized effective-date membership source required."
+      "remaining": "B6 private check of common candidate-history vintages still shows disagreement; two versions of one archive not independent truth. Authorized dated membership evidence required."
     },
     {
       "id": "Q006",
@@ -64,7 +64,9 @@
       "id": "Q007",
       "priority": "P1",
       "audit_class": "D",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B6",
+      "remaining": "Daily full-candidate count and positive-volume coverage locally verified on common observed-session labels; no authentic dated index-weight source, so weight coverage withheld."
     },
     {
       "id": "Q008",
@@ -136,7 +138,9 @@
       "id": "Q019",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "partial_evidence_gate",
+      "milestone": "B6",
+      "remaining": "Exact-date complete normalized weights distinguished from separately declared daily replication proxy, no carry/renormalization; authorized actual index weight source remains unavailable."
     },
     {
       "id": "Q020",
