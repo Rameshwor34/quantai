@@ -712,17 +712,17 @@
       "id": "Q088",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/data/crypto_source_identity_sensitivity.py` source identity sensitivity, not native chain contract/migration ledger. Implementation pending: stable chain-contract-token unit registry with effective migration/redenomination ratio, proof of entitlement and historical publication, independent reconciliation. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated distinct immutable chain/contract identities and native decimals with published/observed/effective clocks, same-ticker separation, exact migration major ratio converted to atomic units, separately pinned snapshot scope and explicit matching old debit/new credit, withheld incomplete or fractional rights. Actual registry, migration and authentic historical entitlement and publication/settlement evidence remain.",
+      "milestone": "B25 + DOT-review-data"
     },
     {
       "id": "Q089",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`reports/financial_validity_crypto_venue_liquidity.md` fictional venue capital separation, not fork and airdrop entitlement. Implementation pending: dated chain snapshot, wallet/venue-entitlement policy, settlement and observed realizability, no invented distribution prices; rights-cleared historical records needed. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fork/airdrop explicit dated opening-snapshot entitlement scope compares eligible/ineligible/unknown, exact whole credited units without consuming parent, unresolved or conflicting settlement withheld, unpriced/restricted references block complete value; actual snapshot, venue policy, proof of entitlement, finality, legal and realizability evidence remain.",
+      "milestone": "B25 + DOT-review-data"
     },
     {
       "id": "Q090",

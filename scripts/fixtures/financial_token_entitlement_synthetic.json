@@ -1,0 +1,245 @@
+{
+  "schema": "quantai-fictional-token-entitlement-v1",
+  "classification": "fictional_single_opening_snapshot",
+  "base_currency": "USD",
+  "max_mark_age_seconds": 172800,
+  "registry": [
+    {
+      "asset": "FICT_OLD",
+      "chain": "FICT_CHAIN_A",
+      "contract": "FICT_CONTRACT_OLD",
+      "ticker": "FICT_SAME",
+      "decimals": 2,
+      "effective_at": "2019-12-31T00:00:00Z",
+      "published_at": "2019-12-30T00:00:00Z",
+      "observed_at": "2019-12-30T01:00:00Z",
+      "receipt_sha256": "53a75d2c713c30ad5d837e371db954fe602b8ed3c4a1756626b13deb418b5b13"
+    },
+    {
+      "asset": "FICT_NEW",
+      "chain": "FICT_CHAIN_B",
+      "contract": "FICT_CONTRACT_NEW",
+      "ticker": "FICT_SAME",
+      "decimals": 1,
+      "effective_at": "2020-01-02T00:00:00Z",
+      "published_at": "2019-12-30T00:00:00Z",
+      "observed_at": "2019-12-30T01:00:00Z",
+      "receipt_sha256": "2eae08372fcb0cdde3742cc608af67b0f49831ba8100194edc29d6b5494c1e71"
+    },
+    {
+      "asset": "FICT_PARENT",
+      "chain": "FICT_CHAIN_A",
+      "contract": "FICT_CONTRACT_PARENT",
+      "ticker": "FICT_PARENT",
+      "decimals": 0,
+      "effective_at": "2019-12-31T00:00:00Z",
+      "published_at": "2019-12-30T00:00:00Z",
+      "observed_at": "2019-12-30T01:00:00Z",
+      "receipt_sha256": "399f1297479c5e105b43c075111f15e63c0f394b51b6af179549f954fb83cbab"
+    },
+    {
+      "asset": "FICT_FORK",
+      "chain": "FICT_CHAIN_F",
+      "contract": "FICT_CONTRACT_FORK",
+      "ticker": "FICT_FORK",
+      "decimals": 2,
+      "effective_at": "2020-01-02T00:00:00Z",
+      "published_at": "2019-12-30T00:00:00Z",
+      "observed_at": "2019-12-30T01:00:00Z",
+      "receipt_sha256": "70ec5ce2daf8601a14b73e8259b6368643d16fac5d109646f57cc2899f9d8fe2"
+    },
+    {
+      "asset": "FICT_DROP",
+      "chain": "FICT_CHAIN_A",
+      "contract": "FICT_CONTRACT_DROP",
+      "ticker": "FICT_DROP",
+      "decimals": 0,
+      "effective_at": "2020-01-02T00:00:00Z",
+      "published_at": "2019-12-30T00:00:00Z",
+      "observed_at": "2019-12-30T01:00:00Z",
+      "receipt_sha256": "6a578bf9eb12c85087a067ab48d787e87b49e68e21090375dfa12af127d79eb3"
+    }
+  ],
+  "opening": {
+    "snapshot": "FICT_SNAPSHOT",
+    "scope": "FICT_SCOPE",
+    "snapshot_at": "2020-01-01T00:00:00Z",
+    "observed_at": "2020-01-01T01:00:00Z",
+    "receipt_sha256": "44c3ff6476f2f22b83045a5e49c7df5875ba9940539cc97bff8e8dfbe9834cbe",
+    "balances": [
+      {
+        "asset": "FICT_OLD",
+        "atomic": 125
+      },
+      {
+        "asset": "FICT_PARENT",
+        "atomic": 4
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "FICT_MIGRATE",
+      "kind": "migration",
+      "source_asset": "FICT_OLD",
+      "target_asset": "FICT_NEW",
+      "snapshot": "FICT_SNAPSHOT",
+      "effective_at": "2020-01-02T00:00:00Z",
+      "published_at": "2019-12-31T12:00:00Z",
+      "observed_at": "2020-01-01T03:00:00Z",
+      "new_major_per_old_num": 2,
+      "new_major_per_old_den": 1,
+      "receipt_sha256": "6c1d2cb3da256133a23079bd0406418150b76dd960f3666b5fc268511c94bc9d"
+    },
+    {
+      "id": "FICT_FORK_ACTION",
+      "kind": "fork",
+      "source_asset": "FICT_PARENT",
+      "target_asset": "FICT_FORK",
+      "snapshot": "FICT_SNAPSHOT",
+      "effective_at": "2020-01-02T00:00:00Z",
+      "published_at": "2019-12-31T12:00:00Z",
+      "observed_at": "2020-01-01T03:00:00Z",
+      "new_major_per_old_num": 1,
+      "new_major_per_old_den": 4,
+      "receipt_sha256": "66e4e087d420e9a6c8dc3496a363d0be875ee68a098a16584210bb189f3c2226"
+    },
+    {
+      "id": "FICT_AIRDROP",
+      "kind": "airdrop",
+      "source_asset": "FICT_PARENT",
+      "target_asset": "FICT_DROP",
+      "snapshot": "FICT_SNAPSHOT",
+      "effective_at": "2020-01-02T00:00:00Z",
+      "published_at": "2019-12-31T12:00:00Z",
+      "observed_at": "2020-01-01T03:00:00Z",
+      "new_major_per_old_num": 1,
+      "new_major_per_old_den": 1,
+      "receipt_sha256": "ff2ed56fedeef665bcf0fc8cf137ec5113e48b6d978d5583fddfc8a2ee0546dd"
+    }
+  ],
+  "entitlements": [
+    {
+      "action": "FICT_MIGRATE",
+      "snapshot": "FICT_SNAPSHOT",
+      "source_at": "2020-01-01T01:00:00Z",
+      "observed_at": "2020-01-01T04:00:00Z",
+      "scope": "FICT_SCOPE",
+      "eligibility": "eligible",
+      "snapshot_atomic": 125,
+      "entitled_source_atomic": 125,
+      "receipt_sha256": "ac1cabbffe617ae0e4bd0e6097aba0636ffe6caaf985c8f256089c239c2e1be4"
+    },
+    {
+      "action": "FICT_FORK_ACTION",
+      "snapshot": "FICT_SNAPSHOT",
+      "source_at": "2020-01-01T01:00:00Z",
+      "observed_at": "2020-01-01T04:00:00Z",
+      "scope": "FICT_SCOPE",
+      "eligibility": "eligible",
+      "snapshot_atomic": 4,
+      "entitled_source_atomic": 4,
+      "receipt_sha256": "51239ae09de81c2b66cb28a1b9b82b885942549e5dbf6911ce726e934198008f"
+    },
+    {
+      "action": "FICT_AIRDROP",
+      "snapshot": "FICT_SNAPSHOT",
+      "source_at": "2020-01-01T01:00:00Z",
+      "observed_at": "2020-01-01T04:00:00Z",
+      "scope": "FICT_SCOPE",
+      "eligibility": "ineligible",
+      "snapshot_atomic": 4,
+      "entitled_source_atomic": 0,
+      "receipt_sha256": "f7f75b4f3a8da89f1abdb411ea8a376ed73c9ef0d2c84d897d5fb5a86cdeaaf6"
+    }
+  ],
+  "settlements": [
+    {
+      "action": "FICT_MIGRATE",
+      "scope": "FICT_SCOPE",
+      "source_at": "2020-01-02T02:00:00Z",
+      "observed_at": "2020-01-02T03:00:00Z",
+      "old_debit_atomic": 125,
+      "new_credit_atomic": 25,
+      "receipt_sha256": "5be6bbce38341eac7fbc7f2e264ec4acb3cb1549295c7a65834a04c67564f6bf"
+    },
+    {
+      "action": "FICT_FORK_ACTION",
+      "scope": "FICT_SCOPE",
+      "source_at": "2020-01-02T02:00:00Z",
+      "observed_at": "2020-01-02T03:00:00Z",
+      "old_debit_atomic": 0,
+      "new_credit_atomic": 100,
+      "receipt_sha256": "093a80352d2150b2be547d88c1b4ceafb914048dfb96fab92ddc13541be80a68"
+    }
+  ],
+  "marks": [
+    {
+      "asset": "FICT_OLD",
+      "source_at": "2020-01-01T01:00:00Z",
+      "observed_at": "2020-01-01T01:30:00Z",
+      "reference_num": 400,
+      "reference_den": 1,
+      "status": "stipulated_realizable_reference",
+      "receipt_sha256": "618f64d3023480ebf2d72f6540513a9189f910e47e5a7760a0ceaed2c548fb40"
+    },
+    {
+      "asset": "FICT_PARENT",
+      "source_at": "2020-01-01T01:00:00Z",
+      "observed_at": "2020-01-01T01:30:00Z",
+      "reference_num": 50,
+      "reference_den": 1,
+      "status": "stipulated_realizable_reference",
+      "receipt_sha256": "7d09940fafb4c4bf9ec682426fc1d192b7aaaaf733f1778da5d0c59566c05071"
+    },
+    {
+      "asset": "FICT_NEW",
+      "source_at": "2020-01-02T02:00:00Z",
+      "observed_at": "2020-01-02T03:00:00Z",
+      "reference_num": 200,
+      "reference_den": 1,
+      "status": "stipulated_realizable_reference",
+      "receipt_sha256": "a885d0cc77dd7c3f61a1641bd163962d6c8d8a2bfc04d35ccf49e451f5e7487a"
+    },
+    {
+      "asset": "FICT_FORK",
+      "source_at": "2020-01-02T02:00:00Z",
+      "observed_at": "2020-01-02T03:00:00Z",
+      "reference_num": 900,
+      "reference_den": 1,
+      "status": "restricted_reference",
+      "receipt_sha256": "340dbfb2d5d850a633c919434e455e0bc85775274adda04beb53a3e9956a9f47"
+    },
+    {
+      "asset": "FICT_FORK",
+      "source_at": "2020-01-02T04:00:00Z",
+      "observed_at": "2020-01-02T04:10:00Z",
+      "reference_num": 30,
+      "reference_den": 1,
+      "status": "stipulated_realizable_reference",
+      "receipt_sha256": "13a9e8d306f1fb67f4293d84bce36fafcff44dc6512bac8ab5c5cbd8ccf6c152"
+    }
+  ],
+  "reviews": [
+    {
+      "at": "2020-01-01T02:00:00Z",
+      "coverage": "complete_declared_scope"
+    },
+    {
+      "at": "2020-01-01T06:00:00Z",
+      "coverage": "complete_declared_scope"
+    },
+    {
+      "at": "2020-01-02T01:00:00Z",
+      "coverage": "complete_declared_scope"
+    },
+    {
+      "at": "2020-01-02T03:30:00Z",
+      "coverage": "complete_declared_scope"
+    },
+    {
+      "at": "2020-01-02T05:00:00Z",
+      "coverage": "complete_declared_scope"
+    }
+  ]
+}

@@ -194,3 +194,6 @@ scripts/fixtures/financial_tax_lot_synthetic.json text eol=lf
 
 # Exact generated dated mandate replay fixture.
 scripts/fixtures/financial_dated_mandate_synthetic.json text eol=lf
+
+# Exact generated native-token entitlement fixture.
+scripts/fixtures/financial_token_entitlement_synthetic.json text eol=lf
