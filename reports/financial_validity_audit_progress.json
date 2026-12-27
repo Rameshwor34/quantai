@@ -348,8 +348,8 @@
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "B9 + B57",
-      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain. | B57 actual 11 public Treasury bill auction issue prices and single maturity cashflows reconciled against official PDFs, contractual cash yield distinct from quoted rates; no realized holding/secondary-market return. See reports/financial_treasury_bill_auction_review.md."
+      "milestone": "B9 + B57 + B58",
+      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain. | B57 actual 11 public Treasury bill auction issue prices and single maturity cashflows reconciled against official PDFs, contractual cash yield distinct from quoted rates; no realized holding/secondary-market return. See reports/financial_treasury_bill_auction_review.md. | B58 Six actual coupon-bearing Treasury auction invoices reconcile clean and accrued price, with contractual principal/coupon flows, but no realized secondary-market/holding returns. See reports/financial_treasury_coupon_auction_review.md."
     },
     {
       "id": "Q043",
@@ -364,24 +364,24 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B4,B9 + DOT-F2 + B57",
-      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B57 actual 11 Treasury bill prices and coupon-equivalent yields match rule with ACT/360 discount, four 366-day annualization cases and three long-branch cases including 183 days; leap-day issue anniversary explicitly excluded. See reports/financial_treasury_bill_auction_review.md."
+      "milestone": "B4,B9 + DOT-F2 + B57 + B58",
+      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B57 actual 11 Treasury bill prices and coupon-equivalent yields match rule with ACT/360 discount, four 366-day annualization cases and three long-branch cases including 183 days; leap-day issue anniversary explicitly excluded. See reports/financial_treasury_bill_auction_review.md. | B58 Actual regular ACT/ACT periods of 182 days and 29/60-day reopenings; prescribed per-1000 accrued precision affects one six-decimal clean display; stubs remain excluded. See reports/financial_treasury_coupon_auction_review.md."
     },
     {
       "id": "Q045",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B9",
-      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain."
+      "milestone": "B9 + B58",
+      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain. | B58 Six actual original/reopening auction invoices across note and bond cohorts, full regular 20/60 coupon schedules and 12 official price/accrual matches; ex-coupon, business-day and actual transaction settlement evidence remain. See reports/financial_treasury_coupon_auction_review.md."
     },
     {
       "id": "Q046",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B9",
-      "remaining": "Explicit effective annual reinvestment sensitivity grid for conditional coupon cash; actual account/market reinvestment evidence unavailable."
+      "milestone": "B9 + B58",
+      "remaining": "Explicit effective annual reinvestment sensitivity grid for conditional coupon cash; actual account/market reinvestment evidence unavailable. | B58 Six actual auction invoices serve as initial cash outlays for stipulated 0/2/4/6% nominal annual semiannual coupon reinvestment sensitivity; 24 forward-account recurrence checks; no observed account reinvestment or actual holding return. See reports/financial_treasury_coupon_auction_review.md."
     },
     {
       "id": "Q047",
