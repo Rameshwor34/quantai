@@ -34,6 +34,7 @@ class BacktestResult:
     equity_benchmark: pd.Series
     metrics: dict = field(default_factory=dict)
     periods_per_year: float = 252.0
+    missing_held_by_date: pd.Series | None = None
 
 
 def _validate_frame(frame: pd.DataFrame, label: str) -> None:
@@ -110,6 +111,7 @@ def run_backtest(
     eff = np.zeros((n, m))
     first_trade = None
     missing_held = 0
+    missing_by_date = np.zeros(n, dtype=int)
     for t in range(n):
         tg = t_np[t]
         r_t = r_np[t]
@@ -131,6 +133,7 @@ def run_backtest(
             turns[t] = 0.0
         n_missing = int(np.count_nonzero(missing[t] & (holdings != 0.0)))
         missing_held += n_missing
+        missing_by_date[t] = n_missing
         if n_missing and missing_returns == "raise_held":
             raise ValueError(f"missing return for held asset on {idx[t]}")
         g = float(np.dot(holdings, r_t))
@@ -186,6 +189,7 @@ def run_backtest(
         equity_benchmark=eq_b,
         metrics=metrics,
         periods_per_year=float(periods_per_year),
+        missing_held_by_date=pd.Series(missing_by_date, index=idx, name="missing_held"),
     )
 
 

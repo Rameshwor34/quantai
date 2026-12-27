@@ -151,3 +151,56 @@ def audit_supervised_coverage(bundle:Path,source_root:Path) -> dict:
             "registered_defaults_changed":False}
     result["aggregate_sha256"]=lineage_digest(result)
     return result
+
+
+def listing_seasoning_support(price_support:pd.DataFrame,listing_claims:dict,*,lookback:int=252)->tuple[pd.DataFrame,pd.DataFrame,dict]:
+    """As-declared listing clock and consecutive supported-session warmup.
+
+    Explicit calendar decision clocks, externally admitted as-observed price
+    flags, and independently supplied listing effective/observed clocks are
+    distinct from index membership. No first-price/first-index-entry proxy,
+    no inferred historic first-availability, and no future label restriction.
+    """
+    import re
+
+    if type(lookback) is not int or not 1<=lookback<=2520:
+        raise ValueError("positive bounded return-lookback required")
+    if (not isinstance(price_support,pd.DataFrame) or price_support.empty or not isinstance(price_support.index,pd.DatetimeIndex)
+            or price_support.index.tz is None or price_support.index.hasnans or not price_support.index.is_unique
+            or not price_support.index.is_monotonic_increasing or not price_support.columns.is_unique
+            or not all(pd.api.types.is_bool_dtype(d) for d in price_support.dtypes) or price_support.isna().any().any()):
+        raise ValueError("explicit ordered UTC decision calendar and complete boolean price support required")
+    if any(t.utcoffset().total_seconds()!=0 for t in price_support.index):
+        raise ValueError("UTC decision clock required")
+    if type(listing_claims) is not dict or set(listing_claims)-set(price_support.columns):
+        raise ValueError("listing claims must name declared assets")
+    def stamp(x):
+        if type(x) is not str or "T" not in x or not x.endswith(("Z","+00:00")):
+            raise ValueError("listing claim requires explicit UTC timestamp")
+        t=pd.Timestamp(x)
+        if pd.isna(t) or t.utcoffset() is None or t.utcoffset().total_seconds()!=0:
+            raise ValueError("listing claim requires explicit UTC timestamp")
+        return t
+    idx=price_support.index
+    reasons=pd.DataFrame("listing_evidence_absent",index=idx,columns=price_support.columns)
+    for ticker,claim in listing_claims.items():
+        if type(claim) is not dict or set(claim)!={"listing_effective_at","listing_observed_at","source_receipt_sha256"}:
+            raise ValueError("exact listing effective and observed clocks with receipt required")
+        if type(claim["source_receipt_sha256"]) is not str or not re.fullmatch(r"[0-9a-f]{64}",claim["source_receipt_sha256"]):
+            raise ValueError("listing source receipt SHA-256 required")
+        effective=stamp(claim["listing_effective_at"])
+        observed=stamp(claim["listing_observed_at"])
+        listed=np.asarray(idx>=effective)
+        known=np.asarray(idx>=observed)
+        # A pre-listing bar is never a valid contribution to seasoning.
+        supported=price_support[ticker].to_numpy(dtype=bool)&listed
+        enough=_window_all(listed,lookback+1)
+        complete=_window_all(supported,lookback+1)
+        reasons[ticker]=np.select([~known,~listed,~enough,~complete],
+                                    ["listing_not_observed_by_decision","not_yet_listed","insufficient_listing_calendar_warmup","incomplete_supported_price_window"],
+                                    default="eligible")
+    eligible=reasons.eq("eligible")
+    counts=pd.Series(reasons.to_numpy().ravel()).value_counts().to_dict()
+    return eligible,reasons,{"schema":"quantai-listing-seasoning-v1","lookback_returns":lookback,"required_supported_bars":lookback+1,
+                             "cells":int(reasons.size),"partition":{k:int(v) for k,v in counts.items()},
+                             "scope":"Conditional listing-as-observed and price-support gate; no issuer, listing-date, vendor-time or rights certification."}

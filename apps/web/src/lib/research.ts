@@ -3,12 +3,15 @@ import type { IndexData, RunRecord, RunSummary } from "./data";
 /** Match timestamps by identity, never by array offset. Reject ambiguous inputs. */
 export function alignSavedRuns(a: RunRecord, b: RunRecord) {
   function dated(r: RunRecord) {
-    const dates = r.equity.dates;
-    if (dates.length !== r.equity.net.length || dates.some((v, i) =>
+    const dates = r.equity.dates, values=r.equity.net;
+    if (r.chart_path && Object.values(r.chart_path.status).some(states=>states.some(state=>state!=="validated")))
+      throw new Error("Incomplete chart path; comparison metrics withheld.");
+    if (dates.length !== values.length || dates.some((v, i) =>
       !/^\d{4}-\d{2}-\d{2}$/.test(v) || (i > 0 && dates[i - 1] >= v)) ||
-      !r.equity.net.every(Number.isFinite)) throw new Error("Invalid or duplicate equity dates.");
-    return new Map(dates.map((d, i) => [d, r.equity.net[i]]));
+      !values.every((x):x is number=>typeof x==="number"&&Number.isFinite(x))) throw new Error("Invalid or duplicate equity dates.");
+    return new Map(dates.map((d, i) => [d, values[i]]));
   }
+  if (Boolean(a.chart_path)!==Boolean(b.chart_path)) throw new Error("Legacy and validated chart paths have different evidence scope.");
   const left = dated(a), right = dated(b);
   const rows = [...left].filter(([date]) => right.has(date)).map(([date, equityA]) => {
     const equityB = right.get(date)!;

@@ -37,6 +37,17 @@ ROBUST_PROTOCOL = {
 }
 
 
+def empirical_stress_reweight(training: pd.DataFrame, *, stress_fraction: float) -> pd.DataFrame:
+    """Duplicate the worst prior equal-capital rows; not event probabilities."""
+    x = finite_returns(training, min_rows=3)
+    if not np.isfinite(stress_fraction) or not 0 < stress_fraction < 1:
+        raise ValueError("stress fraction must be in (0,1)")
+    if (x.to_numpy() < -1).any():
+        raise ValueError("asset simple returns cannot be below -100%")
+    worst = np.argsort(x.mean(axis=1).to_numpy(), kind="stable")[:math.ceil(stress_fraction*len(x))]
+    return pd.concat([x, x.iloc[worst]], ignore_index=True)
+
+
 def training_scenarios(
     training: pd.DataFrame, *, block_len: int=10, seed: int=42,
     stress_fraction: float=.20, bootstrap_replicates: int=2,
@@ -62,8 +73,7 @@ def training_scenarios(
         starts=rng.integers(0,n,size=math.ceil(n/block_len))
         idx=((starts[:,None]+np.arange(block_len))%n).ravel()[:n]
         out[f"joint_block_{k+1}"]=x.iloc[idx].reset_index(drop=True)
-    worst=np.argsort(x.mean(axis=1).to_numpy(),kind="stable")[:math.ceil(stress_fraction*n)]
-    out["empirical_stress_reweight"]=pd.concat([x,x.iloc[worst]],ignore_index=True)
+    out["empirical_stress_reweight"]=empirical_stress_reweight(x,stress_fraction=stress_fraction)
     return out
 
 

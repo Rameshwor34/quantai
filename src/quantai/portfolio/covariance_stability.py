@@ -46,6 +46,26 @@ def _matrix(cov:pd.DataFrame) -> tuple[np.ndarray,np.ndarray,np.ndarray]:
     return c,eigen,vec
 
 
+def scaled_covariance(covariance: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, float]:
+    """Analyze the PSD shape without an absolute covariance jitter or floor."""
+    if (not isinstance(covariance, pd.DataFrame) or not len(covariance)
+            or not covariance.index.is_unique or not covariance.columns.is_unique
+            or not covariance.index.equals(covariance.columns)):
+        raise ValueError("covariance requires identical ordered unique asset labels")
+    if np.iscomplexobj(covariance.to_numpy()):
+        raise ValueError("covariance must be real")
+    raw = covariance.to_numpy(dtype=float)
+    if not np.isfinite(raw).all():
+        raise ValueError("covariance must be finite")
+    scale = float(np.abs(raw).max())
+    normal = raw / scale if scale else raw
+    if not np.allclose(normal, normal.T, rtol=1e-10, atol=1e-12):
+        raise ValueError("covariance must be symmetric relative to its scale")
+    normalized = pd.DataFrame(normal, index=covariance.index, columns=covariance.columns)
+    matrix, eigen, _ = _matrix(normalized)
+    return matrix, eigen, scale
+
+
 def covariance_estimates(training:pd.DataFrame,*,floor_fraction:float=.01) -> dict[str,pd.DataFrame]:
     """Four fixed estimators, all per-observation covariance units.
 
@@ -177,6 +197,23 @@ def certified_minimum_variance(cov:pd.DataFrame,*,bounds=(0.,1.)) -> tuple[pd.Se
         "solver_status":"certified_numerical_optimum","variance":f*scale,
         "supporting_plane_lower_bound":lower*scale,"absolute_gap":gap*scale,
         "scaled_gap":gap,"max_weight_residual":residual,"scale_mean_eigenvalue":scale,"polishing_steps":polishing_steps}
+
+
+def scaled_certified_minimum_variance(covariance: pd.DataFrame, *, bounds=(0., 1.)) -> tuple[pd.Series, dict]:
+    """Reuse the supporting-plane certificate after relative covariance normalization.
+
+    The original estimator is not modified; return all absolute quantities
+    in the caller's original covariance units. The scaled gap remains
+    dimensionless.
+    """
+    normal, _, scale = scaled_covariance(covariance)
+    normalized = pd.DataFrame(normal, index=covariance.index, columns=covariance.columns)
+    weights, certificate = certified_minimum_variance(normalized, bounds=bounds)
+    for key in ("variance", "supporting_plane_lower_bound", "absolute_gap", "scale_mean_eigenvalue"):
+        if key in certificate:
+            certificate[key] *= scale
+    certificate["covariance_scale"] = scale
+    return weights, certificate
 
 
 def variance_decomposition(weights:pd.Series,cov:pd.DataFrame) -> dict:
