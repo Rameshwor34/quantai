@@ -348,24 +348,24 @@
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "B9",
-      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain."
+      "milestone": "B9 + B57",
+      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain. | B57 actual 11 public Treasury bill auction issue prices and single maturity cashflows reconciled against official PDFs, contractual cash yield distinct from quoted rates; no realized holding/secondary-market return. See reports/financial_treasury_bill_auction_review.md."
     },
     {
       "id": "Q043",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B9",
-      "remaining": "Dated complete regular par-grid bootstrap, log-linear DF interpolation and continuous zero rates verified; native short-grid support rechecked privately; sparse longer tenor and actual market curve evidence remain."
+      "milestone": "B9 + B57",
+      "remaining": "Dated complete regular par-grid bootstrap, log-linear DF interpolation and continuous zero rates verified; native short-grid support rechecked privately; sparse longer tenor and actual market curve evidence remain. | B57 actual dated zero-coupon issue price/redemption ratios; distinct auction dates within same issue cohort expressly not synchronized market curve; no interpolation or par/zero equivalence. See reports/financial_treasury_bill_auction_review.md."
     },
     {
       "id": "Q044",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B4,B9 + DOT-F2",
-      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain."
+      "milestone": "B4,B9 + DOT-F2 + B57",
+      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B57 actual 11 Treasury bill prices and coupon-equivalent yields match rule with ACT/360 discount, four 366-day annualization cases and three long-branch cases including 183 days; leap-day issue anniversary explicitly excluded. See reports/financial_treasury_bill_auction_review.md."
     },
     {
       "id": "Q045",
@@ -428,8 +428,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B4 + DOT-F2",
-      "remaining": "Stipulated free-cash interest separated from matched risk-free benchmark and native overnight quote references; entity-specific funding/discount curves remain. | Modeled discount and projection curves distinct; actual entity-specific financing conditions and time-varying rates not established."
+      "milestone": "B4 + DOT-F2 + B57",
+      "remaining": "Stipulated free-cash interest separated from matched risk-free benchmark and native overnight quote references; entity-specific funding/discount curves remain. | Modeled discount and projection curves distinct; actual entity-specific financing conditions and time-varying rates not established. | B57 actual instrument-specific bill cashflows and separate stipulated 80%-invoice secured/unsecured ACT/360 funding sensitivity, no native funding rates or synchronized discount curve. See reports/financial_treasury_bill_auction_review.md."
     },
     {
       "id": "Q053",
@@ -929,8 +929,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md. | B54 versioned exact rational economic-unit registry with 12 typed kinds, explicit native/canonical/transformed scale and context, rejects incompatible horizon/basis/currency/FX orientation and inexact integral target. Actual pinned BLS retrospective CPI unit view preserves 22 one-month + one distinct two-month + one unavailable label; legacy output migration and independent financial source meaning remain. See reports/financial_economic_unit_registry.md.",
-      "milestone": "DOT-review-data + B54"
+      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md. | B54 versioned exact rational economic-unit registry with 12 typed kinds, explicit native/canonical/transformed scale and context, rejects incompatible horizon/basis/currency/FX orientation and inexact integral target. Actual pinned BLS retrospective CPI unit view preserves 22 one-month + one distinct two-month + one unavailable label; legacy output migration and independent financial source meaning remain. See reports/financial_economic_unit_registry.md. | B57 actual official bill annual discount and coupon-equivalent rate receipts independently normalized to annual bp under distinct instrument/issue/quote identities. No common quote basis or full adapter migration. See reports/financial_treasury_bill_auction_review.md.",
+      "milestone": "DOT-review-data + B54 + B57"
     },
     {
       "id": "Q116",
