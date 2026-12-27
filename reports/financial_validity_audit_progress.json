@@ -1198,13 +1198,17 @@
       "id": "Q183",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B14",
+      "remaining": "Hypothetical causal prior-only benchmark-relative optimizer has complete declared weights, active name caps, annual model tracking-error constraints and independent feasibility/objective checks; actual authorized benchmark weights and realized active performance remain."
     },
     {
       "id": "Q184",
       "priority": "P1",
       "audit_class": "V",
-      "state": "not_yet_reviewed"
+      "state": "scoped_implementation_verified",
+      "milestone": "B14",
+      "remaining": "Explicit dated sector/country/currency classification claims, complete constraint matrix with group absolute and active limits, unknown-group rejection; actual dated source-cleared classifications and look-through currency exposure remain."
     },
     {
       "id": "Q185",
