@@ -1,0 +1,93 @@
+{
+  "schema": "quantai-private-issuer-concentration-v1",
+  "classification": "generated_fixture",
+  "intake_sha256": "e582cb597ac5871c06571b0b1e7fe97c7875d46011b7e367190a72c4546ca099",
+  "security_master_sha256": "4f5ae92ae199c34185df478a9a41c286c8d5e9d1b987d565e786c4fbd044039d",
+  "valuation_at": "2025-01-02T14:00:00Z",
+  "position_bindings": [
+    {
+      "claim_id": "B-CLA-A",
+      "revision_key": "REV-CLA-A",
+      "effective_from_utc": "2025-01-01T00:00:00Z",
+      "effective_until_utc": "2025-01-04T00:00:00Z",
+      "published_utc": "2025-01-01T00:00:00Z",
+      "observed_utc": "2025-01-01T00:00:00Z",
+      "source_ref": "fictional linked issuer mapping",
+      "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "instrument": "CLA-A",
+      "security_id": "EQ1",
+      "venue": "XNAS",
+      "native_symbol": "AAA"
+    },
+    {
+      "claim_id": "B-CLA-B",
+      "revision_key": "REV-CLA-B",
+      "effective_from_utc": "2025-01-01T00:00:00Z",
+      "effective_until_utc": "2025-01-04T00:00:00Z",
+      "published_utc": "2025-01-01T00:00:00Z",
+      "observed_utc": "2025-01-01T00:00:00Z",
+      "source_ref": "fictional linked issuer mapping",
+      "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "instrument": "CLA-B",
+      "security_id": "EQ1B",
+      "venue": "XNAS",
+      "native_symbol": "AAA.B"
+    },
+    {
+      "claim_id": "B-HOME-P",
+      "revision_key": "REV-HOME-P",
+      "effective_from_utc": "2025-01-01T00:00:00Z",
+      "effective_until_utc": "2025-01-04T00:00:00Z",
+      "published_utc": "2025-01-01T00:00:00Z",
+      "observed_utc": "2025-01-01T00:00:00Z",
+      "source_ref": "fictional linked issuer mapping",
+      "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "instrument": "HOME-P",
+      "security_id": "HOME",
+      "venue": "XTKS",
+      "native_symbol": "HOME3"
+    },
+    {
+      "claim_id": "B-ADR-P",
+      "revision_key": "REV-ADR-P",
+      "effective_from_utc": "2025-01-01T00:00:00Z",
+      "effective_until_utc": "2025-01-04T00:00:00Z",
+      "published_utc": "2025-01-01T00:00:00Z",
+      "observed_utc": "2025-01-01T00:00:00Z",
+      "source_ref": "fictional linked issuer mapping",
+      "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "instrument": "ADR-P",
+      "security_id": "ADR1",
+      "venue": "XNYS",
+      "native_symbol": "ADR3"
+    }
+  ],
+  "issuer_sector_claims": [
+    {
+      "claim_id": "S1",
+      "revision_key": "SR1",
+      "effective_from_utc": "2025-01-01T00:00:00Z",
+      "effective_until_utc": "2025-01-04T00:00:00Z",
+      "published_utc": "2025-01-01T00:00:00Z",
+      "observed_utc": "2025-01-01T00:00:00Z",
+      "source_ref": "fictional linked issuer mapping",
+      "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "issuer_id": "ISSUER1",
+      "sector_id": "INDUSTRIALS"
+    },
+    {
+      "claim_id": "S3",
+      "revision_key": "SR3",
+      "effective_from_utc": "2025-01-01T00:00:00Z",
+      "effective_until_utc": "2025-01-04T00:00:00Z",
+      "published_utc": "2025-01-01T00:00:00Z",
+      "observed_utc": "2025-01-01T00:00:00Z",
+      "source_ref": "fictional linked issuer mapping",
+      "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "issuer_id": "ISSUER3",
+      "sector_id": "TECH"
+    }
+  ],
+  "issuer_cap_bps": 5000,
+  "sector_cap_bps": 6000
+}

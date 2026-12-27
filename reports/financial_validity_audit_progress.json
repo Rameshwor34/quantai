@@ -284,9 +284,9 @@
       "id": "Q034",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`reports/global_factor_source_pilot.md` aggregate factor data and `src/quantai/research/cross_market_fund_economics.py` generic stipulated distributions. Implementation pending: REIT-specific dated universe, distribution types, leverage and rate exposures, named income-inclusive REIT benchmark and independent rate-sensitivity evaluation. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated prior-known dated equity/mortgage REIT roster, exact same-currency fixed raw-unit paid ordinary/special/capital distribution return and complete distinct income-inclusive benchmark with missing-mass withholding; prior-block conditional rate association with later matched baselines and separately stipulated annual debt repricing expense. Real dated REIT membership, legal designations, lifecycle, raw marks/distributions, benchmark source rights, actual rates and debt terms remain external. See reports/financial_reit_rate_sensitivity.md.",
+      "milestone": "B28"
     },
     {
       "id": "Q035",
@@ -712,17 +712,17 @@
       "id": "Q088",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/data/crypto_source_identity_sensitivity.py` source identity sensitivity, not native chain contract/migration ledger. Implementation pending: stable chain-contract-token unit registry with effective migration/redenomination ratio, proof of entitlement and historical publication, independent reconciliation. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated distinct immutable chain/contract identities and native decimals with published/observed/effective clocks, same-ticker separation, exact migration major ratio converted to atomic units, separately pinned snapshot scope and explicit matching old debit/new credit, withheld incomplete or fractional rights. Actual registry, migration and authentic historical entitlement and publication/settlement evidence remain.",
+      "milestone": "B25 + DOT-review-data"
     },
     {
       "id": "Q089",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`reports/financial_validity_crypto_venue_liquidity.md` fictional venue capital separation, not fork and airdrop entitlement. Implementation pending: dated chain snapshot, wallet/venue-entitlement policy, settlement and observed realizability, no invented distribution prices; rights-cleared historical records needed. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated fork/airdrop explicit dated opening-snapshot entitlement scope compares eligible/ineligible/unknown, exact whole credited units without consuming parent, unresolved or conflicting settlement withheld, unpriced/restricted references block complete value; actual snapshot, venue policy, proof of entitlement, finality, legal and realizability evidence remain.",
+      "milestone": "B25 + DOT-review-data"
     },
     {
       "id": "Q090",
@@ -792,9 +792,9 @@
       "id": "Q098",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/research/crypto_perpetual_economics.py` discrete supplied funding/collateral, distinct from DeFi loans. Implementation pending: historical authorized protocol lending/rate panel, accrued debt/collateral, liquidation threshold, gas and smart-contract exposure; research-only simulation. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated-only fixed separate claim/pledged collateral/debt units, strict prior dated annual supply/debt rate terms, exact simple or boundary-compounding accrual, distinct paid fictional fee and exact mark/equity bridge, conditional impairment/threshold gaps and stop at unknown resolution. Historical authorized protocol rates, data rights, contract/index conventions, actual liquidation/fees, settlement and recovery evidence remain external. See reports/financial_fictional_lending_economics.md.",
+      "milestone": "B29"
     },
     {
       "id": "Q099",
@@ -1071,9 +1071,9 @@
       "id": "Q133",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Define common causally available feature units and two source/target clocks, freeze source-only scaler/model, measure target zero-shot vs target simple baseline and separately labeled adaptation. No pooled target retraining, no reopened crypto holdout or inference across mismatched currencies. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "Fixed bidirectional known-synthetic equity/crypto transfer methodology tested: common weekday endpoint compounding including native weekend returns, strict prior source-only scaler/ridge and outcome freeze, separately prior-calibrated target mean/native ridge and intercept-only adaptation, feature-only predictions, complete identical target issue/asset support and paired descriptive loss. Zero forecast had lower RMSE than zero-shot in both directions; preserve negative evidence. Actual rights-cleared cross-market data, authentic feature clocks, common currency/horizon and independent prospective transfer/economic validation remain.",
+      "milestone": "B24 + DOT-review-research"
     },
     {
       "id": "Q134",
@@ -1443,9 +1443,9 @@
       "id": "Q182",
       "priority": "P1",
       "audit_class": "C",
-      "state": "reviewed_implementation_pending",
-      "remaining": "signed risk-budget B16 and signed factor stress do not produce separately governed causal long/short funded targets with actual positions. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "partial_evidence_gate",
+      "remaining": "Separate fictional exact bounded signed target-grid enumerates prior-only common sample variance, gross/net and per-name short/long bounds and strictly prior hypothetical borrow caps, disjoint normalized free/restricted/posted collateral and explicit debt choices, exact signed variance components and stipulated carry, independent B21 base/instantaneous stress reconciliation; no feasible target if constraints or enumeration bound fail. Native long-only allocator unchanged. Actual funding positions, borrow, signed mandate, costs, settlement, liquidity and prospective economic validation remain.",
+      "milestone": "B26 + DOT-review-risk"
     },
     {
       "id": "Q183",
@@ -1499,57 +1499,57 @@
       "id": "Q189",
       "priority": "P1",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "Exact bounded multi-asset discrete enumeration of cost-budget/turnover/issuer/active-name constrained tracking-error frontier with cash and fees; no scalable universal optimum or real trading/capacity evidence.",
-      "milestone": "DOT-F19"
+      "state": "scoped_implementation_verified",
+      "remaining": "Exact bounded multi-asset discrete enumeration of cost-budget/turnover/issuer/active-name constrained tracking-error frontier with cash and fees; no scalable universal optimum or real trading/capacity evidence. | Explicit hypothetical integer-lot opening holdings/cash, per-lot fee/spread cost-aware robust wealth objective, minimum trade size/direction/cap, feasible no-trade and fixed-quantity/reoptimized zero-cost comparisons. Actual holdings, schedules, impact and future evaluation remain.",
+      "milestone": "DOT-F19 + B19"
     },
     {
       "id": "Q190",
       "priority": "P1",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "Integrated B2 fixed-target cash-funded capital grid compares same-support net NAV, cost and volume-proxy fill loss against same-cap zero-friction counterfactual. Actual market capacity, calibrated impact and executable orders remain unresolved.",
-      "milestone": "DOT-F15"
+      "state": "scoped_implementation_verified",
+      "remaining": "Integrated B2 fixed-target cash-funded capital grid compares same-support net NAV, cost and volume-proxy fill loss against same-cap zero-friction counterfactual. Actual market capacity, calibrated impact and executable orders remain unresolved. | Exact modeled opening/ending units, free and unsettled cash, gross notional/opening NAV turnover cap, chained simulated state with intervening mark drift and explicit settlement; no target-difference turnover. Actual fills and as-of position source remain.",
+      "milestone": "DOT-F15 + B19"
     },
     {
       "id": "Q191",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated whole-lot executable-portfolio semantics in a bounded fictional cash/cost problem; actual lot rules, order fills and market-source rights still required.",
-      "milestone": "DOT-F19"
+      "remaining": "Generated whole-lot executable-portfolio semantics in a bounded fictional cash/cost problem; actual lot rules, order fills and market-source rights still required. | Constrained integer-lot MILP with minimum notionals, locked odd opening residue, explicit remaining free/unsettled cash and postcost target deviation; real exchange lot/price/fee terms and execution remain.",
+      "milestone": "DOT-F19 + B19"
     },
     {
       "id": "Q192",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B4 + DOT-F11",
-      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain. | Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain."
+      "milestone": "B4 + DOT-F11 + B19 + B21",
+      "remaining": "Free cash after hypothetical immediately settled fills accrues per explicit quote; actual reserved, unsettled and collateral ledgers and restrictions remain. | Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B19 additionally verifies exact simulated free/unsettled distinction, explicit partial settlement, and no spending unsettled sales; actual reserved/collateral/accrual/settlement evidence remains external. | B21 adds disjoint opening free/reserved/restricted proceeds/posted collateral/receivable/payable/debt/accrued cost pockets and explicit per-pocket and stock-loan simple accrual, withheld unless complete dated claims; not posted or spendable; actual balances, rates and rights remain external."
     },
     {
       "id": "Q193",
       "priority": "P1",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "financial_factor_stress_audit.md reports signed gross/net exposures; dated financing limits and integrated leverage path remain. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "scoped_implementation_verified",
+      "milestone": "B21 + DOT-review-risk + B26",
+      "remaining": "Fictional fixed signed opening book, exact equity NAV deducting marked short liability, separately measured gross/net risky and debt ratios, strict prior ledger/mark/stock-loan claims, scenario caps, collateral eligibility and cash-only gap diagnostics tested; real position/financing terms, lender, liquidity and jurisdiction remain external. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): financial_factor_stress_audit.md reports signed gross/net exposures; dated financing limits and integrated leverage path remain. Review: reports/financial_remaining_risk_review.md. | B26 adds fictional normalized signed target-grid feasibility and independent B21 base gross/net/debt/funding witness; no actual holdings or financing established."
     },
     {
       "id": "Q194",
       "priority": "P1",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "factor_stress_audit.py aggregates declared issuer/sector/currency; actual economic issuer links and concentration against mandate not verified. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "scoped_implementation_verified",
+      "milestone": "B20 + DOT-F08 + DOT-review-risk",
+      "remaining": "Reuse declared strict-prior stable security/issuer mapping for ordinary classes and ADR/home, separate dated issuer-sector claims, exact full-NAV issuer/sector aggregation with unmapped mass and cap bounds; source-cleared real parent/borrower and cross-asset mapping remain. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): factor_stress_audit.py aggregates declared issuer/sector/currency; actual economic issuer links and concentration against mandate not verified. Review: reports/financial_remaining_risk_review.md."
     },
     {
       "id": "Q195",
       "priority": "P1",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "B15 withholds unsupported NAV and gaps; actual stale marking of held portfolio and data-age/valuation policy remain. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "state": "scoped_implementation_verified",
+      "milestone": "B20 + DOT-F08 + DOT-review-risk",
+      "remaining": "Native valuation reconciled to position-level known current subtotal, explicit stale obsolete local/current-FX reference separate from absent and unconverted marks, full NAV/group weights/cap status withheld when incomplete. Actual authorized contemporaneous marks/FX and current unpriced mass remain unverified. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): B15 withholds unsupported NAV and gaps; actual stale marking of held portfolio and data-age/valuation policy remain. Review: reports/financial_remaining_risk_review.md."
     },
     {
       "id": "Q196",
@@ -1579,17 +1579,17 @@
       "id": "Q199",
       "priority": "P2",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "Bounded hypothetical tax-lot charge comparison retains separate stated assumptions; jurisdiction, actual tax, holdings and account evidence remain. Evidence: reports/financial_remaining_risk_review.md. Prior review: Bounded lot sensitivity herein for positive-gain-only fictional rates; actual tax basis, fee ladder, jurisdiction, netting, holding periods and multi-period allocation remain. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-followup"
+      "state": "scoped_implementation_verified",
+      "milestone": "B22 + DOT-followup",
+      "remaining": "Fictional exact stated adjusted-basis lot inventory pinned to B19 fixed candidate vectors, dated basis/holding and stipulated gain rates/no or within-bucket loss offset, exact realized model gain, rounded hypothetical free-cash debit, post-tax constraints and finite candidate comparison; bounded complete lot split search (or withheld), no global allocation optimization, actual law, account data, basis, rates, legitimate tax rules or after-tax performance evidence. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): Bounded hypothetical tax-lot charge comparison retains separate stated assumptions; jurisdiction, actual tax, holdings and account evidence remain. Evidence: reports/financial_remaining_risk_review.md. Prior review: Bounded lot sensitivity herein for positive-gain-only fictional rates; actual tax basis, fee ladder, jurisdiction, netting, holding periods and multi-period allocation remain. Review: reports/financial_remaining_risk_review.md."
     },
     {
       "id": "Q200",
       "priority": "P2",
       "audit_class": "V",
-      "state": "partial_evidence_gate",
-      "remaining": "Generated explicitly versioned mandate transition uses existing prior-only target optimizer and independent constraint checks; late/same-clock version withholds retrospective schedule support, gap resets predecessor target distance. Signed mandate/position provenance and costs remain absent. Evidence: reports/financial_dated_mandate_guide.md.",
-      "milestone": "DOT-dated-mandate"
+      "state": "scoped_implementation_verified",
+      "milestone": "B23 + DOT-dated-mandate",
+      "remaining": "Fictional strictly prior observed and effective version chain with declared source/revision/decision/predecessor digests, exact known-head vs active policy, native B19 changed mandate replay from prior held units and cash including stipulated settlement and withdrawal from prior free cash, no retroactive substitution or relaxation, withheld uncertifiable target. Actual signed mandate, held account, revision availability, liquidity, settlement and execution evidence remain. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): Generated explicitly versioned mandate transition uses existing prior-only target optimizer and independent constraint checks; late/same-clock version withholds retrospective schedule support, gap resets predecessor target distance. Signed mandate/position provenance and costs remain absent. Evidence: reports/financial_dated_mandate_guide.md."
     },
     {
       "id": "Q201",
@@ -1652,8 +1652,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "PSD stress and regime sensitivity; no prospective validation of crisis correlation. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "PSD stress and regime sensitivity; no prospective validation of crisis correlation. Review: reports/financial_remaining_risk_review.md. | B17 financial_validity_milestone_b17.md explicitly verifies the stipulated 50% positive-correlation PSD blend with unchanged marginals and separate 1.25x volatility sensitivity, synthetic 12 fixed dates, analytic/invalid PSD checks rerun during B24. No estimated actual crisis correlation or protection claim.",
+      "milestone": "DOT-review-risk + B17"
     },
     {
       "id": "Q209",
@@ -1700,8 +1700,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain.",
-      "milestone": "DOT-F11"
+      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred. | B26 independently values fixed hypothetical selected target under post-selection instantaneous B21 collateral/mark shocks, exposes breached gross/net/collateral and cash-only gap without reoptimization or call/transfer; actual funding and temporal terms still external.",
+      "milestone": "DOT-F11 + B21 + B26"
     },
     {
       "id": "Q215",
@@ -1807,9 +1807,9 @@
       "id": "Q228",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "`src/quantai/backtest/costs.py` uses aggregate square-root participation impact; `src/quantai/backtest/depth_cost_audit.py` independently isolates displayed spread/depth/fees, but static consumption is not price response. [Execution depth](financial_validity_execution_depth.md) documents conditional synthetic comparator only. Fit distinct temporary execution concession and permanent mid-price response plus decay/carryover on rights-cleared timestamped trade/order/market histories; validate out-of-sample alternative impact forms with predeclared controls. No calibrated causal decomposition currently evidenced. Review: reports/financial_validity_q221_q260_crosswalk.md.",
-      "milestone": "DOT-review-execution"
+      "state": "partial_evidence_gate",
+      "remaining": "Generated isolated event counterfactual and explicit prior fit/evaluation clocks conditionally fit exact nonnegative linear persistent finite-horizon response and linear/sqrt temporary concession net of spread, all forms scored on identical later synthetic observations. Separate fixed path exact signed cash/inventory/mark and shortfall attribution, persistent vs temporary and explicit half-carryover sensitivity, cash/inventory/price failures withheld with same completed-prefix comparison. Real market/fill/counterfactual evidence, causal calibration, liquidity and prospective economic validation remain unavailable.",
+      "milestone": "B27 + DOT-review-execution"
     },
     {
       "id": "Q229",
@@ -2039,7 +2039,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/forward_checkpoint/core.py`, `src/quantai/research/pilot_output_handoff.py`, `scripts/backup_private_pilot_outputs.py`; [M1216](forward_checkpoint_guide.md) records prefix/append replay equivalence, exact source pins, no overwrite; [handoff](pilot_output_handoff_guide.md) canonical archive restore verifies a strictly scoped generated output inventory and explicitly withholds current-source replay without original evidence. Separate durable authorized storage including source/version, dependencies, real input pins, and data rights; actual disaster-restore drill from independent failure domain with measured recovery objectives and completeness \u2014 local generated output-only backup is not full project continuity. Review: reports/financial_validity_q221_q260_crosswalk.md.",
+      "remaining": "`src/quantai/forward_checkpoint/core.py`, `src/quantai/research/pilot_output_handoff.py`, `scripts/backup_private_pilot_outputs.py`; [M1216](forward_checkpoint_guide.md) records prefix/append replay equivalence, exact source pins, no overwrite; [handoff](pilot_output_handoff_guide.md) canonical archive restore verifies a strictly scoped generated output inventory and explicitly withholds current-source replay without original evidence. Separate durable authorized storage including source/version, dependencies, real input pins, and data rights; actual disaster-restore drill from independent failure domain with measured recovery objectives and completeness — local generated output-only backup is not full project continuity. Review: reports/financial_validity_q221_q260_crosswalk.md.",
       "milestone": "DOT-review-execution"
     },
     {

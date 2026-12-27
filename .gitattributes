@@ -181,3 +181,25 @@ scripts/fixtures/financial_tax_lots_synthetic.json -text whitespace=cr-at-eol,-b
 scripts/fixtures/issue_clock_fundamentals_generated.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/issue_clock_macro_generated.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/issue_clock_panel_generated.json -text whitespace=cr-at-eol,-blank-at-eof
+
+# Exact private synthetic issuer intake/mapping content pins.
+scripts/fixtures/issuer_*_synthetic.json text eol=lf
+
+# Exact fictional signed financing input receipts.
+scripts/fixtures/financial_financing_exposure*_synthetic.json text eol=lf
+
+# Exact B19 case and fictional Q199 overlay byte pins.
+scripts/fixtures/lot_rebalance_synthetic.json text eol=lf
+scripts/fixtures/financial_tax_lot_synthetic.json text eol=lf
+
+# Exact generated dated mandate replay fixture.
+scripts/fixtures/financial_dated_mandate_synthetic.json text eol=lf
+
+# Exact generated native-token entitlement fixture.
+scripts/fixtures/financial_token_entitlement_synthetic.json text eol=lf
+
+# Exact generated signed-target grid fixture.
+scripts/fixtures/financial_signed_target_grid_synthetic.json text eol=lf
+
+# Exact generated conditional impact-channel fixture.
+scripts/fixtures/financial_impact_channel_synthetic.json text eol=lf

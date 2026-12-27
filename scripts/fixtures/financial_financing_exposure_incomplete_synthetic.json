@@ -1,0 +1,102 @@
+{
+  "schema": "quantai-private-financing-exposure-v1",
+  "classification": "fictional_fixed_opening_book",
+  "base_currency": "USD",
+  "minor_digits": 2,
+  "valuation_at": "2027-01-01T12:00:00Z",
+  "max_age_seconds": 3600,
+  "opening_claim": {
+    "source_at": "2027-01-01T11:50:00Z",
+    "observed_at": "2027-01-01T11:55:00Z",
+    "coverage": "complete_declared_scope"
+  },
+  "balances": {
+    "free_minor": 12000,
+    "reserved_minor": 3000,
+    "restricted_short_proceeds_minor": 20000,
+    "posted_collateral_minor": 20000,
+    "receivable_minor": 5000,
+    "payable_minor": 4000,
+    "debt_principal_minor": 20000,
+    "accrued_costs_payable_minor": 1000
+  },
+  "positions": [
+    {
+      "instrument": "LONG",
+      "units": 1000,
+      "mark": {
+        "minor_per_unit": 100,
+        "source_at": "2026-12-31T12:00:00Z",
+        "observed_at": "2027-01-01T11:59:00Z",
+        "basis": "long_asset_reference"
+      },
+      "borrow": null
+    },
+    {
+      "instrument": "SHORT",
+      "units": -300,
+      "mark": null,
+      "borrow": null
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "BASE",
+      "horizon_days": 0,
+      "day_count": "ACT/360",
+      "mark_shocks_bps": {
+        "LONG": 0,
+        "SHORT": 0
+      },
+      "annual_rates_bps": {
+        "free_minor": 200,
+        "reserved_minor": 0,
+        "restricted_short_proceeds_minor": 100,
+        "posted_collateral_minor": 250,
+        "receivable_minor": 200,
+        "payable_minor": 200,
+        "debt_principal_minor": 300
+      },
+      "borrow_annual_bps": {
+        "SHORT": 1000
+      },
+      "posted_collateral_eligible_bps": 10000,
+      "restricted_proceeds_eligible_bps": 10000,
+      "short_collateral_ratio_bps": 6500,
+      "gross_cap_bps": 25000,
+      "net_min_bps": -10000,
+      "net_max_bps": 15000,
+      "debt_to_equity_cap_bps": 5000,
+      "minimum_free_cash_minor": 10000
+    },
+    {
+      "id": "ADVERSE",
+      "horizon_days": 36,
+      "day_count": "ACT/360",
+      "mark_shocks_bps": {
+        "LONG": -2000,
+        "SHORT": 3000
+      },
+      "annual_rates_bps": {
+        "free_minor": 200,
+        "reserved_minor": 0,
+        "restricted_short_proceeds_minor": 100,
+        "posted_collateral_minor": 250,
+        "receivable_minor": 200,
+        "payable_minor": 200,
+        "debt_principal_minor": 300
+      },
+      "borrow_annual_bps": {
+        "SHORT": 1000
+      },
+      "posted_collateral_eligible_bps": 7500,
+      "restricted_proceeds_eligible_bps": 7500,
+      "short_collateral_ratio_bps": 6500,
+      "gross_cap_bps": 25000,
+      "net_min_bps": -10000,
+      "net_max_bps": 15000,
+      "debt_to_equity_cap_bps": 5000,
+      "minimum_free_cash_minor": 10000
+    }
+  ]
+}

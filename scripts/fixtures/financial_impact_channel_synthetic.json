@@ -1,0 +1,243 @@
+{
+  "schema": "quantai-fictional-impact-channel-sensitivity-v1",
+  "classification": "fictional_isolated_counterfactual_events",
+  "instrument": "FICT_INSTRUMENT",
+  "base_currency": "USD",
+  "liquidity_reference": {
+    "source_at": "2025-12-31T00:00:00Z",
+    "observed_at": "2025-12-31T01:00:00Z",
+    "receipt_sha256": "0b108325e3cbd6e11a27e6c41196838330868b48e9367d56bec6bc42110afa50",
+    "reference_scale_minor": 10000,
+    "adv_units": 10000,
+    "maximum_participation_bps": 2500
+  },
+  "fit_freeze_at": "2026-01-02T00:00:00Z",
+  "reporting_cutoff": "2026-01-05T00:00:00Z",
+  "response_window_seconds": 3600,
+  "observations": [
+    {
+      "id": "FIT_0",
+      "cohort": "fit",
+      "event_at": "2026-01-01T00:00:00Z",
+      "pre_mid_observed_at": "2025-12-31T23:59:00Z",
+      "response_at": "2026-01-01T01:00:00Z",
+      "observed_at": "2026-01-01T01:05:00Z",
+      "signed_units": 100,
+      "pre_mid_minor": 10000,
+      "execution_price_minor": 10018,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 9995,
+      "observed_post_mid_minor": 9997,
+      "receipt_sha256": "c53ad254fd9270cf65a4f27e1cada7165fc9a5983bffdbf241a284a0ae7c9e58"
+    },
+    {
+      "id": "FIT_1",
+      "cohort": "fit",
+      "event_at": "2026-01-01T03:00:00Z",
+      "pre_mid_observed_at": "2026-01-01T02:59:00Z",
+      "response_at": "2026-01-01T04:00:00Z",
+      "observed_at": "2026-01-01T04:05:00Z",
+      "signed_units": -400,
+      "pre_mid_minor": 10010,
+      "execution_price_minor": 9974,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10015,
+      "observed_post_mid_minor": 10007,
+      "receipt_sha256": "84f9b3ee2ebb9d2a10f1d0c4dba5bfd8d4f3f464a74b20722a9ca3e9cdc5bc40"
+    },
+    {
+      "id": "FIT_2",
+      "cohort": "fit",
+      "event_at": "2026-01-01T06:00:00Z",
+      "pre_mid_observed_at": "2026-01-01T05:59:00Z",
+      "response_at": "2026-01-01T07:00:00Z",
+      "observed_at": "2026-01-01T07:05:00Z",
+      "signed_units": 900,
+      "pre_mid_minor": 10020,
+      "execution_price_minor": 10076,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10015,
+      "observed_post_mid_minor": 10033,
+      "receipt_sha256": "11734e33cac0c4733a87b9335c8846bea92668a72ba53352995a77127e7bd075"
+    },
+    {
+      "id": "FIT_3",
+      "cohort": "fit",
+      "event_at": "2026-01-01T09:00:00Z",
+      "pre_mid_observed_at": "2026-01-01T08:59:00Z",
+      "response_at": "2026-01-01T10:00:00Z",
+      "observed_at": "2026-01-01T10:05:00Z",
+      "signed_units": -100,
+      "pre_mid_minor": 10030,
+      "execution_price_minor": 10012,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10035,
+      "observed_post_mid_minor": 10033,
+      "receipt_sha256": "e2315a49e8456abbc24a67173d685c179f5e934337f525ceb74a9c0eeab469ec"
+    },
+    {
+      "id": "FIT_4",
+      "cohort": "fit",
+      "event_at": "2026-01-01T12:00:00Z",
+      "pre_mid_observed_at": "2026-01-01T11:59:00Z",
+      "response_at": "2026-01-01T13:00:00Z",
+      "observed_at": "2026-01-01T13:05:00Z",
+      "signed_units": 400,
+      "pre_mid_minor": 10040,
+      "execution_price_minor": 10076,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10035,
+      "observed_post_mid_minor": 10043,
+      "receipt_sha256": "ba25c52d71d1f46c9c225f7826ba86b4c88e5f0199587346c28bc7342a458a00"
+    },
+    {
+      "id": "FIT_5",
+      "cohort": "fit",
+      "event_at": "2026-01-01T15:00:00Z",
+      "pre_mid_observed_at": "2026-01-01T14:59:00Z",
+      "response_at": "2026-01-01T16:00:00Z",
+      "observed_at": "2026-01-01T16:05:00Z",
+      "signed_units": -900,
+      "pre_mid_minor": 10050,
+      "execution_price_minor": 9994,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10055,
+      "observed_post_mid_minor": 10037,
+      "receipt_sha256": "f1cbbd7ac62a635e2b55f564af1024384f6973605a94dc387a84efae8d8b83af"
+    },
+    {
+      "id": "EVALUATION_0",
+      "cohort": "evaluation",
+      "event_at": "2026-01-03T00:00:00Z",
+      "pre_mid_observed_at": "2026-01-02T23:59:00Z",
+      "response_at": "2026-01-03T01:00:00Z",
+      "observed_at": "2026-01-03T01:05:00Z",
+      "signed_units": 1600,
+      "pre_mid_minor": 10000,
+      "execution_price_minor": 10080,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 9995,
+      "observed_post_mid_minor": 10029,
+      "receipt_sha256": "8a386394dddec807f8328bf07d8208ad6909f4f5b2a927dbc34d0ed175640614"
+    },
+    {
+      "id": "EVALUATION_1",
+      "cohort": "evaluation",
+      "event_at": "2026-01-03T03:00:00Z",
+      "pre_mid_observed_at": "2026-01-03T02:59:00Z",
+      "response_at": "2026-01-03T04:00:00Z",
+      "observed_at": "2026-01-03T04:05:00Z",
+      "signed_units": -2500,
+      "pre_mid_minor": 10010,
+      "execution_price_minor": 9908,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10015,
+      "observed_post_mid_minor": 9963,
+      "receipt_sha256": "b6eac7da1a6d52e934d1d1bf249eceae93c2e6bbe23c26f2d0fdd94a40bbb35d"
+    },
+    {
+      "id": "EVALUATION_2",
+      "cohort": "evaluation",
+      "event_at": "2026-01-03T06:00:00Z",
+      "pre_mid_observed_at": "2026-01-03T05:59:00Z",
+      "response_at": "2026-01-03T07:00:00Z",
+      "observed_at": "2026-01-03T07:05:00Z",
+      "signed_units": 400,
+      "pre_mid_minor": 10020,
+      "execution_price_minor": 10056,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10015,
+      "observed_post_mid_minor": 10023,
+      "receipt_sha256": "8e73a8117d8b5aaea3892262ddf13af037fdfd8d484a84f0b7f55cc1f2eaa426"
+    },
+    {
+      "id": "EVALUATION_3",
+      "cohort": "evaluation",
+      "event_at": "2026-01-03T09:00:00Z",
+      "pre_mid_observed_at": "2026-01-03T08:59:00Z",
+      "response_at": "2026-01-03T10:00:00Z",
+      "observed_at": "2026-01-03T10:05:00Z",
+      "signed_units": -900,
+      "pre_mid_minor": 10030,
+      "execution_price_minor": 9973,
+      "half_spread_minor": 2,
+      "stipulated_no_action_post_mid_minor": 10035,
+      "observed_post_mid_minor": 10017,
+      "receipt_sha256": "991833cc4a9d930def8524663f4ff214699482034b14c5c4be6baf1fcc17f016"
+    }
+  ],
+  "expected_fit_ids": [
+    "FIT_0",
+    "FIT_1",
+    "FIT_2",
+    "FIT_3",
+    "FIT_4",
+    "FIT_5"
+  ],
+  "expected_evaluation_ids": [
+    "EVALUATION_0",
+    "EVALUATION_1",
+    "EVALUATION_2",
+    "EVALUATION_3"
+  ],
+  "replay": {
+    "opening_at": "2026-01-04T00:00:00Z",
+    "opening_cash_minor": 10000000,
+    "opening_units": 0,
+    "opening_external_mid_minor": 10000,
+    "expected_step_ids": [
+      "STEP_1",
+      "STEP_2",
+      "STEP_3",
+      "STEP_4",
+      "STEP_5"
+    ],
+    "steps": [
+      {
+        "id": "STEP_1",
+        "event_at": "2026-01-04T01:00:00Z",
+        "external_mid_observed_at": "2026-01-04T00:59:00Z",
+        "external_mid_minor": 10000,
+        "signed_units": 100,
+        "half_spread_minor": 2,
+        "fee_minor": 5
+      },
+      {
+        "id": "STEP_2",
+        "event_at": "2026-01-04T02:00:00Z",
+        "external_mid_observed_at": "2026-01-04T01:59:00Z",
+        "external_mid_minor": 10020,
+        "signed_units": 0,
+        "half_spread_minor": 2,
+        "fee_minor": 0
+      },
+      {
+        "id": "STEP_3",
+        "event_at": "2026-01-04T03:00:00Z",
+        "external_mid_observed_at": "2026-01-04T02:59:00Z",
+        "external_mid_minor": 10000,
+        "signed_units": -100,
+        "half_spread_minor": 2,
+        "fee_minor": 5
+      },
+      {
+        "id": "STEP_4",
+        "event_at": "2026-01-04T04:00:00Z",
+        "external_mid_observed_at": "2026-01-04T03:59:00Z",
+        "external_mid_minor": 10010,
+        "signed_units": 400,
+        "half_spread_minor": 2,
+        "fee_minor": 5
+      },
+      {
+        "id": "STEP_5",
+        "event_at": "2026-01-04T05:00:00Z",
+        "external_mid_observed_at": "2026-01-04T04:59:00Z",
+        "external_mid_minor": 10000,
+        "signed_units": -400,
+        "half_spread_minor": 2,
+        "fee_minor": 5
+      }
+    ]
+  }
+}
