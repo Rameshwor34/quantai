@@ -177,3 +177,4 @@ scripts/fixtures/statement_bridge/closing.synthetic.json -text whitespace=cr-at-
 scripts/fixtures/statement_bridge/fills.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/statement_bridge/manifest.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
 scripts/fixtures/statement_bridge/opening.synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
+scripts/fixtures/financial_tax_lots_synthetic.json -text whitespace=cr-at-eol,-blank-at-eof
