@@ -197,3 +197,85 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         self.assertIn("always() && !cancelled()", workflow[cdp:cdp+420])
         self.assertIn("windows_runtime_smoke.py", workflow[cdp:cdp+700])
         self.assertIn("windows_uia_smoke.ps1", workflow[uia:cdp])
+
+
+class WindowsOwnedProfileCleanupCases(unittest.TestCase):
+    def test_transient_lock_gets_bounded_retry_and_owned_profile_only(self):
+        import shutil
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from windows_runtime_smoke import retry_owned_profile_cleanup
+        with tempfile.TemporaryDirectory(prefix="quantai-webview-ci-") as tmp:
+            path=Path(tmp)
+            (path/"fixture").write_text("synthetic")
+            real_remove=shutil.rmtree
+            with patch("windows_runtime_smoke.shutil.rmtree",side_effect=[PermissionError("locked"),None]) as remove:
+                # A simulated successful syscall that left the profile is not success.
+                outcome=retry_owned_profile_cleanup(path,attempts=2,delay_seconds=0)
+                self.assertEqual(remove.call_count,2)
+                self.assertEqual(outcome,{"state":"incomplete","attempts":2,"last_error":"PermissionError"})
+            with patch("windows_runtime_smoke.shutil.rmtree",side_effect=[PermissionError("locked")]) as remove:
+                original=remove.side_effect
+                def remove_after_lock(target):
+                    try:
+                        next(original)
+                    except StopIteration:
+                        real_remove(target)
+                    else:
+                        raise PermissionError("locked")
+                remove.side_effect=remove_after_lock
+                outcome=retry_owned_profile_cleanup(path,attempts=3,delay_seconds=0)
+                self.assertEqual(outcome,{"state":"complete","attempts":2,"last_error":"PermissionError"})
+        with tempfile.TemporaryDirectory(prefix="not-owned-") as other:
+            with self.assertRaises(AssertionError):
+                retry_owned_profile_cleanup(Path(other),delay_seconds=0)
+            self.assertTrue(Path(other).exists())
+
+
+class IOSMultiDisplayCases(unittest.TestCase):
+    def test_primary_display_selected_only_from_unambiguous_simctl_diagnostic(self):
+        from ios_runtime_smoke import primary_display_hint
+
+        error=("Detected file type from extension: PNG\nCannot choose between 2 displays. Specify one with --display:\n"
+               "    --display=3  LCD-1 (primary-1) 2007x2853\n    --display=1  LCD (primary) 1398x2034\nInvalid argument\n")
+        self.assertEqual(primary_display_hint(error),{"id":"1","width":1398,"height":2034})
+        self.assertIsNone(primary_display_hint(error.replace("(primary-1)","(primary)")))
+        self.assertIsNone(primary_display_hint(error.replace("(primary)","(secondary)")))
+        self.assertIsNone(primary_display_hint("unrelated screenshot failure --display=1 LCD (primary) 1398x2034"))
+
+    def test_actual_primary_retry_and_png_dimension_check(self):
+        import struct
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from ios_runtime_smoke import capture_home
+        error="Cannot choose between 2 displays. Specify one with --display:\n --display=3 LCD-1 (primary-1) 2007x2853\n --display=1 LCD (primary) 1398x2034\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"fixture.png"
+            result={}
+            calls=[]
+            def fake(*parts):
+                calls.append(parts)
+                if len(calls)==1:
+                    raise RuntimeError(error)
+                path.write_bytes(b"\x89PNG\r\n\x1a\n"+b"\x00\x00\x00\x0dIHDR"+struct.pack(">II",1398,2034))
+            with patch("ios_runtime_smoke.cmd",side_effect=fake):
+                capture_home("synthetic-device",path,result)
+                capture_home("synthetic-device",path,result)
+            self.assertNotIn("--display=1",calls[0]);self.assertIn("--display=1",calls[1]);self.assertIn("--display=1",calls[2])
+            self.assertEqual(result["screenshot_dimensions"],[1398,2034])
+            path.write_bytes(b"\x89PNG\r\n\x1a\n"+b"\x00\x00\x00\x0dIHDR"+struct.pack(">II",2007,2853))
+            with patch("ios_runtime_smoke.cmd"):
+                with self.assertRaises(ValueError):
+                    capture_home("synthetic-device",path,result)
+
+    def test_prefer_supported_conventional_phone_to_precreated_duo(self):
+        from ios_runtime_smoke import choose_device_type
+
+        types=[{"name":"iPhone 17 Pro","identifier":"phone"},{"name":"iPhone Duo","identifier":"duo"}]
+        registered=[{"name":"iPhone Duo","deviceTypeIdentifier":"duo"}]
+        self.assertEqual(choose_device_type(types,{"supportedDeviceTypes":["phone","duo"]},registered)["identifier"],"phone")
+        self.assertEqual(choose_device_type(types,{"supportedDeviceTypes":["duo"]},registered)["identifier"],"duo")

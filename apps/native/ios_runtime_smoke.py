@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import re
+import struct
 import subprocess
 import tempfile
 import time
@@ -41,10 +42,51 @@ def choose_device_type(types, runtime, registered):
         return preferred
     registered_names={d["name"] for d in registered if d.get("isAvailable",True)}
     registered_types={d["deviceTypeIdentifier"] for d in registered if d.get("isAvailable",True) and "deviceTypeIdentifier" in d}
-    choices=[t for t in known if t["identifier"] in registered_types or t["name"] in registered_names] or known
+    # Conventional single-model iPhones first, even if no instance was precreated.
+    # A foldable/multi-screen type may need explicit display selection below.
+    conventional=[t for t in known if re.search(r"\d+",t["name"]) and "duo" not in t["name"].lower()]
+    choices=conventional or [t for t in known if t["identifier"] in registered_types or t["name"] in registered_names] or known
     if not choices:
         raise RuntimeError("no compatible iPhone simulator type")
     return max(choices,key=lambda t:(int(re.search(r"\d+",t["name"]).group()) if re.search(r"\d+",t["name"]) else 0, t["name"]))
+
+
+def primary_display_hint(error: str):
+    """Select only the uniquely identified primary display from simctl's own diagnostic."""
+    if "Cannot choose between" not in error or "Specify one with --display" not in error:
+        return None
+    candidates=re.findall(r"(?m)^\s*--display=(\d+)\s+[^\r\n]+?\s+\(primary\)\s+(\d+)x(\d+)\s*$",error)
+    if len(candidates)!=1:
+        return None
+    identity,width,height=candidates[0]
+    if int(width)<=0 or int(height)<=0:
+        return None
+    return {"id":identity,"width":int(width),"height":int(height)}
+
+
+def capture_home(device: str, screenshot: Path, result: dict):
+    display=result.get("primary_display")
+    parts=("xcrun","simctl","io",device,"screenshot")
+    if display:
+        cmd(*parts,f"--display={display['id']}",str(screenshot))
+    else:
+        try:
+            cmd(*parts,str(screenshot))
+        except RuntimeError as exc:
+            display=primary_display_hint(str(exc))
+            if display is None:
+                raise
+            result["primary_display"]=display
+            result["display_selection"]="unique simulated primary display from simctl ambiguity diagnostic"
+            cmd(*parts,f"--display={display['id']}",str(screenshot))
+    raw=screenshot.read_bytes()
+    if len(raw)<24 or raw[:8]!=b"\x89PNG\r\n\x1a\n" or raw[12:16]!=b"IHDR":
+        raise ValueError("simctl did not produce an identifiable PNG screenshot")
+    width,height=struct.unpack(">II",raw[16:24])
+    if not width or not height or (display and (width,height)!=(display["width"],display["height"])):
+        raise ValueError("screenshot dimensions do not match selected primary display")
+    result["screenshot_dimensions"]=[width,height]
+    result["screenshot_sha256"]=hashlib.sha256(raw).hexdigest()
 
 
 def run(app: Path,out: Path):
@@ -91,8 +133,7 @@ def run(app: Path,out: Path):
         started=time.monotonic()
         for _ in range(12):
             time.sleep(5)
-            cmd("xcrun","simctl","io",device,"screenshot",str(screenshot))
-            result["screenshot_sha256"]=hashlib.sha256(screenshot.read_bytes()).hexdigest()
+            capture_home(device,screenshot,result)
             if "screenshot_captured" not in result["stages"]:
                 result["stages"].append("screenshot_captured")
             lines=json.loads(cmd(str(ocr),str(screenshot),timeout=60))
@@ -107,7 +148,10 @@ def run(app: Path,out: Path):
         result["error"]=str(e)[:1200]
     finally:
         if ocr_temp:
-            ocr_temp.cleanup()
+            try:
+                ocr_temp.cleanup()
+            except OSError as e:
+                result.update(passed=False,ocr_cleanup_error=type(e).__name__)
         if device:
             # Only this newly created CI simulator, never the user's devices.
             try:
@@ -116,6 +160,8 @@ def run(app: Path,out: Path):
                 result["simulator_cleanup"]="complete" if delete.returncode==0 else "delete_failed"
             except (OSError,subprocess.TimeoutExpired):
                 result["simulator_cleanup"]="cleanup_unverified"
+            if result["simulator_cleanup"]!="complete":
+                result.update(passed=False,cleanup_error="CI-owned iOS simulator deletion not confirmed")
     return result
 
 

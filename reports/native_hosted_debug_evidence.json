@@ -235,5 +235,90 @@
       "error": "emulator -version failed (127): /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64: error while loading shared libraries: libpulse.so.0: cannot open shared object file: No such file or directory\n"
     },
     "interpretation": "APK compile passed and exact 525 frontend files, but official emulator binary could not start with missing Ubuntu libpulse.so.0 dynamic library. No emulator stages, app install or UI checks. Next candidate installs official Ubuntu 24.04 libpulse0 runtime package only (not a sound server) and verifies file/package version before running the actual original smoke. No real device claim."
+  },
+  "ios_multidisplay_followup": {
+    "revision": "71efd46a4224b3eaa0d999bfce138a96d1b93b13",
+    "run_id": 52243150608,
+    "job_id": 161559567271,
+    "artifact_id": 18028533895,
+    "artifact_zip_sha256": "eab928e8f6a3b7f3eeda542c6beeb093746bc40dfeed0cc9613921bcfb2da320",
+    "debug_receipt_sha256": "22c8c0744ac93192b22901ae361c1d145b0d45c4deda9182b4acf0245262f869",
+    "debug_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "ios",
+      "stage_sha256": "4f56cf824ad18d4db9b240381b9e42ce433f6a21096e9c494e602e62fd1c4ef5",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "executable": {
+          "bytes": 72976,
+          "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+        },
+        "exact_frontend_files": 525,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    },
+    "runtime_receipt_sha256": "b42c42d0e0c3b6578b65b419041de0685f15b870de7e2d3f80d418f66ec50455",
+    "runtime_receipt": {
+      "schema": "quantai-ios-runtime-smoke-v1",
+      "passed": false,
+      "scope": "Actual CI simulator launch and offline screenshot recognition of home and navigation label beyond a normalized 7% top band; not button interactions, exact device-safe-area measurement, physical device or signed release.",
+      "stages": [
+        "ocr_compiled",
+        "simulator_booted",
+        "preview_installed",
+        "preview_launched"
+      ],
+      "runtime": "27.2",
+      "device_type": "iPhone Duo",
+      "error": "xcrun simctl failed (22): Detected file type from extension: PNG\nAn error was encountered processing the command (domain=NSPOSIXErrorDomain, code=22):\nCannot choose between 2 displays. Specify one with --display:\n    --display=3  LCD-1 (primary-1) 2007x2853\n    --display=1  LCD (primary) 1398x2034\nInvalid argument\n",
+      "simulator_cleanup": "complete"
+    },
+    "interpretation": "Swift Vision helper compiled; iOS 27.2 iPhone Duo simulator booted, installed and launched the app. Capture failed because simctl reported two displays and required an explicit primary. No screenshot, OCR or interaction pass. Candidate prefers conventional supported iPhone when available and retries only the uniquely identified primary display from the official command diagnostic, records/verifies actual PNG dimensions, and preserves fail-closed cleanup."
+  },
+  "windows_cdp_profile_followup": {
+    "revision": "71efd46a4224b3eaa0d999bfce138a96d1b93b13",
+    "run_id": 52243150608,
+    "job_id": 161559566832,
+    "artifact_id": 18028438204,
+    "artifact_zip_sha256": "e6f0de1f9bc2617740ee5348b0764d6ec57570193017658bce5af5c9078fe8f9",
+    "debug_receipt_sha256": "093cfbcab95d6b0e12dc302589ec827715c2544c5195d4170563838ea64d66b6",
+    "debug_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "windows",
+      "stage_sha256": "4f56cf824ad18d4db9b240381b9e42ce433f6a21096e9c494e602e62fd1c4ef5",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 16968192,
+        "sha256": "a18d81d5a50abbab74bf8639e7c91b16765480ef08819aa785cd55a57b972950",
+        "frontend_stage_verified_before_compile": true,
+        "embedded_assets_not_extracted": true
+      }
+    },
+    "runtime_receipt_sha256": "e242334b8eff12ac4be868e5e17076d686a50e439e9552ade5c68b4f707206f3",
+    "runtime_receipt": {
+      "schema": "quantai-windows-runtime-smoke-v1",
+      "passed": false,
+      "checks": [],
+      "diagnostics": {
+        "endpoint_responses": 0,
+        "last_target_classes": [],
+        "last_endpoint_error": "URLError",
+        "process_returncode_before_cleanup": null,
+        "process_returncode_after_cleanup": 1,
+        "native_trace": [
+          "QUANTAI_CI native-start",
+          "QUANTAI_CI native-setup",
+          "QUANTAI_CI page-load Started scheme=http local=true path=/",
+          "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+        ],
+        "profile_cleanup": "incomplete"
+      },
+      "error": "no QuantAI local WebView2 target after bounded startup wait",
+      "cleanup_error": "temporary CI WebView2 profile remains after cleanup"
+    },
+    "interpretation": "Native setup and local root Started/Finished trace observed; CDP responded zero times, no actual visible route checks, cleanup incomplete. Candidate retries only the unique temporary profile for transient file locks and still fails cleanup if remaining, no arbitrary processes terminated beyond existing owned process tree."
   }
 }

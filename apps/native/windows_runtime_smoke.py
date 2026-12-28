@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import os
+import shutil
 import socket
 import subprocess
 import tempfile
@@ -38,6 +39,26 @@ def describe_targets(targets):
 def native_trace(log):
     """Only explicitly opt-in native trace lines, not arbitrary child environment/logs."""
     return [line[:200] for line in log.read_text(encoding="utf-8",errors="replace").splitlines() if line.startswith("QUANTAI_CI ")][-20:]
+
+
+def retry_owned_profile_cleanup(path: Path, attempts=6, delay_seconds=.5):
+    """Wait for transient WebView2 file locks, never kill or inspect unrelated processes."""
+    require(path.name.startswith("quantai-webview-ci-") and
+            path.parent.resolve()==Path(tempfile.gettempdir()).resolve() and not path.is_symlink(),
+            "refusing cleanup outside the owned CI profile directory")
+    last_error=None
+    for attempt in range(1,attempts+1):
+        if not path.exists():
+            return {"state":"complete","attempts":attempt-1,"last_error":last_error}
+        try:
+            shutil.rmtree(path)
+        except OSError as exc:
+            last_error=type(exc).__name__
+        if not path.exists():
+            return {"state":"complete","attempts":attempt,"last_error":last_error}
+        if attempt<attempts:
+            time.sleep(delay_seconds)
+    return {"state":"incomplete","attempts":attempts,"last_error":last_error}
 
 
 def free_loopback_port():
@@ -148,7 +169,9 @@ async def run(exe: Path, out: Path):
             diagnostics["process_returncode_after_cleanup"]=process.poll()
             stream.flush()
         diagnostics["native_trace"]=native_trace(log)
-    diagnostics["profile_cleanup"]="incomplete" if Path(temp).exists() else "complete"
+    cleanup=retry_owned_profile_cleanup(Path(temp))
+    diagnostics["profile_cleanup"]=cleanup["state"]
+    diagnostics["profile_cleanup_retry"]=cleanup
     if diagnostics["profile_cleanup"]!="complete":
         result.update(passed=False,cleanup_error="temporary CI WebView2 profile remains after cleanup")
     return result
