@@ -1,0 +1,1656 @@
+{
+  "schema": "quantai-chart-group-accessible-name-review-v1",
+  "scope": "Actual browser accessibility tree and automated tagged axe checks on rendered generated product data; not a screen reader, manual WCAG conformance, physical device or release certification. Numeric chart alternatives already existed; explicit group names now expose the relationship without adding prominent navigation landmarks. No finance values changed.",
+  "source_parent": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
+  "references": [
+    "https://www.w3.org/TR/wai-aria-1.2/#group",
+    "https://www.w3.org/TR/2025/REC-html-aria-20250326/#requirements-for-use-of-aria-attributes-to-name-elements"
+  ],
+  "baseline": {
+    "sha256": "e143b13d415289b15db9a51acba438eef4c4cd0f77092c848c88cd3ce8cb88c3",
+    "scope": "Actual Chromium accessibility tree, old rendered scoped export; text alternatives present but group name not exposed as named group; not screen reader conformance.",
+    "records": [
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "expected_text_marker": "own axis includes zero",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: Pooled 35-49 \u00b7 own axis includes zero\n- paragraph: \"-0.299000 [-0.318116, -0.279884]\"\n- paragraph: Post-drift 43-49 \u00b7 own axis includes zero\n- paragraph: +0.000080 [-0.006939, +0.007099]\n- paragraph: \"Dot: corrected mean. Bar: interval. Vertical line: zero. Each panel has its own scale; compare numeric values, not bar lengths.\"",
+        "snapshot_has_text_marker": true,
+        "sha256": "cb46b936ac8986d60e6665251f5564ade93e2945dd7e42f4e88437bae57f24f2"
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "expected_text_marker": "own axis includes zero",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: Pooled 35-49 \u00b7 own axis includes zero\n- paragraph: \"-0.299000 [-0.318116, -0.279884]\"\n- paragraph: Post-drift 43-49 \u00b7 own axis includes zero\n- paragraph: +0.000080 [-0.006939, +0.007099]\n- paragraph: \"Dot: corrected mean. Bar: interval. Vertical line: zero. Each panel has its own scale; compare numeric values, not bar lengths.\"",
+        "snapshot_has_text_marker": true,
+        "sha256": "cb46b936ac8986d60e6665251f5564ade93e2945dd7e42f4e88437bae57f24f2"
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Shared versus naive range comparison",
+        "expected_text_marker": "Shared exact",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: \"Shared exact: -0.44755245 to +0.25174825\"\n- paragraph: \"Naive independent: -0.71428571 to +0.52380952\"\n- paragraph: Bars show the same numeric axis for this metric; vertical line is zero. Not confidence intervals.",
+        "snapshot_has_text_marker": true,
+        "sha256": "96a2b60d6eeac956b3ca16fa17f4fa7e39f180139736a2f410aafda1607107f4"
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "expected_text_marker": "own axis includes zero",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: Pooled 35-49 \u00b7 own axis includes zero\n- paragraph: \"-0.299000 [-0.318116, -0.279884]\"\n- paragraph: Post-drift 43-49 \u00b7 own axis includes zero\n- paragraph: +0.000080 [-0.006939, +0.007099]\n- paragraph: \"Dot: corrected mean. Bar: interval. Vertical line: zero. Each panel has its own scale; compare numeric values, not bar lengths.\"",
+        "snapshot_has_text_marker": true,
+        "sha256": "cb46b936ac8986d60e6665251f5564ade93e2945dd7e42f4e88437bae57f24f2"
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Selected true breach probability contrast",
+        "expected_text_marker": "Shared probability axis",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: \"Equal-weight: 16.2807%\"\n- paragraph: \"Zero-net contrast (not executable trade): 0.4651%\"\n- paragraph: Shared probability axis 0\u2013100%; white line nominal 5%. Analytic probability under stipulated true covariance, not realized frequency.",
+        "snapshot_has_text_marker": true,
+        "sha256": "61127123bcd7c5cd6946184264d7f8270b91c50123c739e0854c6024928abb0f"
+      },
+      {
+        "route": "/evidence/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "expected_text_marker": "own axis includes zero",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: Pooled 35-49 \u00b7 own axis includes zero\n- paragraph: \"-0.299000 [-0.318116, -0.279884]\"\n- paragraph: Post-drift 43-49 \u00b7 own axis includes zero\n- paragraph: +0.000080 [-0.006939, +0.007099]\n- paragraph: \"Dot: corrected mean. Bar: interval. Vertical line: zero. Each panel has its own scale; compare numeric values, not bar lengths.\"",
+        "snapshot_has_text_marker": true,
+        "sha256": "cb46b936ac8986d60e6665251f5564ade93e2945dd7e42f4e88437bae57f24f2"
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "expected_text_marker": "own axis includes zero",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: Pooled 35-49 \u00b7 own axis includes zero\n- paragraph: \"-0.299000 [-0.318116, -0.279884]\"\n- paragraph: Post-drift 43-49 \u00b7 own axis includes zero\n- paragraph: +0.000080 [-0.006939, +0.007099]\n- paragraph: \"Dot: corrected mean. Bar: interval. Vertical line: zero. Each panel has its own scale; compare numeric values, not bar lengths.\"",
+        "snapshot_has_text_marker": true,
+        "sha256": "cb46b936ac8986d60e6665251f5564ade93e2945dd7e42f4e88437bae57f24f2"
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "label": "Shared versus naive range comparison",
+        "expected_text_marker": "Shared exact",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: \"Shared exact: -0.44755245 to +0.25174825\"\n- paragraph: \"Naive independent: -0.71428571 to +0.52380952\"\n- paragraph: Bars show the same numeric axis for this metric; vertical line is zero. Not confidence intervals.",
+        "snapshot_has_text_marker": true,
+        "sha256": "96a2b60d6eeac956b3ca16fa17f4fa7e39f180139736a2f410aafda1607107f4"
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "expected_text_marker": "own axis includes zero",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: Pooled 35-49 \u00b7 own axis includes zero\n- paragraph: \"-0.299000 [-0.318116, -0.279884]\"\n- paragraph: Post-drift 43-49 \u00b7 own axis includes zero\n- paragraph: +0.000080 [-0.006939, +0.007099]\n- paragraph: \"Dot: corrected mean. Bar: interval. Vertical line: zero. Each panel has its own scale; compare numeric values, not bar lengths.\"",
+        "snapshot_has_text_marker": true,
+        "sha256": "cb46b936ac8986d60e6665251f5564ade93e2945dd7e42f4e88437bae57f24f2"
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "label": "Selected true breach probability contrast",
+        "expected_text_marker": "Shared probability axis",
+        "role_attribute": null,
+        "named_group_count": 0,
+        "accessible_snapshot": "- paragraph: \"Equal-weight: 16.2807%\"\n- paragraph: \"Zero-net contrast (not executable trade): 0.4651%\"\n- paragraph: Shared probability axis 0\u2013100%; white line nominal 5%. Analytic probability under stipulated true covariance, not realized frequency.",
+        "snapshot_has_text_marker": true,
+        "sha256": "61127123bcd7c5cd6946184264d7f8270b91c50123c739e0854c6024928abb0f"
+      }
+    ]
+  },
+  "source_hashes": {
+    "apps/web/src/components/CorrectedGraphEvidence.tsx": "0c572996cdf9b69fa0a9463a8d1462c1bb45e674b389835734064c53d4f454ff",
+    "apps/web/src/components/JointDependenceWitness.tsx": "349951b68d59d88450478e9987ee31d99defae64e1e2391a5f0f0ab31931bad4",
+    "apps/web/src/components/PairedPolicyWorkbench.tsx": "16e4f5daa2d058c8b8479aeaaeeddd536376e7e182bc7ac6cbc48715bbae1521",
+    "apps/web/tests/browser_accessibility.py": "4da312dfc031e6d36558e1a6ed98fd81731fe1aba71c86957cfd3615b057d360"
+  },
+  "public_demo_snapshot_sha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418",
+  "scoped": {
+    "base": "/quantai/app/",
+    "receipt_sha256": "df7a0ce4186595992dee43e47a262038cb8c081e4d1710f9eae34edf76620126",
+    "states": 30,
+    "passing": 30,
+    "named_groups": [
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Selected true breach probability contrast",
+        "textMarker": "Shared probability axis",
+        "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Shared versus naive range comparison",
+        "textMarker": "Shared exact",
+        "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+      },
+      {
+        "route": "/evidence/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "label": "Selected true breach probability contrast",
+        "textMarker": "Shared probability axis",
+        "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "label": "Shared versus naive range comparison",
+        "textMarker": "Shared exact",
+        "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+      }
+    ],
+    "keyboard_scrolls": [
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Historical and corrected synthetic replay comparison",
+        "client": 324,
+        "scroll": 1064,
+        "tabIndex": 0,
+        "scrollLeft": 3
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Sharpe removed by each safeguard",
+        "client": 356,
+        "scroll": 460,
+        "tabIndex": 0,
+        "scrollLeft": 26
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Exploratory robustness comparisons",
+        "client": 324,
+        "scroll": 417,
+        "tabIndex": 0,
+        "scrollLeft": 36
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Independent source data checks",
+        "client": 324,
+        "scroll": 1150,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Historical and corrected synthetic replay comparison",
+        "client": 324,
+        "scroll": 1064,
+        "tabIndex": 0,
+        "scrollLeft": 7
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Alpha Survival Ladder safeguards",
+        "client": 324,
+        "scroll": 343,
+        "tabIndex": 0,
+        "scrollLeft": 6
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Shapley attribution formula",
+        "client": 322,
+        "scroll": 539,
+        "tabIndex": 0,
+        "scrollLeft": 11
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Research mathematics formulas",
+        "client": 322,
+        "scroll": 577,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Look-ahead test results",
+        "client": 324,
+        "scroll": 758,
+        "tabIndex": 0,
+        "scrollLeft": 10
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Historical frozen-holdout results",
+        "client": 324,
+        "scroll": 922,
+        "tabIndex": 0,
+        "scrollLeft": 21
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Real dataset source register",
+        "client": 324,
+        "scroll": 1025,
+        "tabIndex": 0,
+        "scrollLeft": 2
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Local synthetic dataset manifest",
+        "client": 324,
+        "scroll": 953,
+        "tabIndex": 0,
+        "scrollLeft": 9
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Threats to validity and controls",
+        "client": 324,
+        "scroll": 1100,
+        "tabIndex": 0,
+        "scrollLeft": 8
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Synthetic reproducibility commands",
+        "client": 322,
+        "scroll": 569,
+        "tabIndex": 0,
+        "scrollLeft": 8
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "API contract endpoints",
+        "client": 324,
+        "scroll": 823,
+        "tabIndex": 0,
+        "scrollLeft": 7
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Historical synthetic leaderboard",
+        "client": 356,
+        "scroll": 772,
+        "tabIndex": 0,
+        "scrollLeft": 6
+      },
+      {
+        "route": "/mine/",
+        "width": 390,
+        "label": "Precomputed mining base-case readings",
+        "client": 324,
+        "scroll": 835,
+        "tabIndex": 0,
+        "scrollLeft": 31
+      },
+      {
+        "route": "/risk/",
+        "width": 390,
+        "label": "Fitted portfolio-risk method comparison",
+        "client": 324,
+        "scroll": 639,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "label": "Home comparison",
+        "client": 324,
+        "scroll": 418,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      }
+    ],
+    "incomplete_node_counts": {
+      "color-contrast": 2105
+    },
+    "per_state": [
+      {
+        "route": "/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 28
+        }
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "state": "directory-open",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 28
+        }
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 19
+        }
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 20
+        }
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 21
+        }
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 19
+        }
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 21
+        }
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 21
+        }
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 20
+        }
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 148
+        }
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 471
+        }
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 112
+        }
+      },
+      {
+        "route": "/mine/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 53
+        }
+      },
+      {
+        "route": "/risk/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 159
+        }
+      },
+      {
+        "route": "/paper/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 114
+        }
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 49
+        }
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "directory-open",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 49
+        }
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 40
+        }
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 44
+        }
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 52
+        }
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 38
+        }
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 50
+        }
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 44
+        }
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 43
+        }
+      },
+      {
+        "route": "/evidence/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 58
+        }
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 122
+        }
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 60
+        }
+      },
+      {
+        "route": "/mine/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 75
+        }
+      },
+      {
+        "route": "/risk/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 64
+        }
+      },
+      {
+        "route": "/paper/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 63
+        }
+      }
+    ]
+  },
+  "root": {
+    "base": "/",
+    "receipt_sha256": "a9e7504766152c6c7ec2b4343b7d00181f76fa25364cfbfe024440094f2ebca4",
+    "states": 30,
+    "passing": 30,
+    "named_groups": [
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Selected true breach probability contrast",
+        "textMarker": "Shared probability axis",
+        "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Shared versus naive range comparison",
+        "textMarker": "Shared exact",
+        "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+      },
+      {
+        "route": "/evidence/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "label": "Selected true breach probability contrast",
+        "textMarker": "Shared probability axis",
+        "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "label": "Corrected paired seed confidence interval plots",
+        "textMarker": "own axis includes zero",
+        "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "label": "Shared versus naive range comparison",
+        "textMarker": "Shared exact",
+        "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+      }
+    ],
+    "keyboard_scrolls": [
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Historical and corrected synthetic replay comparison",
+        "client": 324,
+        "scroll": 1064,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Sharpe removed by each safeguard",
+        "client": 356,
+        "scroll": 460,
+        "tabIndex": 0,
+        "scrollLeft": 4
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Exploratory robustness comparisons",
+        "client": 324,
+        "scroll": 417,
+        "tabIndex": 0,
+        "scrollLeft": 34
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Independent source data checks",
+        "client": 324,
+        "scroll": 1150,
+        "tabIndex": 0,
+        "scrollLeft": 2
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Historical and corrected synthetic replay comparison",
+        "client": 324,
+        "scroll": 1064,
+        "tabIndex": 0,
+        "scrollLeft": 17
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Alpha Survival Ladder safeguards",
+        "client": 324,
+        "scroll": 343,
+        "tabIndex": 0,
+        "scrollLeft": 18
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Shapley attribution formula",
+        "client": 322,
+        "scroll": 539,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Research mathematics formulas",
+        "client": 322,
+        "scroll": 577,
+        "tabIndex": 0,
+        "scrollLeft": 31
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Look-ahead test results",
+        "client": 324,
+        "scroll": 758,
+        "tabIndex": 0,
+        "scrollLeft": 17
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Historical frozen-holdout results",
+        "client": 324,
+        "scroll": 922,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Real dataset source register",
+        "client": 324,
+        "scroll": 1025,
+        "tabIndex": 0,
+        "scrollLeft": 33
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Local synthetic dataset manifest",
+        "client": 324,
+        "scroll": 953,
+        "tabIndex": 0,
+        "scrollLeft": 19
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Threats to validity and controls",
+        "client": 324,
+        "scroll": 1100,
+        "tabIndex": 0,
+        "scrollLeft": 34
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Synthetic reproducibility commands",
+        "client": 322,
+        "scroll": 569,
+        "tabIndex": 0,
+        "scrollLeft": 29
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "API contract endpoints",
+        "client": 324,
+        "scroll": 823,
+        "tabIndex": 0,
+        "scrollLeft": 1
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Historical synthetic leaderboard",
+        "client": 356,
+        "scroll": 772,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/mine/",
+        "width": 390,
+        "label": "Precomputed mining base-case readings",
+        "client": 324,
+        "scroll": 835,
+        "tabIndex": 0,
+        "scrollLeft": 2
+      },
+      {
+        "route": "/risk/",
+        "width": 390,
+        "label": "Fitted portfolio-risk method comparison",
+        "client": 324,
+        "scroll": 639,
+        "tabIndex": 0,
+        "scrollLeft": 31
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "label": "Home comparison",
+        "client": 324,
+        "scroll": 418,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      }
+    ],
+    "incomplete_node_counts": {
+      "color-contrast": 2105
+    },
+    "per_state": [
+      {
+        "route": "/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 28
+        }
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "state": "directory-open",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 28
+        }
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 19
+        }
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 20
+        }
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 21
+        }
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 19
+        }
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 21
+        }
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 21
+        }
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 20
+        }
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 148
+        }
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 471
+        }
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 112
+        }
+      },
+      {
+        "route": "/mine/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 53
+        }
+      },
+      {
+        "route": "/risk/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 159
+        }
+      },
+      {
+        "route": "/paper/",
+        "width": 390,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 114
+        }
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 49
+        }
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "directory-open",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 49
+        }
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 40
+        }
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 44
+        }
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 52
+        }
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 38
+        }
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 50
+        }
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 44
+        }
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 43
+        }
+      },
+      {
+        "route": "/evidence/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 58
+        }
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 122
+        }
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 60
+        }
+      },
+      {
+        "route": "/mine/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 75
+        }
+      },
+      {
+        "route": "/risk/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 64
+        }
+      },
+      {
+        "route": "/paper/",
+        "width": 1440,
+        "state": "loaded",
+        "issues": [],
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 63
+        }
+      }
+    ]
+  },
+  "previous_revision_hosted_web": {
+    "receipt_summary_sha256": "7972b779bc81fe0125ea272152376d21c4a8f3f65f77d459161d6de462fedfb9",
+    "commit": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
+    "run": 52294656594,
+    "job": 161726412276,
+    "receipts": {
+      "scoped": {
+        "artifact_id": 18049787300,
+        "zip_sha256": "9a102cbdb0ccfd23c35953c0085df05a99b177cd114eb69ffc88822f14632874",
+        "files": {
+          "quantai-browser-navigation.json": {
+            "sha256": "3e0f982d0498b51c174efad0e542252017c8955ce59959af1876da7b67aedd28",
+            "records": 178,
+            "passing": 178,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": []
+          },
+          "quantai-browser-workflows.json": {
+            "sha256": "da29742239eeb8942060efbe67b085dee6579e4cdc3050b98853c72eaed6039c",
+            "records": 10,
+            "passing": 10,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": []
+          },
+          "quantai-browser-accessibility.json": {
+            "sha256": "49e8e6233a90eb4e2283fe09755579dfa7b83db3806283782717d09bcbcd3c8e",
+            "records": 30,
+            "passing": 30,
+            "incomplete_node_counts": {
+              "color-contrast": 2145,
+              "aria-prohibited-attr": 10
+            },
+            "keyboard_scrolls": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Sharpe removed by each safeguard",
+                "client": 356,
+                "scroll": 468,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Exploratory robustness comparisons",
+                "client": 324,
+                "scroll": 425,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Independent source data checks",
+                "client": 324,
+                "scroll": 1225,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Alpha Survival Ladder safeguards",
+                "client": 324,
+                "scroll": 363,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Shapley attribution formula",
+                "client": 322,
+                "scroll": 539,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Research mathematics formulas",
+                "client": 322,
+                "scroll": 577,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Look-ahead test results",
+                "client": 324,
+                "scroll": 799,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical frozen-holdout results",
+                "client": 324,
+                "scroll": 932,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Real dataset source register",
+                "client": 324,
+                "scroll": 1064,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Local synthetic dataset manifest",
+                "client": 324,
+                "scroll": 1012,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Threats to validity and controls",
+                "client": 324,
+                "scroll": 1176,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Synthetic reproducibility commands",
+                "client": 322,
+                "scroll": 569,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "API contract endpoints",
+                "client": 324,
+                "scroll": 879,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Historical synthetic leaderboard",
+                "client": 356,
+                "scroll": 780,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/mine/",
+                "width": 390,
+                "label": "Precomputed mining base-case readings",
+                "client": 324,
+                "scroll": 839,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/risk/",
+                "width": 390,
+                "label": "Fitted portfolio-risk method comparison",
+                "client": 324,
+                "scroll": 645,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/",
+                "width": 390,
+                "label": "Home comparison",
+                "client": 324,
+                "scroll": 427,
+                "tabIndex": 0,
+                "scrollLeft": 4
+              }
+            ]
+          }
+        }
+      },
+      "root": {
+        "artifact_id": 18049128370,
+        "zip_sha256": "e6a420d8ece8481dd572bfe1d2fafffdb4f1c4141b37495af85a2a57bbeeaf2b",
+        "files": {
+          "quantai-browser-root-navigation.json": {
+            "sha256": "531006ba32e2a9610a0d871c8a0b01674591f98fc4e68f78da1d43c6db38a2e2",
+            "records": 178,
+            "passing": 178,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": []
+          },
+          "quantai-browser-root-workflows.json": {
+            "sha256": "3baac56aee7962848d5cb9ab85c3f6deacc5bd6fa2e76e8c5cf219814e0b0bc9",
+            "records": 10,
+            "passing": 10,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": []
+          },
+          "quantai-browser-root-accessibility.json": {
+            "sha256": "85e973ee7685087cab372d0de4b04b5de30ffc43fd825b9a91191cc3f2556785",
+            "records": 30,
+            "passing": 30,
+            "incomplete_node_counts": {
+              "color-contrast": 2145,
+              "aria-prohibited-attr": 10
+            },
+            "keyboard_scrolls": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Sharpe removed by each safeguard",
+                "client": 356,
+                "scroll": 468,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Exploratory robustness comparisons",
+                "client": 324,
+                "scroll": 425,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Independent source data checks",
+                "client": 324,
+                "scroll": 1225,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Alpha Survival Ladder safeguards",
+                "client": 324,
+                "scroll": 363,
+                "tabIndex": 0,
+                "scrollLeft": 15
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Shapley attribution formula",
+                "client": 322,
+                "scroll": 539,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Research mathematics formulas",
+                "client": 322,
+                "scroll": 577,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Look-ahead test results",
+                "client": 324,
+                "scroll": 799,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical frozen-holdout results",
+                "client": 324,
+                "scroll": 932,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Real dataset source register",
+                "client": 324,
+                "scroll": 1064,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Local synthetic dataset manifest",
+                "client": 324,
+                "scroll": 1012,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Threats to validity and controls",
+                "client": 324,
+                "scroll": 1176,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Synthetic reproducibility commands",
+                "client": 322,
+                "scroll": 569,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "API contract endpoints",
+                "client": 324,
+                "scroll": 879,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Historical synthetic leaderboard",
+                "client": 356,
+                "scroll": 780,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/mine/",
+                "width": 390,
+                "label": "Precomputed mining base-case readings",
+                "client": 324,
+                "scroll": 839,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/risk/",
+                "width": 390,
+                "label": "Fitted portfolio-risk method comparison",
+                "client": 324,
+                "scroll": 645,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/",
+                "width": 390,
+                "label": "Home comparison",
+                "client": 324,
+                "scroll": 427,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

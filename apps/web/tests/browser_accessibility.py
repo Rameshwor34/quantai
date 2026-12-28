@@ -51,6 +51,15 @@ DATA_READY_HEADINGS = {
     "/risk/": ("Fitted method comparison",),
     "/paper/": ("Verified synthetic result",),
 }
+# Named chart groups retain their readable numeric alternatives. DOM attributes
+# alone do not prove that the browser exposes the name and text in its tree.
+NAMED_CHART_GROUPS = {
+    "/evidence/": (("Corrected paired seed confidence interval plots", "own axis includes zero"),),
+    "/btcx/": (("Corrected paired seed confidence interval plots", "own axis includes zero"),
+               ("Shared versus naive range comparison", "Shared exact")),
+    "/method/": (("Corrected paired seed confidence interval plots", "own axis includes zero"),
+                 ("Selected true breach probability contrast", "Shared probability axis")),
+}
 TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa")
 
 
@@ -147,8 +156,20 @@ async def run(args, origin: str, axe_file: Path) -> dict:
                         if not args.historical_labels:
                             for heading in DATA_READY_HEADINGS.get(route_path, ()):
                                 await page.get_by_role("heading", name=heading, exact=True).wait_for(state="visible", timeout=60000)
+                        named_groups = []
+                        if not args.historical_labels:
+                            for label,marker in NAMED_CHART_GROUPS.get(route_path, ()):
+                                group = page.get_by_role("group", name=label, exact=True)
+                                await group.wait_for(state="visible", timeout=60000)
+                                snapshot = await group.aria_snapshot()
+                                if label not in snapshot or marker not in snapshot:
+                                    raise RuntimeError(f"Named chart group lacks a readable accessible alternative: {label}")
+                                named_groups.append({"label":label,"textMarker":marker,
+                                                     "accessibleSnapshotSha256":hashlib.sha256(snapshot.encode()).hexdigest()})
                         await page.add_script_tag(path=str(axe_file))
                         await scan("loaded", response)
+                        if named_groups:
+                            records[-1]["namedChartGroups"] = named_groups
                         if width == 390 and not args.historical_labels:
                             checks = []
                             for label in SCROLL_REGIONS.get(route_path, ()):
