@@ -1,11 +1,13 @@
-/** Extend only the freshly scaffolded, exact empty Capacitor Activity. */
+/** Extend only the freshly scaffolded, exact Capacitor 9.2.1 Activity. */
 import { existsSync, lstatSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const sourceDir = path.dirname(fileURLToPath(import.meta.url));
 const packagePath = ['android','app','src','main','java','org','quantai','research','preview'];
-const expectedTemplate = /^\s*package org\.quantai\.research\.preview;\s*import com\.getcapacitor\.BridgeActivity;\s*public class MainActivity extends BridgeActivity\s*\{\s*\}\s*$/;
+// Exact structure from pinned 9.2.1 android-template, including edge-to-edge setup.
+// Whitespace only may vary during scaffold replacement; no additional logic is accepted.
+const expectedTemplate = /^\s*package org\.quantai\.research\.preview;\s*import android\.os\.Bundle;\s*import androidx\.activity\.EdgeToEdge;\s*import com\.getcapacitor\.BridgeActivity;\s*public class MainActivity extends BridgeActivity\s*\{\s*@Override\s*protected void onCreate\(Bundle savedInstanceState\)\s*\{\s*super\.onCreate\(savedInstanceState\);\s*EdgeToEdge\.enable\(this\);\s*\}\s*\}\s*$/;
 
 export function installAndroidPreviewHost(nativeRoot) {
   const packageDir = path.join(nativeRoot, ...packagePath);
