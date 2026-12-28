@@ -359,3 +359,25 @@ UIA gate fails; it never overrides a failure. Four new native helper assertions
 test admitted and rejected paths and actual owned nested-directory deletion on
 Windows. Actual native cleanup rerun is still required; the prior navigation
 success and whole-job failure are both retained.
+
+### Latest Windows full native gate and independent cleanup completed
+
+On exact revision `58212e3`, [run 52272809453 job
+161657345542](https://github.com/Rameshwor34/quantai/actions/runs/52272809453),
+artifact 18042736058 independently downloaded and hashed: all **21** native
+boundary helpers, seven rendered navigation/directory checkpoints, actual
+provider Expand, exact foreground ownership, app process exit and isolated
+profile deletion all passed. Cleanup finished in 0.648 seconds, one bounded deletion
+helper attempt (exit 0, no timeout), final phase `complete`. All seven PNG
+byte hashes, dimensions and sampled color/light metrics were independently
+recomputed. Failure-only CDP diagnostic was correctly skipped after the required
+UIA gate passed. The previous bf Windows run 52271840829 independently repeated
+seven actual rendered checkpoints with updated accessible names, but retained
+the old cleanup timeout; both receipts remain in the evidence file.
+
+The same current revision repeated the complete Android API35 native synthetic
+file-selection/review/clear path, all 11 checkpoints and cleanup; prior bf also
+passed. All 22 additional PNG identities/pixel metrics independently confirmed.
+This is a verified debug-emulator/hosted desktop test, not signed distribution,
+physical-device or production service acceptance. The full iOS simulator route
+remains queued; no iOS full pass is asserted.

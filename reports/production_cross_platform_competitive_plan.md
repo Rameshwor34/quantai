@@ -372,3 +372,39 @@ document/client-click/internal-payload recovery cases. The evaluated lockfile
 npm advisory response reported zero known vulnerabilities at check time; the
 axe script is not included in the static export. The full dual-base hosted
 regression remains required on the new revision.
+
+### Latest exact hosted repeat and matched workflow timing
+
+Both `bf3485f` and `58212e3` independently passed the complete hosted root and
+scoped static browser matrix: 356 navigation checks, 20 synthetic workflows,
+36 representative automated accessibility states, zero detected tagged
+violations, and 590 incomplete gradient-contrast observations per base.
+Latest Windows native UIA and owned cleanup also passed all 21 helper and seven
+rendered checkpoints; Android repeated all 11. See
+`reports/product_accessibility_regression.json` and
+`reports/native_hosted_debug_evidence.json`. The iOS full simulator route remains
+queued.
+
+The first internal performance study used the same exact browser workflow script,
+two independently downloaded hosted static exports (`d698da1` and `bf3485f`),
+five matched repetitions in alternating order on the same cloud computer and
+Chromium 158.0.8127.0, at 390 and 1440 CSS pixels. **99/100** real generated workflow
+checks passed, with 49 matched successful task pairs and zero differences in
+non-timing outcome fields. The remaining desktop guided-rehearsal completion
+wait timed out once on the newer revision. Ten separate targeted diagnostic
+retakes (five per revision) all completed the ten local steps, no HTTP during
+offline work, no storage change; the original primary timeout is retained and
+its cause is not established.
+
+For the four entirely successful matched pairs, the sum of the ten measured
+task elapsed durations had descriptive medians 90,006.5 and 72,424 ms;
+the median paired after/before ratio was 0.81996 (range 0.563269–1.039479).
+This is **not** a user wall-clock duration, repeatable performance gain or a
+competitor comparison: shared cloud CPU and one failed pair constrain inference.
+The failed pair is not used to claim speed. The reusable analyzer
+`scripts/summarize_browser_workflow_pairs.py` rejects missing/invalid receipts,
+retains failures and non-timing output mismatches, and reports complete pairs
+separately from individual successful task pairs. Raw receipts, exact artifact
+hashes, protocol, diagnostic states and summaries are preserved in
+`reports/product_paired_workflow_timing.json`. No 5×, customer usability,
+market return or production-performance claim follows.

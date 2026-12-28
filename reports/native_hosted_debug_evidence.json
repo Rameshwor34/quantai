@@ -4289,5 +4289,1106 @@
       },
       "error": "no QuantAI local WebView2 target after bounded startup wait"
     }
+  },
+  "android_actual_full_receipt_18040387513": {
+    "commit": "bf3485ff33e906f4cf440f3e79d417ac5a38f27e",
+    "run_id": 52271840829,
+    "job_id": 161655124095,
+    "artifact_id": 18040387513,
+    "zip_sha256": "925ae0716de0cdc10ec41f7d6b8035d9a9ca366be39ed33e533f92598134e4c5",
+    "runtime_receipt_sha256": "75bb5d63edc1f1789023cd94ffdaa4f5ef364671383c6c754f3c7b457064838f",
+    "build_receipt_sha256": "3c4a315cec7c0f5a917ce011d6f0a23b9bf80ba6dc4f4a6b54086f5e244ce215",
+    "all_frame_hashes_and_pixel_metrics_independently_recomputed": true,
+    "receipt": {
+      "schema": "quantai-android-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+      "stages": [
+        "avd_created",
+        "emulator_booted",
+        "preview_installed",
+        "preview_launched"
+      ],
+      "checks": [
+        {
+          "screen": "home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "b16479f795b8a444fc9c783723d79b6240cb0a83126c49ffb7a0df68c81cff8a",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": [],
+          "navigation_label_bounds": [
+            758,
+            159,
+            1042,
+            259
+          ]
+        },
+        {
+          "screen": "guided",
+          "marker": "Guided Rehearsal",
+          "marker_bounds": [
+            199,
+            304,
+            430,
+            340
+          ],
+          "screenshot_sha256": "ecf32cdb249f663a847a43dd2744c175db21aa5ff97b5186ebf70204d23cd472",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 98,
+            "dark_fraction": 0.915365,
+            "light_fraction": 0.02162,
+            "dominant_bin_fraction": 0.516059
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            312,
+            1161
+          ]
+        },
+        {
+          "screen": "guided-result",
+          "marker": "1 of 10 steps executed",
+          "marker_bounds": [
+            84,
+            1264,
+            829,
+            1309
+          ],
+          "screenshot_sha256": "680722e3c50d080de77311661bf89596975599d81b0a6c33fc7cadf3d02d051c",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 80,
+            "dark_fraction": 0.910292,
+            "light_fraction": 0.016439,
+            "dominant_bin_fraction": 0.701145
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            265,
+            2122
+          ]
+        },
+        {
+          "screen": "back-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "b16479f795b8a444fc9c783723d79b6240cb0a83126c49ffb7a0df68c81cff8a",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "project",
+          "marker": "Project Launcher",
+          "marker_bounds": [
+            199,
+            304,
+            422,
+            340
+          ],
+          "screenshot_sha256": "71dc6c92d998b09f27f22e46f8a7c92e8d38acc1f4fd1ebd46733fd10e5bac15",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 90,
+            "dark_fraction": 0.925239,
+            "light_fraction": 0.016981,
+            "dominant_bin_fraction": 0.377333
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            753,
+            1161
+          ]
+        },
+        {
+          "screen": "project-result",
+          "marker": "Generated sample identity confirmed",
+          "marker_bounds": [
+            84,
+            1283,
+            997,
+            1390
+          ],
+          "screenshot_sha256": "c0316a4af93bdaa11e7cbf86f320881bbdfbdbbefb3ce1b471eb6be4e68e2fc6",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 68,
+            "dark_fraction": 0.946425,
+            "light_fraction": 0.014296,
+            "dominant_bin_fraction": 0.721842
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            372,
+            1596
+          ]
+        },
+        {
+          "screen": "local-receipt-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "961cbe9527a9a45a73155e7ff2f41bb376b84bf3535c0c5f5f73f374aa43e3f0",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-preflight",
+          "marker": "Source Preflight Review",
+          "marker_bounds": [
+            194,
+            304,
+            504,
+            340
+          ],
+          "screenshot_sha256": "9547e07ca144d501f62c66f19205b2b3641bc10be156edd17003afda77bf276a",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 92,
+            "dark_fraction": 0.921143,
+            "light_fraction": 0.018636,
+            "dominant_bin_fraction": 0.337728
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-selected",
+          "marker": [
+            "Receipt selected",
+            "Receipt selected (256 KiB max)"
+          ],
+          "marker_bounds": [
+            118,
+            1942,
+            963,
+            1986
+          ],
+          "screenshot_sha256": "86f3001d890572f5cf927ce695be2026a8aeb9057a971c420cf69fda13794685",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 91,
+            "dark_fraction": 0.920464,
+            "light_fraction": 0.018582,
+            "dominant_bin_fraction": 0.335639
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-reviewed",
+          "marker": "Receipt reviewed locally; original source not recomputed.",
+          "marker_bounds": [
+            84,
+            1745,
+            997,
+            1852
+          ],
+          "screenshot_sha256": "3066c18621419e5aa9e0f588555d0994b520443d963d06dd6fe8a258a4442544",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 51,
+            "dark_fraction": 0.940457,
+            "light_fraction": 0.010959,
+            "dominant_bin_fraction": 0.599121
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-cleared",
+          "marker": "No receipt selected",
+          "marker_bounds": [
+            118,
+            884,
+            963,
+            928
+          ],
+          "screenshot_sha256": "7154afcf555ac1784d6613984133f3ef5c52e73c1779617d12a2301683864c01",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 52,
+            "dark_fraction": 0.940131,
+            "light_fraction": 0.011013,
+            "dominant_bin_fraction": 0.598768
+          },
+          "rejected_frames": []
+        }
+      ],
+      "emulator_version": [
+        "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+      ],
+      "image_revision": [
+        "Pkg.Revision=2"
+      ],
+      "api_level": 35,
+      "webview_provider": [
+        "Current WebView Update Service state",
+        "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+        "  Minimum targetSdkVersion: 33"
+      ],
+      "display_pixels": [
+        1080,
+        2400
+      ],
+      "before_native_back_foreground": "preview",
+      "after_native_back_foreground": "preview",
+      "navigation_passed": true,
+      "local_receipt_gate": {
+        "passed": true,
+        "stages": [
+          "exact_generated_fixture_staged",
+          "system_document_picker_opened",
+          "exact_file_selected_from_system_picker",
+          "separately_known_fixture_pin_entered",
+          "enabled_review_action_tapped",
+          "local_receipt_review_confirmed",
+          "local_result_cleared"
+        ],
+        "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+        "picker_package": "com.android.documentsui",
+        "pin_edit_class": "android.widget.EditText",
+        "pin_edit_bounds": [
+          84,
+          2215,
+          997,
+          2276
+        ],
+        "observed_pin_lengths": [
+          16,
+          32,
+          48,
+          64
+        ],
+        "pin_value_visible_in_accessibility": true
+      },
+      "emulator_cleanup": "complete"
+    }
+  },
+  "android_actual_full_receipt_18041861629": {
+    "commit": "58212e3c86c04810e3646d8bffebdda54e5ff3bc",
+    "run_id": 52272809453,
+    "job_id": 161657345207,
+    "artifact_id": 18041861629,
+    "zip_sha256": "89f4c1293f3b7b377a8ef87312ea64c5ddc1e655b1a0bc32dc2ad303b11d74b0",
+    "runtime_receipt_sha256": "f2ae8999f9479253e17cff41fcf09e4447fef5b25669cca9876f3fee9d2a80b5",
+    "build_receipt_sha256": "50a48f6810344f7c8cc7f207cfba41fbe5232ad0ea9405a384635ad2b9df6579",
+    "all_frame_hashes_and_pixel_metrics_independently_recomputed": true,
+    "receipt": {
+      "schema": "quantai-android-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+      "stages": [
+        "avd_created",
+        "emulator_booted",
+        "preview_installed",
+        "preview_launched"
+      ],
+      "checks": [
+        {
+          "screen": "home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "5371c31c208765b122d1e115ce84a41200f56e2fbb887c259c01e06c7e6914a5",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": [],
+          "navigation_label_bounds": [
+            758,
+            159,
+            1042,
+            259
+          ]
+        },
+        {
+          "screen": "guided",
+          "marker": "Guided Rehearsal",
+          "marker_bounds": [
+            199,
+            304,
+            430,
+            340
+          ],
+          "screenshot_sha256": "7a050880a667744b6386201fad81ecc259e6abe263a861ddca7f121f272c40af",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 98,
+            "dark_fraction": 0.915365,
+            "light_fraction": 0.02162,
+            "dominant_bin_fraction": 0.516059
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            312,
+            1161
+          ]
+        },
+        {
+          "screen": "guided-result",
+          "marker": "1 of 10 steps executed",
+          "marker_bounds": [
+            84,
+            1241,
+            829,
+            1285
+          ],
+          "screenshot_sha256": "09847738bfffe64bc4b6a2ad204f0e346c2375c49e4cb88d5283182fdf4aba30",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 84,
+            "dark_fraction": 0.908827,
+            "light_fraction": 0.016222,
+            "dominant_bin_fraction": 0.705566
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            265,
+            2122
+          ]
+        },
+        {
+          "screen": "back-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "14c777dc4c5ba6b7d471d620f072410ffeb2079b53df69ee946e6323bc6de7be",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "project",
+          "marker": "Project Launcher",
+          "marker_bounds": [
+            199,
+            304,
+            422,
+            340
+          ],
+          "screenshot_sha256": "391c38f9b70bd23d1f1ddb355cfdf6e64577e6fbc9420c14e0ea335a47068bb1",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 90,
+            "dark_fraction": 0.925239,
+            "light_fraction": 0.016981,
+            "dominant_bin_fraction": 0.377333
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            753,
+            1161
+          ]
+        },
+        {
+          "screen": "project-result",
+          "marker": "Generated sample identity confirmed",
+          "marker_bounds": [
+            84,
+            1766,
+            997,
+            1873
+          ],
+          "screenshot_sha256": "0350e43720e4ec060618598f1ceb4bdd32bcc9d71bbe785298151bf175aa175e",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 54,
+            "dark_fraction": 0.941162,
+            "light_fraction": 0.010878,
+            "dominant_bin_fraction": 0.684245
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            372,
+            1575
+          ]
+        },
+        {
+          "screen": "local-receipt-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "2fff05a1e7b6efb2145a58fbafd66a81888dd4809b11ede7ed51da8819caf747",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-preflight",
+          "marker": "Source Preflight Review",
+          "marker_bounds": [
+            194,
+            304,
+            504,
+            340
+          ],
+          "screenshot_sha256": "8f0a2443a9a2f382af38ab1433754a6f4337a31da95e44b9d5179a4af36c42f5",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 92,
+            "dark_fraction": 0.921143,
+            "light_fraction": 0.018636,
+            "dominant_bin_fraction": 0.337728
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-selected",
+          "marker": [
+            "Receipt selected",
+            "Receipt selected (256 KiB max)"
+          ],
+          "marker_bounds": [
+            118,
+            1942,
+            963,
+            1986
+          ],
+          "screenshot_sha256": "a36116fe7832471208964dbc8bb69ead67c3f84fad76ee0079f0521e7de699ec",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 91,
+            "dark_fraction": 0.920464,
+            "light_fraction": 0.018582,
+            "dominant_bin_fraction": 0.335639
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-reviewed",
+          "marker": "Receipt reviewed locally; original source not recomputed.",
+          "marker_bounds": [
+            84,
+            1745,
+            997,
+            1852
+          ],
+          "screenshot_sha256": "7370e796f9b9ef1c03c0125a5377334e943543b627e3455f9491ff9d963607f7",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 51,
+            "dark_fraction": 0.940457,
+            "light_fraction": 0.010959,
+            "dominant_bin_fraction": 0.599121
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-cleared",
+          "marker": "No receipt selected",
+          "marker_bounds": [
+            118,
+            884,
+            963,
+            928
+          ],
+          "screenshot_sha256": "8eef43ba79f6d940a2668bcd63aaa1d1a41e12c542fc34fc0a3ec2b6d2449ace",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 52,
+            "dark_fraction": 0.940131,
+            "light_fraction": 0.011013,
+            "dominant_bin_fraction": 0.598768
+          },
+          "rejected_frames": []
+        }
+      ],
+      "emulator_version": [
+        "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+      ],
+      "image_revision": [
+        "Pkg.Revision=2"
+      ],
+      "api_level": 35,
+      "webview_provider": [
+        "Current WebView Update Service state",
+        "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+        "  Minimum targetSdkVersion: 33"
+      ],
+      "display_pixels": [
+        1080,
+        2400
+      ],
+      "before_native_back_foreground": "preview",
+      "after_native_back_foreground": "preview",
+      "navigation_passed": true,
+      "local_receipt_gate": {
+        "passed": true,
+        "stages": [
+          "exact_generated_fixture_staged",
+          "system_document_picker_opened",
+          "exact_file_selected_from_system_picker",
+          "separately_known_fixture_pin_entered",
+          "enabled_review_action_tapped",
+          "local_receipt_review_confirmed",
+          "local_result_cleared"
+        ],
+        "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+        "picker_package": "com.android.documentsui",
+        "pin_edit_class": "android.widget.EditText",
+        "pin_edit_bounds": [
+          84,
+          2215,
+          997,
+          2276
+        ],
+        "observed_pin_lengths": [
+          16,
+          32,
+          48,
+          64
+        ],
+        "pin_value_visible_in_accessibility": true
+      },
+      "emulator_cleanup": "complete"
+    }
+  },
+  "windows_actual_navigation_18041619151": {
+    "commit": "bf3485ff33e906f4cf440f3e79d417ac5a38f27e",
+    "run_id": 52271840829,
+    "job_id": 161655124105,
+    "artifact_id": 18041619151,
+    "zip_sha256": "2f357467c218af323c7051d5e65eb2365febd7a224698f071805d0eb860394fb",
+    "uia_json_sha256": "972f180c9c35110cb706cb32644b94625648dc1b48a8db3620cd0e9fdcad9b00",
+    "build_json_sha256": "afdd86a3a3f79ac85ad8bb4ee244e71e92464ea9f7b1f4d7f23d0cfb4e07bfab",
+    "all_seven_png_hashes_and_pixel_metrics_independently_recomputed": true,
+    "actual_job_conclusion": "failure",
+    "scope": "Seven actual navigation screens, cleanup remained at trace-read checkpoint; premature pass flag retained as partial evidence",
+    "uia_receipt": {
+      "schema": "quantai-windows-uia-smoke-v1",
+      "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+      "passed": true,
+      "helper_checks": 17,
+      "checks": [
+        {
+          "screen": "home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Start guided rehearsal"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364"
+        },
+        {
+          "screen": "guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        },
+        {
+          "screen": "guided-result",
+          "verified_markers": [
+            "1 of 10 steps executed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 162,
+          "sampled_light_pixels": 80,
+          "png_sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0"
+        },
+        {
+          "screen": "return-home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Validate local files"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364"
+        },
+        {
+          "screen": "project",
+          "verified_markers": [
+            "Project Launcher",
+            "Run generated examples"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 87,
+          "sampled_light_pixels": 18,
+          "png_sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7"
+        },
+        {
+          "screen": "project-result",
+          "verified_markers": [
+            "Generated sample identity confirmed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 93,
+          "sampled_light_pixels": 26,
+          "png_sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189"
+        },
+        {
+          "screen": "directory-guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        }
+      ],
+      "diagnostics": {
+        "window_owned": true,
+        "profile_removed": false,
+        "process_exited": true,
+        "current_phase": "cleanup",
+        "last_completed_phase": "directory-guided-markers",
+        "phase_elapsed_seconds": {
+          "initialize": 0.091,
+          "launch-window": 1.537,
+          "home-visible-markers": 6.257,
+          "capture-home": 0.292,
+          "activate-guided": 0.013,
+          "activate-guided/foreground": 0.005,
+          "activate-guided/find-control": 0.108,
+          "activate-guided/select-pattern": 0.01,
+          "activate-guided/action-Invoke": 0.042,
+          "activate-guided/action-complete": 0.005,
+          "guided-visible-markers": 0.521,
+          "capture-guided": 0.058,
+          "activate-generated-step": 0.003,
+          "activate-generated-step/foreground": 0.004,
+          "activate-generated-step/find-control": 0.029,
+          "activate-generated-step/select-pattern": 0.004,
+          "activate-generated-step/action-Invoke": 0.025,
+          "activate-generated-step/action-complete": 0.008,
+          "generated-step-marker": 0.174,
+          "capture-guided-result": 0.049,
+          "return-home-link": 0.003,
+          "return-home-link/foreground": 0.004,
+          "return-home-link/find-control": 0.04,
+          "return-home-link/select-pattern": 0.005,
+          "return-home-link/action-Invoke": 0.021,
+          "return-home-link/action-complete": 0.034,
+          "return-home-markers": 0.562,
+          "activate-project-link": 0.003,
+          "activate-project-link/foreground": 0.004,
+          "activate-project-link/find-control": 0.038,
+          "activate-project-link/select-pattern": 0.004,
+          "activate-project-link/action-Invoke": 0.022,
+          "activate-project-link/action-complete": 0.006,
+          "project-visible-markers": 0.969,
+          "capture-project": 0.064,
+          "activate-generated-project": 0.003,
+          "activate-generated-project/foreground": 0.004,
+          "activate-generated-project/find-control": 0.026,
+          "activate-generated-project/select-pattern": 0.005,
+          "activate-generated-project/action-Invoke": 0.025,
+          "activate-generated-project/action-complete": 0.012,
+          "generated-project-marker": 0.677,
+          "capture-project-result": 0.049,
+          "direct-navigation-complete": 0.003,
+          "open-shared-directory": 0.003,
+          "open-shared-directory/foreground": 0.004,
+          "open-shared-directory/find-control": 0.05,
+          "open-shared-directory/select-pattern": 0.014,
+          "open-shared-directory/action-Expand": 0.032,
+          "open-shared-directory/action-complete": 0.005,
+          "locate-directory-search": 0.476,
+          "set-directory-search": 0.3,
+          "activate-directory-guided-link": 0.003,
+          "activate-directory-guided-link/foreground": 0.004,
+          "activate-directory-guided-link/find-control": 0.033,
+          "activate-directory-guided-link/select-pattern": 0.005,
+          "activate-directory-guided-link/action-Invoke": 0.04,
+          "activate-directory-guided-link/action-complete": 0.01,
+          "directory-guided-markers": 0.122
+        },
+        "directory_action_pattern": "Expand",
+        "cleanup_phase": "read-owned-trace"
+      },
+      "navigation_passed": true,
+      "directory_passed": true
+    },
+    "cdp_receipt": {
+      "schema": "quantai-windows-runtime-smoke-v1",
+      "passed": false,
+      "checks": [],
+      "diagnostics": {
+        "endpoint_responses": 0,
+        "last_target_classes": [],
+        "last_endpoint_error": "URLError",
+        "process_returncode_before_cleanup": null,
+        "process_returncode_after_cleanup": 1,
+        "native_trace": [
+          "QUANTAI_CI native-start",
+          "QUANTAI_CI native-setup",
+          "QUANTAI_CI page-load Started scheme=http local=true path=/",
+          "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+        ],
+        "profile_cleanup": "complete",
+        "profile_cleanup_retry": {
+          "state": "complete",
+          "attempts": 0,
+          "last_error": null
+        }
+      },
+      "error": "no QuantAI local WebView2 target after bounded startup wait"
+    }
+  },
+  "windows_actual_navigation_18042736058": {
+    "commit": "58212e3c86c04810e3646d8bffebdda54e5ff3bc",
+    "run_id": 52272809453,
+    "job_id": 161657345542,
+    "artifact_id": 18042736058,
+    "zip_sha256": "5528e0fc537c31786651e087b7ea7a42bef191a20ee651a4544152cd7e388eea",
+    "uia_json_sha256": "2bfa09490b465434b5ed5fe2e7e3399a2feb121bd4ff331f692399ff7209b341",
+    "build_json_sha256": "8eaf65824e82ff0975d7b306d29d3c4d0d3da18961e56c688bf45b841abc89f1",
+    "all_seven_png_hashes_and_pixel_metrics_independently_recomputed": true,
+    "actual_job_conclusion": "success",
+    "scope": "Full actual native UIA and owned cleanup pass; failure-only CDP skipped",
+    "uia_receipt": {
+      "schema": "quantai-windows-uia-smoke-v1",
+      "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+      "passed": true,
+      "helper_checks": 21,
+      "navigation_passed": true,
+      "directory_passed": true,
+      "checks": [
+        {
+          "screen": "home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Start guided rehearsal"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251"
+        },
+        {
+          "screen": "guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        },
+        {
+          "screen": "guided-result",
+          "verified_markers": [
+            "1 of 10 steps executed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 162,
+          "sampled_light_pixels": 80,
+          "png_sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0"
+        },
+        {
+          "screen": "return-home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Validate local files"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251"
+        },
+        {
+          "screen": "project",
+          "verified_markers": [
+            "Project Launcher",
+            "Run generated examples"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 87,
+          "sampled_light_pixels": 18,
+          "png_sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7"
+        },
+        {
+          "screen": "project-result",
+          "verified_markers": [
+            "Generated sample identity confirmed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 93,
+          "sampled_light_pixels": 26,
+          "png_sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189"
+        },
+        {
+          "screen": "directory-guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        }
+      ],
+      "diagnostics": {
+        "window_owned": true,
+        "profile_removed": true,
+        "process_exited": true,
+        "current_phase": "complete",
+        "last_completed_phase": "cleanup",
+        "phase_elapsed_seconds": {
+          "initialize": 0.006,
+          "launch-window": 1.972,
+          "home-visible-markers": 6.402,
+          "capture-home": 0.354,
+          "activate-guided": 0.015,
+          "activate-guided/foreground": 0.005,
+          "activate-guided/find-control": 0.048,
+          "activate-guided/select-pattern": 0.011,
+          "activate-guided/action-Invoke": 0.043,
+          "activate-guided/action-complete": 0.007,
+          "guided-visible-markers": 0.579,
+          "capture-guided": 0.066,
+          "activate-generated-step": 0.003,
+          "activate-generated-step/foreground": 0.004,
+          "activate-generated-step/find-control": 0.033,
+          "activate-generated-step/select-pattern": 0.005,
+          "activate-generated-step/action-Invoke": 0.025,
+          "activate-generated-step/action-complete": 0.011,
+          "generated-step-marker": 0.23,
+          "capture-guided-result": 0.046,
+          "return-home-link": 0.003,
+          "return-home-link/foreground": 0.004,
+          "return-home-link/find-control": 0.046,
+          "return-home-link/select-pattern": 0.006,
+          "return-home-link/action-Invoke": 0.025,
+          "return-home-link/action-complete": 0.015,
+          "return-home-markers": 0.193,
+          "activate-project-link": 0.028,
+          "activate-project-link/foreground": 0.022,
+          "activate-project-link/find-control": 0.051,
+          "activate-project-link/select-pattern": 0.006,
+          "activate-project-link/action-Invoke": 0.034,
+          "activate-project-link/action-complete": 0.009,
+          "project-visible-markers": 0.993,
+          "capture-project": 0.054,
+          "activate-generated-project": 0.003,
+          "activate-generated-project/foreground": 0.004,
+          "activate-generated-project/find-control": 0.029,
+          "activate-generated-project/select-pattern": 0.006,
+          "activate-generated-project/action-Invoke": 0.025,
+          "activate-generated-project/action-complete": 0.01,
+          "generated-project-marker": 0.169,
+          "capture-project-result": 0.053,
+          "direct-navigation-complete": 0.003,
+          "open-shared-directory": 0.003,
+          "open-shared-directory/foreground": 0.004,
+          "open-shared-directory/find-control": 0.057,
+          "open-shared-directory/select-pattern": 0.014,
+          "open-shared-directory/action-Expand": 0.032,
+          "open-shared-directory/action-complete": 0.007,
+          "locate-directory-search": 0.496,
+          "set-directory-search": 0.312,
+          "activate-directory-guided-link": 0.003,
+          "activate-directory-guided-link/foreground": 0.005,
+          "activate-directory-guided-link/find-control": 0.038,
+          "activate-directory-guided-link/select-pattern": 0.006,
+          "activate-directory-guided-link/action-Invoke": 0.047,
+          "activate-directory-guided-link/action-complete": 0.007,
+          "directory-guided-markers": 0.155,
+          "cleanup": 0.648
+        },
+        "directory_action_pattern": "Expand",
+        "cleanup_phase": "remove-owned-profile",
+        "trace_collection": "omitted_from_primary_cleanup",
+        "profile_cleanup_attempts": [
+          {
+            "timeout": false,
+            "exit_code": 0
+          }
+        ]
+      }
+    }
   }
 }
