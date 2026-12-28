@@ -34,12 +34,23 @@ KINDS = {
     "money_amount": ("currency_major", {"currency_major":F(1),"currency_minor":None}, ("currency","minor_digits")),
     "equity_raw_close": ("major_per_share", {"major_per_share":F(1),"close_ticks":None},
                          ("currency","reference_id","tick_scale","price_basis")),
+    # Distinct signed crude-oil price domains. An observed settlement is not
+    # an equity close, spot reference, cash balance or investment return.
+    "futures_settlement_quote": ("major_per_barrel", {"major_per_barrel":F(1),"settlement_ticks":None},
+                                 ("currency","reference_id","tick_scale","price_basis")),
+    "commodity_spot_quote": ("major_per_barrel", {"major_per_barrel":F(1),"spot_quote_cents":None},
+                             ("currency","reference_id","tick_scale","price_basis")),
+    "futures_calendar_spread_quote": ("major_per_barrel", {"major_per_barrel":F(1),"spread_ticks":None},
+                                      ("currency","near_id","deferred_id","tick_scale","price_basis")),
     "index_level": ("index_points", {"index_points":F(1),"index_ticks":None},
                     ("reference_id","base_id","tick_scale")),
     "share_volume": ("shares", {"shares":F(1)}, ("reference_id","period_seconds","volume_basis")),
     "fx_quote": ("quote_major_per_base_major", {"quote_major_per_base_major":F(1)},
                  ("base_currency","quote_currency")),
 }
+
+
+INTEGRAL_UNITS = ("currency_minor","close_ticks","index_ticks","shares","settlement_ticks","spot_quote_cents","spread_ticks")
 
 
 def require(ok, message):
@@ -69,7 +80,7 @@ def _context(kind, ctx):
     for key in ("currency","base_currency","quote_currency"):
         if key in ctx:
             _currency(ctx[key])
-    for key in ("reference_id","base_id","event_id"):
+    for key in ("reference_id","base_id","event_id","near_id","deferred_id"):
         if key in ctx:
             _identifier(ctx[key])
     if "period_seconds" in ctx:
@@ -86,9 +97,17 @@ def _context(kind, ctx):
         require(type(ctx["tick_scale"]) is int and ctx["tick_scale"] in (1,10,100,1000,10000,100000,1000000),
                 "declared tick scale required")
     if "price_basis" in ctx:
-        require(ctx["price_basis"]=="raw_close", "only raw close eligible in this price kind")
+        require(ctx["price_basis"]=={"equity_raw_close":"raw_close",
+                                     "futures_settlement_quote":"named_contract_settlement",
+                                     "commodity_spot_quote":"spot_reference",
+                                     "futures_calendar_spread_quote":"near_minus_deferred"}[kind],
+                "price basis incompatible with semantic kind")
     if "volume_basis" in ctx:
         require(ctx["volume_basis"]=="native_shares", "share volume basis required")
+    if kind=="futures_calendar_spread_quote":
+        require(ctx["near_id"]!=ctx["deferred_id"], "calendar spread requires distinct named contracts")
+    if kind=="commodity_spot_quote":
+        require(ctx["tick_scale"]==100, "spot quote cents require declared cent display scale")
     if kind=="fx_quote":
         require(ctx["base_currency"]!=ctx["quote_currency"], "FX identity pair not a conversion")
     return dict(sorted(ctx.items()))
@@ -124,14 +143,14 @@ def convert(*,kind,native_value,native_unit,target_unit,context):
     ctx=_context(kind,context)
     f,text=_value(native_value)
     mult=_scale(kind,native_unit,ctx)
-    if native_unit in ("currency_minor","close_ticks","index_ticks","shares"):
+    if native_unit in INTEGRAL_UNITS:
         require(f.denominator==1, "native count/tick/minor amount must be integral")
     canonical=f*mult
     _domain(kind,canonical)
     target_mult=_scale(kind,target_unit,ctx)
     target=canonical/target_mult
     require(abs(target)<=MAX_VALUE and (not target or abs(target)>=MIN_NONZERO), "transformed magnitude outside bound")
-    if target_unit in ("currency_minor","close_ticks","index_ticks","shares"):
+    if target_unit in INTEGRAL_UNITS:
         require(target.denominator==1, "conversion cannot exactly represent integral target; no rounding")
     return {"schema":VERSION,"kind":kind,"context":ctx,"native_value":text,"native_unit":native_unit,
             "native_to_canonical_scale":str(mult),"canonical_value":str(canonical),"canonical_unit":KINDS[kind][0],
