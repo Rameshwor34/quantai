@@ -1,0 +1,65 @@
+{
+  "schema": "quantai-native-hosted-debug-evidence-v1",
+  "review_revision": "834dfb52e20881bf7f25d0f2c81dcd96bcf763b3",
+  "run_id": 52229900301,
+  "scope": "Exact official hosted unsigned/development compiler receipts, not device/runtime tests, release signatures, store distribution or customer proof.",
+  "ios": {
+    "job_id": 161516881788,
+    "artifact_id": 18023364395,
+    "artifact_zip_sha256": "5c83878dc3b81e7f87e4f3f92f56999cc1b827f999ec13d3a65a150901397549",
+    "receipt_sha256": "deb6787e782bb26e77b9bf28b41ac2885d9040c7113531e19df57c6d3dd903e8",
+    "receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "ios",
+      "stage_sha256": "093ab9cf02e7dea716b0c65d78a860dc4b4ad4ee6b29dbbc372a20821ffdf035",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "executable": {
+          "bytes": 72976,
+          "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+        },
+        "exact_frontend_files": 525,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    }
+  },
+  "windows": {
+    "job_id": 161516881696,
+    "artifact_id": 18022959298,
+    "artifact_zip_sha256": "e05aa83fbd5c5d18082aa03269cd34c4c5f62810ba081214caa73251b8a3dd4a",
+    "receipt_sha256": "6202cd65fd26e3fc5a343ad34ab369024333884addcc1b61c66e092f425258f3",
+    "receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "windows",
+      "stage_sha256": "093ab9cf02e7dea716b0c65d78a860dc4b4ad4ee6b29dbbc372a20821ffdf035",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 16962048,
+        "sha256": "4f2387a0023847084a013aa62c41c21fb721f508f304f442287258a8e63eb9cb",
+        "frontend_stage_verified_before_compile": true,
+        "embedded_assets_not_extracted": true
+      }
+    },
+    "cargo_lock_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
+    "cargo_lock_bytes": 98728,
+    "registry_packages": 388,
+    "local_packages": 1
+  },
+  "android": {
+    "job_id": 161516881768,
+    "result": "dependency_resolution_failed_http_429",
+    "first_observed": "2026-12-28T05:19:00Z",
+    "provider": "https://repo.maven.apache.org/maven2/",
+    "stage": "Gradle buildscript classpath resolution, before application compilation",
+    "examples": [
+      "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10",
+      "org.ow2.asm:asm:9.9"
+    ],
+    "binary_receipt": null,
+    "interpretation": "External rate limit; Android compilation is not tested. No repository mirror, credential, repeated immediate retry or dependency substitution used."
+  }
+}

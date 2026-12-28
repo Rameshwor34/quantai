@@ -24,3 +24,37 @@ At commit preparation, the platform-specific compilers were not available on the
 computer. The new hosted debug jobs must actually execute successfully, and subsequent
 emulator/physical device tests must measure native deep-link, reload, accessibility, offline,
 local file and permissions behavior. Production signing/billing/licensing are not part of this gate.
+
+
+## First actual hosted compiler results — 05:22 UTC
+
+[Review CI run 163](https://github.com/Rameshwor34/quantai/actions/runs/52229900301),
+revision `834dfb52e20881bf7f25d0f2c81dcd96bcf763b3`, completed lint-and-test,
+web-build including native source-only preview, and secret-scan successfully.
+The Xcode 27 iOS debug simulator compilation succeeded; its unsigned `.app`
+contained all 525 expected frontend files byte-for-byte, with only the two
+official Cordova shims. Windows Rust 1.92.0 compilation succeeded; the resulting
+16,962,048-byte PE executable SHA-256 was
+`4f2387a0023847084a013aa62c41c21fb721f508f304f442287258a8e63eb9cb`.
+The exact Windows CI Cargo.lock (98,728 bytes, SHA-256
+`2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437`) was recovered from
+the published workflow receipt archive and checked against its artifact SHA-256.
+All 388 nonlocal package entries are crates.io registry dependencies with checksums;
+one root package is local. That exact lock is now reused instead of resolving fresh
+versions during debug compilation. This is reproducibility evidence, not a native
+vulnerability audit or proof of embedded Windows assets matching every file.
+Android failed **before application compilation** while official Maven Central
+returned HTTP 429 during Gradle classpath artifact resolution. Do not treat this
+as either a successful build or a confirmed Android code or SDK defect. Do not
+substitute a mirror or aggressively retry; allow provider cooldown. See the exact
+artifact-reconciled observations in `reports/native_hosted_debug_evidence.json`.
+
+The next candidate adds bounded native runtime tests on the same CI-only host.
+Windows launches the actual debug binary with an ephemeral WebView2 profile and
+loopback CDP port for Playwright verification of the home, guided rehearsal, actual
+menu click, three-family generated project, and route reload. The iOS runner creates
+a disposable compatible simulator, installs and launches only the CI preview, checks
+two app-specific home text markers with local Vision OCR, captures the screenshot,
+and deletes the simulator. These tests are pending real hosted execution; local
+syntax and marker checks do not prove runtime success. No native release binary,
+store submission or physical-device claim is made.

@@ -95,3 +95,13 @@ class BinaryReceiptCases(unittest.TestCase):
             exe.write_bytes(b"not an executable")
             with self.assertRaises(ValueError):
                 check_windows(exe)
+
+
+class NativeRuntimeMarkerCases(unittest.TestCase):
+    def test_ios_ocr_requires_actual_home_specific_text(self):
+        from ios_runtime_smoke import markers
+        self.assertEqual(markers(["From research to", "reproducible evidence", "Browse tools"]),
+                         {"research_heading":True,"browse_or_lab":True})
+        self.assertEqual(markers(["QuantAI Research", "Loading", "Open"]),
+                         {"research_heading":False,"browse_or_lab":False})
+        self.assertFalse(all(markers(["From research to reproducible evidence"]).values()))

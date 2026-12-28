@@ -85,6 +85,9 @@ function desktop(){
   const cargo=path.join(here,'src-tauri/Cargo.toml');
   const template=readFileSync(cargo,'utf8');
   writeFileSync(cargo,template.replace('name = "app"','name = "quantai-research-preview"').replace('description = "A Tauri App"','description = "QuantAI research-only local preview"').replace('authors = ["you"]','authors = []').replace('version = "2.8.1"','version = "=2.8.1"').replace('version = "2.13.1"','version = "=2.13.1"').replace(/^tauri-plugin-log = .*\n/m,'').replace(/^log = .*\n/m,''));
+  const lock=path.join(here,'Cargo.lock');
+  if(!existsSync(lock))throw Error('Pinned Windows-verified Cargo.lock is required.');
+  cpSync(lock,path.join(here,'src-tauri/Cargo.lock'));
   run(process.execPath,[tauri,'icon',path.join(here,'web/icons/quantai-512.png'),'--output',path.join(here,'src-tauri/icons'),'--ios-color','#05090c']);
 }
 if(command==='build-web'){

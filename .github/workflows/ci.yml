@@ -349,6 +349,12 @@ jobs:
           xcodebuild -version
           xcodebuild -project apps/native/ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Debug -derivedDataPath "$RUNNER_TEMP/quantai-ios" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
           python apps/native/binary_receipt.py --platform ios --path "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-debug.json"
+      - name: Launch iOS simulator and recognize the local home screen
+        if: matrix.platform == 'ios'
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          python apps/native/ios_runtime_smoke.py --app "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile Windows local debug executable without a bundle or signing
         if: matrix.platform == 'windows'
         shell: pwsh
@@ -358,10 +364,18 @@ jobs:
           $env:RUSTUP_TOOLCHAIN = '1.92.0'
           rustc --version
           cargo --version
-          cargo generate-lockfile --manifest-path src-tauri/Cargo.toml
+          if (-not (Test-Path src-tauri/Cargo.lock)) { throw "Missing pinned Cargo.lock" }
+          if ((Get-FileHash src-tauri/Cargo.lock).Hash -ne (Get-FileHash Cargo.lock).Hash) { throw "Generated Rust lock differs from pinned lock" }
           Copy-Item src-tauri/Cargo.lock "$env:RUNNER_TEMP/quantai-native-Cargo.lock"
           node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --no-sign --ci -- --locked
           python binary_receipt.py --platform windows --path src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-debug.json"
+      - name: Launch actual Windows WebView2 and exercise research navigation
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python -m pip install -r apps/web/tests/requirements-browser.txt
+          python apps/native/windows_runtime_smoke.py --exe apps/native/src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-runtime"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -369,6 +383,8 @@ jobs:
           path: |
             ${{ runner.temp }}/quantai-native-debug.json
             ${{ runner.temp }}/quantai-native-Cargo.lock
+            ${{ runner.temp }}/quantai-native-runtime/*.json
+            ${{ runner.temp }}/quantai-native-runtime/*.png
           retention-days: 7
           if-no-files-found: warn
 

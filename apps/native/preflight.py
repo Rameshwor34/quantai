@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import plistlib
+import re
 import tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -105,6 +106,12 @@ def verify() -> dict:
     cargo=tomllib.loads((NATIVE/"src-tauri/Cargo.toml").read_text())
     require(cargo["dependencies"]["tauri"]["version"] == "=2.13.1" and cargo["build-dependencies"]["tauri-build"]["version"] == "=2.8.1"
             and "tauri-plugin-log" not in cargo["dependencies"], "desktop source dependency changed")
+    locked = NATIVE/"Cargo.lock"
+    generated_lock = NATIVE/"src-tauri/Cargo.lock"
+    require(sha(locked)==sha(generated_lock), "Rust dependency lock differs from verified lock")
+    lock_data=tomllib.loads(locked.read_text())
+    local_packages=[r for r in lock_data["package"] if "source" not in r]
+    require(lock_data["version"]==4 and len(local_packages)==1 and local_packages[0]["name"]=="quantai-research-preview" and local_packages[0]["version"]=="0.1.0" and all(row.get("source")=="registry+https://github.com/rust-lang/crates.io-index" and re.fullmatch(r"[0-9a-f]{64}",row.get("checksum","")) for row in lock_data["package"] if "source" in row), "unrecognized Rust package source or checksum")
     expected_icons={"32x32.png":(32,32),"128x128.png":(128,128),"128x128@2x.png":(256,256)}
     for name,size in expected_icons.items():
         with Image.open(NATIVE/"src-tauri/icons"/name) as image:
@@ -120,8 +127,8 @@ def verify() -> dict:
                        "gradle_distribution_sha256":GRADLE_ALL,"splash":branded_splash(list((NATIVE/"android/app/src/main/res").glob("drawable*/splash.png")))},
             "ios":{**ios,"usage_description_permissions":0,"splash":branded_splash(list((NATIVE/"ios/App/App/Assets.xcassets/Splash.imageset").glob("splash*.png")))},
             "desktop":{"official_config_schema_validated":True,"root_frontend":cfg["build"]["frontendDist"],"bridge_permissions":[],"bundle_active":False,
-                       "tauri_rust_crate_version":"2.13.1","rust_target_version":cargo["package"]["rust-version"],"compiled":False},
-            "unverified":["Android SDK build and WebView routing","iOS Xcode build, WKWebView and signing","Rust Cargo dependency lock and desktop native WebView build","native device file picker, local data, offline/refresh, accessibility and security tests","commercial rights, privacy/store review, billing and subscriptions"]}
+                       "tauri_rust_crate_version":"2.13.1","rust_target_version":cargo["package"]["rust-version"],"cargo_lock_sha256":sha(locked),"compiled":False},
+            "unverified":["Android SDK build and WebView routing","iOS Xcode build, WKWebView and signing","desktop native WebView build and locked dependency audit","native device file picker, local data, offline/refresh, accessibility and security tests","commercial rights, privacy/store review, billing and subscriptions"]}
 
 
 def main() -> int:

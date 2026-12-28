@@ -51,8 +51,8 @@ committed. Do not place user datasets or secrets in `web` or native assets.
 The source generators and exact mobile web payload copied successfully in Linux; native compilers,
 SDKs and real devices are separate requirements. The Android SDK 37/Gradle 9.8.2/JDK supporting Java 21 (minimum SDK 26), macOS Xcode with
 iOS target 16.0,
-and Rust >=1.92/native WebView toolchains must be installed on supported hosts. Lock Rust transitive
-dependencies on a supported build host before release. Run actual local device/browser tests
+and Rust >=1.92/native WebView toolchains must be installed on supported hosts. The Windows hosted compiler generated a verified registry/checksum-pinned Cargo.lock now
+reused by desktop builds; a native dependency vulnerability/rights review remains required. Run actual local device/browser tests
 for deep links, reload/navigation, file import/export, offline generated workflows, keyboard,
 responsive layout, memory, privacy, permissions and accessibility. Test iOS and Android signing
 and distribution in approved test channels only, without selling or collecting financial data.
@@ -75,3 +75,25 @@ embedded asset proof). No physical-device or native runtime execution is claimed
 any runner or compiler failure openly; do not bypass, loosen SDK/security checks, or sign
 an app merely to obtain a passing workflow. All platforms remain subject to actual device
 UI/private-file QA, licensing and store gates.
+
+
+### Runtime-smoke extension
+
+The first official hosted build produced an unsigned iOS simulator executable (all 525
+frontend files matched) and a Windows debug PE (16,962,048 bytes). Android was stopped
+by Maven Central HTTP 429 during classpath resolution before compilation; no alternate
+mirror or dependency substitution was used. The Windows-generated Cargo.lock is now
+retained exactly with 388 registry packages and checksums plus one local root package.
+See `reports/native_hosted_debug_evidence.json` for exact artifact digests and failed-platform scope.
+
+The subsequent CI candidate launches a newly created disposable iPhone simulator and uses
+Apple's local [Vision text recognition](https://developer.apple.com/documentation/vision/recognizing-text-in-images)
+to look for two distinctive QuantAI home markers in a screenshot, then shuts down and
+deletes that CI-owned simulator. It launches the actual compiled Windows preview with
+isolated WebView2 data and a loopback-only debugging connection, following the official
+[Playwright WebView2 testing guide](https://playwright.dev/python/docs/webview2). It checks
+home, guided rehearsal, real directory click to Project Launcher, generated calculation and native
+reload. Only synthetic local files and debug receipts/screenshots are involved. The CDP
+flags apply to the CI child process only and are never in the release app config. A screenshot
+text check is not an iOS route-navigation test; the Windows smoke does not observe errors before
+CDP attachment. Neither is an actual physical-device, signing/store, legal or financial validity claim.

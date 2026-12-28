@@ -1,0 +1,134 @@
+"""CI-only real WebView2 navigation smoke; never enable debug transport in a release app."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import socket
+import subprocess
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.async_api import async_playwright
+
+
+def require(ok, reason):
+    if not ok:
+        raise AssertionError(reason)
+
+
+def free_loopback_port():
+    with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as listener:
+        listener.bind(("127.0.0.1",0))
+        return listener.getsockname()[1]
+
+
+async def verify(page, route, heading, out, label):
+    await page.get_by_role("heading",name=heading,exact=True).first.wait_for(state="visible",timeout=20000)
+    await page.wait_for_function("document.querySelector('#content')?.innerText.trim().length > 150",timeout=15000)
+    actual=urlsplit(page.url)
+    require(actual.hostname=="tauri.localhost" and actual.path.rstrip("/")==route.rstrip("/"),"unexpected native destination")
+    info=await page.evaluate("""() => ({contentLength:document.querySelector('#content').innerText.trim().length,
+        scrollWidth:document.documentElement.scrollWidth, viewport:innerWidth, recovery:!!document.querySelector('[data-route-state]')})""")
+    require(not info["recovery"] and info["scrollWidth"]<=info["viewport"]+2,"native route recovery or overflow")
+    png=out/f"native-windows-{label}.png"
+    await page.screenshot(path=str(png))
+    return {"route":actual.path,"heading":heading,**info,"screenshot_sha256":hashlib.sha256(png.read_bytes()).hexdigest()}
+
+
+async def run(exe: Path, out: Path):
+    require(os.name=="nt" and os.environ.get("CI"),"native runtime smoke is restricted to a Windows CI preview runner")
+    env={**os.environ}
+    port=free_loopback_port()
+    endpoint=f"http://127.0.0.1:{port}"
+    with tempfile.TemporaryDirectory(prefix="quantai-webview-ci-") as temp:
+        # Temporary isolated profile and localhost-only CDP, set for this child process only.
+        env["WEBVIEW2_USER_DATA_FOLDER"]=str(Path(temp)/"profile")
+        env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"]=f"--remote-debugging-port={port} --remote-debugging-address=127.0.0.1"
+        log=Path(temp)/"launch.log"
+        with log.open("wb") as stream:
+            process=subprocess.Popen([str(exe.resolve())],env=env,stdout=stream,stderr=subprocess.STDOUT,cwd=exe.resolve().parent)
+            checks=[]
+            try:
+                started=time.monotonic()
+                while time.monotonic()-started<90:
+                    require(process.poll() is None,"native executable exited before WebView2 became available")
+                    try:
+                        with urllib.request.urlopen(endpoint+"/json/list",timeout=2) as response:  # noqa: S310 - explicit loopback
+                            targets=json.load(response)
+                        if any(urlsplit(t.get("url","")).hostname=="tauri.localhost" for t in targets):
+                            break
+                    except (OSError,ValueError):
+                        pass
+                    await asyncio.sleep(.6)
+                else:
+                    raise RuntimeError("no QuantAI local WebView2 target after bounded startup wait")
+                async with async_playwright() as pw:
+                    browser=await pw.chromium.connect_over_cdp(endpoint,timeout=15000)
+                    try:
+                        pages=[p for c in browser.contexts for p in c.pages if urlsplit(p.url).hostname=="tauri.localhost"]
+                        require(len(pages)==1,"expected exactly one local QuantAI WebView2 target")
+                        page=pages[0]
+                        errors=[]
+                        external=[]
+                        page.on("pageerror",lambda e:errors.append(str(e)[:300]))
+                        page.on("request",lambda r:external.append(urlsplit(r.url).hostname) if urlsplit(r.url).scheme in ("http","https") and urlsplit(r.url).hostname!="tauri.localhost" else None)
+                        checks.append(await verify(page,"/","Backtest Lab",out,"home"))
+                        await page.get_by_role("link",name="Start guided rehearsal",exact=True).click()
+                        checks.append(await verify(page,"/demo-tour/","Guided Rehearsal",out,"guided"))
+                        await page.get_by_role("button",name="Run next step",exact=True).click()
+                        await page.get_by_text("1 of 10 steps executed",exact=False).wait_for(timeout=20000)
+                        # Real native click through the shared menu; no external browser navigation.
+                        button=page.get_by_role("button",name="Find a tool")
+                        if not await button.is_visible():
+                            button=page.get_by_role("button",name="Toggle navigation")
+                        await button.click()
+                        await page.locator("#tool-search").fill("Project Launcher")
+                        link=page.locator('a[data-directory-link="true"][href="/project-launcher/"]')
+                        await link.click()
+                        checks.append(await verify(page,"/project-launcher/","Project Launcher",out,"project"))
+                        await page.get_by_role("button",name="Run generated examples",exact=True).click()
+                        await page.get_by_text("Generated sample identity confirmed",exact=False).wait_for(timeout=20000)
+                        checks.append(await verify(page,"/project-launcher/","Project Launcher",out,"project-result"))
+                        # A direct native WebView reload must preserve the route, not a stale result.
+                        await page.reload(wait_until="load")
+                        checks.append(await verify(page,"/project-launcher/","Project Launcher",out,"reloaded"))
+                        await page.get_by_text("No completed project.",exact=False).wait_for(timeout=10000)
+                        require(not errors,"WebView2 post-attach JavaScript error")
+                        require(not external,"native preview attempted non-local HTTP request")
+                        return {"schema":"quantai-windows-runtime-smoke-v1","passed":True,"checks":checks,"generated_workflows":2,"nonlocal_http_requests":0,
+                                "scope":"CI debug WebView2 app, locally staged synthetic inputs; no physical-device or signed release claim. Errors prior to CDP attachment are not observed."}
+                    finally:
+                        await browser.close()
+            except Exception as e:
+                return {"schema":"quantai-windows-runtime-smoke-v1","passed":False,"checks":checks,"error":str(e)[:1500]}
+            finally:
+                if process.poll() is None:
+                    # Only this ephemeral preview's child process tree.
+                    subprocess.run(["taskkill","/PID",str(process.pid),"/T","/F"],capture_output=True,check=False)
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--exe",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    args=p.parse_args()
+    args.out.mkdir(parents=True,exist_ok=True)
+    result=asyncio.run(run(args.exe,args.out))
+    raw=json.dumps(result,indent=2)+"\n"
+    (args.out/"native-windows-runtime-receipt.json").write_text(raw,encoding="utf-8")
+    print(raw,end="")
+    return not result["passed"]
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
