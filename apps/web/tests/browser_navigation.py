@@ -76,24 +76,51 @@ async def run(args, origin):
     async def worker(browser, width, subset, click=False):
         context = await browser.new_context(viewport={"width": width, "height": 844 if width < 500 else 960},
                                             is_mobile=width < 500, has_touch=width < 500, reduced_motion="reduce")
-        page = await context.new_page()
-        errors, failed = [], []
-        page.on("pageerror", lambda error: errors.append(str(error)[:300]))
-        page.on("response", lambda response: failed.append([response.status, urlsplit(response.url).path])
-                if response.status >= 400 and response.url.startswith(origin) else None)
+        page = None
+        errors, failed, error_paths = [], [], []
+
+        def track_error(error):
+            errors.append(str(error)[:300])
+            error_paths.append(urlsplit(page.url).path)
+
+        def track_response(response):
+            if response.status >= 400 and response.url.startswith(origin):
+                failed.append([response.status, urlsplit(response.url).path])
+
         for route in subset:
+            # Direct-document cases use independent tabs; click sequences intentionally reuse
+            # the same tab. Do not attribute late errors from a previous tab to the next URL.
+            if page is None or not click:
+                if page is not None:
+                    await page.close()
+                page = await context.new_page()
+                page.on("pageerror", track_error)
+                page.on("response", track_response)
             errors.clear()
             failed.clear()
+            error_paths.clear()
             target = origin + base + route.lstrip("/")
             record = {"route": route, "width": width, "mode": "directory-click" if click else "direct"}
             issues = []
             try:
                 if click:
                     if not page.url.startswith(origin + base) or page.url.rstrip("/") == target.rstrip("/"):
-                        await page.goto(origin + base, wait_until="load")
+                        await page.goto(origin + base, wait_until="networkidle")
+                    layout_before = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
                     button = page.get_by_role("button", name="Toggle navigation" if width < 1024 else "Find a tool")
                     await button.click()
+                    await page.locator("#mobile-navigation").wait_for(state="visible")
+                    layout_after = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
+                    record["menuLayoutShiftPx"] = abs(layout_after-layout_before)
+                    if not args.baseline and record["menuLayoutShiftPx"] > 2:
+                        issues.append("directory-reflowed-page")
+                    if args.screenshots and route == subset[0]:
+                        args.screenshots.mkdir(parents=True,exist_ok=True)
+                        await page.screenshot(path=str(args.screenshots / f"directory-{width}.png"))
                     link = page.locator(f'a[data-directory-link="true"][href="{base + route.lstrip("/")}"]')
+                    # The scrollable directory is deliberately located and scrolled before the
+                    # genuine mouse click (equivalent to browsing the list, not force-clicking).
+                    await link.scroll_into_view_if_needed(timeout=10000)
                     await link.click()
                     await page.wait_for_url(target, timeout=20000)
                     expected = headings[(width, route)]
@@ -105,6 +132,7 @@ async def run(args, origin):
                         issues.append("non-200-document")
                 await page.locator("#content h1").first.wait_for(state="visible", timeout=15000)
                 await page.wait_for_load_state("networkidle", timeout=15000)
+                await page.wait_for_timeout(200)
                 info = await page.evaluate("""() => ({
                     heading: document.querySelector('#content h1')?.innerText.trim(),
                     textLength: (document.querySelector('#content')?.innerText || '').trim().length,
@@ -138,8 +166,8 @@ async def run(args, origin):
                     args.screenshots.mkdir(parents=True, exist_ok=True)
                     await page.screenshot(path=str(args.screenshots / f"{route.strip('/') or 'home'}-{width}.png"))
             except Exception as error:
-                issues.append(f"browser-exception: {str(error)[:300]}")
-            record.update(jsErrors=errors.copy(), failedRequests=failed.copy())
+                issues.append(f"browser-exception: {str(error)[:1500]}")
+            record.update(jsErrors=errors.copy(), jsErrorPaths=error_paths.copy(), failedRequests=failed.copy())
             await add(record, issues)
         await context.close()
 
@@ -196,6 +224,39 @@ async def run(args, origin):
                            "transitionSamples":probe,"delayedRequests":delayed},issues)
             await context.close()
 
+    async def mobile_directory_focus(browser):
+        context = await browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+        page = await context.new_page()
+        issues = []
+        try:
+            await page.goto(origin + base,wait_until="networkidle")
+            trigger = page.get_by_role("button",name="Toggle navigation")
+            before = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
+            await trigger.tap()
+            await page.locator("#mobile-navigation").wait_for(state="visible")
+            await page.wait_for_timeout(150)
+            after = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
+            if abs(after-before)>2:
+                issues.append("touch-directory-reflowed-page")
+            if await page.locator("#tool-search").evaluate("element => element === document.activeElement"):
+                issues.append("touch-open-focused-search")
+            await page.locator("#mobile-navigation").evaluate("element => element.scrollTop = element.scrollHeight")
+            await trigger.tap()
+            await trigger.focus()
+            await page.keyboard.press("Space")
+            await page.locator("#tool-search").wait_for(state="visible")
+            await page.wait_for_function("document.activeElement === document.getElementById('tool-search')")
+            if await page.locator("#mobile-navigation").evaluate("element => element.scrollTop") != 0:
+                issues.append("directory-did-not-reset-scroll")
+            await page.keyboard.press("Escape")
+            await page.locator("#mobile-navigation").wait_for(state="hidden")
+            if not await trigger.evaluate("element => element === document.activeElement"):
+                issues.append("escape-did-not-return-focus")
+        except Exception as error:
+            issues.append(f"directory-focus-exception: {str(error)[:1500]}")
+        await add({"mode":"touch-keyboard-directory-focus","width":390},issues)
+        await context.close()
+
     async with async_playwright() as playwright:
         launch = {"headless": True, "args": ["--disable-dev-shm-usage", "--enable-unsafe-swiftshader"]}
         if args.chromium:
@@ -204,6 +265,7 @@ async def run(args, origin):
         print(f"Browser {browser.version}; {len(routes)} catalog routes; base {base}", flush=True)
         if args.landing_only:
             await landing_actions(browser)
+            await mobile_directory_focus(browser)
             version = browser.version
             await browser.close()
             return {"schema":1,"base":base,"chromium":version,"records":records}
@@ -213,40 +275,70 @@ async def run(args, origin):
         else:
             await add({"mode": "directory-click"}, ["direct-heading-baseline-incomplete"])
         if not args.baseline:
-            page = await browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
-            # Host fallback is intentionally a 404, not a spurious successful research page.
-            response = await page.goto(origin + base + "unknown-test-route/", wait_until="load")
-            await page.get_by_role("heading", name="This research tool wasn't found").wait_for()
-            recovery = page.get_by_role("link", name="Return to Backtest Lab")
-            correct = await recovery.get_attribute("href") == base
-            if args.screenshots:
-                await page.screenshot(path=str(args.screenshots / "recovery-390.png"))
-            await recovery.click()
-            await page.wait_for_url(origin + base)
-            await page.get_by_role("heading", name=headings[(390,"/")], exact=True).wait_for()
-            await add({"mode":"unknown-route-recovery", "status":response.status}, [] if response.status == 404 and correct else ["404-recovery-failed"])
-            # Actual served manifest with scoped install path, valid icon responses and sizes.
-            manifest_href = await page.locator('link[rel="manifest"]').get_attribute("href")
-            response = await page.request.get(origin + manifest_href)
-            manifest = await response.json()
-            valid = response.status == 200 and all(manifest.get(k) == base for k in ("id","scope","start_url"))
-            for icon in manifest.get("icons", []):
-                resource = await page.request.get(origin + icon["src"])
-                body = await resource.body()
-                n = int(icon["sizes"].split("x")[0])
-                valid = valid and resource.ok and body.startswith(b"\x89PNG\r\n\x1a\n") and int.from_bytes(body[16:20],"big") == n and int.from_bytes(body[20:24],"big") == n and icon["src"].startswith(base)
-            await add({"mode":"manifest", "href":manifest_href, "icons":len(manifest.get("icons", []))}, [] if valid and len(manifest["icons"]) == 3 and manifest["display"] == "standalone" else ["manifest-invalid"])
-            # Simulate a broken data request, then recover. No private inputs or live data.
-            await page.route("**/data/index.json", lambda route: route.fulfill(status=503,body="unavailable"))
-            await page.reload(wait_until="load")
-            await page.get_by_text("Could not load this data",exact=True).first.wait_for(timeout=20000)
-            await page.unroute("**/data/index.json")
-            await page.get_by_role("button",name="Retry",exact=True).first.click()
-            await page.get_by_text("Could not load this data",exact=True).first.wait_for(state="hidden",timeout=20000)
-            await add({"mode":"data-failure-retry"}, [])
-            await page.close()
+            # Isolated scenarios retain failure receipts instead of aborting the entire matrix.
+            async def scenario(name, check):
+                page = await browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
+                record = {"mode":name}
+                issues = []
+                try:
+                    await check(page,record,issues)
+                except Exception as error:
+                    issues.append(f"scenario-exception: {str(error)[:1500]}")
+                finally:
+                    await page.close()
+                await add(record,issues)
+
+            async def recover_unknown(page,record,issues):
+                # Host fallback is intentionally a 404, not a spurious successful research page.
+                response = await page.goto(origin + base + "unknown-test-route/", wait_until="networkidle")
+                record["status"] = response.status if response else None
+                await page.get_by_role("heading", name="This research tool wasn't found").wait_for()
+                recovery = page.get_by_role("link", name="Return to Backtest Lab")
+                if await recovery.get_attribute("href") != base or record["status"] != 404:
+                    issues.append("404-recovery-failed")
+                if args.screenshots:
+                    await page.screenshot(path=str(args.screenshots / "recovery-390.png"))
+                await recovery.click()
+                await page.wait_for_url(origin + base)
+                await page.get_by_role("heading", name=headings[(390,"/")], exact=True).wait_for()
+
+            async def verify_manifest(page,record,issues):
+                await page.goto(origin + base,wait_until="networkidle")
+                manifest_href = await page.locator('link[rel="manifest"]').get_attribute("href")
+                response = await page.request.get(origin + manifest_href)
+                manifest = await response.json()
+                valid = response.status == 200 and all(manifest.get(k) == base for k in ("id","scope","start_url"))
+                icons = manifest.get("icons", [])
+                for icon in icons:
+                    resource = await page.request.get(origin + icon["src"])
+                    body = await resource.body()
+                    n = int(icon["sizes"].split("x")[0])
+                    valid = valid and resource.ok and body.startswith(b"\x89PNG\r\n\x1a\n") and int.from_bytes(body[16:20],"big") == n and int.from_bytes(body[20:24],"big") == n and icon["src"].startswith(base)
+                record.update(href=manifest_href,icons=len(icons))
+                if not valid or len(icons) != 3 or manifest["display"] != "standalone":
+                    issues.append("manifest-invalid")
+
+            async def retry_data(page,record,issues):
+                blocked = []
+                async def unavailable(route):
+                    blocked.append(urlsplit(route.request.url).path)
+                    await route.fulfill(status=503,body="unavailable")
+                await page.route("**/data/index.json", unavailable)
+                await page.goto(origin + base,wait_until="load")
+                await page.get_by_text("Could not load this data",exact=True).first.wait_for(timeout=20000)
+                await page.unroute("**/data/index.json")
+                await page.get_by_role("button",name="Retry",exact=True).first.click()
+                await page.get_by_text("Could not load this data",exact=True).first.wait_for(state="hidden",timeout=20000)
+                record["blockedRequests"] = blocked
+                if not blocked:
+                    issues.append("data-failure-not-exercised")
+
+            await scenario("unknown-route-recovery",recover_unknown)
+            await scenario("manifest",verify_manifest)
+            await scenario("data-failure-retry",retry_data)
         if not args.baseline:
             await landing_actions(browser)
+            await mobile_directory_focus(browser)
         version = browser.version
         await browser.close()
         return {"schema":1,"base":base,"chromium":version,"records":records}

@@ -151,3 +151,56 @@ charge, or publishing action has been taken.
   Chromium was used with its normal browser security settings intact. The CI workflow
   requests the Playwright-pinned Chromium, not that local fallback. Browser receipts are
   synthetic localhost QA, not evidence of production service availability or app store approval.
+
+Initial root-path follow-up: the root export compiled and its manifest plus all 323
+public evidence files verified. The same real Chromium matrix passed 130 of 131 checks;
+one 390px directory click into Forecast timed out while the link was present. Three
+isolated preceding-route-to-Forecast attempts succeeded, so the timeout is intermittent,
+not evidence the original issue was eliminated. In the prior Pages build, actual mobile
+browser touch activation placed focus into the search input, which could invoke a
+soft keyboard on real devices; the headless browser does not emulate the hardware
+keyboard overlay. The follow-up retains the initial failed observation and changes
+mobile browse to defer search focus on touch, while keeping keyboard and desktop
+focus/navigation. Test the changed behavior and full root/Pages matrices before
+claiming closure; the role of autofocus in the timeout itself is unproven.
+
+
+Hosted CI of the first navigation commit revealed five intermittent click timeouts on
+both desktop and mobile under official Chromium 151 (run 52225823578, web-build job
+161502086040). The static build, 77 web tests, byte/data and manifest checks passed;
+the browser check failed, so the commit is not a green release. The initial root
+focus-specific follow-up succeeded on 131/132 local checks, including all directory
+clicks and explicit touch/keyboard focus. One Market Data Intake desktop direct load
+reported a React hydration error #418 despite rendering content and receiving HTTP
+200. Eight isolated repetitions of BTC-X → Market Data Intake did not reproduce
+it. Retain the original failure, and do not infer its cause from those retries.
+The follow-up keeps the directory in a bounded scrolling overlay rather than expanding
+its sticky header in document flow, and prevents late route-focus restoration when
+a user has already reopened the directory. Browser QA isolates direct document tabs,
+records error URLs, uses explicit real scrolling before genuine directory clicks, and
+retains actual click/reload and hydration checks; no force-click or skipped failures.
+See `reports/product_navigation_root_focus_receipt.json` for the intermediate matrix.
+
+
+Overlay root verification: **132/132 checks passed** on real Chromium 158.0.8127.0:
+82 fresh direct documents, 40 actual scrolled and clicked directory destinations,
+6 home action/reload paths, deliberate 404, manifest/icon verification, deliberate
+503 data retry, and touch-open/keyboard focus/Escape/scroll reset. Every directory
+opening measured zero document-layout displacement. The normal pages had at least
+991 readable characters and no uncaught JavaScript errors, failed local HTTP requests,
+or document overflow. Independently checked all 323 public artifacts and root manifest.
+The earlier two partial failures remain on record. The repeated scoped export still
+requires verification and hosted CI must pass separately. See
+`reports/product_navigation_root_overlay_receipt.json`. CI now retains failure receipts,
+checks both root and Pages builds and only uploads the root build artifact after its
+browser check succeeds. No live deployment was performed.
+
+
+Scoped Pages follow-up: **132/132 checks passed**, matching the root matrix, for
+264/264 combined observations across the two distinct static builds. All directory
+clicks measured zero document layout displacement; no normal-route HTTP or JS errors,
+empty view, or document overflow. The touch/keyboard focus and failure/recovery checks
+passed in both builds. Prior failing root and hosted observations are preserved above;
+this local evidence does not establish the new hosted CI is green. The original hosted
+run's full lint-and-test and secret-scan jobs passed, only its browser job failed.
+See `reports/product_navigation_subpath_overlay_receipt.json`.
