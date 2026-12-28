@@ -464,6 +464,50 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+  native-receipt-cross-check:
+    # Only same-run debug receipts; no executable artifacts, release signing or deployment.
+    if: github.event_name == 'pull_request'
+    needs: [native-debug]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned reviewer dependencies and test provenance gates
+        run: |
+          python -m pip install -r apps/native/requirements-qa.txt
+          python -m unittest discover -s apps/native -p test_review_hosted_native_artifacts.py
+      - name: Pin and download exact same-run receipt ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/quantai-native-artifacts"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > "$RUNNER_TEMP/quantai-native-artifacts/listing.json"
+          python apps/native/review_hosted_native_artifacts.py --listing "$RUNNER_TEMP/quantai-native-artifacts/listing.json" --run-id "$GITHUB_RUN_ID" --repository-id "$GITHUB_REPOSITORY_ID" --head-sha "$HEAD_SHA" --out "$RUNNER_TEMP/quantai-native-artifacts/selection.json"
+          jq -r '.artifacts[].id' "$RUNNER_TEMP/quantai-native-artifacts/selection.json" | while read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/quantai-native-artifacts/artifact-$id.zip"
+          done
+      - name: Recalculate native screenshot metrics and require compiled metadata receipts
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python apps/native/review_hosted_native_artifacts.py --listing "$RUNNER_TEMP/quantai-native-artifacts/listing.json" --run-id "$GITHUB_RUN_ID" --repository-id "$GITHUB_REPOSITORY_ID" --head-sha "$HEAD_SHA" --checkout-sha "$(git rev-parse HEAD)" --directory "$RUNNER_TEMP/quantai-native-artifacts" --out "$RUNNER_TEMP/quantai-native-cross-check.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quantai-native-cross-check
+          path: ${{ runner.temp }}/quantai-native-cross-check.json
+          retention-days: 7
+          if-no-files-found: error
+
   deploy:
     # OIDC only. Both the role and a separately approved deployment opt-in must be configured.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != '' && vars.QUANTAI_DEPLOY_ENABLED == 'true'
