@@ -4754,6 +4754,1461 @@
       }
     ]
   },
+  "root_candidate": {
+    "raw_receipt_sha256": "812b035300798d5db52356f25077f3caee6a33e42c06e5adaa8032da3b167684",
+    "metadata": {
+      "schema": 1,
+      "base": "/",
+      "chromium": "158.0.8127.0",
+      "axeVersion": "4.14.1",
+      "axeSha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+      "wcagTags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ],
+      "historicalLabels": false,
+      "allRoutes": true,
+      "routes": [
+        "/",
+        "/evidence/",
+        "/model-evidence/",
+        "/macro-feature-review/",
+        "/oi-interval-review/",
+        "/funding-reference/",
+        "/uk-spot-coverage/",
+        "/singapore-survey/",
+        "/broad-dollar-reference/",
+        "/tic-holdings/",
+        "/tic-prior-context/",
+        "/tic-stock-flow/",
+        "/btc-regional-attribution/",
+        "/industry-weighting/",
+        "/btcx/",
+        "/mine/",
+        "/market-intake/",
+        "/session-ledger/",
+        "/source-coverage/",
+        "/asia-pacific/",
+        "/treasury-coverage/",
+        "/method/",
+        "/source-preflight/",
+        "/validate/",
+        "/forecast/",
+        "/ledger/",
+        "/risk/",
+        "/portfolio/",
+        "/portfolio-tables/",
+        "/snapshot-bridge/",
+        "/portfolio-stress/",
+        "/stress-review/",
+        "/paper/",
+        "/paper-risk/",
+        "/demo-tour/",
+        "/project-launcher/",
+        "/evidence-desk/",
+        "/change-control/",
+        "/buyer-scorecard/",
+        "/trial-evaluation/",
+        "/buyer-readiness/"
+      ],
+      "scope": "Automated checks on rendered synthetic product states, not conformance certification."
+    },
+    "scans": 84,
+    "passing": 84,
+    "detected_nodes_by_rule": {},
+    "incomplete_nodes_by_rule": {
+      "color-contrast": 3770,
+      "aria-prohibited-attr": 10
+    },
+    "keyboard_scroll_checks": [
+      {
+        "route": "/",
+        "width": 390,
+        "label": "Home comparison table",
+        "client": 324,
+        "scroll": 418,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Historical and corrected synthetic replay comparison",
+        "client": 324,
+        "scroll": 1064,
+        "tabIndex": 0,
+        "scrollLeft": 6
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Sharpe removed by each safeguard",
+        "client": 356,
+        "scroll": 460,
+        "tabIndex": 0,
+        "scrollLeft": 22
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Exploratory robustness comparisons",
+        "client": 324,
+        "scroll": 417,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "label": "Independent source data checks",
+        "client": 324,
+        "scroll": 1150,
+        "tabIndex": 0,
+        "scrollLeft": 7
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "label": "Historical synthetic leaderboard",
+        "client": 356,
+        "scroll": 772,
+        "tabIndex": 0,
+        "scrollLeft": 10
+      },
+      {
+        "route": "/mine/",
+        "width": 390,
+        "label": "Precomputed mining base-case readings",
+        "client": 324,
+        "scroll": 835,
+        "tabIndex": 0,
+        "scrollLeft": 40
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Historical and corrected synthetic replay comparison",
+        "client": 324,
+        "scroll": 1064,
+        "tabIndex": 0,
+        "scrollLeft": 10
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Alpha Survival Ladder safeguards",
+        "client": 324,
+        "scroll": 343,
+        "tabIndex": 0,
+        "scrollLeft": 14
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Shapley attribution formula",
+        "client": 322,
+        "scroll": 539,
+        "tabIndex": 0,
+        "scrollLeft": 4
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Research mathematics formulas",
+        "client": 322,
+        "scroll": 577,
+        "tabIndex": 0,
+        "scrollLeft": 6
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Look-ahead test results",
+        "client": 324,
+        "scroll": 758,
+        "tabIndex": 0,
+        "scrollLeft": 8
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Historical frozen-holdout results",
+        "client": 324,
+        "scroll": 922,
+        "tabIndex": 0,
+        "scrollLeft": 10
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Real dataset source register",
+        "client": 324,
+        "scroll": 1025,
+        "tabIndex": 0,
+        "scrollLeft": 3
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Local synthetic dataset manifest",
+        "client": 324,
+        "scroll": 953,
+        "tabIndex": 0,
+        "scrollLeft": 15
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Threats to validity and controls",
+        "client": 324,
+        "scroll": 1100,
+        "tabIndex": 0,
+        "scrollLeft": 11
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "Synthetic reproducibility commands",
+        "client": 322,
+        "scroll": 569,
+        "tabIndex": 0,
+        "scrollLeft": 19
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "label": "API contract endpoints",
+        "client": 324,
+        "scroll": 823,
+        "tabIndex": 0,
+        "scrollLeft": 15
+      },
+      {
+        "route": "/risk/",
+        "width": 390,
+        "label": "Fitted portfolio-risk method comparison",
+        "client": 324,
+        "scroll": 639,
+        "tabIndex": 0,
+        "scrollLeft": 28
+      }
+    ],
+    "records": [
+      {
+        "route": "/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 28
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "state": "directory-open",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 28
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/evidence/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "aria-prohibited-attr": 1,
+          "color-contrast": 148
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Is the data genuine?",
+          "Robustness"
+        ]
+      },
+      {
+        "route": "/model-evidence/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/macro-feature-review/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/oi-interval-review/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/funding-reference/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/uk-spot-coverage/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 18
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/singapore-survey/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/broad-dollar-reference/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/tic-holdings/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/tic-prior-context/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/tic-stock-flow/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/btc-regional-attribution/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 18
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/industry-weighting/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 18
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/btcx/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "aria-prohibited-attr": 2,
+          "color-contrast": 112
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Historical synthetic leaderboard"
+        ]
+      },
+      {
+        "route": "/mine/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 53
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Readings A\u2013B \u2014 precomputed base case"
+        ]
+      },
+      {
+        "route": "/market-intake/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 22
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/session-ledger/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/source-coverage/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/asia-pacific/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/treasury-coverage/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/method/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "aria-prohibited-attr": 2,
+          "color-contrast": 471
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Research question",
+          "Dataset register"
+        ]
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/validate/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/forecast/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/ledger/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 22
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/risk/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 159
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Fitted method comparison"
+        ]
+      },
+      {
+        "route": "/portfolio/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/snapshot-bridge/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/portfolio-stress/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 22
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/stress-review/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/paper/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 114
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Verified synthetic result"
+        ]
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/change-control/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 19
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/buyer-scorecard/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 20
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/buyer-readiness/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 21
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 49
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "directory-open",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 49
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/evidence/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "aria-prohibited-attr": 1,
+          "color-contrast": 58
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Is the data genuine?",
+          "Robustness"
+        ]
+      },
+      {
+        "route": "/model-evidence/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 48
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/macro-feature-review/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/oi-interval-review/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/funding-reference/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/uk-spot-coverage/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/singapore-survey/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/broad-dollar-reference/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/tic-holdings/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/tic-prior-context/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/tic-stock-flow/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/btc-regional-attribution/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/industry-weighting/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/btcx/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "aria-prohibited-attr": 2,
+          "color-contrast": 60
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Historical synthetic leaderboard"
+        ]
+      },
+      {
+        "route": "/mine/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 75
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Readings A\u2013B \u2014 precomputed base case"
+        ]
+      },
+      {
+        "route": "/market-intake/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 45
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/session-ledger/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 44
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/source-coverage/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 42
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/asia-pacific/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/treasury-coverage/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/method/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "aria-prohibited-attr": 2,
+          "color-contrast": 122
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Research question",
+          "Dataset register"
+        ]
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 44
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/validate/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/forecast/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/ledger/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 41
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/risk/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 64
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Fitted method comparison"
+        ]
+      },
+      {
+        "route": "/portfolio/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 50
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/snapshot-bridge/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/portfolio-stress/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 45
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/stress-review/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 45
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/paper/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 63
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": [
+          "Verified synthetic result"
+        ]
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 44
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 52
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 40
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 38
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/change-control/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 42
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/buyer-scorecard/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 42
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 43
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      },
+      {
+        "route": "/buyer-readiness/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "issues": [],
+        "violations": [],
+        "incomplete_counts": {
+          "color-contrast": 44
+        },
+        "externalHosts": [],
+        "pageErrors": [],
+        "dataReadyHeadings": []
+      }
+    ]
+  },
   "candidate_source_hashes": {
     "apps/web/src/app/btcx/page.tsx": "f590c89d5b003983098faa57f42cdc9a467a22103226c2fd424b8d3038ef290d",
     "apps/web/src/app/evidence/page.tsx": "795ad1275bae95273dbe9b82e5cdf585ec404db642522ca92b5bc9cdf79408be",
@@ -4766,5 +6221,242 @@
     "apps/web/tests/browser_accessibility.py": "903bf3732b875c97cce9d0fb85adf6256e8e31e9b91c6cc23f5ae69c173c1887",
     "apps/web/tests/browser_navigation.py": "180c08f1e9fc674b0a01de47c936d38e75ad971b713e6a289b691db5ddc23ad3"
   },
-  "public_demo_snapshot_sha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418"
+  "public_demo_snapshot_sha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418",
+  "navigation_and_workflow_verification": {
+    "root": {
+      "navigation_receipt_sha256": "61b570f1491ce9dfb1e2b0acae713e4e7f41e1928c55291c7bd5b83f3f9ee934",
+      "navigation_records": 178,
+      "navigation_passed": 178,
+      "navigation_failures": [],
+      "counts_by_width_and_mode": [
+        {
+          "width": "1440",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "1440",
+          "mode": "directory-click",
+          "count": 20
+        },
+        {
+          "width": "1440",
+          "mode": "home-action-and-reload",
+          "count": 3
+        },
+        {
+          "width": "320",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "390",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "390",
+          "mode": "directory-click",
+          "count": 20
+        },
+        {
+          "width": "390",
+          "mode": "home-action-and-reload",
+          "count": 3
+        },
+        {
+          "width": "390",
+          "mode": "synthetic-safe-area-geometry",
+          "count": 1
+        },
+        {
+          "width": "390",
+          "mode": "touch-keyboard-directory-focus",
+          "count": 1
+        },
+        {
+          "width": "844",
+          "mode": "synthetic-safe-area-geometry",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "data-failure-retry",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "manifest",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "unknown-route-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-offline-client-click-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-offline-document-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-router-payload-document-recovery",
+          "count": 1
+        }
+      ],
+      "workflow_receipt_sha256": "3c6215adaf5960fee5020502de1067730f84a2e6f2089417ea2ec8d0738e2ff2",
+      "workflow_checks": [
+        {
+          "width": 390,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 2057,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 390,
+          "step": "project-generated-handoff-files",
+          "passed": true,
+          "elapsed_ms": 2158,
+          "families": 3,
+          "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+          "receipt_file_checksum_matches": 3,
+          "manifest_and_print_exclude_file_checksums": true,
+          "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 390,
+          "step": "project-to-desk-offline-handoff",
+          "passed": true,
+          "elapsed_ms": 1755,
+          "admitted_receipts": 3,
+          "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+          "negative_controls": 2,
+          "offline_http_requests": 0,
+          "storage_unchanged": true,
+          "reset": true
+        },
+        {
+          "width": 390,
+          "step": "manual-generated-file-admission",
+          "passed": true,
+          "elapsed_ms": 2258,
+          "manual_generated_file": true,
+          "paired_rows": 6,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 390,
+          "step": "preflight-pin-progress-and-review",
+          "passed": true,
+          "elapsed_ms": 2427,
+          "observed_pin_lengths": [
+            0,
+            16,
+            32,
+            48,
+            64
+          ],
+          "invalid_format_disabled": true,
+          "exact_local_pin_match": true,
+          "reset": true,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 2982,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "project-generated-handoff-files",
+          "passed": true,
+          "elapsed_ms": 8689,
+          "families": 3,
+          "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+          "receipt_file_checksum_matches": 3,
+          "manifest_and_print_exclude_file_checksums": true,
+          "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "project-to-desk-offline-handoff",
+          "passed": true,
+          "elapsed_ms": 25828,
+          "admitted_receipts": 3,
+          "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+          "negative_controls": 2,
+          "offline_http_requests": 0,
+          "storage_unchanged": true,
+          "reset": true
+        },
+        {
+          "width": 1440,
+          "step": "manual-generated-file-admission",
+          "passed": true,
+          "elapsed_ms": 14106,
+          "manual_generated_file": true,
+          "paired_rows": 6,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "preflight-pin-progress-and-review",
+          "passed": true,
+          "elapsed_ms": 12362,
+          "observed_pin_lengths": [
+            0,
+            16,
+            32,
+            48,
+            64
+          ],
+          "invalid_format_disabled": true,
+          "exact_local_pin_match": true,
+          "reset": true,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        }
+      ],
+      "workflow_failures": [],
+      "base": "/",
+      "chromium": "158.0.8127.0",
+      "scope": "Actual local browser and generated fixture workflows on the preceding candidate source; no native physical device claim."
+    }
+  },
+  "published_review_repeat_native_status": {
+    "commit": "6eecf3699c996bb815338caa9a14f3d5625e543c",
+    "run_id": 52287535432,
+    "web_build": "success",
+    "lint_and_test": "success",
+    "secret_scan": "success",
+    "windows": "success",
+    "android": "success",
+    "ios_job_id": 161706532753,
+    "ios": "cancelled while queued, zero recorded steps; not a runtime failure; prior exact b9 iOS actual navigation success retained",
+    "deployment": "skipped"
+  }
 }
