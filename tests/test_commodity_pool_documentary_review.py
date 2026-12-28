@@ -122,10 +122,13 @@ def test_invalid_documentary_date(event,observer):
         documented_2020_state(event,observer)
 
 
-def test_actual_issuer_snapshot_documentary_check():
-    from scripts.audit_uso_documentary_basis import audit
-    r=audit()
-    assert r["basis"]["nav_display_matches"] and r["basis"]["midpoint_rounded_percent_matches_disclosed"]
-    assert r["exposure"]["sponsor_row_amount_matches_notional"]
-    assert r["same_day_historical_view"]["retrospective_state"] is None
-    assert r["actual_market_return"] is None
+def test_actual_issuer_snapshot_requires_pinned_private_input(tmp_path):
+    from scripts.audit_uso_documentary_basis import audit, read_private_display
+    f=tmp_path/"fake.json"
+    f.write_text("{}")
+    with pytest.raises(ValueError,match="exact private"):
+        read_private_display(f)
+    with pytest.raises(ValueError,match="exact private"):
+        audit(f)
+    with pytest.raises(FileNotFoundError):
+        audit(tmp_path/"absent.json")

@@ -827,8 +827,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3",
-      "remaining": "Pinned source graph and distinct rights declarations; no legal clearance."
+      "milestone": "A3 + B85",
+      "remaining": "Pinned source graph and distinct rights declarations; no legal clearance. | B85 Actual 13-family supplemental documentary rights ledger pinned separately from existing frozen product policy; explicit source/terms/lineage, unknown/previously blocked fail closed; private USCF displayed-point input requires exact hash and replay retained, no actual permissions inferred. See reports/financial_documentary_source_routing_review.md."
     },
     {
       "id": "Q103",
@@ -2409,8 +2409,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3 + DOT-F9",
-      "remaining": "Per-source rights declaration; permission and external review still required. | Primary provider terms decision matrix distinguishes research, commercial, upstream and derived-output conditions; no actual legal clearance or license grant."
+      "milestone": "A3 + DOT-F9 + B85",
+      "remaining": "Per-source rights declaration; permission and external review still required. | Primary provider terms decision matrix distinguishes research, commercial, upstream and derived-output conditions; no actual legal clearance or license grant. | B85 Actual official provider terms checked for USCF, Toyota, Macy’s, BNY identifier claims, JPX, NYSE, Fed, Treasury, CFTC and NY Fed. Current public USCF market-like point fixture moved to private pin; all commercial/raw/derived/model/identifier routes withheld pending review; no legal or source license grant. See reports/financial_documentary_source_routing_review.md."
     },
     {
       "id": "Q305",

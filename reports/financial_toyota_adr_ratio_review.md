@@ -11,7 +11,7 @@ Toyota's [May 12, 2021 financial results presentation](https://global.toyota/pag
 and [later 2022 Q2 presentation](https://global.toyota/pages/global_toyota/ir/financial-results/2022_2q_presentation_2_en.pdf)
 confirm ordinary-share split 5-for-1, record September 30, 2021 and effective October 1.
 The sponsored depositary's [September 3 corporate action notice](https://www.adrbny.com/content/dam/adr/documents/corporate-actions-dr/files/ad961127.pdf)
-identifies NYSE TM, ADS CUSIP 892331307, old 1 ADS:2 ordinary shares, new 1 ADS:10 ordinary, effective
+identifies NYSE TM and an unchanged ADS security identifier, old 1 ADS:2 ordinary shares, new 1 ADS:10 ordinary, effective
 October 1. It states that the ADS quantity and CUSIP were not changed by this event; there was no required
 ADS exchange. Issuance and cancellation books were to close at September 30 end of business, with
 reopening on October 1 anticipated (not verified actual opening).
@@ -23,6 +23,9 @@ holder's actual custody, post-split transaction or actual historical receipt. Th
 ratio inference runs from the September 3 notice through the March 31, 2022 issuer information label.
 
 The depositary notice also distinguishes actual currency execution and fees from any public reference rate.
+The [BNY ADR identifier disclaimer](https://www.adrbny.com/dr_disclaimer.html) documents third-party
+identifier rights assertions; this report cites the notice without exporting an identifier database or asserting
+security-master redistribution rights.
 No fee waiver, native cash payment to an ADS holder, advantageous exchange rate or exemption from withholding
 is assumed. These documents are used as limited factual citations, not a licensed stock/FX feed or an SEC
 company-concept export; the earlier blocked SEC acquisition remains untouched.

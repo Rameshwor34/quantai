@@ -26,24 +26,28 @@ The CME CL multiplier is already documented in [B68](financial_wti_signed_settle
 
 ## One actual displayed observation: net assets, market price and exposure
 
-As of sponsor label December 24, 2026, USO reported net assets $1,684,478,807.80 and 12,323,603 shares;
-their ratio is approximately $136.68720161 per share, which rounds to its $136.69 NAV.
-The sponsor's comparison midpoint $136.04 gives an exact displayed-basis premium of
-`100*(136.04/136.69−1)`, approximately −0.47552857%, which rounds to its published −0.48%.
-Its separate last trade $136.02 would instead yield approximately −0.49016022%, rounded −0.49%.
-The two price objects are not interchangeable. The nominal midpoint label is 180 minutes after
-the scheduled core close; even equal nominal labels would not prove synchronized receipt. Actual
-same-clock NAV/price pairing and execution remain unverified, and the computed difference is
-not a fund return, realized discount capture or investable arbitrage.
+As of sponsor label December 24, 2026, the reported net assets/share-count quotient rounded to the
+displayed NAV. The separate midpoint premium calculation reproduced the sponsor's rounded −0.48%;
+using the last-trade display instead produces approximately −0.49%. These two price objects are not
+interchangeable. The nominal midpoint label is 180 minutes after the scheduled core close; even equal
+nominal labels would not prove synchronized receipt. Actual same-clock NAV/price pairing and execution
+are unverified; the computed difference is not a fund return, realized discount capture or arbitrage.
 
-The same-dated sponsor holdings display reports one February 2027 WTI futures line (CLG7),
-18,919 contracts, displayed $80.9300 and row amount $1,531,114,670. Exact quantity × 1,000 barrels ×
-displayed price equals the reported row amount. Its notional divided by reported fund net assets is
-approximately 0.90895455 (90.90%). This is a conditional exposure ratio from two displays, not a
-fair-value carrying asset or the fund's entire risk, leverage, cash exposure or P&L.
-In particular, adding the futures exposure notional to the displayed cash and collateral lines
-would not establish the accounting NAV. All actual funding, position-level variation margin and
-other holdings/valuation adjustments remain unverified.
+The same-dated sponsor holdings display includes one February 2027 WTI futures line. Its displayed
+quantity × standard contract multiplier × displayed price exactly reproduced the row amount. Its conditional
+notional / reported fund net-assets ratio was approximately 90.90%, not a fair-value carrying asset,
+the fund's entire risk, leverage, cash exposure or P&L. Adding exposure notional to cash and collateral
+cannot establish accounting NAV.
+
+**Source-rights forward restriction (B85):** the sponsor's exact market-like display input is private,
+not a repository fixture or public feed. The reproducibility script requires the exact private
+354-byte normalized factual snapshot SHA-256
+`9d5492b35145c6c09f65e6ac96fcca0e0765926c95e20326927f737ae7f648d8` supplied locally.
+The existing B82 historical commit and exact derived receipt remain audit provenance; this forward
+change removes the source-valued point fixture from the current public tree without rewriting history.
+[USCF website terms](https://www.uscfinvestments.com/terms-of-use) restrict copying/distribution and
+commercial onward use; no permission is inferred from the displayed facts or derived arithmetic.
+Do not publish the private snapshot or aggregate receipt with recoverable point-level data.
 
 The sponsor also records a 1-for-8 reverse share split dated April 28, 2020, with retrospective
 historical per-share NAV/shares adjustment. Such adjusted historical share displays are not
@@ -90,7 +94,7 @@ actual creation or hedging capacity, orders, fund return or historical receipt.
 `scripts/audit_uso_documentary_basis.py` uses isolated sponsor facts and 12 order-event labels, three
 independent exact Decimal or rational checks for NAV rounding, displayed premium and notional amount.
 Repeated aggregate receipt SHA-256 `48c4e864514182db2232e52334a853396dcddbfef475dbb8a21a31bb4459cd10`.
-36 new tests + 13 prior cross-venue exposure + 18 endpoint-clock + 27 futures margin = **94 passing**,
+Original B82 run: 36 new tests + 13 prior cross-venue exposure + 18 endpoint-clock + 27 futures margin = **94 passing**,
 zero failures/errors/skips. JUnit `e2bfebcd653899f019a0c50e09f61bc3c92c321e77dc11315ff9b7e88f2949f5`.
 First command named a nonexistent adjacent test path and collected no tests; reran the four exact paths
 above. Full Ruff clean. No new model, backtest, full market quote download, full account inventory or execution.
