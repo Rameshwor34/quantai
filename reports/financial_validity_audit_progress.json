@@ -303,8 +303,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated fixed-version country/sector classification state replay gates effective and publication clocks, distinguishes migration and withdrawal, preserves full opening-value unknown weights. Actual licensed historical taxonomy, security identity and source-clock evidence remain. Evidence: reports/financial_dated_classification_guide.md.",
-      "milestone": "DOT-dated-classification"
+      "remaining": "Generated fixed-version country/sector classification state replay gates effective and publication clocks, distinguishes migration and withdrawal, preserves full opening-value unknown weights. Actual licensed historical taxonomy, security identity and source-clock evidence remain. Evidence: reports/financial_dated_classification_guide.md. | B90 actual official Census retrospective BFS 2022-to-2017 native weight bridge (168 edges,17/20 groups, row sums 99.9998–100.0002%, reverse 2.3532–305.1540%), actual BLS adoption calendar distinctions and independent exact-integer reconciliation; not security weights or a global industry taxonomy. Separate generated two-version same-mark country/sector code-label comparison with full denominator, explicit prior-known version and mapping gates, missing/withdrawn not backfilled; no issuer migration attribution. 28 tests. See reports/financial_naics_version_bridge_b90.md.",
+      "milestone": "DOT-dated-classification + B90"
     },
     {
       "id": "Q037",
