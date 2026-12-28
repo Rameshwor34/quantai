@@ -439,7 +439,7 @@ try {
     $script:Result.navigation_passed = $true
     Set-Phase 'direct-navigation-complete'
     Set-Phase 'open-shared-directory'
-    Invoke-Owned -Names @('Find a tool','Toggle navigation') -Kinds @('ControlType.Button') -AllowExpansion
+    Invoke-Owned -Names @('Find tools','Browse tools') -Kinds @('ControlType.Button') -AllowExpansion
     Set-Phase 'locate-directory-search'
     $search = Find-OwnedElement -Names @('Find a tool by name, task or evidence mode') -Kinds @('ControlType.Edit') -AutomationId 'tool-search' -UniqueAction
     Set-Phase 'set-directory-search'

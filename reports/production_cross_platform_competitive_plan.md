@@ -316,3 +316,59 @@ all 320px routes, actual offline click and canonical payload recovery on both bu
 No claim of corrected scoped/hosted runtime until those independent reruns.
 
 Local source and boundary verification: 15 publication tests (including actual autocrlf checkout), 32 native QA helper tests, one browser handler test, v50's two generated examples and 18 hostile controls, worker route-catalog/no-cache tests, TypeScript typecheck and Ruff passed. The verified candidate root export retains all 323 committed public demo bytes (snapshot SHA-256 ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418).
+
+### Independently verified corrected hosted web and Android
+
+On exact review revision `d698da1` the official hosted Chromium 151.0.7922.34
+matrix passed **178/178 navigation and 10/10 synthetic workflow checks at each
+base**: 356/356 and 20/20 combined. All 41 routes at 320 CSS pixels passed in each
+export. Real offline button activation opened the canonical 503 recovery screen,
+retry returned the actual Project Launcher 200, and a direct internal payload
+request redirected to the canonical route both online and offline. Both receipt
+formats verified character lengths, invalid format disabling, exact local
+matching review and reset, zero offline HTTP and unchanged browser storage.
+Downloaded root and scoped artifacts were independently hashed and parsed;
+see `reports/product_click_native_input_regression.json`. A local concurrent
+repeat's timeouts remain recorded, rather than discarded.
+
+The exact Android API35 hosted debug app independently passed all six navigation
+screens plus five system-picker/receipt checkpoints with the actual app-rendered
+16/32/48/64 pin length checks, enabled review tap, result and clear. The preceding
+revision independently passed the same full receipt journey. All 22 PNG hashes
+and pixel metrics were recomputed; structured evidence in
+`reports/native_hosted_debug_evidence.json`. Native debug tests do not establish
+physical-device release readiness; Windows and iOS full interaction gates remain
+pending. No market, customer or production deployment claim.
+
+### Real accessibility defect identification and regression gate
+
+Pinned axe-core 4.14.1 (dev-only dependency and exact script hash) ran against the
+retrieved d698 hosted root export, eight representative routes at 390 and 1440
+CSS pixels plus each open tool-directory state. Across 18 rendered states it
+detected 19 node occurrences in two distinct rule types: visible tool-button
+text did not match the accessible name (18 repeated state observations) and a
+horizontally overflowing comparison table was not keyboard-focusable (one state).
+The mobile and desktop controls now derive accessible names from their visible
+text, retaining their expansion state, focus restoration and actual navigation.
+The comparison table wrapper is a named, keyboard-focusable scrolling region.
+
+The real corrected local production root build passed **18/18** representative
+states with zero detected tagged WCAG A/AA violations. At 390px the comparison
+region had a measured client width of 324px, scroll width of 418px, tabIndex 0,
+and an actual keyboard ArrowRight moved scrollLeft from 0 to 32. The gate waits
+for asynchronously rendered comparison data before scanning home. The remaining
+606 incomplete observations are gradient-related color-contrast checks and
+require manual review. This is not a conformance certification or a claim of
+screen-reader or physical-device usability. Exact baseline/candidate receipt
+hashes and per-state counts are recorded in
+`reports/product_accessibility_regression.json`. The pinned accessibility
+script is now part of both hosted static base QA paths; it never ships as
+a runtime dependency.
+
+After the accessibility correction, targeted actual root Chromium navigation
+reruns passed all 12 checks: six home-action/route reloads and touch/keyboard
+directory focus, both synthetic safe-area geometry cases, and three offline
+document/client-click/internal-payload recovery cases. The evaluated lockfile
+npm advisory response reported zero known vulnerabilities at check time; the
+axe script is not included in the static export. The full dual-base hosted
+regression remains required on the new revision.

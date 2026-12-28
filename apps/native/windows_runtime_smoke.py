@@ -133,9 +133,9 @@ async def run(exe: Path, out: Path):
                         await page.get_by_role("button",name="Run next step",exact=True).click()
                         await page.get_by_text("1 of 10 steps executed",exact=False).wait_for(timeout=20000)
                         # Real native click through the shared menu; no external browser navigation.
-                        button=page.get_by_role("button",name="Find a tool")
+                        button=page.get_by_role("button",name="Find tools")
                         if not await button.is_visible():
-                            button=page.get_by_role("button",name="Toggle navigation")
+                            button=page.get_by_role("button",name="Browse tools")
                         await button.click()
                         await page.locator("#tool-search").fill("Project Launcher")
                         link=page.locator('a[data-directory-link="true"][href="/project-launcher/"]')

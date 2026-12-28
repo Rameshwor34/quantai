@@ -1,0 +1,801 @@
+{
+  "schema": "quantai-real-rendered-axe-baseline-v1",
+  "scope": "Automated WCAG A/AA-tagged accessibility checks, representative rendered synthetic routes and directory states; not a WCAG conformance or WCAG-compliant-product claim.",
+  "baseline_commit": "d698da1cdc9377bbb2bf89b43bb32edd6192577f",
+  "root_export_artifact_id": 18038653579,
+  "root_export_sha256": "7d790c02744edaf2c3f43eaaff3c81f2893db5bf882015632daa6bf9fdacfbfb",
+  "browser": "158.0.8127.0",
+  "axe_version": "4.14.1",
+  "axe_package_integrity": "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==",
+  "axe_script_sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+  "baseline_harness_sha256": "bb410f6b67823eec1850926650f3d37805431a3be88c9a320aff6b086abc86c3",
+  "receipt_sha256": "5d460ca475431108aba69977416cf0027e858f7a3a4787ad750c4d873e7747a5",
+  "wcag_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "states_executed": 18,
+  "violation_occurrences": 19,
+  "incomplete_occurrences": 597,
+  "cases": [
+    {
+      "route": "/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 19
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "state": "directory-open",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 28
+        }
+      ]
+    },
+    {
+      "route": "/project-launcher/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 19
+        }
+      ]
+    },
+    {
+      "route": "/source-preflight/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 20
+        }
+      ]
+    },
+    {
+      "route": "/demo-tour/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 21
+        }
+      ]
+    },
+    {
+      "route": "/evidence-desk/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 19
+        }
+      ]
+    },
+    {
+      "route": "/portfolio-tables/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 21
+        }
+      ]
+    },
+    {
+      "route": "/paper-risk/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 21
+        }
+      ]
+    },
+    {
+      "route": "/trial-evaluation/",
+      "width": 390,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 20
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 49
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "state": "directory-open",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 49
+        }
+      ]
+    },
+    {
+      "route": "/project-launcher/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 40
+        }
+      ]
+    },
+    {
+      "route": "/source-preflight/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 44
+        }
+      ]
+    },
+    {
+      "route": "/demo-tour/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 52
+        }
+      ]
+    },
+    {
+      "route": "/evidence-desk/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 38
+        }
+      ]
+    },
+    {
+      "route": "/portfolio-tables/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 50
+        }
+      ]
+    },
+    {
+      "route": "/paper-risk/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 44
+        }
+      ]
+    },
+    {
+      "route": "/trial-evaluation/",
+      "width": 1440,
+      "state": "loaded",
+      "httpStatus": 200,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "node_count": 1
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "node_count": 43
+        }
+      ]
+    }
+  ],
+  "representative_findings": [
+    {
+      "route": "/",
+      "width": 390,
+      "state": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".lg\\:hidden"
+              ],
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" aria-label=\"Toggle navigation\" aria-controls=\"mobile-navigation\" aria-expanded=\"false\" class=\"ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "state": "directory-open",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".lg\\:hidden"
+              ],
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" aria-label=\"Toggle navigation\" aria-controls=\"mobile-navigation\" aria-expanded=\"true\" class=\"ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden\">"
+            }
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".overflow-x-auto.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+              "html": "<div class=\"overflow-x-auto mt-3\">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "state": "loaded",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".border-risk\\/30"
+              ],
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" aria-label=\"Find a tool\" aria-controls=\"mobile-navigation\" aria-expanded=\"false\" class=\"hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block\">Find tools</button>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "state": "directory-open",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".border-risk\\/30"
+              ],
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "html": "<button type=\"button\" aria-label=\"Find a tool\" aria-controls=\"mobile-navigation\" aria-expanded=\"true\" class=\"hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block\">Find tools</button>"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/dequelabs/axe-core",
+    "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md",
+    "https://www.w3.org/WAI/test-evaluate/",
+    "https://www.w3.org/WAI/WCAG22/Understanding/conformance"
+  ],
+  "candidate_root": {
+    "scope": "Actual local root production static export of the corrective source changes; no customer data, no production deployment. Axe checks explicitly disable service workers so app runtime cache behavior is tested independently by the existing browser gate.",
+    "browser": "158.0.8127.0",
+    "axe_version": "4.14.1",
+    "axe_sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+    "receipt_sha256": "029ec309e768193ae6bea208d826d5f6ea9b3d91b1c4c92dc299331ddb747b4e",
+    "harness_sha256": "0a163d8d12234ffaca8d309aea2dd50acdbbf592a98ae8753d73aa41a7c351d0",
+    "states_executed": 18,
+    "states_passed": 18,
+    "detected_violation_occurrences": 0,
+    "incomplete_occurrences": 606,
+    "keyboard_table_after_directory_close": {
+      "client": 324,
+      "scroll": 418,
+      "tabIndex": 0,
+      "scrollLeft": 32
+    },
+    "cases": [
+      {
+        "route": "/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 28
+          }
+        ],
+        "passed_rule_count": 32
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "state": "directory-open",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 28
+          }
+        ],
+        "passed_rule_count": 33
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 19
+          }
+        ],
+        "passed_rule_count": 24
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 20
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 21
+          }
+        ],
+        "passed_rule_count": 24
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 19
+          }
+        ],
+        "passed_rule_count": 30
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 21
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 21
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 390,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 20
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 49
+          }
+        ],
+        "passed_rule_count": 31
+      },
+      {
+        "route": "/",
+        "width": 1440,
+        "state": "directory-open",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 49
+          }
+        ],
+        "passed_rule_count": 33
+      },
+      {
+        "route": "/project-launcher/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 40
+          }
+        ],
+        "passed_rule_count": 24
+      },
+      {
+        "route": "/source-preflight/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 44
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 52
+          }
+        ],
+        "passed_rule_count": 24
+      },
+      {
+        "route": "/evidence-desk/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 38
+          }
+        ],
+        "passed_rule_count": 30
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 50
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 44
+          }
+        ],
+        "passed_rule_count": 25
+      },
+      {
+        "route": "/trial-evaluation/",
+        "width": 1440,
+        "state": "loaded",
+        "httpStatus": 200,
+        "violations": 0,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "node_count": 43
+          }
+        ],
+        "passed_rule_count": 25
+      }
+    ],
+    "limits": "The candidate waits for the actual asynchronously populated comparison table before scanning home (baseline first loaded scan preceded table population), and blocks service workers to isolate accessibility. Remaining gradient-related color-contrast incomplete observations require human review; no automated claim of WCAG conformance or screen-reader usability.",
+    "targeted_navigation_receipts": {
+      "landing": {
+        "sha256": "878ff80a199e05cab7f3c4447ec108ce7d0d7da161c51a2fff4036611091dcc9",
+        "passed": 7,
+        "modes": [
+          "home-action-and-reload",
+          "home-action-and-reload",
+          "home-action-and-reload",
+          "home-action-and-reload",
+          "home-action-and-reload",
+          "home-action-and-reload",
+          "touch-keyboard-directory-focus"
+        ]
+      },
+      "safe": {
+        "sha256": "f185667a8c954e2d85edab4a86ce2ddafb61a065d3d48ee69875993feb36d162",
+        "passed": 2,
+        "modes": [
+          "synthetic-safe-area-geometry",
+          "synthetic-safe-area-geometry"
+        ]
+      },
+      "offline": {
+        "sha256": "211e4bc483ea97166a3a931d0b6b14c8248b3d8a27576751716d672b783e4509",
+        "passed": 3,
+        "modes": [
+          "web-offline-document-recovery",
+          "web-offline-client-click-recovery",
+          "web-router-payload-document-recovery"
+        ]
+      }
+    },
+    "npm_audit": {
+      "receipt_sha256": "00d05cf4f1918b949d5d628083e98c910da65997ee21cfdab67eef96516e9c7e",
+      "reported_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "scope": "npm advisory response for the evaluated lockfile, not proof of absence of vulnerabilities."
+    },
+    "axe_bundled_in_static_export": false
+  }
+}

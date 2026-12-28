@@ -25,7 +25,7 @@ export default function SiteHeader(){
   window.addEventListener("resize",measure);
   return()=>{observer?.disconnect();window.removeEventListener("resize",measure);document.documentElement.style.removeProperty("--qa-header-content-height");};
  },[]);
- function restoreTrigger(){if(menuButton.current?.getClientRects().length){menuButton.current?.focus({preventScroll:true});return;}const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[aria-label="Toggle navigation"],button[aria-label="Find a tool"]')??[]).find(b=>b.getClientRects().length>0);alternate?.focus({preventScroll:true});}
+ function restoreTrigger(){if(menuButton.current?.getClientRects().length){menuButton.current?.focus({preventScroll:true});return;}const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[data-directory-trigger]')??[]).find(b=>b.getClientRects().length>0);alternate?.focus({preventScroll:true});}
  function close(restore=false){directoryOpen.current=false;setOpen(false);setGroup(null);setQuery("");setMode(null);if(restore)restoreTrigger();}
  function disclose(e:MouseEvent<HTMLButtonElement>,selected:Group|null){
   if(open&&group===selected){close(true);return;}
@@ -79,13 +79,13 @@ export default function SiteHeader(){
      <span className="relative flex h-7 w-7 items-center justify-center rounded-md border border-money/40 bg-money/10"><span className="h-2 w-2 rounded-full bg-money shadow-[0_0_10px_rgba(245,182,66,0.9)]"/></span>
      <span className="flex flex-col leading-none"><span className="text-[15px] font-semibold tracking-tight text-mist">Quant<span className="text-money">AI</span></span><span className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-faint">research terminal</span></span>
     </Link>
-    <button type="button" aria-label="Toggle navigation" aria-controls="mobile-navigation" aria-expanded={open} onClick={e=>open?close(true):disclose(e,null)} className="ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden">
+    <button type="button" data-directory-trigger="mobile" aria-controls="mobile-navigation" aria-expanded={open} onClick={e=>open?close(true):disclose(e,null)} className="ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden">
      <span>{open?"Close tools":"Browse tools"}</span>
     </button>
     <nav aria-label="Tool categories" className="ml-auto hidden items-center gap-1 lg:flex">
      {GROUPS.map(g=><button key={g} type="button" aria-controls="mobile-navigation" aria-expanded={open&&group===g} data-current-group={active?.group===g?"true":"false"} onClick={e=>disclose(e,g)} className={"rounded-md border px-2.5 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-money "+(active?.group===g?"border-money/35 bg-money/10 text-money":"border-transparent text-muted hover:border-white/10 hover:text-mist")}>{g}<span aria-hidden="true" className="ml-1 text-xs">▾</span></button>)}
     </nav>
-    <button type="button" aria-label="Find a tool" aria-controls="mobile-navigation" aria-expanded={open&&group===null} onClick={e=>disclose(e,null)} className="hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block">Find tools</button>
+    <button type="button" data-directory-trigger="desktop" aria-controls="mobile-navigation" aria-expanded={open&&group===null} onClick={e=>disclose(e,null)} className="hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block">Find tools</button>
    </div>
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/[0.05] py-1.5 text-[11px] text-muted">
     <div className="min-w-0"><span className="text-faint">{active?.group??"Research"} / </span><span aria-current="page" className="font-medium text-mist">{active?.label??"Current page"}</span></div>

@@ -3375,5 +3375,718 @@
       }
     ],
     "scope": "Three XCUITest attachment creation events logged; actual PNGs unavailable because timeout prevented XCResult finalization. Independent home gate artifact separate. No full UI test pass or accepted screenshot evidence for the three attachments."
+  },
+  "android_actual_full_receipt_18037998272": {
+    "commit": "9c766b2e6f2013c9b8b71e088d2be350e81e00ec",
+    "run_id": 52265273945,
+    "job_id": 161635334540,
+    "artifact_id": 18037998272,
+    "zip_sha256": "b7ab4a9c0c05a7077934b51a081d7b7738c6a914acc9c6907c336711d7d6e446",
+    "runtime_receipt_sha256": "e55310410b2ae39c5439df913bc03c707b8a845da61cc7980f7596aad98b8f87",
+    "build_receipt_sha256": "5c28fce46a19c564d476173707a42b229e386ae67d6b8ca62489e180ebe4a2e6",
+    "all_frame_hashes_and_pixel_metrics_independently_recomputed": true,
+    "receipt": {
+      "schema": "quantai-android-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+      "stages": [
+        "avd_created",
+        "emulator_booted",
+        "preview_installed",
+        "preview_launched"
+      ],
+      "checks": [
+        {
+          "screen": "home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "2f98de33c2d7b90d3c793bc2d0a0d213b1b3be7a69467202304daa3a291b43e0",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": [],
+          "navigation_label_bounds": [
+            758,
+            159,
+            1042,
+            259
+          ]
+        },
+        {
+          "screen": "guided",
+          "marker": "Guided Rehearsal",
+          "marker_bounds": [
+            199,
+            304,
+            430,
+            340
+          ],
+          "screenshot_sha256": "8d6be1520e74ed19d28c759cd3c2a5232daa3d7f1b70bfc6f3ef7363f08944b9",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 98,
+            "dark_fraction": 0.915365,
+            "light_fraction": 0.02162,
+            "dominant_bin_fraction": 0.516059
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            312,
+            1161
+          ]
+        },
+        {
+          "screen": "guided-result",
+          "marker": "1 of 10 steps executed",
+          "marker_bounds": [
+            84,
+            1330,
+            829,
+            1375
+          ],
+          "screenshot_sha256": "01b51dcbb280f8bcfb3209cae81c3dec6e535337f8243aa06c67d25947df8e51",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 80,
+            "dark_fraction": 0.906548,
+            "light_fraction": 0.018609,
+            "dominant_bin_fraction": 0.704264
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            265,
+            2122
+          ]
+        },
+        {
+          "screen": "back-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "f414e39b76a41d18a4d9e1cb496bd7148c3d7d61a8c2df83200fefbcbf4c1fd9",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "project",
+          "marker": "Project Launcher",
+          "marker_bounds": [
+            199,
+            304,
+            422,
+            340
+          ],
+          "screenshot_sha256": "d6ce5b855543a70e94d4caed5918b44ab4dcbbfa934ec600b41e78528fb336c2",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 90,
+            "dark_fraction": 0.925239,
+            "light_fraction": 0.016981,
+            "dominant_bin_fraction": 0.377333
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            753,
+            1161
+          ]
+        },
+        {
+          "screen": "project-result",
+          "marker": "Generated sample identity confirmed",
+          "marker_bounds": [
+            84,
+            2033,
+            997,
+            2141
+          ],
+          "screenshot_sha256": "254e7c5ae49bcea61e14902f5454578ffe464e99a414e53c08e6d1a6f178e9bb",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 79,
+            "dark_fraction": 0.93674,
+            "light_fraction": 0.012343,
+            "dominant_bin_fraction": 0.618924
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            372,
+            1843
+          ]
+        },
+        {
+          "screen": "local-receipt-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "f23c592edd0c3ad3f55b1f9a494ea7d48ee619a5cc5e1d732e854b3f0456747d",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-preflight",
+          "marker": "Source Preflight Review",
+          "marker_bounds": [
+            194,
+            304,
+            504,
+            340
+          ],
+          "screenshot_sha256": "23d364900a6acc40ac2f7747e132d5d1f4373f7521a9f91f42caca6a6f3357d3",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 92,
+            "dark_fraction": 0.922987,
+            "light_fraction": 0.018636,
+            "dominant_bin_fraction": 0.331787
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-selected",
+          "marker": [
+            "Receipt selected",
+            "Receipt selected (256 KiB max)"
+          ],
+          "marker_bounds": [
+            118,
+            1942,
+            963,
+            1986
+          ],
+          "screenshot_sha256": "be5384d70c5004f65aafe3739ae836844b26e6a8e37f9a93ea2d81c289e45a28",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 91,
+            "dark_fraction": 0.922309,
+            "light_fraction": 0.018582,
+            "dominant_bin_fraction": 0.329698
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-reviewed",
+          "marker": "Receipt reviewed locally; original source not recomputed.",
+          "marker_bounds": [
+            84,
+            1356,
+            997,
+            1464
+          ],
+          "screenshot_sha256": "0632195e75d8aafd9ce3689c6bbe870f8aaee9228fa23ac7b677f21be0903cc4",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 71,
+            "dark_fraction": 0.944227,
+            "light_fraction": 0.013726,
+            "dominant_bin_fraction": 0.61575
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-cleared",
+          "marker": "No receipt selected",
+          "marker_bounds": [
+            118,
+            590,
+            963,
+            634
+          ],
+          "screenshot_sha256": "bfc4fa21980749379f2cea6a501b96b507c36e161b55196e8c93cad1b0359c8c",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 53,
+            "dark_fraction": 0.950521,
+            "light_fraction": 0.010091,
+            "dominant_bin_fraction": 0.445882
+          },
+          "rejected_frames": []
+        }
+      ],
+      "emulator_version": [
+        "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+      ],
+      "image_revision": [
+        "Pkg.Revision=2"
+      ],
+      "api_level": 35,
+      "webview_provider": [
+        "Current WebView Update Service state",
+        "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+        "  Minimum targetSdkVersion: 33"
+      ],
+      "display_pixels": [
+        1080,
+        2400
+      ],
+      "before_native_back_foreground": "preview",
+      "after_native_back_foreground": "preview",
+      "navigation_passed": true,
+      "local_receipt_gate": {
+        "passed": true,
+        "stages": [
+          "exact_generated_fixture_staged",
+          "system_document_picker_opened",
+          "exact_file_selected_from_system_picker",
+          "separately_known_fixture_pin_entered",
+          "local_receipt_review_confirmed",
+          "local_result_cleared"
+        ],
+        "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+        "picker_package": "com.android.documentsui",
+        "pin_edit_class": "android.widget.EditText",
+        "pin_edit_bounds": [
+          84,
+          2120,
+          997,
+          2222
+        ],
+        "pin_value_visible_in_accessibility": false
+      },
+      "emulator_cleanup": "complete"
+    }
+  },
+  "android_actual_full_receipt_18039481214": {
+    "commit": "d698da1cdc9377bbb2bf89b43bb32edd6192577f",
+    "run_id": 52267715466,
+    "job_id": 161639576583,
+    "artifact_id": 18039481214,
+    "zip_sha256": "2ed6330827cbcefc515a756b61860ef4e884e50c0bd17781e647f6bd371b55ac",
+    "runtime_receipt_sha256": "3b571a25c49eb7ed36d6bc67f671c28592cdc60c949fcdc6dad7d3bc1b9e3c57",
+    "build_receipt_sha256": "b736ef299f505ac56250114b4ea782660ffeec483339a757b24ee4f2a0d3e3bb",
+    "all_frame_hashes_and_pixel_metrics_independently_recomputed": true,
+    "receipt": {
+      "schema": "quantai-android-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+      "stages": [
+        "avd_created",
+        "emulator_booted",
+        "preview_installed",
+        "preview_launched"
+      ],
+      "checks": [
+        {
+          "screen": "home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "afd9fcd493af79eec76bdc28f1ea40a26ad28383d79c3475565ab099cc0cf622",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": [],
+          "navigation_label_bounds": [
+            758,
+            159,
+            1042,
+            259
+          ]
+        },
+        {
+          "screen": "guided",
+          "marker": "Guided Rehearsal",
+          "marker_bounds": [
+            199,
+            304,
+            430,
+            340
+          ],
+          "screenshot_sha256": "a111d4093ccfbf3a05c3b1dbe84ce5f336d7e6af2bfe5ab283245f07bee4ff21",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 98,
+            "dark_fraction": 0.915365,
+            "light_fraction": 0.02162,
+            "dominant_bin_fraction": 0.516059
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            312,
+            1161
+          ]
+        },
+        {
+          "screen": "guided-result",
+          "marker": "1 of 10 steps executed",
+          "marker_bounds": [
+            84,
+            1558,
+            829,
+            1603
+          ],
+          "screenshot_sha256": "d7447c13d033c05c9fb3799d1f8cd3202fffce963cf9446fc948354edd22fcb8",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 80,
+            "dark_fraction": 0.914171,
+            "light_fraction": 0.017632,
+            "dominant_bin_fraction": 0.698649
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            265,
+            2122
+          ]
+        },
+        {
+          "screen": "back-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "ca6bc30635e68140d3d2391382826918bce01f983dca2da33d78f3e284592d79",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "project",
+          "marker": "Project Launcher",
+          "marker_bounds": [
+            199,
+            304,
+            422,
+            340
+          ],
+          "screenshot_sha256": "357c44d2abc0e46240000f12cb6d896edd1863ba30a50043f0909a6f7da6d1f2",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 90,
+            "dark_fraction": 0.925239,
+            "light_fraction": 0.016981,
+            "dominant_bin_fraction": 0.377333
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            753,
+            1161
+          ]
+        },
+        {
+          "screen": "project-result",
+          "marker": "Generated sample identity confirmed",
+          "marker_bounds": [
+            84,
+            2089,
+            997,
+            2196
+          ],
+          "screenshot_sha256": "9eae8db71362a35f1b1d726512b7ae02280c2b897b383e3d2955b9185750f8bb",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 82,
+            "dark_fraction": 0.935357,
+            "light_fraction": 0.011746,
+            "dominant_bin_fraction": 0.591553
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            372,
+            1898
+          ]
+        },
+        {
+          "screen": "local-receipt-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "42078256cfba953be8ff6c0799ebb2ce0875046b7251cfa8c7fdfb752a445023",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-preflight",
+          "marker": "Source Preflight Review",
+          "marker_bounds": [
+            194,
+            304,
+            504,
+            340
+          ],
+          "screenshot_sha256": "40ee81577fa416f4a156b8ad067a2f6b4e33171cb826c47a507013f7e4ae7e2a",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 92,
+            "dark_fraction": 0.921143,
+            "light_fraction": 0.018636,
+            "dominant_bin_fraction": 0.337728
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-selected",
+          "marker": [
+            "Receipt selected",
+            "Receipt selected (256 KiB max)"
+          ],
+          "marker_bounds": [
+            118,
+            1942,
+            963,
+            1986
+          ],
+          "screenshot_sha256": "3d913b81e7e739c996989ff1f4b35352c2acff6ffeeb29c74abeed2c9ac61468",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 91,
+            "dark_fraction": 0.920464,
+            "light_fraction": 0.018582,
+            "dominant_bin_fraction": 0.335639
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-reviewed",
+          "marker": "Receipt reviewed locally; original source not recomputed.",
+          "marker_bounds": [
+            84,
+            1745,
+            997,
+            1852
+          ],
+          "screenshot_sha256": "a0fa283d1d2a179624f3c54a1da8f888501eb5380bb572e087208521c9162adb",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 51,
+            "dark_fraction": 0.940457,
+            "light_fraction": 0.010959,
+            "dominant_bin_fraction": 0.599121
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-cleared",
+          "marker": "No receipt selected",
+          "marker_bounds": [
+            118,
+            884,
+            963,
+            928
+          ],
+          "screenshot_sha256": "8fe03b7d8fbf1bfa4830c8d38d0d31d5b45244bf4f4461f516c9922965d8a602",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 52,
+            "dark_fraction": 0.940131,
+            "light_fraction": 0.011013,
+            "dominant_bin_fraction": 0.598768
+          },
+          "rejected_frames": []
+        }
+      ],
+      "emulator_version": [
+        "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+      ],
+      "image_revision": [
+        "Pkg.Revision=2"
+      ],
+      "api_level": 35,
+      "webview_provider": [
+        "Current WebView Update Service state",
+        "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+        "  Minimum targetSdkVersion: 33"
+      ],
+      "display_pixels": [
+        1080,
+        2400
+      ],
+      "before_native_back_foreground": "preview",
+      "after_native_back_foreground": "preview",
+      "navigation_passed": true,
+      "local_receipt_gate": {
+        "passed": true,
+        "stages": [
+          "exact_generated_fixture_staged",
+          "system_document_picker_opened",
+          "exact_file_selected_from_system_picker",
+          "separately_known_fixture_pin_entered",
+          "enabled_review_action_tapped",
+          "local_receipt_review_confirmed",
+          "local_result_cleared"
+        ],
+        "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+        "picker_package": "com.android.documentsui",
+        "pin_edit_class": "android.widget.EditText",
+        "pin_edit_bounds": [
+          84,
+          2215,
+          997,
+          2276
+        ],
+        "observed_pin_lengths": [
+          16,
+          32,
+          48,
+          64
+        ],
+        "pin_value_visible_in_accessibility": true
+      },
+      "emulator_cleanup": "complete"
+    }
   }
 }

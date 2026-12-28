@@ -174,5 +174,235 @@
         }
       ]
     }
+  },
+  "hosted_complete_browser_52267715466": {
+    "commit": "d698da1cdc9377bbb2bf89b43bb32edd6192577f",
+    "job_id": 161636716289,
+    "run_id": 52267715466,
+    "navigation_passed": 356,
+    "workflow_passed": 20,
+    "scopes": {
+      "scoped": {
+        "artifact_id": 18036694850,
+        "zip_sha256": "6c4698c0a79e97b4aeaed2c258a54460b4b1cda7cf89db2913317a677a502693",
+        "navigation_json_sha256": "e8961b715ec81fafb9305e5012a401fb9588c95692eff5aa2f8150a6eff6efc1",
+        "workflow_json_sha256": "697b15caae381929d58803f014ceb146975984df31199ace6a79e8c42cfd677d",
+        "base": "/quantai/app/",
+        "browser": "151.0.7922.34",
+        "navigation_passed": 178,
+        "workflow_passed": 10,
+        "narrow_320_routes_passed": 41,
+        "actual_web_recovery": [
+          {
+            "mode": "web-offline-document-recovery",
+            "worker": {
+              "scope": "http://127.0.0.1:45751/quantai/app/",
+              "script": "http://127.0.0.1:45751/quantai/app/quantai-offline-worker.js",
+              "cacheNames": []
+            },
+            "offline_status": 503,
+            "retry_status": 200,
+            "online_unknown_status": 404,
+            "issues": []
+          },
+          {
+            "mode": "web-offline-client-click-recovery",
+            "offline_main_document_responses": [
+              503
+            ],
+            "offline_final_path": "/quantai/app/project-launcher/",
+            "retry_status": 200,
+            "issues": []
+          },
+          {
+            "mode": "web-router-payload-document-recovery",
+            "online_status": 200,
+            "online_path": "/quantai/app/project-launcher/",
+            "offline_status": 503,
+            "offline_path": "/quantai/app/project-launcher/",
+            "retry_status": 200,
+            "issues": []
+          }
+        ],
+        "actual_pin_workflows": [
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 901,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 973,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      },
+      "root": {
+        "artifact_id": 18039990562,
+        "zip_sha256": "d83530350988e28c7d32339846aa7fdf2c54ddc9334fe3209fb57dc40ec989f3",
+        "navigation_json_sha256": "6b6633d5be83ee0a77a61449077da7e11fc020caed159a45de9c96b96019f5f7",
+        "workflow_json_sha256": "f7f9272e32317fe5cb21cd43cdc7d0a87da313c3ec5431a2131e5be98577e089",
+        "base": "/",
+        "browser": "151.0.7922.34",
+        "navigation_passed": 178,
+        "workflow_passed": 10,
+        "narrow_320_routes_passed": 41,
+        "actual_web_recovery": [
+          {
+            "mode": "web-offline-document-recovery",
+            "worker": {
+              "scope": "http://127.0.0.1:40973/",
+              "script": "http://127.0.0.1:40973/quantai-offline-worker.js",
+              "cacheNames": []
+            },
+            "offline_status": 503,
+            "retry_status": 200,
+            "online_unknown_status": 404,
+            "issues": []
+          },
+          {
+            "mode": "web-offline-client-click-recovery",
+            "offline_main_document_responses": [
+              503
+            ],
+            "offline_final_path": "/project-launcher/",
+            "retry_status": 200,
+            "issues": []
+          },
+          {
+            "mode": "web-router-payload-document-recovery",
+            "online_status": 200,
+            "online_path": "/project-launcher/",
+            "offline_status": 503,
+            "offline_path": "/project-launcher/",
+            "retry_status": 200,
+            "issues": []
+          }
+        ],
+        "actual_pin_workflows": [
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 902,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 969,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    }
+  },
+  "local_concurrent_root_repeat": {
+    "receipt_sha256": "2ed6690a4b356513d4fa5a00f4305c957cc991c4eff95fe5e8ac1af76e62294a",
+    "passed": 134,
+    "total": 139,
+    "failures": [
+      {
+        "route": "/trial-evaluation/",
+        "width": 390,
+        "mode": "direct",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": [
+          "browser-exception: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:46191/trial-evaluation/\", waiting until \"load\"\n"
+        ]
+      },
+      {
+        "route": "/portfolio-tables/",
+        "width": 1440,
+        "mode": "direct",
+        "status": 200,
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": [
+          "browser-exception: Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#content h1\").first to be visible\n"
+        ]
+      },
+      {
+        "route": "/paper-risk/",
+        "width": 1440,
+        "mode": "direct",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": [
+          "browser-exception: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:46191/paper-risk/\", waiting until \"load\"\n"
+        ]
+      },
+      {
+        "route": "/demo-tour/",
+        "width": 390,
+        "mode": "direct",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": [
+          "browser-exception: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:46191/demo-tour/\", waiting until \"load\"\n"
+        ]
+      },
+      {
+        "mode": "directory-click",
+        "issues": [
+          "direct-heading-baseline-incomplete"
+        ]
+      }
+    ],
+    "scope": "Local repeat while independent Next build was running; timeouts and incomplete direct-heading baseline retained. Cause not established. Exact hosted root later passed full suite."
   }
 }

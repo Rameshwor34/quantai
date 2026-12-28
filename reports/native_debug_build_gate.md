@@ -306,3 +306,24 @@ observed 0/16/32/48/64 app-rendered character counts, invalid-format disabling,
 the actual enabled control, matching generated receipt review and clearing, zero
 offline HTTP requests and unchanged browser storage. This verifies the shared
 web input controls, not the Android native keyboard or system-picker rerun.
+
+### Actual Android complete local receipt gate
+
+[Run 52265273945, job 161635334540](https://github.com/Rameshwor34/quantai/actions/runs/52265273945)
+on `9c766b2` completed the exact file-picker/local-receipt gate as well as all six
+navigation screens; artifact 18037998272. The newer [run 52267715466, job
+161639576583](https://github.com/Rameshwor34/quantai/actions/runs/52267715466) on
+`d698da1` repeated **all 11** rendered checkpoints and the real Android system
+document chooser. The exact synthetic diagnostic bytes were staged, selected in
+DocumentsUI, and the actual app/UI value and incremental lengths 16/32/48/64
+verified. The actual enabled review button was tapped; the exact local review
+was confirmed and cleared. Both emulator cleanups completed. All 22 screenshot
+hashes and pixel metrics were independently recomputed from downloaded artifacts.
+The complete structured receipts and artifact/JSON hashes are preserved in
+`reports/native_hosted_debug_evidence.json`. This is Android API35 debug emulator
+evidence only; no physical-device, signed store distribution, purchasing,
+customer-file, or screen-reader conclusion follows.
+
+The newer Windows job 161639576707 cleared source verification and compiled a
+native debug executable, entering the actual UI Automation step. The complete
+Windows interaction and iOS XCUITest outcomes are not yet established here.

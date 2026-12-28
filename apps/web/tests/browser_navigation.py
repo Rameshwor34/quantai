@@ -125,7 +125,7 @@ async def run(args, origin):
                     if not page.url.startswith(origin + base) or page.url.rstrip("/") == target.rstrip("/"):
                         await page.goto(origin + base, wait_until="networkidle")
                     layout_before = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
-                    button = page.get_by_role("button", name="Toggle navigation" if width < 1024 else "Find a tool")
+                    button = page.get_by_role("button", name=("Toggle navigation" if width < 1024 else "Find a tool") if args.baseline else ("Browse tools" if width < 1024 else "Find tools"), exact=True)
                     await button.click()
                     await page.locator("#mobile-navigation").wait_for(state="visible")
                     layout_after = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
@@ -245,10 +245,12 @@ async def run(args, origin):
         issues = []
         try:
             await page.goto(origin + base,wait_until="networkidle")
-            trigger = page.get_by_role("button",name="Toggle navigation")
+            trigger = page.locator('button[data-directory-trigger="mobile"]')
+            await page.get_by_role("button",name="Browse tools",exact=True).wait_for(state="visible")
             before = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
             await trigger.tap()
             await page.locator("#mobile-navigation").wait_for(state="visible")
+            await page.get_by_role("button",name="Close tools",exact=True).wait_for(state="visible")
             await page.wait_for_timeout(150)
             after = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
             if abs(after-before)>2:
@@ -257,6 +259,7 @@ async def run(args, origin):
                 issues.append("touch-open-focused-search")
             await page.locator("#mobile-navigation").evaluate("element => element.scrollTop = element.scrollHeight")
             await trigger.tap()
+            await page.get_by_role("button",name="Browse tools",exact=True).wait_for(state="visible")
             await trigger.focus()
             await page.keyboard.press("Space")
             await page.locator("#tool-search").wait_for(state="visible")
@@ -295,7 +298,7 @@ async def run(args, origin):
                 record["header_measurement"]=measure
                 if abs(measure["measured"]-measure["actual"])>=1:
                     issues.append("header-measurement-not-reconciled")
-                trigger=page.get_by_role("button",name="Toggle navigation")
+                trigger=page.get_by_role("button",name="Browse tools",exact=True)
                 brand=page.locator('header a:not([data-directory-link])[href="'+base+'"]')
                 controls=[await trigger.bounding_box(),await brand.bounding_box()]
                 record["header_controls"]=controls
