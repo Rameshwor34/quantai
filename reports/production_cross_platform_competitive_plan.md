@@ -246,3 +246,34 @@ and release activation. Native npm audit returned zero known advisories for the 
 packages as checked on 2026-12-28; this does not cover native SDK/Rust/Gradle runtime risks.
 The repository size guard reported 0.971 GB, below 10 GB; no original public artifacts changed.
 The new combined hosted CI must pass before a release/merge decision.
+
+### Web-only connection-loss recovery (candidate)
+
+A failure to open a research route should not show an empty browser error or masquerade as
+current financial evidence. The web build now registers a narrowly scoped, network-first
+service worker on normal HTTPS web hosts (plus the isolated HTTP test loopback) only. The
+native Capacitor/Tauri host protocols, local hostnames and runtime hints are excluded.
+The worker intercepts only same-origin top-level GET document navigations inside the exact
+manifest base, requests the network without browser cache reuse, preserves actual online
+responses (including genuine 404/503), and returns an evidence-free branded status-503
+document only on failed network transport. The recovery card is responsive, keyboard
+focusable, contains explicit retry and home actions and explains that a previous file or
+calculation is not restored. Its form has no input fields. No Cache Storage, background
+sync, raw/private files, token/user data, resource caching or stale financial data is added.
+This is offline **recovery after worker activation**, not offline access to arbitrary
+web research pages or a completed PWA-install/store/product acceptance.
+
+The design follows the [ServiceWorker fetch event](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/fetch_event)
+and [Fetch Standard](https://fetch.spec.whatwg.org/) and uses browser-enforced local scope.
+The static publisher and root-native stage now reject missing or altered worker bytes
+relative to the reviewed public source, while the native runtime guard prevents registration.
+Local executable Node tests validate actual worker event handling on root and Pages scopes,
+network-failure status/recovery markup, genuine online 404/503 passthrough, same-origin
+path/method/document constraints, no worker storage access, and native deny conditions.
+Twenty local publication/native-stage pytest cases, browser handler unit test, JavaScript
+syntax/Node unit checks and full Ruff passed. A new real Chromium scenario on **both**
+root and Pages exports requires actual registration and scope, empty Cache Storage,
+offline Project Launcher document recovery, visible controls with no horizontal overflow,
+online retry to the real Project Launcher and unmasked actual 404.
+The official hosted browser build and actual scenario results remain pending; no
+production deployment or native-preview acceptance is inferred from mocked worker tests.

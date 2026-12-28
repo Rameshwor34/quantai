@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 NATIVE = Path(__file__).resolve().parent
 ROOT = NATIVE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from publish_site import ALLOWED, PAGES, _StaticAssets, check_install_manifest  # noqa: E402
+from publish_site import ALLOWED, PAGES, _StaticAssets, check_install_manifest, check_recovery_worker  # noqa: E402
 
 STAGE = NATIVE / "web"
 RECEIPT = NATIVE / ".web-stage-receipt.json"
@@ -53,10 +53,11 @@ def inventory(root: Path) -> dict[str, dict[str, int | str]]:
 def validate_root(source: Path) -> dict:
     files = inventory(source)
     allowed_roots = {"_next", "data", "icons", "404", *PAGES,
-                     "index.html", "index.txt", "404.html", "manifest.webmanifest", "icon.svg"}
+                     "index.html", "index.txt", "404.html", "manifest.webmanifest", "icon.svg", "quantai-offline-worker.js"}
     if any(path.split("/", 1)[0] not in allowed_roots for path in files):
         raise ValueError("unexpected root preview artifact")
     check_install_manifest(source, "")
+    check_recovery_worker(source)
     for page in PAGES:
         html = (source / page / "index.html").read_text(encoding="utf-8")
         parser = _StaticAssets()

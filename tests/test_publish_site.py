@@ -117,3 +117,17 @@ def test_project_root_404_uses_exported_recovery(tmp_path):
     source.write_text("broken")
     with pytest.raises(ValueError, match="missing terminal link"):
         mod.copy_project_404(app, tmp_path)
+
+
+def test_reviewed_recovery_worker_bytes_required(tmp_path):
+    mod = load("publish_site")
+    name = "quantai-offline-worker.js"
+    source = ROOT / "apps" / "web" / "public" / name
+    with pytest.raises(ValueError, match="recovery worker"):
+        mod.check_recovery_worker(tmp_path)
+    target = tmp_path / name
+    target.write_bytes(source.read_bytes())
+    mod.check_recovery_worker(tmp_path)
+    target.write_bytes(source.read_bytes() + b"// changed")
+    with pytest.raises(ValueError, match="recovery worker"):
+        mod.check_recovery_worker(tmp_path)

@@ -3,6 +3,7 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PrivateWorkspaceBoundary from "@/components/PrivateWorkspaceBoundary";
+import WebConnectionRecovery from "@/components/WebConnectionRecovery";
 
 export const metadata: Metadata = {
   title: { default: "Backtest Lab · QuantAI", template: "%s · QuantAI" },
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <WebConnectionRecovery />
         <div className="qa-app-shell flex min-h-screen flex-col">
           <SiteHeader />
           <div id="content" tabIndex={-1} className="flex-1 outline-none"><PrivateWorkspaceBoundary>{children}</PrivateWorkspaceBoundary></div>

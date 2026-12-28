@@ -407,6 +407,50 @@ async def run(args, origin):
                 if not valid or len(icons) != 3 or manifest["display"] != "standalone":
                     issues.append("manifest-invalid")
 
+            async def verify_offline_recovery(page,record,issues):
+                await page.goto(origin + base,wait_until="networkidle")
+                await page.wait_for_function("navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith('quantai-offline-worker.js')",timeout=20000)
+                policy=await page.evaluate("""async () => ({
+                  scope:(await navigator.serviceWorker.ready).scope,
+                  script:navigator.serviceWorker.controller.scriptURL,
+                  cacheNames:await caches.keys()
+                })""")
+                record["worker"]=policy
+                if policy["scope"]!=origin+base or policy["script"]!=origin+base+"quantai-offline-worker.js" or policy["cacheNames"]:
+                    issues.append("worker-scope-or-storage-invalid")
+                target=origin+base+"project-launcher/"
+                await page.context.set_offline(True)
+                try:
+                    response=await page.goto(target,wait_until="domcontentloaded",timeout=25000)
+                    record["offline_status"]=response.status if response else None
+                    await page.get_by_role("heading",name="Connection unavailable",exact=True).wait_for(state="visible")
+                    retry=page.get_by_role("button",name="Retry this page",exact=True)
+                    home=page.get_by_role("link",name="Return to research home",exact=True)
+                    if record["offline_status"]!=503 or await home.get_attribute("href")!=base or not await retry.is_visible():
+                        issues.append("offline-recovery-document-invalid")
+                    if await page.locator("script,iframe").count() or await page.locator("[data-route-state]").count():
+                        issues.append("unexpected-offline-app-or-script")
+                    if await page.evaluate("document.documentElement.scrollWidth>innerWidth+2"):
+                        issues.append("offline-recovery-overflow")
+                    if await page.evaluate("caches.keys()"):
+                        issues.append("offline-worker-cached-content")
+                    if args.screenshots:
+                        await page.screenshot(path=str(args.screenshots / "offline-recovery-390.png"))
+                finally:
+                    await page.context.set_offline(False)
+                async with page.expect_navigation(wait_until="networkidle",timeout=25000) as navigation:
+                    await page.get_by_role("button",name="Retry this page",exact=True).click()
+                recovered=await navigation.value
+                record["retry_status"]=recovered.status if recovered else None
+                await page.get_by_role("heading",name="Project Launcher",exact=True).wait_for(state="visible")
+                if record["retry_status"]!=200 or await page.evaluate("caches.keys()"):
+                    issues.append("offline-retry-failed-or-cached")
+                unknown=await page.goto(origin+base+"unknown-test-route/",wait_until="networkidle")
+                record["online_unknown_status"]=unknown.status if unknown else None
+                await page.get_by_role("heading",name="This research tool wasn't found").wait_for(state="visible")
+                if record["online_unknown_status"]!=404:
+                    issues.append("worker-masked-online-404")
+
             async def retry_data(page,record,issues):
                 blocked = []
                 async def unavailable(route):
@@ -424,6 +468,7 @@ async def run(args, origin):
 
             await scenario("unknown-route-recovery",recover_unknown)
             await scenario("manifest",verify_manifest)
+            await scenario("web-offline-document-recovery",verify_offline_recovery)
             await scenario("data-failure-retry",retry_data)
         if not args.baseline:
             await landing_actions(browser)

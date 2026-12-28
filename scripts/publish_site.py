@@ -71,6 +71,16 @@ def check_app(app: Path) -> None:
                 raise ValueError(f"missing Next asset: {relative}")
 
 
+def check_recovery_worker(app: Path) -> None:
+    """A web service worker persists by origin; admit only reviewed exact public bytes."""
+    name="quantai-offline-worker.js"
+    source=ROOT/"apps"/"web"/"public"/name
+    target=app/name
+    if (not source.is_file() or not target.is_file() or target.is_symlink()
+            or target.read_bytes()!=source.read_bytes()):
+        raise ValueError("missing or modified reviewed web recovery worker")
+
+
 def check_install_manifest(app: Path, base: str = BASE) -> None:
     """Verify the release manifest's exact scope and local, correctly sized icons."""
     scope = f"/{base.strip('/')}/" if base.strip("/") else "/"
@@ -135,6 +145,7 @@ def build_app(dest: Path) -> None:
     subprocess.run([npm, "run", "build"], cwd=ROOT / "apps" / "web", env={**os.environ, "NEXT_PUBLIC_BASE_PATH": BASE, "NEXT_PUBLIC_API_BASE": ""}, check=True)
     check_app(out)
     check_install_manifest(out)
+    check_recovery_worker(out)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_public_artifacts.py"),
                     "--root", str(out / "data"), "--verify-receipt",
                     str(ROOT / "reports" / "public_artifact_receipt.json"), "--summary"], check=True)

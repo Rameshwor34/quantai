@@ -155,6 +155,7 @@ jobs:
           NEXT_PUBLIC_API_BASE: ""
         run: |
           npm ci
+          node tests/offline-worker.cjs
           node tests/extension-web.cjs
           node tests/extension-web-v2.cjs
           node tests/extension-web-v3.cjs
@@ -235,7 +236,7 @@ jobs:
           node tests/extension-web-v77.cjs
       - name: Verify built site and data receipt
         run: |
-          python -c "from scripts.publish_site import check_app, check_install_manifest; from pathlib import Path; p=Path('apps/web/out'); check_app(p); check_install_manifest(p)"
+          python -c "from scripts.publish_site import check_app, check_install_manifest, check_recovery_worker; from pathlib import Path; p=Path('apps/web/out'); check_app(p); check_install_manifest(p); check_recovery_worker(p)"
           python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
       - name: Test browser navigation and recovery
         timeout-minutes: 10
@@ -265,7 +266,7 @@ jobs:
       - name: Verify root-package assets and browser recovery
         timeout-minutes: 10
         run: |
-          python -c "from scripts.publish_site import check_install_manifest; from pathlib import Path; check_install_manifest(Path('apps/web/out'), '')"
+          python -c "from scripts.publish_site import check_install_manifest, check_recovery_worker; from pathlib import Path; p=Path('apps/web/out'); check_install_manifest(p, ''); check_recovery_worker(p)"
           python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
           python apps/web/tests/browser_navigation.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-navigation.json"
           python apps/web/tests/browser_workflows.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-workflows.json"
