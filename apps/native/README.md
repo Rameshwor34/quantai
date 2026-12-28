@@ -176,3 +176,24 @@ of runtime network privacy, signed entitlements, exploit resistance, source
 rights or store approval. The historical debug-build receipts remain unchanged.
 A new actual hosted run is required for evidence that the strengthened checks
 pass on current compiled artifacts.
+
+### Reproduce hosted native artifact checks
+
+For the exact previously downloaded debug receipt ZIPs, use the read-only
+`review_debug_artifacts.py` helper with separately verified artifact digests:
+
+```sh
+python apps/native/review_debug_artifacts.py --source-commit <full-source-sha> \
+  --windows <windows-zip> --windows-sha256 <zip-sha256> \
+  --android <android-zip> --android-sha256 <zip-sha256> \
+  --ios <ios-zip> --ios-sha256 <zip-sha256> --receipt <output.json>
+```
+
+The helper does not extract or execute any archive member. It bounds ZIP sizes,
+refuses duplicate/unsafe paths and verifies screen sequences, stage consistency,
+PNG hashes and independently recomputed pixel metrics. It reproduced the prior
+72 navigation-frame checks and three separate iOS home hashes across three actual
+hosted revisions; see `reports/product_native_artifact_verifier_reproduction.json`.
+Navigation actions, OCR and cleanup remain assertions in the original CI receipts;
+the compiled executable is not part of these ZIPs. This tool does not establish
+store, signing, physical-device or security certification.

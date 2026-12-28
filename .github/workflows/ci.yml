@@ -300,6 +300,7 @@ jobs:
           python -m pip install -r apps/native/requirements-qa.txt
           python -m unittest discover -s apps/native -p test_preflight.py
           python -m unittest discover -s apps/native -p test_package_policy.py
+          python -m unittest discover -s apps/native -p test_review_debug_artifacts.py
           python -m unittest discover -s apps/web/tests -p test_browser_contrast_sample.py
           python -m unittest discover -s apps/native/ios_ui_preview -p test_navigation.py
           node --test apps/native/android_preview/tests/install-host.test.mjs
