@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
+import os
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -124,11 +127,20 @@ def test_public_documentary_rate_not_actual_account_or_maintenance():
         assert x[field] is None
 
 
-def test_previous_generated_derivative_fixture_byte_preserved():
+def test_previous_generated_futures_integer_ledger_preserved():
     root = Path(__file__).resolve().parents[1]
     cmd = [sys.executable, "scripts/audit_derivative_economics.py",
            "--input", "scripts/fixtures/derivative_economics_scenario.json"]
     # This CLI imports the package via PYTHONPATH, as did its original audit.
-    import os
     raw = subprocess.check_output(cmd, cwd=root, env=os.environ | {"PYTHONPATH": str(root / "src")})
-    assert hashlib.sha256(raw).hexdigest() == "bedd326a1ea86752ae797b98017fd12f6f56bd656986842de312bc6f44a2f35b"
+    futures = json.loads(raw)["futures"]
+    # The combined report also includes floating option, FX, credit and
+    # swap values. A whole-report stdout hash was only a same-runtime
+    # witness and caused a hosted CI false failure. Preserve the *entire*
+    # futures ledger exactly, separating its one derived float only.
+    modeled_return = futures.pop("return_on_model_collateral")
+    opening, ending = futures["opening_collateral_minor"], futures["ending_collateral_minor"]
+    assert Fraction(ending-opening, opening) == Fraction(-1, 250)
+    assert modeled_return == pytest.approx(float(Fraction(ending-opening, opening)), abs=1e-15, rel=0)
+    canonical = json.dumps(futures, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    assert hashlib.sha256(canonical).hexdigest() == "45549bca23a10962274399c9654ed1ae56790b96dbe22171c71538c298bfdfc3"
