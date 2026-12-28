@@ -1,0 +1,1766 @@
+{
+  "schema": "quantai-3fb90a1-hosted-cross-platform-reverification-v1",
+  "source_commit": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+  "run_id": 52299656523,
+  "scope": "Actual hosted Windows, Android and iOS debug previews; 24 navigation/result PNG hashes and pixel gates independently checked, plus iOS home OCR frame. Not signed release, physical device, screen reader or commercial clearance.",
+  "web_receipts": {
+    "commit": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+    "run": 52299656523,
+    "job": 161743086721,
+    "receipts": {
+      "scoped": {
+        "artifact_id": 18050824473,
+        "zip_sha256": "a7235e49038f737651f06028efe81cdd20f9806a5cc4a2a148bf38b8bec1a24e",
+        "files": {
+          "quantai-browser-navigation.json": {
+            "sha256": "db01b9ad8386a1031be21569a09bb92786c210b73443f53d9a2a92dc0fd9f7b9",
+            "records": 178,
+            "passing": 178,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-workflows.json": {
+            "sha256": "4f0d08e9eff7227d12b38ac0b80fd19fc97270de95c48e25fd0b0615543c9d7c",
+            "records": 10,
+            "passing": 10,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-accessibility.json": {
+            "sha256": "72415c1837fe7883f9f7fa2eba6758e6634af09a8902d688c51c7329872821f5",
+            "records": 30,
+            "passing": 30,
+            "incomplete_node_counts": {
+              "color-contrast": 2145
+            },
+            "keyboard_scrolls": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Sharpe removed by each safeguard",
+                "client": 356,
+                "scroll": 468,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Exploratory robustness comparisons",
+                "client": 324,
+                "scroll": 425,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Independent source data checks",
+                "client": 324,
+                "scroll": 1225,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Alpha Survival Ladder safeguards",
+                "client": 324,
+                "scroll": 363,
+                "tabIndex": 0,
+                "scrollLeft": 10
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Shapley attribution formula",
+                "client": 322,
+                "scroll": 539,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Research mathematics formulas",
+                "client": 322,
+                "scroll": 577,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Look-ahead test results",
+                "client": 324,
+                "scroll": 799,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical frozen-holdout results",
+                "client": 324,
+                "scroll": 932,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Real dataset source register",
+                "client": 324,
+                "scroll": 1064,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Local synthetic dataset manifest",
+                "client": 324,
+                "scroll": 1012,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Threats to validity and controls",
+                "client": 324,
+                "scroll": 1176,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Synthetic reproducibility commands",
+                "client": 322,
+                "scroll": 569,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "API contract endpoints",
+                "client": 324,
+                "scroll": 879,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Historical synthetic leaderboard",
+                "client": 356,
+                "scroll": 780,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/mine/",
+                "width": 390,
+                "label": "Precomputed mining base-case readings",
+                "client": 324,
+                "scroll": 839,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/risk/",
+                "width": 390,
+                "label": "Fitted portfolio-risk method comparison",
+                "client": 324,
+                "scroll": 645,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/",
+                "width": 390,
+                "label": "Home comparison",
+                "client": 324,
+                "scroll": 427,
+                "tabIndex": 0,
+                "scrollLeft": 4
+              }
+            ],
+            "named_chart_groups": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              },
+              {
+                "route": "/evidence/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              }
+            ]
+          }
+        }
+      },
+      "root": {
+        "artifact_id": 18052646076,
+        "zip_sha256": "8bda619fc88d0d415dbb9d91606354a6a05c58b7084b67b23920aeee15d01f5e",
+        "files": {
+          "quantai-browser-root-navigation.json": {
+            "sha256": "891f22e0aecca345e52fb7bf4efdf0b387af1812b7f5b60f9a46aa5bbbf63a30",
+            "records": 178,
+            "passing": 178,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-root-workflows.json": {
+            "sha256": "c37ed43cf84fdeace0df64ef0708f8622e718c3673b29d6e784c43941a57877a",
+            "records": 10,
+            "passing": 10,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-root-accessibility.json": {
+            "sha256": "38720c0e6c69bb31a53dca30ab69d794e7351b2ca085d3700f1d4278df38336e",
+            "records": 30,
+            "passing": 30,
+            "incomplete_node_counts": {
+              "color-contrast": 2145
+            },
+            "keyboard_scrolls": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Sharpe removed by each safeguard",
+                "client": 356,
+                "scroll": 468,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Exploratory robustness comparisons",
+                "client": 324,
+                "scroll": 425,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Independent source data checks",
+                "client": 324,
+                "scroll": 1225,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Alpha Survival Ladder safeguards",
+                "client": 324,
+                "scroll": 363,
+                "tabIndex": 0,
+                "scrollLeft": 12
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Shapley attribution formula",
+                "client": 322,
+                "scroll": 539,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Research mathematics formulas",
+                "client": 322,
+                "scroll": 577,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Look-ahead test results",
+                "client": 324,
+                "scroll": 799,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical frozen-holdout results",
+                "client": 324,
+                "scroll": 932,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Real dataset source register",
+                "client": 324,
+                "scroll": 1064,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Local synthetic dataset manifest",
+                "client": 324,
+                "scroll": 1012,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Threats to validity and controls",
+                "client": 324,
+                "scroll": 1176,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Synthetic reproducibility commands",
+                "client": 322,
+                "scroll": 569,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "API contract endpoints",
+                "client": 324,
+                "scroll": 879,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Historical synthetic leaderboard",
+                "client": 356,
+                "scroll": 780,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/mine/",
+                "width": 390,
+                "label": "Precomputed mining base-case readings",
+                "client": 324,
+                "scroll": 839,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/risk/",
+                "width": 390,
+                "label": "Fitted portfolio-risk method comparison",
+                "client": 324,
+                "scroll": 645,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/",
+                "width": 390,
+                "label": "Home comparison",
+                "client": 324,
+                "scroll": 427,
+                "tabIndex": 0,
+                "scrollLeft": 4
+              }
+            ],
+            "named_chart_groups": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              },
+              {
+                "route": "/evidence/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "windows": {
+    "job_id": 161747480363,
+    "artifact_id": 18051962695,
+    "zip_sha256": "69b48e3d57a32db1be13d21f1336cbf3ba0288908e88cefee9458f5defe89d86",
+    "build_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "windows",
+      "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 16973824,
+        "sha256": "478eb279864cdabedd41f79ef985459278bb43429b7860335728ff515ee6773d",
+        "frontend_stage_verified_before_compile": true,
+        "embedded_assets_not_extracted": true
+      }
+    },
+    "runtime_receipt_sha256": "3dfd2da4f7f1a26391faeaab9526aa199dfaa7e55a0cd0289c94ce943a65f714",
+    "runtime_receipt": {
+      "schema": "quantai-windows-uia-smoke-v1",
+      "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+      "passed": true,
+      "helper_checks": 21,
+      "navigation_passed": true,
+      "directory_passed": true,
+      "checks": [
+        {
+          "screen": "home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Start guided rehearsal"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364"
+        },
+        {
+          "screen": "guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        },
+        {
+          "screen": "guided-result",
+          "verified_markers": [
+            "1 of 10 steps executed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 162,
+          "sampled_light_pixels": 80,
+          "png_sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0"
+        },
+        {
+          "screen": "return-home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Validate local files"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364"
+        },
+        {
+          "screen": "project",
+          "verified_markers": [
+            "Project Launcher",
+            "Run generated examples"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 87,
+          "sampled_light_pixels": 18,
+          "png_sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7"
+        },
+        {
+          "screen": "project-result",
+          "verified_markers": [
+            "Generated sample identity confirmed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 93,
+          "sampled_light_pixels": 26,
+          "png_sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189"
+        },
+        {
+          "screen": "directory-guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        }
+      ],
+      "diagnostics": {
+        "window_owned": true,
+        "profile_removed": true,
+        "process_exited": true,
+        "current_phase": "complete",
+        "last_completed_phase": "cleanup",
+        "phase_elapsed_seconds": {
+          "initialize": 0.005,
+          "launch-window": 1.592,
+          "home-visible-markers": 5.486,
+          "capture-home": 0.234,
+          "activate-guided": 0.026,
+          "activate-guided/foreground": 0.004,
+          "activate-guided/find-control": 0.042,
+          "activate-guided/select-pattern": 0.009,
+          "activate-guided/action-Invoke": 0.035,
+          "activate-guided/action-complete": 0.009,
+          "guided-visible-markers": 0.559,
+          "capture-guided": 0.059,
+          "activate-generated-step": 0.003,
+          "activate-generated-step/foreground": 0.004,
+          "activate-generated-step/find-control": 0.034,
+          "activate-generated-step/select-pattern": 0.005,
+          "activate-generated-step/action-Invoke": 0.026,
+          "activate-generated-step/action-complete": 0.005,
+          "generated-step-marker": 0.225,
+          "capture-guided-result": 0.041,
+          "return-home-link": 0.003,
+          "return-home-link/foreground": 0.004,
+          "return-home-link/find-control": 0.043,
+          "return-home-link/select-pattern": 0.013,
+          "return-home-link/action-Invoke": 0.032,
+          "return-home-link/action-complete": 0.017,
+          "return-home-markers": 0.577,
+          "activate-project-link": 0.003,
+          "activate-project-link/foreground": 0.005,
+          "activate-project-link/find-control": 0.042,
+          "activate-project-link/select-pattern": 0.005,
+          "activate-project-link/action-Invoke": 0.028,
+          "activate-project-link/action-complete": 0.006,
+          "project-visible-markers": 0.976,
+          "capture-project": 0.062,
+          "activate-generated-project": 0.003,
+          "activate-generated-project/foreground": 0.004,
+          "activate-generated-project/find-control": 0.032,
+          "activate-generated-project/select-pattern": 0.005,
+          "activate-generated-project/action-Invoke": 0.026,
+          "activate-generated-project/action-complete": 0.015,
+          "generated-project-marker": 0.175,
+          "capture-project-result": 0.049,
+          "direct-navigation-complete": 0.003,
+          "open-shared-directory": 0.003,
+          "open-shared-directory/foreground": 0.005,
+          "open-shared-directory/find-control": 0.063,
+          "open-shared-directory/select-pattern": 0.013,
+          "open-shared-directory/action-Expand": 0.029,
+          "open-shared-directory/action-complete": 0.014,
+          "locate-directory-search": 0.483,
+          "set-directory-search": 0.301,
+          "activate-directory-guided-link": 0.003,
+          "activate-directory-guided-link/foreground": 0.004,
+          "activate-directory-guided-link/find-control": 0.034,
+          "activate-directory-guided-link/select-pattern": 0.005,
+          "activate-directory-guided-link/action-Invoke": 0.042,
+          "activate-directory-guided-link/action-complete": 0.017,
+          "directory-guided-markers": 0.136,
+          "cleanup": 0.577
+        },
+        "directory_action_pattern": "Expand",
+        "cleanup_phase": "remove-owned-profile",
+        "trace_collection": "omitted_from_primary_cleanup",
+        "profile_cleanup_attempts": [
+          {
+            "timeout": false,
+            "exit_code": 0
+          }
+        ]
+      }
+    },
+    "independent_frame_checks": [
+      {
+        "screen": "home",
+        "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52
+        }
+      },
+      {
+        "screen": "guided",
+        "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82
+        }
+      },
+      {
+        "screen": "guided-result",
+        "sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 162,
+          "sampled_light_pixels": 80
+        }
+      },
+      {
+        "screen": "return-home",
+        "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52
+        }
+      },
+      {
+        "screen": "project",
+        "sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 87,
+          "sampled_light_pixels": 18
+        }
+      },
+      {
+        "screen": "project-result",
+        "sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 93,
+          "sampled_light_pixels": 26
+        }
+      },
+      {
+        "screen": "directory-guided",
+        "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+        "dimensions": [
+          1024,
+          697
+        ],
+        "verified_metrics": {
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82
+        }
+      }
+    ]
+  },
+  "android": {
+    "job_id": 161747480458,
+    "artifact_id": 18053605881,
+    "zip_sha256": "8279d29555052370770df16ca1572eab762b5041fafcea55f89160b7a0675382",
+    "build_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "android",
+      "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 9606371,
+        "sha256": "96c385cee29232c5bc7b3112c9a4634a2143310e7f3ad87fd093df3fce9650e4",
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    },
+    "runtime_receipt_sha256": "8e8f2937a4547237a1d544f010b6dbcf35c4503c7bd8a46a8a37bd47cbe07dbd",
+    "runtime_receipt": {
+      "schema": "quantai-android-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+      "stages": [
+        "avd_created",
+        "emulator_booted",
+        "preview_installed",
+        "preview_launched"
+      ],
+      "checks": [
+        {
+          "screen": "home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "78328f5549b81f56131e8619e2db441c9c751ffb218d2638321386464ab0da31",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": [],
+          "navigation_label_bounds": [
+            758,
+            159,
+            1042,
+            259
+          ]
+        },
+        {
+          "screen": "guided",
+          "marker": "Guided Rehearsal",
+          "marker_bounds": [
+            199,
+            304,
+            430,
+            340
+          ],
+          "screenshot_sha256": "3334d12bcb23cd3f1a89a290442bd5221cdadeb0c4632344e4aecfa393f6896d",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 98,
+            "dark_fraction": 0.915365,
+            "light_fraction": 0.02162,
+            "dominant_bin_fraction": 0.516059
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            312,
+            1161
+          ]
+        },
+        {
+          "screen": "guided-result",
+          "marker": "1 of 10 steps executed",
+          "marker_bounds": [
+            84,
+            1606,
+            829,
+            1650
+          ],
+          "screenshot_sha256": "d6067842320769db4ae3415d90cd2f619d054b5e0dfdb62dcc6963759178eb6f",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 76,
+            "dark_fraction": 0.916775,
+            "light_fraction": 0.017253,
+            "dominant_bin_fraction": 0.679091
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            265,
+            2122
+          ]
+        },
+        {
+          "screen": "back-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "848d55fe1c762ad481b7c78795d435eb0d6beab7d63a86d031519e5495f160d5",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "project",
+          "marker": "Project Launcher",
+          "marker_bounds": [
+            199,
+            304,
+            422,
+            340
+          ],
+          "screenshot_sha256": "19a39bb385542ce99cab272e8c658bc76ac596b024d4ee9e7d8d283dce2401de",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 90,
+            "dark_fraction": 0.925239,
+            "light_fraction": 0.016981,
+            "dominant_bin_fraction": 0.377333
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            753,
+            1161
+          ]
+        },
+        {
+          "screen": "project-result",
+          "marker": "Generated sample identity confirmed",
+          "marker_bounds": [
+            84,
+            1207,
+            997,
+            1314
+          ],
+          "screenshot_sha256": "4df1192cb77a12d8f7c648a15f07e7659cbf1ba084dc572c22657615dee5a137",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 69,
+            "dark_fraction": 0.948405,
+            "light_fraction": 0.013238,
+            "dominant_bin_fraction": 0.727946
+          },
+          "rejected_frames": [],
+          "tap_from_previous": [
+            372,
+            1719
+          ]
+        },
+        {
+          "screen": "local-receipt-home",
+          "marker": "From research to",
+          "marker_bounds": [
+            84,
+            571,
+            997,
+            742
+          ],
+          "screenshot_sha256": "848d55fe1c762ad481b7c78795d435eb0d6beab7d63a86d031519e5495f160d5",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.897434,
+            "light_fraction": 0.029514,
+            "dominant_bin_fraction": 0.677246
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-preflight",
+          "marker": "Source Preflight Review",
+          "marker_bounds": [
+            194,
+            304,
+            504,
+            340
+          ],
+          "screenshot_sha256": "d7f97e832ecd2c88ea6368946cbf4679c5612b94f5825450374c1a24265e88e6",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 92,
+            "dark_fraction": 0.921143,
+            "light_fraction": 0.018636,
+            "dominant_bin_fraction": 0.337728
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-selected",
+          "marker": [
+            "Receipt selected",
+            "Receipt selected (256 KiB max)"
+          ],
+          "marker_bounds": [
+            118,
+            1942,
+            963,
+            1986
+          ],
+          "screenshot_sha256": "81096c7264134f0f4d0d328a71666dbee52ec6ac9d82c93640d69a5beb3e2d2f",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 91,
+            "dark_fraction": 0.920464,
+            "light_fraction": 0.018582,
+            "dominant_bin_fraction": 0.335639
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-reviewed",
+          "marker": "Receipt reviewed locally; original source not recomputed.",
+          "marker_bounds": [
+            84,
+            1745,
+            997,
+            1852
+          ],
+          "screenshot_sha256": "7165ffcb8cca8129f51541d35c33c0adcf9fec39814e4fe0cd81446ce04f8828",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 51,
+            "dark_fraction": 0.940457,
+            "light_fraction": 0.010959,
+            "dominant_bin_fraction": 0.599121
+          },
+          "rejected_frames": []
+        },
+        {
+          "screen": "local-receipt-cleared",
+          "marker": "No receipt selected",
+          "marker_bounds": [
+            118,
+            884,
+            963,
+            928
+          ],
+          "screenshot_sha256": "ce82d29753470f33ba0a36d115a9e1fd1b4f6f482f0d8898639352e2a9e14fdf",
+          "frame_attempts": 1,
+          "pixel_gate": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 52,
+            "dark_fraction": 0.940131,
+            "light_fraction": 0.011013,
+            "dominant_bin_fraction": 0.598768
+          },
+          "rejected_frames": []
+        }
+      ],
+      "emulator_version": [
+        "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+      ],
+      "image_revision": [
+        "Pkg.Revision=2"
+      ],
+      "api_level": 35,
+      "webview_provider": [
+        "Current WebView Update Service state",
+        "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+        "  Minimum targetSdkVersion: 33"
+      ],
+      "display_pixels": [
+        1080,
+        2400
+      ],
+      "before_native_back_foreground": "preview",
+      "after_native_back_foreground": "preview",
+      "navigation_passed": true,
+      "local_receipt_gate": {
+        "passed": true,
+        "stages": [
+          "exact_generated_fixture_staged",
+          "system_document_picker_opened",
+          "exact_file_selected_from_system_picker",
+          "separately_known_fixture_pin_entered",
+          "enabled_review_action_tapped",
+          "local_receipt_review_confirmed",
+          "local_result_cleared"
+        ],
+        "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+        "picker_package": "com.android.documentsui",
+        "pin_edit_class": "android.widget.EditText",
+        "pin_edit_bounds": [
+          84,
+          2215,
+          997,
+          2276
+        ],
+        "observed_pin_lengths": [
+          16,
+          32,
+          48,
+          64
+        ],
+        "pin_value_visible_in_accessibility": true
+      },
+      "emulator_cleanup": "complete"
+    },
+    "independent_frame_checks": [
+      {
+        "screen": "home",
+        "sha256": "78328f5549b81f56131e8619e2db441c9c751ffb218d2638321386464ab0da31",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      {
+        "screen": "guided",
+        "sha256": "3334d12bcb23cd3f1a89a290442bd5221cdadeb0c4632344e4aecfa393f6896d",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 98,
+          "dark_fraction": 0.915365,
+          "light_fraction": 0.02162,
+          "dominant_bin_fraction": 0.516059
+        }
+      },
+      {
+        "screen": "guided-result",
+        "sha256": "d6067842320769db4ae3415d90cd2f619d054b5e0dfdb62dcc6963759178eb6f",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 76,
+          "dark_fraction": 0.916775,
+          "light_fraction": 0.017253,
+          "dominant_bin_fraction": 0.679091
+        }
+      },
+      {
+        "screen": "back-home",
+        "sha256": "848d55fe1c762ad481b7c78795d435eb0d6beab7d63a86d031519e5495f160d5",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      {
+        "screen": "project",
+        "sha256": "19a39bb385542ce99cab272e8c658bc76ac596b024d4ee9e7d8d283dce2401de",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 90,
+          "dark_fraction": 0.925239,
+          "light_fraction": 0.016981,
+          "dominant_bin_fraction": 0.377333
+        }
+      },
+      {
+        "screen": "project-result",
+        "sha256": "4df1192cb77a12d8f7c648a15f07e7659cbf1ba084dc572c22657615dee5a137",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 69,
+          "dark_fraction": 0.948405,
+          "light_fraction": 0.013238,
+          "dominant_bin_fraction": 0.727946
+        }
+      },
+      {
+        "screen": "local-receipt-home",
+        "sha256": "848d55fe1c762ad481b7c78795d435eb0d6beab7d63a86d031519e5495f160d5",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      {
+        "screen": "local-receipt-preflight",
+        "sha256": "d7f97e832ecd2c88ea6368946cbf4679c5612b94f5825450374c1a24265e88e6",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 92,
+          "dark_fraction": 0.921143,
+          "light_fraction": 0.018636,
+          "dominant_bin_fraction": 0.337728
+        }
+      },
+      {
+        "screen": "local-receipt-selected",
+        "sha256": "81096c7264134f0f4d0d328a71666dbee52ec6ac9d82c93640d69a5beb3e2d2f",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 91,
+          "dark_fraction": 0.920464,
+          "light_fraction": 0.018582,
+          "dominant_bin_fraction": 0.335639
+        }
+      },
+      {
+        "screen": "local-receipt-reviewed",
+        "sha256": "7165ffcb8cca8129f51541d35c33c0adcf9fec39814e4fe0cd81446ce04f8828",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 51,
+          "dark_fraction": 0.940457,
+          "light_fraction": 0.010959,
+          "dominant_bin_fraction": 0.599121
+        }
+      },
+      {
+        "screen": "local-receipt-cleared",
+        "sha256": "ce82d29753470f33ba0a36d115a9e1fd1b4f6f482f0d8898639352e2a9e14fdf",
+        "dimensions": [
+          1080,
+          2400
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 52,
+          "dark_fraction": 0.940131,
+          "light_fraction": 0.011013,
+          "dominant_bin_fraction": 0.598768
+        }
+      }
+    ]
+  },
+  "ios": {
+    "job_id": 161747480408,
+    "artifact_id": 18054305801,
+    "zip_sha256": "2134c7ce6c5e0f1f0356f73d7b3b82400382a7f20d0e7180cdeeea0a0f87d019",
+    "build_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "ios",
+      "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "executable": {
+          "bytes": 72976,
+          "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+        },
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    },
+    "home_receipt_sha256": "52e743aadf2616b438c82c5c39cec9f33ff4faaaad946604ac323253cc4e9f6a",
+    "home_receipt": {
+      "schema": "quantai-ios-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual CI simulator launch and offline home/navigation OCR; conventional 7% top-band clearance or separately inspected Duo primary-display right-strip geometry; not button interactions, exact device-safe-area measurement, physical device or signed release.",
+      "stages": [
+        "ocr_compiled",
+        "simulator_booted",
+        "preview_installed",
+        "preview_launched",
+        "screenshot_captured"
+      ],
+      "runtime": "27.2",
+      "device_type": "iPhone Duo",
+      "primary_display": {
+        "id": "1",
+        "width": 1398,
+        "height": 2034
+      },
+      "display_selection": "unique simulated primary display from simctl ambiguity diagnostic",
+      "screenshot_dimensions": [
+        1398,
+        2034
+      ],
+      "screenshot_sha256": "4e065ed980ce196394f717220f53d9caf8231718b680b0da2bd06a619d8d6f56",
+      "layout_mode": "observed_duo_primary_right_status_strip",
+      "home_markers": {
+        "research_heading": true,
+        "browse_tools": true,
+        "navigation_clear_of_status_band": true
+      },
+      "startup_seconds": 65.98,
+      "simulator_cleanup": "complete",
+      "simulator_cleanup_attempts": [
+        {
+          "shutdown": 0,
+          "delete": 0
+        }
+      ]
+    },
+    "navigation_receipt_sha256": "c27aaa84c6282712de67860175a2e337b5dd5dc62b1a5f6dd51ea3f1fc368a7c",
+    "navigation_receipt": {
+      "schema": "quantai-ios-navigation-xcuitest-v1",
+      "passed": true,
+      "scope": "Actual iOS simulator app-owned accessibility actions and six nonblank screenshots of synthetic workflows only; no physical device, private files, screen-reader or release claim.",
+      "stages": [
+        "test_target_generated",
+        "exact_test_app_compiled",
+        "owned_simulator_booted",
+        "xcode_test_command_succeeded",
+        "exact_named_test_passed"
+      ],
+      "test": "QuantAIUITests/PreviewNavigationTests/testLocalNavigationAndResults",
+      "elapsed_seconds": {
+        "build_for_testing": 40.626,
+        "bootstatus": 67.054,
+        "test_without_building": 372.566
+      },
+      "project": {
+        "original_project_sha256": "63edd1e61cdd2f712650da2588c80e9200f6c187f58f24a9879a3944df586067",
+        "test_project_sha256": "e6728fb2aa546a794c0679cbfb944e7c6fe174204f51d98a20cd2cba5579e05d",
+        "test_source_sha256": "881a7d8aaeed8d6af89359429a0ae9d3c72e0ed3d45849b091d9286e540e9069",
+        "scheme_sha256": "394e5e2c016d6100c4ad6d6a964904ad3da7690e9b67856c0d6c6f6bf1ad3315"
+      },
+      "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+      "runtime": "27.2",
+      "device_type": "iPhone Duo",
+      "bundle_before_test": {
+        "executable": {
+          "bytes": 40208,
+          "sha256": "a5b51974997493cf69de4c502f5e8c83d04efb0badda52bc2e1a77fe1f8865e7"
+        },
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      },
+      "test_counts": {
+        "totalTestCount": 1,
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "screenshots": [
+        {
+          "screen": "home",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "91aa961cb7505d807ebeb23fafcb1580d47524f34667ab581d6c739d9fa8b484",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 77,
+            "dark_fraction": 0.936605,
+            "light_fraction": 0.019341,
+            "dominant_bin_fraction": 0.614502
+          }
+        },
+        {
+          "screen": "guided",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "10d78e983de47b2c88ca1a35bbc2bcfa9d28c05cb99444bfd89f64489497a885",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 99,
+            "dark_fraction": 0.936876,
+            "light_fraction": 0.017497,
+            "dominant_bin_fraction": 0.415717
+          }
+        },
+        {
+          "screen": "guided-result",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "fb5e31b6508b74da7a88b125634796b90c9155b683fa1ef0d603e64d98532870",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.928304,
+            "light_fraction": 0.012804,
+            "dominant_bin_fraction": 0.597846
+          }
+        },
+        {
+          "screen": "return-home",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "1c6bba8302e70f38f12d3072ed16871536988cc1d4d116dd39b12ce8ebea5396",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 77,
+            "dark_fraction": 0.936605,
+            "light_fraction": 0.019341,
+            "dominant_bin_fraction": 0.614502
+          }
+        },
+        {
+          "screen": "project",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "d679ac1a6fddc6a2c8438c9da2d64ee6e6edb0702507f61fa7e6fa88d02679bc",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 95,
+            "dark_fraction": 0.955268,
+            "light_fraction": 0.013401,
+            "dominant_bin_fraction": 0.468072
+          }
+        },
+        {
+          "screen": "project-result",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "5ef00232c954878847f23fcf09b7ea8bb8ad37e7f2692e66d0806a083ce2b644",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 55,
+            "dark_fraction": 0.956814,
+            "light_fraction": 0.010227,
+            "dominant_bin_fraction": 0.575358
+          }
+        }
+      ],
+      "bundle_after_test": {
+        "executable": {
+          "bytes": 40208,
+          "sha256": "a5b51974997493cf69de4c502f5e8c83d04efb0badda52bc2e1a77fe1f8865e7"
+        },
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      },
+      "simulator_cleanup": "complete",
+      "simulator_cleanup_attempts": [
+        {
+          "shutdown": 0,
+          "delete": 0
+        }
+      ]
+    },
+    "independent_frame_checks": [
+      {
+        "screen": "home",
+        "sha256": "91aa961cb7505d807ebeb23fafcb1580d47524f34667ab581d6c739d9fa8b484",
+        "dimensions": [
+          1398,
+          2034
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 77,
+          "dark_fraction": 0.936605,
+          "light_fraction": 0.019341,
+          "dominant_bin_fraction": 0.614502
+        }
+      },
+      {
+        "screen": "guided",
+        "sha256": "10d78e983de47b2c88ca1a35bbc2bcfa9d28c05cb99444bfd89f64489497a885",
+        "dimensions": [
+          1398,
+          2034
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 99,
+          "dark_fraction": 0.936876,
+          "light_fraction": 0.017497,
+          "dominant_bin_fraction": 0.415717
+        }
+      },
+      {
+        "screen": "guided-result",
+        "sha256": "fb5e31b6508b74da7a88b125634796b90c9155b683fa1ef0d603e64d98532870",
+        "dimensions": [
+          1398,
+          2034
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.928304,
+          "light_fraction": 0.012804,
+          "dominant_bin_fraction": 0.597846
+        }
+      },
+      {
+        "screen": "return-home",
+        "sha256": "1c6bba8302e70f38f12d3072ed16871536988cc1d4d116dd39b12ce8ebea5396",
+        "dimensions": [
+          1398,
+          2034
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 77,
+          "dark_fraction": 0.936605,
+          "light_fraction": 0.019341,
+          "dominant_bin_fraction": 0.614502
+        }
+      },
+      {
+        "screen": "project",
+        "sha256": "d679ac1a6fddc6a2c8438c9da2d64ee6e6edb0702507f61fa7e6fa88d02679bc",
+        "dimensions": [
+          1398,
+          2034
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 95,
+          "dark_fraction": 0.955268,
+          "light_fraction": 0.013401,
+          "dominant_bin_fraction": 0.468072
+        }
+      },
+      {
+        "screen": "project-result",
+        "sha256": "5ef00232c954878847f23fcf09b7ea8bb8ad37e7f2692e66d0806a083ce2b644",
+        "dimensions": [
+          1398,
+          2034
+        ],
+        "verified_metrics": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 55,
+          "dark_fraction": 0.956814,
+          "light_fraction": 0.010227,
+          "dominant_bin_fraction": 0.575358
+        }
+      }
+    ],
+    "independent_home_frame_sha256": "4e065ed980ce196394f717220f53d9caf8231718b680b0da2bd06a619d8d6f56"
+  },
+  "verified_navigation_frames": 24
+}

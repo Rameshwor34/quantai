@@ -604,5 +604,26 @@
         }
       }
     }
+  },
+  "corroborating_prior_actual_android": {
+    "source_commit": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+    "run_id": 52299656523,
+    "job_id": 161747480458,
+    "apk_sha256": "96c385cee29232c5bc7b3112c9a4634a2143310e7f3ad87fd093df3fce9650e4",
+    "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+    "exact_aapt_dump_permissions_output": [
+      "2026-12-28T13:06:59.4254618Z package: org.quantai.research.preview",
+      "2026-12-28T13:06:59.4255278Z uses-permission: name='android.permission.INTERNET'",
+      "2026-12-28T13:06:59.4255952Z permission: org.quantai.research.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "2026-12-28T13:06:59.4256740Z uses-permission: name='org.quantai.research.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+    ],
+    "selected_lines_sha256": "eb577a1dc4a0eb8814eb0658ae46a9199946697e369bfab4243f21ae2e1358fe",
+    "interpretation": "Independent subsequent compiled APK dump repeated the same exact two permission names; aapt dump permissions does not establish actual signature protection level, exports or runtime privacy. New mandatory compiled metadata gate must verify these separately."
+  },
+  "previous_group_revision_native_validation": {
+    "report": "reports/product_3fb90a1_native_validation.json",
+    "run_conclusion": "success",
+    "independently_verified_navigation_frames": 24,
+    "ios_simulator": "iPhone Duo 27.2"
   }
 }
