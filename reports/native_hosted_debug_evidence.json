@@ -202,5 +202,38 @@
     },
     "cargo_lock_lf_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
     "interpretation": "Native Tauri setup and an HTTP local root page-load Started and Finished event were observed in the actual debug-child trace. The app remained running until CI cleanup, but the isolated CDP endpoint returned zero responses. No text/render/route checks or screenshot, so the native runtime UI gate still fails. Do not confuse unavailable inspection transport with a demonstrated blank page."
+  },
+  "android_runtime_dependency_followup": {
+    "revision": "71efd46a4224b3eaa0d999bfce138a96d1b93b13",
+    "run_id": 52243150608,
+    "job_id": 161559566679,
+    "artifact_id": 18028702301,
+    "artifact_zip_sha256": "2458d97334fd0c9d6a059cc56acc105c488c820052374c72d968a670ab49b078",
+    "debug_receipt_sha256": "bd50192850b39ff94c2a316d7629f9d94255c2f70bb31e9dfaf999a6d89d896c",
+    "debug_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "android",
+      "stage_sha256": "4f56cf824ad18d4db9b240381b9e42ce433f6a21096e9c494e602e62fd1c4ef5",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 9594314,
+        "sha256": "4947459a462c9e54fabc9805c935ded56384ba1046f0161b98ca8662badbf62b",
+        "exact_frontend_files": 525,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    },
+    "runtime_receipt_sha256": "d721bb050c80da1769acae5d1e64bf7053c4f355822b66cd124ab62783ad7c9f",
+    "runtime_receipt": {
+      "schema": "quantai-android-runtime-smoke-v1",
+      "passed": false,
+      "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+      "stages": [],
+      "checks": [],
+      "error": "emulator -version failed (127): /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64: error while loading shared libraries: libpulse.so.0: cannot open shared object file: No such file or directory\n"
+    },
+    "interpretation": "APK compile passed and exact 525 frontend files, but official emulator binary could not start with missing Ubuntu libpulse.so.0 dynamic library. No emulator stages, app install or UI checks. Next candidate installs official Ubuntu 24.04 libpulse0 runtime package only (not a sound server) and verifies file/package version before running the actual original smoke. No real device claim."
   }
 }

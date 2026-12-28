@@ -121,3 +121,12 @@ selected from visible QuantAI-owned accessibility-tree bounds: home → guided r
 compact receipts are retained; this does not enable remote debugging, introduce a new
 bridge capability, or imply release/physical-device readiness. If the official system
 image, KVM, boot or an actual route fails, the job fails rather than claiming a pass.
+
+A separate Windows-only hosted accessibility smoke now uses the operating system's UI
+Automation patterns on the newly launched preview's own window rather than treating a
+missing CDP endpoint as a black screen. It invokes actual visible controls and verifies
+the generated step and project result, saves client-area screenshots only after foreground
+and ownership checks, and fails on ambiguous controls, missing markers, blank pixel
+samples or cleanup failure. The prior CDP gate still runs independently. This is a native
+UI automation candidate, not yet a screen-reader, native release, or successful runtime
+claim until the real hosted job produces its receipt.

@@ -165,3 +165,35 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
         from android_runtime_smoke import bounds
         for value in ("[3,3][3,5]","[-1,2][2,3]","[5,5][4,4]","invalid",""):
             self.assertIsNone(bounds({"bounds":value}))
+
+
+class WindowsUIASourceGateCases(unittest.TestCase):
+    def test_uia_uses_owned_window_and_no_global_input_or_debugging(self):
+        from pathlib import Path
+
+        source = Path(__file__).with_name("windows_uia_smoke.ps1").read_text(encoding="utf-8")
+        for token in ("$env:GITHUB_ACTIONS -ne 'true'", "$env:RUNNER_OS -ne 'Windows'",
+                      "GetWindowThreadProcessId", "FromHandle($script:Handle)",
+                      "ownerId -eq $script:App.Id", "root.Current.ProcessId -eq $script:App.Id",
+                      "GetForegroundWindow() -eq $script:Handle", "GetClientRect", "ClientToScreen",
+                      "Assert-OwnedScreenPoints", "GetAncestor($hit, 2) -eq $script:Handle",
+                      "InvokePattern", "ValuePattern", "ScrollItemPattern", "Test-Helpers",
+                      "Remove-Item Env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"):
+            with self.subTest(token=token):
+                self.assertIn(token, source)
+        for forbidden in ("::RootElement", "SendKeys", "SetCursorPos", "--remote-debugging-port", "ExecutionPolicy Bypass"):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, source)
+
+    def test_uia_and_existing_cdp_remain_independent_required_steps(self):
+        from pathlib import Path
+
+        workflow = (Path(__file__).resolve().parents[2]/".github/workflows/ci.yml").read_text(encoding="utf-8")
+        uia = workflow.index("- name: Exercise actual Windows preview using native UI Automation")
+        cdp = workflow.index("- name: Launch actual Windows WebView2 and exercise research navigation")
+        self.assertLess(uia, cdp)
+        self.assertIn("steps.windows_compile.outcome == 'success'", workflow[uia:cdp])
+        self.assertNotIn("continue-on-error", workflow[uia:cdp])
+        self.assertIn("always() && !cancelled()", workflow[cdp:cdp+420])
+        self.assertIn("windows_runtime_smoke.py", workflow[cdp:cdp+700])
+        self.assertIn("windows_uia_smoke.ps1", workflow[uia:cdp])

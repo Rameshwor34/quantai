@@ -362,6 +362,12 @@ jobs:
             sudo chgrp "$(id -gn)" /dev/kvm
             sudo chmod g+rw /dev/kvm
           fi
+          # The installed headless emulator QEMU still dynamically links libpulse.so.0.
+          # Install only the official Ubuntu runtime client library (no sound service).
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          dpkg-query -W -f='${Package} ${Version}\n' libpulse0
+          test -e /usr/lib/x86_64-linux-gnu/libpulse.so.0
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "system-images;android-35;default;x86_64"
           python apps/native/android_runtime_smoke.py --apk apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile iOS simulator bundle without code signing
@@ -378,6 +384,7 @@ jobs:
         run: |
           python apps/native/ios_runtime_smoke.py --app "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile Windows local debug executable without a bundle or signing
+        id: windows_compile
         if: matrix.platform == 'windows'
         shell: pwsh
         working-directory: apps/native
@@ -391,8 +398,15 @@ jobs:
           Copy-Item src-tauri/Cargo.lock "$env:RUNNER_TEMP/quantai-native-Cargo.lock"
           node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --no-sign --ci -- --locked
           python binary_receipt.py --platform windows --path src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-debug.json"
+      - name: Exercise actual Windows preview using native UI Automation
+        if: matrix.platform == 'windows' && steps.windows_compile.outcome == 'success'
+        shell: powershell
+        timeout-minutes: 8
+        run: |
+          & ./apps/native/windows_uia_smoke.ps1 -Exe apps/native/src-tauri/target/debug/quantai-research-preview.exe -Out "$env:RUNNER_TEMP/quantai-native-runtime"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Launch actual Windows WebView2 and exercise research navigation
-        if: matrix.platform == 'windows'
+        if: ${{ always() && !cancelled() && matrix.platform == 'windows' && steps.windows_compile.outcome == 'success' }}
         shell: pwsh
         timeout-minutes: 5
         run: |
