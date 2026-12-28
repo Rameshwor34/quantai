@@ -17,6 +17,8 @@ Add-Type -TypeDefinition @'
 using System;
 using System.IO;
 using System.Text;
+using System.Reflection;
+using System.Threading;
 using System.Runtime.InteropServices;
 public static class QuantAIWindow {
     // Typed CLR null avoids Windows PowerShell's string coercion in File.Replace.
@@ -30,6 +32,30 @@ public static class QuantAIWindow {
         } finally {
             if (File.Exists(pending)) File.Delete(pending);
         }
+    }
+    // A provider may block while opening a modal or expanded region. Keep
+    // the authorized action bounded on an MTA helper; timeout aborts the
+    // journey and the caller cleans up only its own CI process.
+    public static void PatternAction(object pattern, string action, int milliseconds) {
+        if (action != "Invoke" && action != "Expand" && action != "Toggle")
+            throw new ArgumentException("Unreviewed UIA action");
+        MethodInfo method = pattern.GetType().GetMethod(action, Type.EmptyTypes);
+        if (method == null) throw new ArgumentException("Missing UIA action");
+        Exception failure = null;
+        Thread worker = new Thread(() => {
+            try { method.Invoke(pattern, null); }
+            catch (Exception ex) { failure = ex; }
+        });
+        worker.IsBackground = true;
+        worker.SetApartmentState(ApartmentState.MTA);
+        worker.Start();
+        if (!worker.Join(milliseconds)) throw new TimeoutException("UIA action exceeded bound: " + action);
+        if (failure != null) throw new InvalidOperationException("UIA action failed: " + action, failure);
+    }
+    public sealed class PatternProbe {
+        public int Calls;
+        public int DelayMilliseconds;
+        public void Invoke() { if (DelayMilliseconds > 0) Thread.Sleep(DelayMilliseconds); Calls++; }
     }
     [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
     [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
@@ -140,7 +166,16 @@ function Test-Helpers {
     } finally {
         Remove-Item -LiteralPath $helperDir -Force -Recurse
     }
-    Write-Host 'Windows UIA boundary helpers: 15/15 passed'
+    $probe = [QuantAIWindow+PatternProbe]::new()
+    [QuantAIWindow]::PatternAction($probe, 'Invoke', 2000)
+    Assert-QA ($probe.Calls -eq 1) 'bounded action did not execute once'
+    $probe.DelayMilliseconds = 500
+    $bounded = $false
+    try { [QuantAIWindow]::PatternAction($probe, 'Invoke', 25) } catch {
+        $bounded = $_.Exception.Message -match 'exceeded bound'
+    }
+    Assert-QA $bounded 'blocking provider action did not stop at bound'
+    Write-Host 'Windows UIA boundary helpers: 17/17 passed'
 }
 Test-Helpers
 if ($SelfTest) { exit 0 }
@@ -161,7 +196,7 @@ $script:Result = [ordered]@{
     schema = 'quantai-windows-uia-smoke-v1'
     scope = 'CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.'
     passed = $false
-    helper_checks = 15
+    helper_checks = 17
     checks = @()
     diagnostics = [ordered]@{ window_owned = $false; profile_removed = $false; process_exited = $false; current_phase = "initialize"; last_completed_phase = ""; phase_elapsed_seconds = [ordered]@{} }
 }
@@ -259,13 +294,31 @@ function Find-OwnedElement {
     throw ('visible preview element not found: ' + ($Names -join ' / '))
 }
 function Invoke-Owned {
-    param([string[]]$Names, [string[]]$Kinds, [switch]$Prefix)
+    param([string[]]$Names, [string[]]$Kinds, [switch]$Prefix, [switch]$AllowExpansion)
+    $phase = $script:Result.diagnostics.current_phase
+    Set-Phase "$phase/foreground"
     [void](Set-OwnedForeground)
+    Set-Phase "$phase/find-control"
     $element = Find-OwnedElement -Names $Names -Kinds $Kinds -Prefix:$Prefix -Scroll -UniqueAction
+    Set-Phase "$phase/select-pattern"
     Assert-QA ($element.Current.IsEnabled) ('preview control not enabled: ' + ($Names -join ' / '))
-    $invoke = $null
-    Assert-QA ($element.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) ('preview control has no InvokePattern: ' + ($Names -join ' / '))
-    ([System.Windows.Automation.InvokePattern]$invoke).Invoke()
+    $pattern = $null
+    $action = $null
+    if ($element.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pattern)) {
+        $action = 'Invoke'
+    } elseif ($AllowExpansion -and $element.TryGetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern, [ref]$pattern)) {
+        Assert-QA (([System.Windows.Automation.ExpandCollapsePattern]$pattern).Current.ExpandCollapseState -eq [System.Windows.Automation.ExpandCollapseState]::Collapsed) 'directory disclosure was not collapsed'
+        $action = 'Expand'
+    } elseif ($AllowExpansion -and $element.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$pattern)) {
+        Assert-QA (([System.Windows.Automation.TogglePattern]$pattern).Current.ToggleState -eq [System.Windows.Automation.ToggleState]::Off) 'directory disclosure toggle was not off'
+        $action = 'Toggle'
+    }
+    Assert-QA ($null -ne $action) ('preview control lacks a reviewed action pattern: ' + ($Names -join ' / '))
+    if ($AllowExpansion) { $script:Result.diagnostics.directory_action_pattern = $action }
+    [void](Set-OwnedForeground)
+    Set-Phase "$phase/action-$action"
+    [QuantAIWindow]::PatternAction($pattern, $action, 15000)
+    Set-Phase "$phase/action-complete"
 }
 function Assert-OwnedScreenPoints($Rect) {
     # The monitor crop must contain the owned root or one of its child HWNDs.
@@ -363,20 +416,15 @@ try {
     Set-Phase 'capture-guided-result'
     Save-Screen 'guided-result' @('1 of 10 steps executed')
 
-    Set-Phase 'open-shared-directory'
-    Invoke-Owned -Names @('Find a tool','Toggle navigation') -Kinds @('ControlType.Button')
-    Set-Phase 'locate-directory-search'
-    $search = Find-OwnedElement -Names @('Find a tool by name, task or evidence mode') -Kinds @('ControlType.Edit') -AutomationId 'tool-search' -UniqueAction
-    Set-Phase 'set-directory-search'
-    $value = $null
-    Assert-QA ($search.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$value)) 'directory search not exposed through ValuePattern'
-    $valuePattern = [System.Windows.Automation.ValuePattern]$value
-    Assert-QA (-not $valuePattern.Current.IsReadOnly) 'directory search is read-only'
-    $valuePattern.SetValue('Project Launcher')
-    for ($tryValue = 0; $tryValue -lt 8 -and $valuePattern.Current.Value -ne 'Project Launcher'; $tryValue++) { Start-Sleep -Milliseconds 250 }
-    Assert-QA ($valuePattern.Current.Value -eq 'Project Launcher') 'directory search value did not update'
+    # Independently exercise the normal home action before the disclosure test.
+    Set-Phase 'return-home-link'
+    Invoke-Owned -Names @('QuantAI') -Kinds @('ControlType.Hyperlink') -Prefix
+    Set-Phase 'return-home-markers'
+    [void](Find-OwnedElement -Names @('From research to reproducible evidence'))
+    [void](Find-OwnedElement -Names @('Validate local files') -Kinds @('ControlType.Hyperlink'))
+    Save-Screen 'return-home' @('From research to reproducible evidence','Validate local files')
     Set-Phase 'activate-project-link'
-    Invoke-Owned -Names @('Project Launcher') -Kinds @('ControlType.Hyperlink') -Prefix
+    Invoke-Owned -Names @('Validate local files') -Kinds @('ControlType.Hyperlink')
     Set-Phase 'project-visible-markers'
     [void](Find-OwnedElement -Names @('Project Launcher'))
     [void](Find-OwnedElement -Names @('Run generated examples') -Kinds @('ControlType.Button') -Scroll)
@@ -388,6 +436,27 @@ try {
     [void](Find-OwnedElement -Names @('Generated sample identity confirmed') -Prefix -Scroll -Seconds 40)
     Set-Phase 'capture-project-result'
     Save-Screen 'project-result' @('Generated sample identity confirmed')
+    $script:Result.navigation_passed = $true
+    Set-Phase 'direct-navigation-complete'
+    Set-Phase 'open-shared-directory'
+    Invoke-Owned -Names @('Find a tool','Toggle navigation') -Kinds @('ControlType.Button') -AllowExpansion
+    Set-Phase 'locate-directory-search'
+    $search = Find-OwnedElement -Names @('Find a tool by name, task or evidence mode') -Kinds @('ControlType.Edit') -AutomationId 'tool-search' -UniqueAction
+    Set-Phase 'set-directory-search'
+    $value = $null
+    Assert-QA ($search.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$value)) 'directory search not exposed through ValuePattern'
+    $valuePattern = [System.Windows.Automation.ValuePattern]$value
+    Assert-QA (-not $valuePattern.Current.IsReadOnly) 'directory search is read-only'
+    $valuePattern.SetValue('Guided Rehearsal')
+    for ($tryValue = 0; $tryValue -lt 8 -and $valuePattern.Current.Value -ne 'Guided Rehearsal'; $tryValue++) { Start-Sleep -Milliseconds 250 }
+    Assert-QA ($valuePattern.Current.Value -eq 'Guided Rehearsal') 'directory search value did not update'
+    Set-Phase 'activate-directory-guided-link'
+    Invoke-Owned -Names @('Guided Rehearsal') -Kinds @('ControlType.Hyperlink') -Prefix
+    Set-Phase 'directory-guided-markers'
+    [void](Find-OwnedElement -Names @('Guided Rehearsal'))
+    [void](Find-OwnedElement -Names @('Run next step') -Kinds @('ControlType.Button') -Scroll)
+    Save-Screen 'directory-guided' @('Guided Rehearsal','Run next step')
+    $script:Result.directory_passed = $true
     Set-Phase 'cleanup'
     $script:Result.passed = $true
 } catch {
@@ -409,12 +478,22 @@ try {
             $script:App.Refresh()
             if (-not $script:App.HasExited) {
                 # Terminate only the process tree launched above, never another app or all WebView2 processes.
-                & taskkill.exe /PID $($script:App.Id) /T /F | Out-Null
+                $script:Result.diagnostics.cleanup_phase = 'terminate-owned-process'
+                try { Write-Receipt } catch { $script:Result.passed = $false }
+                $killer = Start-Process -FilePath taskkill.exe -ArgumentList @('/PID',"$($script:App.Id)",'/T','/F') -PassThru -WindowStyle Hidden
+                if (-not $killer.WaitForExit(15000)) {
+                    $killer.Kill()
+                    $script:Result.diagnostics.taskkill_timeout = $true
+                }
+                $script:App.Refresh()
+                if (-not $script:App.HasExited) { $script:App.Kill() }
                 [void]$script:App.WaitForExit(10000)
             }
             $script:Result.diagnostics.process_exited = $script:App.HasExited
         } catch { $script:Result.diagnostics.process_exited = $false }
     }
+    $script:Result.diagnostics.cleanup_phase = 'read-owned-trace'
+    try { Write-Receipt } catch { $script:Result.passed = $false }
     try {
         $trace = @()
         foreach ($name in @('stdout.log','stderr.log')) {
@@ -425,6 +504,8 @@ try {
         }
         $script:Result.diagnostics.native_trace = $trace
     } catch { $script:Result.diagnostics.trace_unavailable = $true }
+    $script:Result.diagnostics.cleanup_phase = 'remove-owned-profile'
+    try { Write-Receipt } catch { $script:Result.passed = $false }
     for ($n = 0; $n -lt 5 -and (Test-Path -LiteralPath $tempPath); $n++) {
         try { Remove-Item -LiteralPath $tempPath -Recurse -Force -ErrorAction Stop } catch { Start-Sleep -Seconds 1 }
     }

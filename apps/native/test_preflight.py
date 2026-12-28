@@ -264,6 +264,19 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             picker_nodes(xml,("documents","unrelated"))
 
+    def test_pin_field_uses_unique_edit_and_observed_visible_label_geometry(self):
+        from android_runtime_smoke import pin_edit_control
+
+        label={"text":"Separately supplied expected SHA-256","bounds":"[50,100][260,125]"}
+        field={"class":"android.widget.EditText","text":"","enabled":"true","bounds":"[40,130][330,170]"}
+        self.assertEqual(pin_edit_control([label,field]),field)
+        self.assertEqual(pin_edit_control([dict(field,**{"content-desc":"Expected file SHA-256"})])["class"],
+                         "android.widget.EditText")
+        self.assertIsNone(pin_edit_control([label,dict(field,bounds="[40,500][330,540]")]))
+        self.assertIsNone(pin_edit_control([label,dict(field,**{"class":"android.widget.TextView"})]))
+        with self.assertRaises(RuntimeError):
+            pin_edit_control([label,field,dict(field,bounds="[40,650][330,700]")])
+
     def test_exact_positive_receipt_marker_does_not_match_empty_state(self):
         from android_runtime_smoke import match_nodes
 
@@ -301,16 +314,18 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         for token in ("::ControlTypeProperty", "::AutomationIdProperty", "::NameProperty",
                       ".AndCondition", ".OrCondition", "unsupported UIA control type"):
             self.assertIn(token, query)
-        phases = ("open-shared-directory", "locate-directory-search", "set-directory-search",
-                  "activate-project-link", "project-visible-markers", "capture-project",
-                  "activate-generated-project", "generated-project-marker", "capture-project-result")
+        phases = ("return-home-link", "activate-project-link", "project-visible-markers",
+                  "capture-project", "activate-generated-project", "generated-project-marker",
+                  "capture-project-result", "direct-navigation-complete", "open-shared-directory",
+                  "locate-directory-search", "set-directory-search", "activate-directory-guided-link",
+                  "directory-guided-markers")
         locations = [source.index(f"Set-Phase '{phase}'") for phase in phases]
         self.assertEqual(locations, sorted(locations))
         phase_source = source[source.index("function Set-Phase"):source.index("function Get-OwnedRoot")]
         for token in ("current_phase", "last_completed_phase", "phase_elapsed_seconds", "Write-Receipt"):
             self.assertIn(token, phase_source)
         self.assertIn("failed_phase", source)
-        self.assertIn("helper_checks = 15", source)
+        self.assertIn("helper_checks = 17", source)
 
     def test_atomic_phase_checkpoint_uses_typed_null_and_does_not_prevent_cleanup(self):
         from pathlib import Path
@@ -324,6 +339,19 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         self.assertIn("phase_checkpoint_error",source)
         self.assertLess(source.index("phase_checkpoint_error"),source.index("taskkill.exe"))
         self.assertNotIn("::Replace($pendingPath, $receiptPath, $null)",source)
+
+    def test_directory_action_is_bounded_and_allows_only_documented_disclosure_patterns(self):
+        from pathlib import Path
+
+        source=Path(__file__).with_name("windows_uia_smoke.ps1").read_text(encoding="utf-8")
+        for marker in ("ExpandCollapsePattern", "ExpandCollapseState]::Collapsed",
+                       "TogglePattern", "ToggleState]::Off", '$AllowExpansion',
+                       "PatternAction($pattern, $action, 15000)", "worker.Join(milliseconds)",
+                       "navigation_passed = $true", "directory_passed = $true",
+                       "killer.WaitForExit(15000)", "taskkill_timeout"):
+            self.assertIn(marker,source)
+        self.assertLess(source.index("navigation_passed = $true"),source.index("Set-Phase 'open-shared-directory'"))
+        self.assertEqual(source.count("-AllowExpansion"),1)
 
     def test_uia_and_existing_cdp_remain_independent_required_steps(self):
         from pathlib import Path

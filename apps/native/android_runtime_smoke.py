@@ -110,6 +110,28 @@ def picker_control(items,labels):
     return chose[0] if chose else None
 
 
+def pin_edit_control(items):
+    """Actual visible labelled Android WebView edit field, not a guessed tap."""
+    fields=[node for node in items if node.get("class")=="android.widget.EditText"
+            and node.get("enabled")!="false" and bounds(node)]
+    labeled=[node for node in fields if match_nodes([node],"Expected file SHA-256")]
+    if len(labeled)==1:
+        return labeled[0]
+    if len(labeled)>1 or len(fields)>1:
+        raise RuntimeError("ambiguous preview receipt pin edit field")
+    labels=match_nodes(items,"Separately supplied expected SHA-256")
+    if len(fields)!=1 or len(labels)!=1:
+        return None
+    left,top,right,bottom=bounds(fields[0])
+    lx,ly,rx,ry=bounds(labels[0])
+    overlap=max(0,min(right,rx)-max(left,lx))
+    # The observed on-screen label is above the sole editable input; require
+    # spatial association and same app ownership from the filtered tree.
+    if overlap>0 and top>=ly and top-ry<=2*(bottom-top):
+        return fields[0]
+    return None
+
+
 def bounds(node):
     match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
     if not match:
@@ -309,14 +331,37 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
             tap_picker(PREFLIGHT_FILENAME,identity)
         capture("local-receipt-selected",("Receipt selected","Receipt selected (256 KiB max)"),exact=True,scroll=True)
         gate["stages"].append("exact_file_selected_from_system_picker")
-        tap("Expected file SHA-256",scroll=True)
+        deadline=time.monotonic()+45
+        attempts=0
+        field=None
+        while time.monotonic()<deadline:
+            field=pin_edit_control(dump())
+            if field:
+                break
+            if attempts<4 and foreground()=="preview":
+                call("shell","input","swipe",str(width//2),str(int(height*.76)),str(width//2),str(int(height*.28)),"450")
+                attempts+=1
+            time.sleep(.7)
+        require(field is not None,"unique visibly labelled receipt pin edit field not found")
+        left,top,right,bottom=bounds(field)
+        x,y=(left+right)//2,(top+bottom)//2
+        require(0<x<width and 0<y<height and foreground()=="preview","receipt pin tap outside owned preview")
+        call("shell","input","tap",str(x),str(y))
+        gate["pin_edit_class"]=field["class"]
+        gate["pin_edit_bounds"]=[left,top,right,bottom]
         call("shell","input","text",PREFLIGHT_SAMPLE_SHA256)
         # Only dismiss an observed open emulator IME, not a real Back on the app.
         ime=call("shell","dumpsys","input_method",timeout=15)
         if re.search(r"\b(?:mInputShown|isInputShown)=true\b",ime):
             call("shell","input","keyevent","KEYCODE_BACK")
         require(foreground()=="preview","preview not foreground after file selection")
-        find(PREFLIGHT_SAMPLE_SHA256)
+        # Some WebView accessibility versions omit the edit value. If exposed,
+        # it must match exactly. The actual successful pin-matched receipt review
+        # below is the independent evidence of correct entered bytes.
+        visible_pins=[node.get("text","") for node in dump() if node.get("class")=="android.widget.EditText"
+                      and re.fullmatch(r"[0-9a-f]{64}",node.get("text",""))]
+        require(not visible_pins or visible_pins==[PREFLIGHT_SAMPLE_SHA256],"visible synthetic pin value mismatch")
+        gate["pin_value_visible_in_accessibility"]=bool(visible_pins)
         gate["stages"].append("separately_known_fixture_pin_entered")
         tap("Review native receipt",scroll=True)
         capture("local-receipt-reviewed","Receipt reviewed locally; original source not recomputed.",exact=False,scroll=True)
