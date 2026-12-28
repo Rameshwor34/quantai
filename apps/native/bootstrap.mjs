@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { installAndroidPreviewHost } from './android_preview/install-host.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const env={...process.env,CI:'true',CAP_TELEMETRY_DISABLED:'1',NEXT_TELEMETRY_DISABLED:'1'};
 const python=process.env.PYTHON || (process.platform==='win32'?'python':'python3');
@@ -28,7 +29,7 @@ function icons(){
 }
 function assertLocalConfig(){
   const cfg=json('capacitor.config.json');
-  if(cfg.webDir!=='web'||cfg.appId!=='org.quantai.research.preview'||cfg.server||cfg.plugins)throw Error('Unexpected preview server, identifier or plugin configuration');
+  if(cfg.webDir!=='web'||cfg.appId!=='org.quantai.research.preview'||cfg.backgroundColor!=='#05090c'||cfg.server||cfg.plugins)throw Error('Unexpected preview server, identifier or plugin configuration');
 }
 function hardenAndroid(){
   // Independent official release checksums: https://gradle.org/release-checksums/#9.8.2
@@ -65,6 +66,7 @@ function brandMobile(platform){
     const background=path.join(res,'values/ic_launcher_background.xml');
     writeFileSync(background,readFileSync(background,'utf8').replace('#FFFFFF','#05090c'));
     hardenAndroid();
+    installAndroidPreviewHost(here);
   }else{
     cpSync(path.join(generated,'ios/AppIcon-512@2x.png'),path.join(here,'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'));
   }

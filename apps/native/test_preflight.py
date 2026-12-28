@@ -7,7 +7,7 @@ from preflight import APP_ID, EXPECTED_CSP, check_desktop_config, check_local_co
 
 class NativePolicyCases(unittest.TestCase):
     def setUp(self):
-        self.mobile = {"appId":APP_ID,"appName":"QuantAI Research","webDir":"web"}
+        self.mobile = {"appId":APP_ID,"appName":"QuantAI Research","webDir":"web","backgroundColor":"#05090c"}
         self.desktop = {"identifier":APP_ID,"build":{"frontendDist":"../web"},
                         "app":{"windows":[],"security":{"csp":EXPECTED_CSP}},"bundle":{"active":False}}
         self.capabilities = {"permissions":[],"windows":["main"]}
@@ -18,7 +18,7 @@ class NativePolicyCases(unittest.TestCase):
         check_desktop_config(self.desktop,self.capabilities)
 
     def test_remote_mobile_server_and_bridge_denied(self):
-        for addition in ({"server":{"url":"https://example.invalid"}}, {"plugins":{"Camera":{}}}, {"allowNavigation":["*"]}):
+        for addition in ({"server":{"url":"https://example.invalid"}}, {"plugins":{"Camera":{}}}, {"allowNavigation":["*"]}, {"backgroundColor":"#ffffff"}):
             with self.subTest(addition=addition),self.assertRaises(ValueError):
                 check_local_config({**self.mobile,**addition})
         with self.assertRaises(ValueError):
@@ -265,7 +265,9 @@ class IOSMultiDisplayCases(unittest.TestCase):
             with patch("ios_runtime_smoke.cmd",side_effect=fake):
                 capture_home("synthetic-device",path,result)
                 capture_home("synthetic-device",path,result)
-            self.assertNotIn("--display=1",calls[0]);self.assertIn("--display=1",calls[1]);self.assertIn("--display=1",calls[2])
+            self.assertNotIn("--display=1",calls[0])
+            self.assertIn("--display=1",calls[1])
+            self.assertIn("--display=1",calls[2])
             self.assertEqual(result["screenshot_dimensions"],[1398,2034])
             path.write_bytes(b"\x89PNG\r\n\x1a\n"+b"\x00\x00\x00\x0dIHDR"+struct.pack(">II",2007,2853))
             with patch("ios_runtime_smoke.cmd"):
@@ -279,3 +281,38 @@ class IOSMultiDisplayCases(unittest.TestCase):
         registered=[{"name":"iPhone Duo","deviceTypeIdentifier":"duo"}]
         self.assertEqual(choose_device_type(types,{"supportedDeviceTypes":["phone","duo"]},registered)["identifier"],"phone")
         self.assertEqual(choose_device_type(types,{"supportedDeviceTypes":["duo"]},registered)["identifier"],"duo")
+
+
+class AndroidRenderedFrameCases(unittest.TestCase):
+    def test_white_and_dark_blank_frames_are_rejected_but_branded_content_passes(self):
+        import io
+
+        from android_runtime_smoke import screen_quality
+        from PIL import Image, ImageDraw
+
+        def encode(im):
+            buffer=io.BytesIO()
+            im.save(buffer,format="PNG")
+            return buffer.getvalue()
+
+        for color in ("white","black","#05090c"):
+            with self.subTest(color=color):
+                self.assertFalse(screen_quality(encode(Image.new("RGB",(360,800),color)),360,800)["visible_content_pixels"])
+        content=Image.new("RGB",(360,800),"#05090c")
+        draw=ImageDraw.Draw(content)
+        for i in range(18):
+            # Varied contrast, repeated card details; deterministic synthetic pixels only.
+            x=30+(i%3)*105
+            y=130+(i//3)*80
+            draw.rectangle((x,y,x+64,y+14),fill=(150+i*5,180-i*5,80+i*8))
+            draw.rectangle((x,y+25,x+65,y+45),outline=(40,125+i*3,130+i*3),width=2)
+        self.assertTrue(screen_quality(encode(content),360,800)["visible_content_pixels"])
+        with self.assertRaises(RuntimeError):
+            screen_quality(encode(content),1080,2400)
+
+    def test_native_foreground_classifies_own_activity_without_returning_other_app(self):
+        from android_runtime_smoke import foreground_state
+
+        self.assertEqual(foreground_state("topResumedActivity=ActivityRecord{a u0 org.quantai.research.preview/.MainActivity}"),"preview")
+        self.assertEqual(foreground_state("mResumedActivity: ActivityRecord{a u0 org.quantai.research.preview.other/.MainActivity}"),"other")
+        self.assertEqual(foreground_state("secret unrelated content"),"unknown")

@@ -36,7 +36,7 @@ def sha(path: Path) -> str:
 
 
 def check_local_config(config: dict, ios: bool = False) -> None:
-    expected = {"appId":APP_ID,"appName":"QuantAI Research","webDir":"web"}
+    expected = {"appId":APP_ID,"appName":"QuantAI Research","webDir":"web","backgroundColor":"#05090c"}
     if ios:
         expected["packageClassList"] = []
     require(config == expected,
@@ -76,6 +76,10 @@ def verify() -> dict:
     check_local_config(load(NATIVE/"android/app/src/main/assets/capacitor.config.json"))
     check_local_config(load(NATIVE/"ios/App/App/capacitor.config.json"), ios=True)
     require(load(NATIVE/"android/app/src/main/assets/capacitor.plugins.json") == [], "unexpected Android bridge plugin")
+    native_java=NATIVE/"android/app/src/main/java/org/quantai/research/preview"
+    android_host_sources={name:sha(NATIVE/"android_preview"/name) for name in ("MainActivity.java","LocalHistoryPolicy.java")}
+    require(all(sha(native_java/name)==digest for name,digest in android_host_sources.items()),
+            "Android generated preview host differs from the exact source policy")
     root = ET.parse(NATIVE/"android/app/src/main/AndroidManifest.xml").getroot()
     app = root.find("application")
     require(app is not None and app.get(ANDROID+"allowBackup") == "false" and app.get(ANDROID+"usesCleartextTraffic") == "false",
@@ -123,6 +127,7 @@ def verify() -> dict:
     return {"schema":"quantai-native-source-preflight-v1","scope":"Generated source-only preview; not compiled, signed, installed, or device-tested; no store or payment activation.",
             "stage":{k:receipt[k] for k in ("sha256","file_count","bytes")},"tool_versions":versions,
             "android":{**android,"permissions":permissions,"backup":False,"cleartext":False,"google_services":False,
+                       "host_source_sha256":android_host_sources,"background_color":"#05090c",
                        "min_sdk":26,"compile_sdk":37,"target_sdk":37,"gradle":"9.8.2","gradle_wrapper_sha256":GRADLE_WRAPPER,
                        "gradle_distribution_sha256":GRADLE_ALL,"splash":branded_splash(list((NATIVE/"android/app/src/main/res").glob("drawable*/splash.png")))},
             "ios":{**ios,"usage_description_permissions":0,"splash":branded_splash(list((NATIVE/"ios/App/App/Assets.xcassets/Splash.imageset").glob("splash*.png")))},

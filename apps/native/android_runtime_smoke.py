@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import platform
@@ -11,7 +12,10 @@ import subprocess
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
+
+from PIL import Image
 
 APP_ID = "org.quantai.research.preview"
 AVD_NAME = "QuantAI-CI-preview"
@@ -54,6 +58,37 @@ def match_nodes(items, label, exact=True):
     return sorted(candidates, key=lambda n: (n.get("clickable") != "true", (bounds(n)[2]-bounds(n)[0])*(bounds(n)[3]-bounds(n)[1])))
 
 
+def screen_quality(png, width, height):
+    """Coarse pixel gate for this branded dark preview, not OCR or contrast certification."""
+    with Image.open(io.BytesIO(png)) as image:
+        require(image.format == "PNG" and image.size == (width, height),"unexpected native screenshot format/dimensions")
+        # Exclude status/navigation bars and side borders; require actual content contrast.
+        core=image.convert("RGB").crop((width//20,height//10,width-width//20,height-height//10))
+        sample=core.resize((72,128),Image.Resampling.BOX)
+        pixels=list(sample.get_flattened_data())
+    count=len(pixels)
+    palette=Counter(tuple(channel//16 for channel in rgb) for rgb in pixels)
+    dark=sum(max(rgb)<80 for rgb in pixels)/count
+    light=sum(max(rgb)>130 for rgb in pixels)/count
+    dominant=max(palette.values())/count
+    # The two independently inspected dark guided frames had 55/67 palette bins,
+    # >93% dark samples, >0.9% light samples and dominant color <69%; the white
+    # startup frame had one palette bin. This deliberately rejects bland frames.
+    visible=len(palette)>=12 and dark>=.5 and light>=.004 and dominant<=.92
+    return {"visible_content_pixels":visible,"sample_palette_bins":len(palette),"dark_fraction":round(dark,6),
+            "light_fraction":round(light,6),"dominant_bin_fraction":round(dominant,6)}
+
+
+def foreground_state(activity_dump):
+    """Return only the ownership class of resumed activity, not other package names."""
+    lines=[line for line in activity_dump.splitlines() if "topResumedActivity" in line or "mResumedActivity" in line]
+    if not lines:
+        return "unknown"
+    if any(re.search(r"(?<![\w.])"+re.escape(APP_ID)+r"/",line) for line in lines):
+        return "preview"
+    return "other"
+
+
 def command(args, env, timeout=90, input_text=None, binary=False):
     result = subprocess.run([str(x) for x in args], env=env, input=input_text, capture_output=True,
                             text=not binary, check=False, timeout=timeout)
@@ -93,8 +128,9 @@ def run(apk: Path, out: Path):
                     matches=match_nodes(items,item,exact)
                     if matches:
                         return matches[0]
-                if scroll and scrolls<4:
-                    call("shell","input","swipe",str(width//2),str(int(height*.76)),str(width//2),str(int(height*.28)),"450")
+                if scroll and scrolls<4 and items and foreground()!="other":
+                    start,end=(.28,.76) if scroll=="up" else (.76,.28)
+                    call("shell","input","swipe",str(width//2),str(int(height*start)),str(width//2),str(int(height*end)),"450")
                     scrolls+=1
             except (RuntimeError,ET.ParseError,subprocess.TimeoutExpired) as error:
                 last_error=type(error).__name__
@@ -104,15 +140,40 @@ def run(apk: Path, out: Path):
         x1,y1,x2,y2=bounds(find(label,exact,scroll))
         x,y=(x1+x2)//2,(y1+y2)//2
         require(0<x<width and 0<y<height,"accessibility tap outside emulator screen")
+        require(foreground()!="other","refusing tap outside preview foreground")
         call("shell","input","tap",str(x),str(y))
         return [x,y]
+    def foreground():
+        try:
+            return foreground_state(call("shell","dumpsys","activity","activities",timeout=15))
+        except (RuntimeError,subprocess.TimeoutExpired):
+            return "unknown"
     def capture(label,marker,exact=True,scroll=False):
         node=find(marker,exact,scroll)
-        png=call("exec-out","screencap","-p",binary=True,timeout=15)
-        require(png.startswith(b"\x89PNG\r\n\x1a\n"),"invalid native screenshot")
-        path=out/f"native-android-{label}.png"
-        path.write_bytes(png)
-        result["checks"].append({"screen":label,"marker":marker,"marker_bounds":bounds(node),"screenshot_sha256":hashlib.sha256(png).hexdigest()})
+        # Accessibility can describe content before the compositor draws it. Do not
+        # count an all-white/black screenshot as rendered; retain the first rejection.
+        rejected=[]
+        for attempt in range(1,9):
+            png=call("exec-out","screencap","-p",binary=True,timeout=15)
+            quality=screen_quality(png,width,height)
+            digest=hashlib.sha256(png).hexdigest()
+            if quality["visible_content_pixels"]:
+                fresh=match_nodes(dump(),marker,exact)
+                owner=foreground()
+                if fresh and owner!="other":
+                    path=out/f"native-android-{label}.png"
+                    path.write_bytes(png)
+                    result["checks"].append({"screen":label,"marker":marker,"marker_bounds":bounds(fresh[0]),"screenshot_sha256":digest,
+                                             "frame_attempts":attempt,"pixel_gate":quality,"rejected_frames":rejected})
+                    return
+                quality={**quality,"post_capture_marker_present":bool(fresh),"foreground":owner}
+            rejected.append({"attempt":attempt,"sha256":digest,**quality})
+            if attempt==1:
+                (out/f"native-android-{label}-rejected-first.png").write_bytes(png)
+            time.sleep(.6)
+        (out/f"native-android-{label}-rejected-last.png").write_bytes(png)
+        result["failed_frame_check"]={"screen":label,"marker":marker,"marker_bounds":bounds(node),"rejected_frames":rejected}
+        raise RuntimeError(f"no verified nonblank owned preview frame: {label}")
     try:
         require(all(p.is_file() for p in (adb,avd,emulator)),"official Android SDK emulator/tools missing")
         require(Path("/dev/kvm").exists() and os.access("/dev/kvm",os.R_OK|os.W_OK),"hardware acceleration unavailable")
@@ -166,8 +227,11 @@ def run(apk: Path, out: Path):
             capture("guided-result","1 of 10 steps executed",exact=False,scroll=True)
             result["checks"][-1]["tap_from_previous"]=point
             # Actual native OS back navigation rather than forcing a URL in WebView.
+            result["before_native_back_foreground"]=foreground()
             call("shell","input","keyevent","KEYCODE_BACK")
-            capture("back-home","From research to",exact=False)
+            time.sleep(.5)
+            result["after_native_back_foreground"]=foreground()
+            capture("back-home","From research to",exact=False,scroll="up")
             point=tap("Validate local files",scroll=True)
             capture("project","Project Launcher")
             result["checks"][-1]["tap_from_previous"]=point
@@ -177,6 +241,17 @@ def run(apk: Path, out: Path):
             result["passed"]=True
     except Exception as error:
         result["error"]=str(error)[:900]
+        if "preview_launched" in result["stages"]:
+            # The CI-owned simulator has no real accounts or user data. Keep a
+            # failure frame and ownership classification; never claim it is the app.
+            result["failure_foreground"]=foreground()
+            try:
+                png=call("exec-out","screencap","-p",binary=True,timeout=15)
+                if png.startswith(b"\x89PNG\r\n\x1a\n"):
+                    (out/"native-android-failure.png").write_bytes(png)
+                    result["failure_screenshot_sha256"]=hashlib.sha256(png).hexdigest()
+            except Exception:
+                result["failure_screenshot_unavailable"]=True
     finally:
         if process:
             # This serial was absent initially and only the new CI emulator was created.

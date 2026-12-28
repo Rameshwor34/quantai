@@ -276,6 +276,7 @@ jobs:
         run: |
           python -m pip install -r apps/native/requirements-qa.txt
           python -m unittest discover -s apps/native -p test_preflight.py
+          node --test apps/native/android_preview/tests/install-host.test.mjs
           npm ci --ignore-scripts --prefix apps/native
           npm run --prefix apps/native scaffold:android
           npm run --prefix apps/native scaffold:ios
@@ -344,6 +345,9 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           javac -version
+          mkdir -p "$RUNNER_TEMP/quantai-native-policy-classes"
+          javac -d "$RUNNER_TEMP/quantai-native-policy-classes" apps/native/android_preview/LocalHistoryPolicy.java apps/native/android_preview/tests/LocalHistoryPolicyTest.java
+          java -cp "$RUNNER_TEMP/quantai-native-policy-classes" org.quantai.research.preview.LocalHistoryPolicyTest
           test -d "$ANDROID_HOME/platforms/android-37.0" || test -d "$ANDROID_HOME/platforms/android-37"
           cd apps/native/android
           ./gradlew --no-daemon --stacktrace :app:assembleDebug

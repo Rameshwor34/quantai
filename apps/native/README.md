@@ -130,3 +130,11 @@ and ownership checks, and fails on ambiguous controls, missing markers, blank pi
 samples or cleanup failure. The prior CDP gate still runs independently. This is a native
 UI automation candidate, not yet a screen-reader, native release, or successful runtime
 claim until the real hosted job produces its receipt.
+
+Actual hosted Android runs revealed early white frames despite an accessible home marker
+and failed native Back after the first generated rehearsal result. The source candidate
+adds branded, bounded startup/retry and same-local-origin native history navigation.
+Runtime capture requires actual nonblank pixels and fresh preview-owned markers. The
+repair requires a hosted Android SDK build and complete emulator walkthrough. Actual
+Windows UI Automation has rendered home, rehearsal, and the first generated result;
+project navigation and cleanup remain unverified after a hosted timeout.

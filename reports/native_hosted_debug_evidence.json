@@ -320,5 +320,413 @@
       "cleanup_error": "temporary CI WebView2 profile remains after cleanup"
     },
     "interpretation": "Native setup and local root Started/Finished trace observed; CDP responded zero times, no actual visible route checks, cleanup incomplete. Candidate retries only the unique temporary profile for transient file locks and still fails cleanup if remaining, no arbitrary processes terminated beyond existing owned process tree."
+  },
+  "android_actual_partial_18028789207": {
+    "run_id": 52244775157,
+    "job_id": 161564814388,
+    "artifact_id": 18028789207,
+    "artifact_zip_sha256": "fe194d4c7de0924d056ef2ae65fa05123f89853a30baf7a8aff941424b63c893",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "c1c1433ef250d14fb1e17ffafe35abfe7cc3cfeb92da483bc12981c5e959f91e",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "android",
+          "stage_sha256": "301dec3a0844bd1ac05cbd9f70e6c44e09c87b245c55de408f47eae630e9e7fb",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 9594134,
+            "sha256": "68266067d277319811e7c6c5d0c6278fcc4e8f998d7e89042f86ccf2b6064d95",
+            "exact_frontend_files": 525,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ]
+          }
+        }
+      },
+      "native-android-runtime-receipt.json": {
+        "sha256": "4ffd238108b76b373e665852f8778ff8cec7ad312356db644c0217b871f7a62c",
+        "receipt": {
+          "schema": "quantai-android-runtime-smoke-v1",
+          "passed": false,
+          "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+          "stages": [
+            "avd_created",
+            "emulator_booted",
+            "preview_installed",
+            "preview_launched"
+          ],
+          "checks": [
+            {
+              "screen": "home",
+              "marker": "From research to",
+              "marker_bounds": [
+                84,
+                571,
+                997,
+                742
+              ],
+              "screenshot_sha256": "9729dd2f480e6d1f9e32fd53ce7d2e84e17e19259835f84fff62daac1ee95ac5",
+              "navigation_label_bounds": [
+                758,
+                159,
+                1042,
+                259
+              ]
+            },
+            {
+              "screen": "guided",
+              "marker": "Guided Rehearsal",
+              "marker_bounds": [
+                199,
+                304,
+                430,
+                340
+              ],
+              "screenshot_sha256": "0fe1d4fa370003952064b4137b426842791250a750fadc8b955215bfe91b7e7a",
+              "tap_from_previous": [
+                312,
+                1161
+              ]
+            },
+            {
+              "screen": "guided-result",
+              "marker": "1 of 10 steps executed",
+              "marker_bounds": [
+                84,
+                1372,
+                829,
+                1417
+              ],
+              "screenshot_sha256": "acb2917238e4bd2271b4a75795bc8188c9c62de0d2226766c557bddab9775781",
+              "tap_from_previous": [
+                265,
+                2122
+              ]
+            }
+          ],
+          "emulator_version": [
+            "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+          ],
+          "image_revision": [
+            "Pkg.Revision=2"
+          ],
+          "api_level": 35,
+          "webview_provider": [
+            "Current WebView Update Service state",
+            "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+            "  Minimum targetSdkVersion: 33"
+          ],
+          "display_pixels": [
+            1080,
+            2400
+          ],
+          "error": "visible preview label not found: From research to; last dump error=None",
+          "emulator_cleanup": "complete"
+        }
+      }
+    },
+    "screenshots": {
+      "native-android-guided-result.png": {
+        "sha256": "acb2917238e4bd2271b4a75795bc8188c9c62de0d2226766c557bddab9775781",
+        "width": 1080,
+        "height": 2400,
+        "candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_palette_bins": 55,
+          "dark_fraction": 0.9324,
+          "light_fraction": 0.009115,
+          "dominant_bin_fraction": 0.681207
+        }
+      },
+      "native-android-guided.png": {
+        "sha256": "0fe1d4fa370003952064b4137b426842791250a750fadc8b955215bfe91b7e7a",
+        "width": 1080,
+        "height": 2400,
+        "candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_palette_bins": 67,
+          "dark_fraction": 0.945421,
+          "light_fraction": 0.016168,
+          "dominant_bin_fraction": 0.481228
+        }
+      },
+      "native-android-home.png": {
+        "sha256": "9729dd2f480e6d1f9e32fd53ce7d2e84e17e19259835f84fff62daac1ee95ac5",
+        "width": 1080,
+        "height": 2400,
+        "candidate_pixel_gate": {
+          "visible_content_pixels": false,
+          "sample_palette_bins": 1,
+          "dark_fraction": 0.0,
+          "light_fraction": 1.0,
+          "dominant_bin_fraction": 1.0
+        }
+      }
+    },
+    "interpretation": "Actual API35 emulator installed/launched; the initial captured home frame is white in the content area despite an accessibility marker, guided and generated-result frames rendered, native Back did not restore the home marker. No project navigation or complete runtime pass. White-frame duration is unmeasured."
+  },
+  "android_actual_partial_18029923935": {
+    "run_id": 52245732005,
+    "job_id": 161567645602,
+    "artifact_id": 18029923935,
+    "artifact_zip_sha256": "3b13f23954f0294867a986b9db8690521939c660f33cdf3865c125502760b5e1",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "f1b24abfd51bc0647c8d12f0bd253de55cc48da40e566cd43d44d7d3ac9d67f0",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "android",
+          "stage_sha256": "3a754b030e4910034aa69517b51ef0a0103af5b413aafadda0e29ca8fe443220",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 9594018,
+            "sha256": "f2022e3c403ce69a15c3ca962108f3031bc76e545e74ab242ed95b1fea8f1624",
+            "exact_frontend_files": 525,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ]
+          }
+        }
+      },
+      "native-android-runtime-receipt.json": {
+        "sha256": "975a0337fcccef3d6037ce6b18cde359aff96dc65b2e869504fbad1e36092f3b",
+        "receipt": {
+          "schema": "quantai-android-runtime-smoke-v1",
+          "passed": false,
+          "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+          "stages": [
+            "avd_created",
+            "emulator_booted",
+            "preview_installed",
+            "preview_launched"
+          ],
+          "checks": [
+            {
+              "screen": "home",
+              "marker": "From research to",
+              "marker_bounds": [
+                84,
+                571,
+                997,
+                742
+              ],
+              "screenshot_sha256": "d91f86e3fe4463624daea490d2d9c26b2de1724861ecf0a039cd6fc00de5adca",
+              "navigation_label_bounds": [
+                758,
+                159,
+                1042,
+                259
+              ]
+            },
+            {
+              "screen": "guided",
+              "marker": "Guided Rehearsal",
+              "marker_bounds": [
+                42,
+                537,
+                1042,
+                637
+              ],
+              "screenshot_sha256": "37305c3a3e3a574573160b70ba426299d557775394722538de04900ecd13b6a6",
+              "tap_from_previous": [
+                312,
+                1161
+              ]
+            },
+            {
+              "screen": "guided-result",
+              "marker": "1 of 10 steps executed",
+              "marker_bounds": [
+                84,
+                1246,
+                829,
+                1291
+              ],
+              "screenshot_sha256": "f3e49af4b5fbe515fc4a30a957c1a5080ae00d7ca33fab7eeef83de7c4bebe3a",
+              "tap_from_previous": [
+                265,
+                2122
+              ]
+            }
+          ],
+          "emulator_version": [
+            "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+          ],
+          "image_revision": [
+            "Pkg.Revision=2"
+          ],
+          "api_level": 35,
+          "webview_provider": [
+            "Current WebView Update Service state",
+            "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+            "  Minimum targetSdkVersion: 33"
+          ],
+          "display_pixels": [
+            1080,
+            2400
+          ],
+          "error": "visible preview label not found: From research to; last dump error=None",
+          "emulator_cleanup": "complete"
+        }
+      }
+    },
+    "screenshots": {
+      "native-android-guided-result.png": {
+        "sha256": "f3e49af4b5fbe515fc4a30a957c1a5080ae00d7ca33fab7eeef83de7c4bebe3a",
+        "width": 1080,
+        "height": 2400,
+        "candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_palette_bins": 53,
+          "dark_fraction": 0.93533,
+          "light_fraction": 0.006076,
+          "dominant_bin_fraction": 0.65918
+        }
+      },
+      "native-android-guided.png": {
+        "sha256": "37305c3a3e3a574573160b70ba426299d557775394722538de04900ecd13b6a6",
+        "width": 1080,
+        "height": 2400,
+        "candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_palette_bins": 67,
+          "dark_fraction": 0.945421,
+          "light_fraction": 0.016168,
+          "dominant_bin_fraction": 0.481228
+        }
+      },
+      "native-android-home.png": {
+        "sha256": "d91f86e3fe4463624daea490d2d9c26b2de1724861ecf0a039cd6fc00de5adca",
+        "width": 1080,
+        "height": 2400,
+        "candidate_pixel_gate": {
+          "visible_content_pixels": false,
+          "sample_palette_bins": 1,
+          "dark_fraction": 0.0,
+          "light_fraction": 1.0,
+          "dominant_bin_fraction": 1.0
+        }
+      }
+    },
+    "interpretation": "Actual API35 emulator installed/launched; the initial captured home frame is white in the content area despite an accessibility marker, guided and generated-result frames rendered, native Back did not restore the home marker. No project navigation or complete runtime pass. White-frame duration is unmeasured."
+  },
+  "windows_actual_partial_18030346861": {
+    "run_id": 52244775157,
+    "job_id": 161564814459,
+    "artifact_id": 18030346861,
+    "artifact_zip_sha256": "df95dcc4623c67e5a6709f81ac5a3ef06ee05b7566ba055c986e698903844bc6",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "4c485cd7d17d89a537fbd940d0323442374a08d13c74f64b672e0bc830e0280b",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "windows",
+          "stage_sha256": "301dec3a0844bd1ac05cbd9f70e6c44e09c87b245c55de408f47eae630e9e7fb",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 16968192,
+            "sha256": "19429cf83a3b47372283e823fc37065acf2dae9644d36c31f28517ed22dca62f",
+            "frontend_stage_verified_before_compile": true,
+            "embedded_assets_not_extracted": true
+          }
+        }
+      },
+      "native-windows-runtime-receipt.json": {
+        "sha256": "e242334b8eff12ac4be868e5e17076d686a50e439e9552ade5c68b4f707206f3",
+        "receipt": {
+          "schema": "quantai-windows-runtime-smoke-v1",
+          "passed": false,
+          "checks": [],
+          "diagnostics": {
+            "endpoint_responses": 0,
+            "last_target_classes": [],
+            "last_endpoint_error": "URLError",
+            "process_returncode_before_cleanup": null,
+            "process_returncode_after_cleanup": 1,
+            "native_trace": [
+              "QUANTAI_CI native-start",
+              "QUANTAI_CI native-setup",
+              "QUANTAI_CI page-load Started scheme=http local=true path=/",
+              "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+            ],
+            "profile_cleanup": "incomplete"
+          },
+          "error": "no QuantAI local WebView2 target after bounded startup wait",
+          "cleanup_error": "temporary CI WebView2 profile remains after cleanup"
+        }
+      },
+      "native-windows-uia.json": {
+        "sha256": "93e934147d0e01c302f986aa0146d81a97b5a13f0de43087fdb0b5869b296096",
+        "receipt": {
+          "schema": "quantai-windows-uia-smoke-v1",
+          "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+          "passed": false,
+          "helper_checks": 9,
+          "checks": [
+            {
+              "screen": "home",
+              "verified_markers": [
+                "From research to reproducible evidence",
+                "Start guided rehearsal"
+              ],
+              "width": 1024,
+              "height": 697,
+              "sampled_distinct_colors": 125,
+              "sampled_light_pixels": 52,
+              "png_sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251"
+            },
+            {
+              "screen": "guided",
+              "verified_markers": [
+                "Guided Rehearsal",
+                "Run next step"
+              ],
+              "width": 1024,
+              "height": 697,
+              "sampled_distinct_colors": 161,
+              "sampled_light_pixels": 82,
+              "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+            },
+            {
+              "screen": "guided-result",
+              "verified_markers": [
+                "1 of 10 steps executed"
+              ],
+              "width": 1024,
+              "height": 697,
+              "sampled_distinct_colors": 162,
+              "sampled_light_pixels": 80,
+              "png_sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0"
+            }
+          ],
+          "diagnostics": {
+            "window_owned": true,
+            "profile_removed": false,
+            "process_exited": false
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "native-windows-uia-guided-result.png": {
+        "sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0",
+        "width": 1024,
+        "height": 697
+      },
+      "native-windows-uia-guided.png": {
+        "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+        "width": 1024,
+        "height": 697
+      },
+      "native-windows-uia-home.png": {
+        "sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251",
+        "width": 1024,
+        "height": 697
+      }
+    },
+    "interpretation": "Actual CI-owned Windows native UI Automation and independently inspected client screenshots: readable home, Guided Rehearsal and generated first-step result; 9 helper checks passed. The UIA step timed out before project navigation and confirmed cleanup; CDP remained unavailable. No complete runtime pass."
   }
 }
