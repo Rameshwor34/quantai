@@ -1,0 +1,108 @@
+{
+  "scope": "fictional_documentary_ticker_labels",
+  "reviewed_at": "2024-05-01T12:00:00Z",
+  "identities": [
+    {
+      "id": "fund",
+      "cik": "0000000001",
+      "kind": "fund_class",
+      "series": "S000000001",
+      "contract": "C000000001",
+      "class_label": "Fictitious fund",
+      "venue": "Venue A"
+    },
+    {
+      "id": "equity",
+      "cik": "0000000002",
+      "kind": "equity_class",
+      "series": null,
+      "contract": null,
+      "class_label": "Class A",
+      "venue": "Venue B"
+    }
+  ],
+  "filings": [
+    {
+      "id": "F1",
+      "identity": "fund",
+      "accession": "0000000001-21-000001",
+      "period_end": "2021-09-30",
+      "filed_on": "2021-11-29",
+      "accepted_label": "2021-11-29 15:15:07",
+      "symbol": "SAME",
+      "label_basis": "edgar_class_contract_header",
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    },
+    {
+      "id": "F2",
+      "identity": "fund",
+      "accession": "0000000001-22-000002",
+      "period_end": "2021-12-31",
+      "filed_on": "2022-02-28",
+      "accepted_label": "2022-02-28 15:48:55",
+      "symbol": "FUND",
+      "label_basis": "edgar_class_contract_header",
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    },
+    {
+      "id": "F3",
+      "identity": "equity",
+      "accession": "0000000002-23-000003",
+      "period_end": "2022-12-31",
+      "filed_on": "2023-02-02",
+      "accepted_label": "2023-02-01 20:26:31",
+      "symbol": "SAME",
+      "label_basis": "filing_cover_security_class",
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    }
+  ],
+  "notices": [
+    {
+      "id": "N1",
+      "identity": "fund",
+      "state": "announced",
+      "old_symbol": "SAME",
+      "new_symbol": "FUND",
+      "effective_day": "2022-01-31",
+      "document_label_day": "2022-01-14",
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    },
+    {
+      "id": "N2",
+      "identity": "fund",
+      "state": "confirmed",
+      "old_symbol": "SAME",
+      "new_symbol": "FUND",
+      "effective_day": "2022-01-31",
+      "document_label_day": null,
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    },
+    {
+      "id": "N3",
+      "identity": "equity",
+      "state": "announced",
+      "old_symbol": "EQUITY",
+      "new_symbol": "PLANNED",
+      "effective_day": "2021-12-01",
+      "document_label_day": "2021-10-28",
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    },
+    {
+      "id": "N4",
+      "identity": "equity",
+      "state": "confirmed",
+      "old_symbol": "EQUITY",
+      "new_symbol": "SAME",
+      "effective_day": "2022-06-09",
+      "document_label_day": "2023-02-02",
+      "recorded_at": "2024-05-01T12:00:00Z",
+      "source_ref": "generated"
+    }
+  ]
+}
