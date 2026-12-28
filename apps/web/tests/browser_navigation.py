@@ -1,0 +1,279 @@
+"""Actual Chromium checks of a static export. Optional QA dependency: Python Playwright.
+
+Build with NEXT_PUBLIC_BASE_PATH=quantai/app (or empty for root). Run:
+  python apps/web/tests/browser_navigation.py --base /quantai/app/ --receipt /tmp/nav.json
+Only loops back to a temporary test server; no customer data or remote API.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import re
+import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.async_api import async_playwright
+
+WEB = Path(__file__).resolve().parents[1]
+
+
+def arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default="/")
+    parser.add_argument("--out", type=Path, default=WEB / "out")
+    parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--chromium", help="Optional existing Chromium executable")
+    parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--baseline", action="store_true", help="Before the recovery/manifest work")
+    parser.add_argument("--landing-only", action="store_true", help="Only verify visible home actions and delayed transitions")
+    args = parser.parse_args()
+    if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*", args.base):
+        parser.error("base must be an absolute slash-terminated local path")
+    return args
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def send_error(self, code, message=None, explain=None):
+        # Emulate a host configured to serve the exported app's 404 for missing page URLs.
+        if code == 404 and urlsplit(self.path).path.endswith("/"):
+            fallback = Path(self.directory) / self.base.strip("/") / "404.html"
+            if fallback.is_file():
+                body = fallback.read_bytes()
+                self.send_response(404)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+        super().send_error(code, message, explain)
+
+
+async def run(args, origin):
+    base = args.base
+    routes = list(dict.fromkeys(re.findall(r'\{href:"([^"]+)"', (WEB / "src/lib/routeCatalog.ts").read_text())))
+    assert routes[0] == "/" and len(routes) > 1
+    records = []
+    headings = {}
+    lock = asyncio.Lock()
+
+    async def add(record, issues):
+        record["issues"] = issues
+        async with lock:
+            records.append(record)
+            if issues:
+                print("FAIL", record, flush=True)
+            if len(records) % 10 == 0:
+                print("checked", len(records), flush=True)
+
+    async def worker(browser, width, subset, click=False):
+        context = await browser.new_context(viewport={"width": width, "height": 844 if width < 500 else 960},
+                                            is_mobile=width < 500, has_touch=width < 500, reduced_motion="reduce")
+        page = await context.new_page()
+        errors, failed = [], []
+        page.on("pageerror", lambda error: errors.append(str(error)[:300]))
+        page.on("response", lambda response: failed.append([response.status, urlsplit(response.url).path])
+                if response.status >= 400 and response.url.startswith(origin) else None)
+        for route in subset:
+            errors.clear()
+            failed.clear()
+            target = origin + base + route.lstrip("/")
+            record = {"route": route, "width": width, "mode": "directory-click" if click else "direct"}
+            issues = []
+            try:
+                if click:
+                    if not page.url.startswith(origin + base) or page.url.rstrip("/") == target.rstrip("/"):
+                        await page.goto(origin + base, wait_until="load")
+                    button = page.get_by_role("button", name="Toggle navigation" if width < 1024 else "Find a tool")
+                    await button.click()
+                    link = page.locator(f'a[data-directory-link="true"][href="{base + route.lstrip("/")}"]')
+                    await link.click()
+                    await page.wait_for_url(target, timeout=20000)
+                    expected = headings[(width, route)]
+                    await page.get_by_role("heading", name=expected, exact=True).first.wait_for(state="visible", timeout=20000)
+                else:
+                    response = await page.goto(target, wait_until="load", timeout=30000)
+                    record["status"] = response.status if response else None
+                    if record["status"] != 200:
+                        issues.append("non-200-document")
+                await page.locator("#content h1").first.wait_for(state="visible", timeout=15000)
+                await page.wait_for_load_state("networkidle", timeout=15000)
+                info = await page.evaluate("""() => ({
+                    heading: document.querySelector('#content h1')?.innerText.trim(),
+                    textLength: (document.querySelector('#content')?.innerText || '').trim().length,
+                    viewport: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+                    background: getComputedStyle(document.body).backgroundColor,
+                    recovery: !!document.querySelector('[data-route-state]') ||
+                        (document.querySelector('#content')?.innerText || '').includes('Research interface unavailable'),
+                    errors: [...document.querySelectorAll('#content [role=alert]')].map(x => x.innerText.slice(0,160)),
+                    activePath: location.pathname
+                })""")
+                record.update(info)
+                if not click:
+                    headings[(width, route)] = info["heading"]
+                if info["activePath"] != base + route.lstrip("/"):
+                    issues.append("wrong-destination")
+                if not info["heading"] or info["textLength"] < 120 or info["recovery"]:
+                    issues.append("empty-or-recovery-view")
+                if info["scrollWidth"] > width + 2 or info["viewport"] > width + 2:
+                    issues.append("horizontal-overflow")
+                if info["background"] in ("rgba(0, 0, 0, 0)", "rgb(255, 255, 255)"):
+                    issues.append("theme-not-applied")
+                if errors:
+                    issues.append("uncaught-js-error")
+                if failed:
+                    issues.append("failed-local-request")
+                # With valid public fixtures, an unexpected actual load error is a failure. Other
+                # alert roles may be deliberate negative controls; retain them in the receipt.
+                if any("Could not load this data" in msg for msg in info["errors"]):
+                    issues.append("data-load-error")
+                if args.screenshots and not click and route in ("/", "/validate/", "/risk/"):
+                    args.screenshots.mkdir(parents=True, exist_ok=True)
+                    await page.screenshot(path=str(args.screenshots / f"{route.strip('/') or 'home'}-{width}.png"))
+            except Exception as error:
+                issues.append(f"browser-exception: {str(error)[:300]}")
+            record.update(jsErrors=errors.copy(), failedRequests=failed.copy())
+            await add(record, issues)
+        await context.close()
+
+    async def landing_actions(browser):
+        actions = [
+            ("Start guided rehearsal", "/demo-tour/", "Guided Rehearsal"),
+            ("Validate local files", "/project-launcher/", "Project Launcher"),
+            ("Review source preflight", "/source-preflight/", "Source Preflight Review"),
+        ]
+        for width in (390, 1440):
+            context = await browser.new_context(viewport={"width":width,"height":844}, is_mobile=width == 390,
+                                                has_touch=width == 390, reduced_motion="reduce")
+            page = await context.new_page()
+            for name, route, heading in actions:
+                issues = []
+                delayed = []
+                probe = []
+                try:
+                    await page.goto(origin + base, wait_until="networkidle")
+                    if route == "/source-preflight/":
+                        async def slow_request(request_route):
+                            delayed.append(urlsplit(request_route.request.url).path)
+                            await asyncio.sleep(1.2)
+                            await request_route.continue_()
+                        matcher = lambda url: (urlsplit(url).path.startswith(base + "source-preflight") and
+                                               urlsplit(url).path.endswith(".txt"))
+                        await page.route(matcher, slow_request)
+                    link = page.get_by_role("link", name=name, exact=True).first
+                    click_task = asyncio.create_task(link.click())
+                    # Keep a sample of what is displayed during a deliberately slow transition.
+                    for _ in range(3):
+                        await asyncio.sleep(.25)
+                        probe.append(await page.evaluate("""() => ({text:(document.querySelector('#content')?.innerText||'').trim().length,
+                            state:document.querySelector('[data-route-state]')?.getAttribute('data-route-state')||'content'})"""))
+                    await click_task
+                    await page.wait_for_url(origin + base + route.lstrip("/"))
+                    await page.get_by_role("heading",name=heading,exact=True).first.wait_for(state="visible")
+                    await page.wait_for_load_state("networkidle")
+                    if any(p["text"] < 20 for p in probe):
+                        issues.append("empty-transition")
+                    if route == "/source-preflight/":
+                        await page.unroute(matcher)
+                        if not delayed:
+                            issues.append("delay-was-not-exercised")
+                    response = await page.reload(wait_until="networkidle")
+                    await page.get_by_role("heading",name=heading,exact=True).first.wait_for(state="visible")
+                    if not response or response.status != 200:
+                        issues.append("reload-failed")
+                    if await page.evaluate("document.documentElement.scrollWidth") > width + 2:
+                        issues.append("reload-overflow")
+                except Exception as error:
+                    issues.append(f"landing-exception: {str(error)[:300]}")
+                await add({"mode":"home-action-and-reload", "route":route,"width":width,
+                           "transitionSamples":probe,"delayedRequests":delayed},issues)
+            await context.close()
+
+    async with async_playwright() as playwright:
+        launch = {"headless": True, "args": ["--disable-dev-shm-usage", "--enable-unsafe-swiftshader"]}
+        if args.chromium:
+            launch["executable_path"] = args.chromium
+        browser = await playwright.chromium.launch(**launch)
+        print(f"Browser {browser.version}; {len(routes)} catalog routes; base {base}", flush=True)
+        if args.landing_only:
+            await landing_actions(browser)
+            version = browser.version
+            await browser.close()
+            return {"schema":1,"base":base,"chromium":version,"records":records}
+        await asyncio.gather(*(worker(browser, width, routes[i::2]) for width in (390, 1440) for i in range(2)))
+        if all((width, route) in headings for width in (390, 1440) for route in routes):
+            await asyncio.gather(worker(browser, 1440, routes[1::2], True), worker(browser, 390, routes[2::2], True))
+        else:
+            await add({"mode": "directory-click"}, ["direct-heading-baseline-incomplete"])
+        if not args.baseline:
+            page = await browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
+            # Host fallback is intentionally a 404, not a spurious successful research page.
+            response = await page.goto(origin + base + "unknown-test-route/", wait_until="load")
+            await page.get_by_role("heading", name="This research tool wasn't found").wait_for()
+            recovery = page.get_by_role("link", name="Return to Backtest Lab")
+            correct = await recovery.get_attribute("href") == base
+            if args.screenshots:
+                await page.screenshot(path=str(args.screenshots / "recovery-390.png"))
+            await recovery.click()
+            await page.wait_for_url(origin + base)
+            await page.get_by_role("heading", name=headings[(390,"/")], exact=True).wait_for()
+            await add({"mode":"unknown-route-recovery", "status":response.status}, [] if response.status == 404 and correct else ["404-recovery-failed"])
+            # Actual served manifest with scoped install path, valid icon responses and sizes.
+            manifest_href = await page.locator('link[rel="manifest"]').get_attribute("href")
+            response = await page.request.get(origin + manifest_href)
+            manifest = await response.json()
+            valid = response.status == 200 and all(manifest.get(k) == base for k in ("id","scope","start_url"))
+            for icon in manifest.get("icons", []):
+                resource = await page.request.get(origin + icon["src"])
+                body = await resource.body()
+                n = int(icon["sizes"].split("x")[0])
+                valid = valid and resource.ok and body.startswith(b"\x89PNG\r\n\x1a\n") and int.from_bytes(body[16:20],"big") == n and int.from_bytes(body[20:24],"big") == n and icon["src"].startswith(base)
+            await add({"mode":"manifest", "href":manifest_href, "icons":len(manifest.get("icons", []))}, [] if valid and len(manifest["icons"]) == 3 and manifest["display"] == "standalone" else ["manifest-invalid"])
+            # Simulate a broken data request, then recover. No private inputs or live data.
+            await page.route("**/data/index.json", lambda route: route.fulfill(status=503,body="unavailable"))
+            await page.reload(wait_until="load")
+            await page.get_by_text("Could not load this data",exact=True).first.wait_for(timeout=20000)
+            await page.unroute("**/data/index.json")
+            await page.get_by_role("button",name="Retry",exact=True).first.click()
+            await page.get_by_text("Could not load this data",exact=True).first.wait_for(state="hidden",timeout=20000)
+            await add({"mode":"data-failure-retry"}, [])
+            await page.close()
+        if not args.baseline:
+            await landing_actions(browser)
+        version = browser.version
+        await browser.close()
+        return {"schema":1,"base":base,"chromium":version,"records":records}
+
+
+def main():
+    args = arguments()
+    Handler.base = args.base
+    with tempfile.TemporaryDirectory(prefix="quantai-browser-qa-") as tmp:
+        directory = Path(tmp)
+        if args.base == "/":
+            directory = args.out.resolve()
+        else:
+            dest = directory / args.base.strip("/")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(args.out.resolve(), target_is_directory=True)
+        with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler,directory=str(directory))) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                receipt = asyncio.run(run(args, f"http://127.0.0.1:{server.server_port}"))
+            finally:
+                server.shutdown()
+    args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
+    failures = [r for r in receipt["records"] if r["issues"]]
+    print(f"{len(receipt['records']) - len(failures)}/{len(receipt['records'])} checks passed", flush=True)
+    return bool(failures)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

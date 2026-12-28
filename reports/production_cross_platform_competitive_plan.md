@@ -1,0 +1,153 @@
+# QuantAI product readiness and competitive acceptance plan
+
+Owner direction (2026-12-28): make QuantAI production and research ready across web,
+desktop, Android and iOS, eventually offer monthly subscriptions, study the strongest
+comparable research tools, and make every visible navigation path clean and reliable.
+The original 320-item financial-validity audit remains the evidence boundary. The
+objective is a trustworthy research and education product, not live trading, mining,
+individual investment advice, or unsupported financial performance promises.
+
+## Competitive baseline: documented capabilities, not invented rankings
+
+The comparison covers representative strong products in distinct segments, not an
+exhaustively proven global ranking. Capabilities below are described in their official
+documentation, not measured against QuantAI on identical hardware.
+
+| Benchmark | Why it matters | Product response |
+|---|---|---|
+| [QuantConnect / LEAN](https://www.quantconnect.com/docs/v2/lean-engine/getting-started) | Mature multi-asset research, local/cloud engines, robust simulation and broker ecosystem | Strong reusable run schema, cost-aware research, reproducible local/hosted parity; intentionally no live orders |
+| [NautilusTrader](https://nautilustrader.io/docs/latest/concepts/overview/) | Deterministic event-driven Rust engine; high-resolution history and execution simulation | Benchmark event/cost/clock semantics and discrete outcomes; never invent fills from OHLC |
+| [Microsoft Qlib](https://github.com/microsoft/qlib) | End-to-end ML research workflow, data, model, validation and portfolio research | Reproducible causal feature admission, registered splits and comparable baseline results |
+| [vectorbt PRO](https://vectorbt.pro/features/optimization/) | Large parameter exploration, OOS testing, rejection, robustness and asset allocation | Matched parameter study, trial accounting, holdout discipline and measured time-to-result |
+| [QuantRocket](https://www.quantrocket.com/docs/) | Data sourcing, notebooks, event/vectorized backtests and multiple research engines | Rights-reviewed source adapters and clear source provenance; not a broker integration |
+| [OpenBB Workspace](https://docs.openbb.co/workspace) | Flexible, integrated analyst dashboards, governed data access and interactive research | Guided analysis, typed APIs, local-first data handling, modular report tools, explicit source boundaries |
+| [Portfolio Visualizer](https://www.portfoliovisualizer.com/analysis) | Approachable factor, portfolio optimization, risk, allocation and simulation interfaces | Clean portfolio workflows, comparable benchmark/cost basis and explanatory views |
+| [TradingView](https://www.tradingview.com/pricing/) | Polished web/desktop/mobile experience, charts and subscriptions | Touch-friendly navigation, approachable visual analysis and coherent platform entitlement architecture |
+
+None of the competitor engines is assumed to lack a feature just because the feature
+was absent from a visited page. Competitor code, data, proprietary calculations and
+branding are not copied or distributed. Current comparison is documentary; a numerical
+superiority claim requires an executed, reproducible, matched benchmark.
+
+### The 5× ambition is a measurement target
+
+1. **Time to trustworthy evidence:** pre-register a representative set of 12 comparable
+   tasks (ingest, validate data support, reproduce a return study, adjust costs, interpret
+   uncertainty, export an auditable result). Measure elapsed time, manual steps, mistakes,
+   successful completion and cold/warm conditions. Target median time at most one-fifth
+   of the best independently measured comparable workflow on tasks QuantAI supports.
+2. **Research scale:** compare fixed identical panels, seeds, model settings, transaction
+   assumptions and hardware across applicable engines. Record peak memory, paired outcome
+   equivalence and throughput. Target 5× speed or efficiency improvements only on
+   separately defined workloads without dropping validation or changing semantics.
+3. **Integrity is non-negotiable:** exact reproduction, leakage resistance, missing/ambiguous
+   inputs withheld, no invented data or silent failures; target all mandatory checks,
+   not an arbitrary multiplier. Negative research outcomes and unavailable evidence remain visible.
+4. **Product quality:** zero verified broken internal routes or empty/error-only views on
+   the supported QA matrix; keyboard/focus, narrow responsive widths and recovery flows.
+   Measure setup, task completion, usability and signed build coverage per platform.
+5. **Commercial value:** measure user retention, paid conversion, time saved, support
+   costs, reliability and data licensing scope with consented customers. No measured
+   adoption, market rank, pricing success or commercial readiness has yet been established.
+
+## Application architecture and platform path
+
+Keep the existing Next.js React/TypeScript static research UI and Python/FastAPI
+backend/validated calculations where applicable. Avoid a rewrite just to mirror
+someone else's technology. The user cited Bidur Sapkota's
+[web application testing, deployment and modern trends](https://www.bidursapkota.com.np/blogs/web-application-programming-complete-guide/testing-deployment),
+[HTML/CSS architecture](https://www.bidursapkota.com.np/blogs/web-application-programming-complete-guide/html-css),
+and [backend Express course](https://www.bidursapkota.com.np/blogs/mongodb-express-node-complete-guide)
+as guides. Apply their useful principles: explicit layers, readable navigation/contents,
+worked examples and expected outputs, responsive accessibility, API schemas, tested
+validation/error paths and independent deployment checks. Keep QuantAI's original visual
+identity; don't copy another site's design, code or text.
+
+| Platform | Concrete packaging target | Verification required |
+|---|---|---|
+| Website | Existing root and GitHub Pages sub-path static export, explicit route and API base configuration | Real browser direct-load/reload/click at desktop and mobile widths; styles/assets, data errors, route 404 and loading |
+| Desktop | Installable browser app first, then native desktop package based on the same root export, e.g. [Tauri Next.js](https://v2.tauri.app/start/frontend/nextjs/) | Signed supported-platform artifacts, offline demo, file import/export, keyboard and package runtime tests |
+| Android | Root export plus a native mobile shell, e.g. [Capacitor React integration](https://capacitorjs.com/solution/react) | Android SDK signed internal test APK/AAB, device/emulator route and local-file tests, real Play review and billing checks |
+| iOS | Root export plus native mobile shell, device document picker/share, safe local workspace, offline demo | Apple toolchain and signing, device/TestFlight QA, privacy and StoreKit purchase/restore, app review |
+
+Web installability via a manifest and browser-supported install flow is not a native
+app-store binary. [PWA install guidance](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
+supports HTTPS or localhost, valid icon/scope/start URL. An offline mode must never
+cache private source files, portfolio records, authentication, subscriptions, protected
+API responses, or old research facts as current. Native app review requires meaningful
+functionality beyond a thin website wrapper; treat device-native local evidence import,
+private review/export, offline generated examples and supported navigation/accessibility
+as acceptance tasks, not promises that stores will approve.
+
+## Monthly subscription path (not enabled or charged)
+
+Design one identity and authoritative server-side entitlement abstraction; no secrets
+or trust in client-supplied subscription flags. Default digital subscription route on
+Android is the [Google Play payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)
+and [verified purchase/entitlement workflow](https://developer.android.com/google/play/billing/security).
+For iOS use the applicable [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+and StoreKit/IAP, including the multiplatform access and in-app purchase conditions.
+Exceptions/changeable regional rules must be checked again before release; do not evade
+store rules. Do not embed direct web checkout where disallowed. Pending, expired,
+revoked or unverifiable entitlements must not grant paid access; authenticate receipt
+to the account, verify behind server credentials, make notifications idempotent, handle
+restore/renew/cancel/refund, and provide transparent term and cancellation UI. Test
+sandbox purchase failures and replay protection before billing launch. This is planning;
+no payment provider connection, actual pricing, legal entity enrollment, store listing,
+charge, or publishing action has been taken.
+
+## Production/research acceptance order
+
+- Finish verified navigation and root/scoped builds, installable manifest and safe fallback
+  UI; then build/test mobile and desktop packaging on supported toolchains. Do not silently
+  assume successful native builds because the web export works.
+- Consolidate and expose useful research capability through supported product interfaces;
+  don't count isolated scripts as customer-ready features. Preserve authenticated actual
+  source availability, missing labels, rights and test results. Confirm role/access,
+  structured errors, bounded inputs, secrets, dependency advisories, rate/budget limits,
+  deletion/export and stated privacy boundaries before adding accounts/billing.
+- Independently verify financial constraints and data coverage against the 320-item tracker.
+  At the reviewed 101-milestone branch, 80 items have scoped verified implementation,
+  200 partial evidence/integration gates, 34 external blockers, 4 inherent boundaries and
+  2 preserved negative results. Among 36 P0 items only 4 are scoped verified; 20 require
+  external evidence, 9 are partial, 2 inherent and 1 preserved negative. Do not market
+  financial or commercial readiness until applicable release gates are satisfied.
+- Obtain rights-cleared data, actual customer validation, independent replication, build
+  and operational evidence and applicable legal/store review. No main merge, deployment,
+  spending, external communications or transaction is authorized by this plan.
+
+
+## First product implementation checkpoint (2026-12-28)
+
+- Added a responsive, branded route loader, friendly 404, recoverable route error screen,
+  and a root-layout failure screen with independent inline styling. Fresh-document recovery
+  links deliberately avoid relying on a failed client navigation. The missing route remains
+  HTTP 404, not a result page. The Pages publication builder now copies the exported 404
+  to the project root, so an unknown deep link has a styled static host fallback.
+- Added a scoped standalone web app manifest, original QuantAI icon at 192 px and 512 px,
+  and safe-area maskable 512 px icon. The manifest's app scope and icon dimensions are
+  checked in both the publish script and browser test. No service worker, offline claim,
+  native app binary, payments, subscriptions or access-control bypass was added.
+- Baseline local browser smoke: 41 distinct catalog routes at both 390 px and 1440 px,
+  plus clicks into each non-home route, 122/122 basic navigation observations. Candidate
+  stricter browser verification: **131/131** checks: 82 direct loads, 40 directory clicks,
+  6 actual home-action clicks followed by reload, intentional 404/recovery, manifest
+  and deliberate HTTP 503 data-load failure/retry. Actual browser Chromium 158.0.8127.0;
+  Playwright 1.62.0, localhost static Pages base `/quantai/app/`. All normal route views
+  were non-empty after network idle (minimum 991 visible text characters), with no
+  uncaught JavaScript errors, failed local requests or document viewport overflow.
+  Slowed source-preflight RSC response by 1.2 seconds twice; existing content persisted
+  in samples, and a loading panel was also observed in a separate mobile transition.
+  The 404 maintained a styled header and visible recovery actions. Browser screenshot
+  inspection covered home, validation, risk and the mobile recovery screen. See
+  `reports/product_navigation_subpath_receipt.json`. No actual store/device/production
+  run is implied. Root-path export testing proceeds separately.
+- The browser QA script is executable on a built export and now wired to hosted CI (first
+  hosted run still pending). Reproduce locally using the pinned isolated optional
+  `apps/web/tests/requirements-browser.txt`; `python -m playwright install chromium --only-shell`,
+  then `python apps/web/tests/browser_navigation.py --base /quantai/app/ --receipt /tmp/navigation.json`.
+  A supported existing Chromium executable may be passed with `--chromium`. For the
+  cloud run the Playwright CDN download was inaccessible; a registry-distributed headless
+  Chromium was used with its normal browser security settings intact. The CI workflow
+  requests the Playwright-pinned Chromium, not that local fallback. Browser receipts are
+  synthetic localhost QA, not evidence of production service availability or app store approval.
