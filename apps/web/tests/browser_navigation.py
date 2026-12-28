@@ -242,7 +242,26 @@ async def run(args, origin):
     async def mobile_directory_focus(browser):
         context = await browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
         page = await context.new_page()
+        record = {"mode":"touch-keyboard-directory-focus","width":390}
         issues = []
+        await page.add_init_script("""() => {
+          window.__qaDirectoryEvents=[];
+          for (const type of ['pointerdown','pointerup','click','focusin','focusout','keydown','keyup']) {
+            document.addEventListener(type,event=>{
+              const e=event.target;
+              if (!(e instanceof Element)) return;
+              const trigger=e.closest('[data-directory-trigger]');
+              const search=e.id==='tool-search';
+              if (!trigger && !search && event.key!==' ' && event.key!=='Escape') return;
+              const a=trigger||e;
+              window.__qaDirectoryEvents.push({type,key:event.key||null,detail:event.detail??null,
+                pointerType:event.pointerType||null,target:a.id||a.getAttribute('data-directory-trigger')||a.tagName,
+                expanded:document.querySelector('[data-directory-trigger="mobile"]')?.getAttribute('aria-expanded'),
+                hidden:document.querySelector('#mobile-navigation')?.hidden});
+              if(window.__qaDirectoryEvents.length>40) window.__qaDirectoryEvents.shift();
+            },true);
+          }
+        }""")
         try:
             await page.goto(origin + base,wait_until="networkidle")
             trigger = page.locator('button[data-directory-trigger="mobile"]')
@@ -260,10 +279,15 @@ async def run(args, origin):
             await page.locator("#mobile-navigation").evaluate("element => element.scrollTop = element.scrollHeight")
             await trigger.tap()
             await page.get_by_role("button",name="Browse tools",exact=True).wait_for(state="visible")
+            await page.locator("#mobile-navigation").wait_for(state="hidden")
+            await page.wait_for_function("""() => document.querySelector('[data-directory-trigger="mobile"]')?.getAttribute('aria-expanded')==='false'""")
             await trigger.focus()
+            await page.wait_for_function("""() => document.activeElement===document.querySelector('[data-directory-trigger="mobile"]')""")
+            record["keyboard_ready"]=True
             await page.keyboard.press("Space")
             await page.locator("#tool-search").wait_for(state="visible")
             await page.wait_for_function("document.activeElement === document.getElementById('tool-search')")
+            record["keyboard_opened"]=True
             if await page.locator("#mobile-navigation").evaluate("element => element.scrollTop") != 0:
                 issues.append("directory-did-not-reset-scroll")
             await page.keyboard.press("Escape")
@@ -272,7 +296,19 @@ async def run(args, origin):
                 issues.append("escape-did-not-return-focus")
         except Exception as error:
             issues.append(f"directory-focus-exception: {str(error)[:1500]}")
-        await add({"mode":"touch-keyboard-directory-focus","width":390},issues)
+        if issues:
+            try:
+                record["directory_failure_snapshot"]=await page.evaluate("""() => {
+                  const t=document.querySelector('[data-directory-trigger="mobile"]');
+                  const d=document.querySelector('#mobile-navigation');
+                  return {activeId:document.activeElement?.id,activeTag:document.activeElement?.tagName,
+                    expanded:t?.getAttribute('aria-expanded'),hidden:d?.hidden,
+                    directoryScroll:d?.scrollTop,viewport:{width:innerWidth,height:innerHeight},
+                    scrollY,events:window.__qaDirectoryEvents||[]};
+                }""")
+            except Exception as error:
+                record["directory_failure_snapshot_error"]=str(error)[:500]
+        await add(record,issues)
         await context.close()
 
     async def safe_area_geometry(browser):
