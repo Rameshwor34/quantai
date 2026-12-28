@@ -1652,5 +1652,22 @@
         }
       }
     }
+  },
+  "latest_previous_revision_full_hosted_native_validation": {
+    "commit": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
+    "run_id": 52294656594,
+    "conclusion": "success",
+    "report": "reports/product_9947_native_validation.json",
+    "independently_verified_navigation_frames": 24,
+    "separate_ios_home_ocr_frame": true,
+    "ios_simulator": "iPhone 18 Pro 27.2"
+  },
+  "bounded_contrast_diagnostic": {
+    "report": "reports/product_bounded_contrast_review.json",
+    "sampled_leaf_text_checks": 87,
+    "passed": 87,
+    "reproducibility_smoke": 17,
+    "minimum_sampled_contrast_ratio": 5.7304618849408575,
+    "boundary": "Selected actual leaf text only; remaining gradient incomplete observations still require manual review."
   }
 }
