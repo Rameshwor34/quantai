@@ -2269,8 +2269,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D1 + DOT-F17 + P-workflow",
-      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-workflow actual browser generated/manual file → local project receipt/checksum → Evidence Desk aggregate handoff, 16/16 synthetic full journeys root and scoped at 390/1440 widths, two targeted print and two visual checks; actual independent buyer task/navigation and real market/rights evidence remain. See reports/product_workflow_handoff.md."
+      "milestone": "D1 + DOT-F17 + P-workflow + P-installed-wheel",
+      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-workflow actual browser generated/manual file \u2192 local project receipt/checksum \u2192 Evidence Desk aggregate handoff, 16/16 synthetic full journeys root and scoped at 390/1440 widths, two targeted print and two visual checks; actual independent buyer task/navigation and real market/rights evidence remain. See reports/product_workflow_handoff.md. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json."
     },
     {
       "id": "Q287",
@@ -2293,8 +2293,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved.",
-      "milestone": "DOT-F17"
+      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json.",
+      "milestone": "DOT-F17 + P-installed-wheel"
     },
     {
       "id": "Q290",
@@ -2373,16 +2373,16 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2 + DOT-F17",
-      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved."
+      "milestone": "D2 + DOT-F17 + P-installed-wheel",
+      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json."
     },
     {
       "id": "Q300",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved.",
-      "milestone": "DOT-F17"
+      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json.",
+      "milestone": "DOT-F17 + P-installed-wheel"
     },
     {
       "id": "Q301",

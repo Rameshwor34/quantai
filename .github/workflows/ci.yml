@@ -74,6 +74,22 @@ jobs:
           path: ${{ runner.temp }}/quantai-source-package-*.json
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
+      - name: Exercise actual installed finance-review wheel outside the checkout
+        run: |
+          set -euo pipefail
+          python scripts/build_local_package.py build --revision "$(git rev-parse HEAD)" --out-dir "$RUNNER_TEMP/quantai-finance-wheel"
+          wheels=("$RUNNER_TEMP"/quantai-finance-wheel/*.whl)
+          test "${#wheels[@]}" -eq 1 && test -f "${wheels[0]}"
+          wheel="${wheels[0]}"
+          sha=$(sha256sum "$wheel" | cut -d ' ' -f 1)
+          python -m venv --system-site-packages "$RUNNER_TEMP/quantai-finance-venv"
+          vpython="$RUNNER_TEMP/quantai-finance-venv/bin/python"
+          "$vpython" -m pip install --no-deps --no-index --ignore-installed "$wheel"
+          python scripts/verify_installed_finance.py --revision "$(git rev-parse HEAD)" --wheel "$wheel" --expected-wheel-sha256 "$sha" --python "$vpython" --out "$RUNNER_TEMP/quantai-installed-finance.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quantai-installed-finance-verification
+          path: ${{ runner.temp }}/quantai-installed-finance.json
       - name: Unit tests
         run: pytest -q -p quantai.research.test_selection tests --ignore=tests/leakage --junitxml "$RUNNER_TEMP/quantai-unit.xml" --quantai-selection-profile unit --quantai-selection-revision $(git rev-parse HEAD) --quantai-selection-output "$RUNNER_TEMP/quantai-unit-selection.json"
       - name: Leakage suite (mandatory)
