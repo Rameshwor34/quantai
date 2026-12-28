@@ -326,7 +326,7 @@ jobs:
             runner: windows-2025
             scaffold: desktop
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: ${{ matrix.platform == 'ios' && 55 || 35 }}
+    timeout-minutes: ${{ matrix.platform == 'ios' && 55 || matrix.platform == 'android' && 45 || 35 }}
     concurrency:
       group: quantai-native-preview-${{ github.event.pull_request.number }}-${{ matrix.platform }}
       # Keep an active diagnostic build running; only newer pending candidates supersede pending ones.
@@ -376,7 +376,7 @@ jobs:
       - name: Launch Android emulator and exercise actual local research screens
         if: matrix.platform == 'android'
         shell: bash
-        timeout-minutes: 22
+        timeout-minutes: 28
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"
           export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
@@ -392,7 +392,7 @@ jobs:
           dpkg-query -W -f='${Package} ${Version}\n' libpulse0
           test -e /usr/lib/x86_64-linux-gnu/libpulse.so.0
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "system-images;android-35;default;x86_64"
-          python apps/native/android_runtime_smoke.py --apk apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-runtime"
+          python apps/native/android_runtime_smoke.py --apk apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-runtime" --exercise-local-receipt
       - name: Compile iOS simulator bundle without code signing
         id: ios_compile
         if: matrix.platform == 'ios'

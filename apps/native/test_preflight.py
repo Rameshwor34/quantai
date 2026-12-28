@@ -214,6 +214,65 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
             self.assertIsNone(bounds({"bounds":value}))
 
 
+    def test_native_local_receipt_pins_public_bundled_generated_fixture(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+
+        from android_runtime_smoke import PREFLIGHT_SAMPLE_SHA256, fixture_preflight_receipt
+
+        source=Path(__file__).resolve().parent.parent/"web"/"src"/"lib"/"sourcePreflightReview.ts"
+        raw=fixture_preflight_receipt(source)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),PREFLIGHT_SAMPLE_SHA256)
+        with tempfile.TemporaryDirectory() as directory:
+            changed=Path(directory)/"changed.ts"
+            changed.write_text(source.read_text().replace(PREFLIGHT_SAMPLE_SHA256,"0"*64,1),encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                fixture_preflight_receipt(changed)
+
+    def test_native_picker_requires_exact_known_foreground_component(self):
+        from android_runtime_smoke import picker_identity
+
+        self.assertEqual(picker_identity("topResumedActivity=ActivityRecord{a u0 com.android.documentsui/.picker.PickActivity t1}"),
+                         ("documents","com.android.documentsui"))
+        self.assertEqual(picker_identity("mResumedActivity: ActivityRecord{a u0 android/com.android.internal.app.ChooserActivity t1}"),
+                         ("resolver","android"))
+        for unexpected in (
+            "topResumedActivity=ActivityRecord{a u0 example.files/.picker.PickActivity}",
+            "topResumedActivity=ActivityRecord{a u0 com.android.documentsui/.files.FilesActivity}",
+            "topResumedActivity=ActivityRecord{a u0 android/com.android.internal.app.OtherActivity}",
+            "topResumedActivity=ActivityRecord{a u0 com.android.documentsui/.picker.PickActivity}\nmResumedActivity=ActivityRecord{b u0 example.app/.MainActivity}",
+            "",
+        ):
+            with self.subTest(unexpected=unexpected):
+                self.assertIsNone(picker_identity(unexpected))
+
+    def test_system_picker_controls_must_be_exact_unique_and_scope_bound(self):
+        from android_runtime_smoke import picker_control, picker_nodes
+
+        xml=b'<hierarchy><node package="unrelated" text="quantai-ci-preflight.json" clickable="true" bounds="[0,0][100,100]"/><node package="com.android.documentsui" text="quantai-ci-preflight.json" clickable="false" bounds="[10,10][30,30]"/><node package="com.android.documentsui" text="quantai-ci-preflight.json.bak" clickable="true" bounds="[40,40][60,60]"/></hierarchy>'
+        nodes=picker_nodes(xml,("documents","com.android.documentsui"))
+        self.assertEqual(len(nodes),2)
+        row=picker_control(nodes,"quantai-ci-preflight.json")
+        self.assertEqual(row["bounds"],"[10,10][30,30]")
+        self.assertIsNone(picker_control(nodes,"quantai-ci"))
+        with self.assertRaises(RuntimeError):
+            picker_control(nodes+[dict(row,bounds="[11,11][31,31]")],"quantai-ci-preflight.json")
+        with self.assertRaises(RuntimeError):
+            picker_control(nodes+[dict(row)],"quantai-ci-preflight.json")
+        self.assertEqual(picker_control(nodes,("quantai-ci-preflight.json","quantai-ci-preflight.json")),row)
+        with self.assertRaises(RuntimeError):
+            picker_nodes(xml,("documents","unrelated"))
+
+    def test_exact_positive_receipt_marker_does_not_match_empty_state(self):
+        from android_runtime_smoke import match_nodes
+
+        row={"text":"No receipt selected (256 KiB max)","bounds":"[0,0][100,50]"}
+        self.assertFalse(match_nodes([row],"Receipt selected (256 KiB max)",exact=True))
+        selected=dict(row,text="Receipt selected (256 KiB max)")
+        self.assertEqual(match_nodes([selected],"Receipt selected (256 KiB max)",exact=True),[selected])
+
+
 class WindowsUIASourceGateCases(unittest.TestCase):
     def test_uia_uses_owned_window_and_no_global_input_or_debugging(self):
         from pathlib import Path

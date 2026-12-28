@@ -22,6 +22,11 @@ AVD_NAME = "QuantAI-CI-preview"
 SYSTEM_IMAGE = "system-images;android-35;default;x86_64"
 SERIAL = "emulator-5556"
 DUMP = "/sdcard/quantai-ci-window.xml"
+PREFLIGHT_SAMPLE_SHA256 = "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a"
+PREFLIGHT_FILENAME = "quantai-ci-preflight.json"
+PREFLIGHT_EMULATOR_PATH = "/sdcard/Download/" + PREFLIGHT_FILENAME
+DOCUMENT_PACKAGES = frozenset(("com.android.documentsui","com.google.android.documentsui"))
+RESOLVER_CLASSES = frozenset(("ResolverActivity","ChooserActivity"))
 
 
 def require(condition, message):
@@ -37,6 +42,72 @@ def nodes(xml):
     """Only nodes belonging to the synthetic preview; never unrelated OS content."""
     root = ET.fromstring(xml)
     return [node.attrib for node in root.iter("node") if node.get("package") == APP_ID]
+
+
+def fixture_preflight_receipt(source):
+    """Only the exact already bundled, generated redacted diagnostic is eligible."""
+    token="export const PF_DEMOS="
+    text=source.read_text(encoding="utf-8")
+    require(text.count(token)==1,"unexpected generated preflight fixture source")
+    examples,_=json.JSONDecoder().raw_decode(text.split(token,1)[1])
+    raw,pin=examples[0]
+    encoded=raw.encode("utf-8")
+    require(pin==PREFLIGHT_SAMPLE_SHA256 and hashlib.sha256(encoded).hexdigest()==pin,
+            "unexpected pinned public synthetic fixture")
+    document=json.loads(raw)
+    require(document["actual_native_validation_run"] is False and document["source_rights_verified"] is False
+            and document["status"]=="preflight_ready_for_designated_native_validation",
+            "unexpected synthetic preflight scope")
+    return encoded
+
+
+def picker_identity(activity_dump):
+    """Admit only DocumentsUI's file picker or the Android resolver, never arbitrary apps."""
+    resumed=[line for line in activity_dump.splitlines()
+             if "topResumedActivity" in line or "mResumedActivity" in line]
+    components=set()
+    for line in resumed:
+        match=re.search(r"\bu\d+\s+([A-Za-z0-9_.]+)/([A-Za-z0-9_.$]+)",line)
+        if match:
+            components.add(match.groups())
+        elif not re.search(r"\bnull\s*$",line):
+            return None
+    if len(components)!=1:
+        return None
+    package,component=next(iter(components))
+    name=component.rsplit(".",1)[-1]
+    if package in DOCUMENT_PACKAGES and name=="PickActivity":
+        return ("documents",package)
+    if package=="android" and name in RESOLVER_CLASSES:
+        return ("resolver",package)
+    return None
+
+
+def picker_nodes(xml,identity):
+    """Extract only the specifically admitted system picker's synthetic control tree."""
+    require(identity is not None,"unrecognized native file picker")
+    role,package=identity
+    require((role=="documents" and package in DOCUMENT_PACKAGES) or (role=="resolver" and package=="android"),
+            "unrecognized native file picker package")
+    root=ET.fromstring(xml)
+    return [node.attrib for node in root.iter("node") if node.get("package")==package]
+
+
+def picker_control(items,labels):
+    """An exact visible label only; ambiguity stops the test instead of guessing."""
+    if isinstance(labels,str):
+        labels=(labels,)
+    matches=[]
+    for label in labels:
+        matches.extend(node for node in match_nodes(items,label) if node.get("enabled")!="false")
+    # De-duplicate the same node matching both its text and content-description alias.
+    unique={id(node):node for node in matches}
+    eligible=list(unique.values())
+    clickable=[node for node in eligible if node.get("clickable")=="true"]
+    chose=clickable or eligible
+    if len(chose)>1:
+        raise RuntimeError("ambiguous native file-picker control")
+    return chose[0] if chose else None
 
 
 def bounds(node):
@@ -98,7 +169,7 @@ def command(args, env, timeout=90, input_text=None, binary=False):
     return result.stdout
 
 
-def run(apk: Path, out: Path):
+def run(apk: Path, out: Path, exercise_local_receipt=False):
     require(platform.system() == "Linux" and os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("CI") == "true",
             "Android runtime smoke only runs on the disposable hosted Linux CI VM")
     require(apk.is_file(),"missing compiled Android APK")
@@ -113,9 +184,11 @@ def run(apk: Path, out: Path):
     temp=None
     def call(*args,timeout=90,binary=False):
         return command([adb,"-s",SERIAL,*args],env,timeout=timeout,binary=binary)
-    def dump():
+    def dump_raw():
         call("shell","uiautomator","dump",DUMP,timeout=35)
-        return nodes(call("exec-out","cat",DUMP,timeout=10))
+        return call("exec-out","cat",DUMP,timeout=10)
+    def dump():
+        return nodes(dump_raw())
     def find(label,exact=True,scroll=False):
         labels=(label,) if isinstance(label,str) else tuple(label)
         deadline=time.monotonic()+55
@@ -158,7 +231,9 @@ def run(apk: Path, out: Path):
             quality=screen_quality(png,width,height)
             digest=hashlib.sha256(png).hexdigest()
             if quality["visible_content_pixels"]:
-                fresh=match_nodes(dump(),marker,exact)
+                items=dump()
+                labels=(marker,) if isinstance(marker,str) else tuple(marker)
+                fresh=[node for label in labels for node in match_nodes(items,label,exact)]
                 owner=foreground()
                 if fresh and owner!="other":
                     path=out/f"native-android-{label}.png"
@@ -174,6 +249,87 @@ def run(apk: Path, out: Path):
         (out/f"native-android-{label}-rejected-last.png").write_bytes(png)
         result["failed_frame_check"]={"screen":label,"marker":marker,"marker_bounds":bounds(node),"rejected_frames":rejected}
         raise RuntimeError(f"no verified nonblank owned preview frame: {label}")
+    def current_picker():
+        return picker_identity(call("shell","dumpsys","activity","activities",timeout=15))
+    def wait_picker(roles=("documents","resolver")):
+        deadline=time.monotonic()+35
+        while time.monotonic()<deadline:
+            identity=current_picker()
+            if identity and identity[0] in roles:
+                return identity
+            time.sleep(1)
+        raise RuntimeError("expected Android system document picker did not open")
+    def tap_picker(labels,identity,required=True,seconds=18):
+        deadline=time.monotonic()+seconds
+        while time.monotonic()<deadline:
+            require(current_picker()==identity,"system picker ownership changed")
+            control=picker_control(picker_nodes(dump_raw(),identity),labels)
+            if control:
+                left,top,right,bottom=bounds(control)
+                x,y=(left+right)//2,(top+bottom)//2
+                require(0<x<width and 0<y<height,"picker tap outside emulator screen")
+                require(current_picker()==identity,"system picker ownership changed before tap")
+                call("shell","input","tap",str(x),str(y))
+                return True
+            time.sleep(.9)
+        if required:
+            raise RuntimeError("expected unique documents picker control not found")
+        return False
+    def local_receipt_journey():
+        # Exact checked-in, publicly bundled redacted generated receipt. Never
+        # operate on or enumerate a user's files; the only device is new CI AVD.
+        gate=result["local_receipt_gate"]={"passed":False,"stages":[],"fixture_sha256":PREFLIGHT_SAMPLE_SHA256}
+        source=Path(__file__).resolve().parent.parent/"web"/"src"/"lib"/"sourcePreflightReview.ts"
+        raw=fixture_preflight_receipt(source)
+        fixture_path=Path(temp.name)/PREFLIGHT_FILENAME
+        fixture_path.write_bytes(raw)
+        call("shell","mkdir","-p","/sdcard/Download")
+        call("push",str(fixture_path),PREFLIGHT_EMULATOR_PATH)
+        require(call("exec-out","cat",PREFLIGHT_EMULATOR_PATH,binary=True,timeout=15)==raw,
+                "synthetic picker fixture bytes changed in emulator")
+        gate["stages"].append("exact_generated_fixture_staged")
+        # Reuse actual OS Back to reach the home route, not a forced WebView URL.
+        require(foreground()=="preview","preview not foreground before local file journey")
+        call("shell","input","keyevent","KEYCODE_BACK")
+        capture("local-receipt-home","From research to",exact=False,scroll="up")
+        tap("Review source preflight",scroll=True)
+        capture("local-receipt-preflight","Source Preflight Review")
+        tap(("Choose or drop redacted native preflight JSON","Choose File"),scroll=True)
+        identity=wait_picker()
+        if identity[0]=="resolver":
+            tap_picker("Files",identity)
+            identity=wait_picker(("documents",))
+        gate["picker_package"]=identity[1]
+        gate["stages"].append("system_document_picker_opened")
+        # Recent may show the exact file. Otherwise use the actual navigation
+        # control and Downloads root, never another file or a forced content URI.
+        if not tap_picker(PREFLIGHT_FILENAME,identity,required=False,seconds=5):
+            tap_picker(("Show roots","Open navigation drawer"),identity)
+            tap_picker("Downloads",identity)
+            tap_picker(PREFLIGHT_FILENAME,identity)
+        capture("local-receipt-selected",("Receipt selected","Receipt selected (256 KiB max)"),exact=True,scroll=True)
+        gate["stages"].append("exact_file_selected_from_system_picker")
+        tap("Expected file SHA-256",scroll=True)
+        call("shell","input","text",PREFLIGHT_SAMPLE_SHA256)
+        # Only dismiss an observed open emulator IME, not a real Back on the app.
+        ime=call("shell","dumpsys","input_method",timeout=15)
+        if re.search(r"\b(?:mInputShown|isInputShown)=true\b",ime):
+            call("shell","input","keyevent","KEYCODE_BACK")
+        require(foreground()=="preview","preview not foreground after file selection")
+        find(PREFLIGHT_SAMPLE_SHA256)
+        gate["stages"].append("separately_known_fixture_pin_entered")
+        tap("Review native receipt",scroll=True)
+        capture("local-receipt-reviewed","Receipt reviewed locally; original source not recomputed.",exact=False,scroll=True)
+        find("Supplied file pin matched. Independence not established.",exact=False,scroll=True)
+        gate["stages"].append("local_receipt_review_confirmed")
+        tap("Clear / cancel",scroll="up")
+        capture("local-receipt-cleared","No receipt selected",exact=False,scroll="up")
+        items=dump()
+        require(not match_nodes(items,"Receipt reviewed locally; original source not recomputed.",exact=False),
+                "local receipt result still present after clear")
+        find("Generated parser-ready example",scroll="up")
+        gate["stages"].append("local_result_cleared")
+        gate["passed"]=True
     try:
         require(all(p.is_file() for p in (adb,avd,emulator)),"official Android SDK emulator/tools missing")
         require(Path("/dev/kvm").exists() and os.access("/dev/kvm",os.R_OK|os.W_OK),"hardware acceleration unavailable")
@@ -238,6 +394,9 @@ def run(apk: Path, out: Path):
             point=tap("Run generated examples",scroll=True)
             capture("project-result","Generated sample identity confirmed",exact=False,scroll=True)
             result["checks"][-1]["tap_from_previous"]=point
+            result["navigation_passed"]=True
+            if exercise_local_receipt:
+                local_receipt_journey()
             result["passed"]=True
     except Exception as error:
         result["error"]=str(error)[:900]
@@ -289,9 +448,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--exercise-local-receipt",action="store_true",help="After synthetic navigation, use the actual Android file picker for a pinned generated receipt.")
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    result=run(args.apk,args.out)
+    result=run(args.apk,args.out,args.exercise_local_receipt)
     raw=json.dumps(result,indent=2)+"\n"
     (args.out/"native-android-runtime-receipt.json").write_text(raw,encoding="utf-8")
     print(raw,end="")

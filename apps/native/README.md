@@ -138,3 +138,13 @@ Runtime capture requires actual nonblank pixels and fresh preview-owned markers.
 repair requires a hosted Android SDK build and complete emulator walkthrough. Actual
 Windows UI Automation has rendered home, rehearsal, and the first generated result;
 project navigation and cleanup remain unverified after a hosted timeout.
+
+The corrected Android synthetic-navigation gate has two independently verified hosted
+API35 passes: six actual app screens, native Back, generated results and scoped cleanup.
+An additional CI-only `--exercise-local-receipt` gate is now required in the workflow to
+exercise Android's real system document chooser with the exact bundled public synthetic
+preflight receipt, independently typed pin, local review and clear. The earlier six-screen
+navigation result is recorded separately. No system storage permission or arbitrary file
+selection is requested; local tests reject unknown or ambiguous picker controls. This
+manual-picker candidate does not imply successful user-file, physical-device or store QA
+until the actual hosted result is recorded.
