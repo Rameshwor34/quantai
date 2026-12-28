@@ -95,8 +95,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated distinct share classes, halt/stale quote gate, ADR ratio/home/fee, announced versus effective membership and exact lot/cash-residual sizing verified in separate research lane; actual data and full campaign integration remain.",
-      "milestone": "DOT-F1"
+      "remaining": "Generated distinct share classes, halt/stale quote gate, ADR ratio/home/fee, announced versus effective membership and exact lot/cash-residual sizing verified in separate research lane; actual data and full campaign integration remain. | B94 actual Berkshire 2024/2025 official SEC class balance disclosures, six vintage-year rows spanning 2022–25, 18 overlapping snapshot and 12 movement cells agree; 73,726 A→110,589,000 B conversions preserve economic equivalence, separate modeled combined-class vote-equivalent change −62,667.1. Actual 2010 split and prior/new 30/1500 conversion ratio and 200/10000 vote basis, no reverse capability. Treasury movements isolated; 2024/25 exact 1,438,223.426 A-equivalents match rounded disclosure while voting equivalents fall 26,967.95. 22 tests. No actual holder-level entitlement, data license, execution or full integration. See reports/financial_share_class_rollforward_b94.md.",
+      "milestone": "DOT-F1 + B94"
     },
     {
       "id": "Q011",

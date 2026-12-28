@@ -1,0 +1,113 @@
+{
+  "scope": "fictional_share_class_rollforward",
+  "issuer": "fictional",
+  "class_a_id": "A",
+  "class_b_id": "B",
+  "rights": {
+    "basis": "post-split",
+    "effective_day": "2020-01-01",
+    "conversion_multiplier": 2,
+    "b_economic_denominator": 2,
+    "b_vote_denominator": 4,
+    "reverse_allowed": false
+  },
+  "split_bridge": {
+    "factor": 2,
+    "old_conversion_multiplier": 1,
+    "old_b_economic_denominator": 1,
+    "old_b_vote_denominator": 2,
+    "effective_day": "2020-01-01"
+  },
+  "vintages": [
+    {
+      "id": "one",
+      "source_filed_day": "2024-02-01",
+      "recorded_day": "2024-03-01",
+      "basis": "post-split",
+      "opening_year": 2022,
+      "opening": {
+        "a": {
+          "issued": 10,
+          "treasury": 2,
+          "outstanding": 8
+        },
+        "b": {
+          "issued": 20,
+          "treasury": 4,
+          "outstanding": 16
+        },
+        "reported_a_equivalent_rounded": 16
+      },
+      "periods": [
+        {
+          "year": 2023,
+          "converted_a": 2,
+          "created_b": 4,
+          "treasury_acquired_a": 1,
+          "treasury_acquired_b": 2,
+          "treasury_reissued_a": 0,
+          "treasury_reissued_b": 1,
+          "closing": {
+            "a": {
+              "issued": 8,
+              "treasury": 3,
+              "outstanding": 5
+            },
+            "b": {
+              "issued": 24,
+              "treasury": 5,
+              "outstanding": 19
+            },
+            "reported_a_equivalent_rounded": 15
+          }
+        }
+      ],
+      "source_ref": "generated"
+    },
+    {
+      "id": "two",
+      "source_filed_day": "2024-02-02",
+      "recorded_day": "2024-03-01",
+      "basis": "post-split",
+      "opening_year": 2022,
+      "opening": {
+        "a": {
+          "issued": 10,
+          "treasury": 2,
+          "outstanding": 8
+        },
+        "b": {
+          "issued": 20,
+          "treasury": 4,
+          "outstanding": 16
+        },
+        "reported_a_equivalent_rounded": 16
+      },
+      "periods": [
+        {
+          "year": 2023,
+          "converted_a": 2,
+          "created_b": 4,
+          "treasury_acquired_a": 1,
+          "treasury_acquired_b": 2,
+          "treasury_reissued_a": 0,
+          "treasury_reissued_b": 1,
+          "closing": {
+            "a": {
+              "issued": 8,
+              "treasury": 3,
+              "outstanding": 5
+            },
+            "b": {
+              "issued": 24,
+              "treasury": 5,
+              "outstanding": 19
+            },
+            "reported_a_equivalent_rounded": 15
+          }
+        }
+      ],
+      "source_ref": "generated"
+    }
+  ]
+}
