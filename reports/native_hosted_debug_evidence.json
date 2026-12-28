@@ -61,5 +61,33 @@
     ],
     "binary_receipt": null,
     "interpretation": "External rate limit; Android compilation is not tested. No repository mirror, credential, repeated immediate retry or dependency substitution used."
+  },
+  "android_followup": {
+    "review_revision": "372173d7a6f2066291d7b9ff3f887146137edec5",
+    "run_id": 52232470190,
+    "job_id": 161525213718,
+    "artifact_id": 18024382934,
+    "artifact_zip_sha256": "6e220111ccb78458f92929fc922d3d29ba5a473a29e9b8b3e6ad48f5d712d683",
+    "receipt_sha256": "256423902bf51765fabcb39108f8073ae32eb918366f4c4e059578b71b8dfb38",
+    "receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "android",
+      "stage_sha256": "e1e82c0c7bb03966d245fb91dcbaf94aa317d2a49b89bd4205648aed893bb58b",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 9588946,
+        "sha256": "f4c0bcb73126481303860a9bd65336e38f73cfcf810a3b31427f7b6e6747b9db",
+        "exact_frontend_files": 525,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    },
+    "observed_permissions": [
+      "android.permission.INTERNET",
+      "org.quantai.research.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "interpretation": "Later normal official-repository build succeeded after earlier HTTP 429. No alternate mirror or dependency substitution. Exact stage asset comparison; neither binary delivery nor native launch."
   }
 }

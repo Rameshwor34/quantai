@@ -225,11 +225,14 @@ jobs:
           python -m pip install -r apps/web/tests/requirements-browser.txt
           python -m playwright install --with-deps chromium --only-shell
           python apps/web/tests/browser_navigation.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-navigation.json"
+          python apps/web/tests/browser_workflows.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-workflows.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: quantai-browser-navigation
-          path: ${{ runner.temp }}/quantai-browser-navigation.json
+          path: |
+            ${{ runner.temp }}/quantai-browser-navigation.json
+            ${{ runner.temp }}/quantai-browser-workflows.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: web-out
@@ -246,11 +249,14 @@ jobs:
           python -c "from scripts.publish_site import check_install_manifest; from pathlib import Path; check_install_manifest(Path('apps/web/out'), '')"
           python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
           python apps/web/tests/browser_navigation.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-navigation.json"
+          python apps/web/tests/browser_workflows.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-workflows.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: quantai-browser-root-navigation
-          path: ${{ runner.temp }}/quantai-browser-root-navigation.json
+          path: |
+            ${{ runner.temp }}/quantai-browser-root-navigation.json
+            ${{ runner.temp }}/quantai-browser-root-workflows.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -302,7 +308,8 @@ jobs:
     timeout-minutes: 35
     concurrency:
       group: quantai-native-preview-${{ github.event.pull_request.number }}-${{ matrix.platform }}
-      cancel-in-progress: true
+      # Keep an active diagnostic build running; only newer pending candidates supersede pending ones.
+      cancel-in-progress: false
     permissions:
       contents: read
     env:

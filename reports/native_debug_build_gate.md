@@ -58,3 +58,23 @@ two app-specific home text markers with local Vision OCR, captures the screensho
 and deletes the simulator. These tests are pending real hosted execution; local
 syntax and marker checks do not prove runtime success. No native release binary,
 store submission or physical-device claim is made.
+
+
+## Android normal hosted retry succeeded — 05:39 UTC
+
+[CI run 164](https://github.com/Rameshwor34/quantai/actions/runs/52232470190),
+revision `372173d7a6f2066291d7b9ff3f887146137edec5`, Android job 161525213718:
+`BUILD SUCCESSFUL` in 1m2s; actual debug APK 9,588,946 bytes, SHA-256
+`f4c0bcb73126481303860a9bd65336e38f73cfcf810a3b31427f7b6e6747b9db`. All 525 frontend
+files matched this run's verified staged bytes; only the two expected Cordova shims
+were extra. The observed packaged manifest permissions were Internet and the app-specific
+`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, not new user-sensitive permissions. The
+artifact archive digest independently matched, and the exact receipt is recorded in
+`reports/native_hosted_debug_evidence.json`. This was a later normal build from the
+same official dependency repositories; the earlier HTTP 429 failure remains recorded.
+Android, Windows and iOS simulator have now each compiled in hosted CI, with APK/iOS
+asset byte verification; Windows was a PE/header and pre-compile asset-stage check.
+These builds occurred on successive review revisions, not a single all-platform release,
+and none establishes installation, physical-device navigation or store release readiness.
+Running native platform jobs are allowed to finish when a later commit arrives; new
+pending jobs may supersede other pending candidates, to limit duplicate compilation.
