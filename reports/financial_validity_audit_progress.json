@@ -868,8 +868,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/private_market_ohlcv.py` validates declared bar support, `src/quantai/backtest/financial_execution.py` hypothetical execution not intrabar path. Implementation pending: distinguish ambiguous same-bar high/low stop versus limit ordering with interval P&L/fill bounds or licensed event sequence; no guessed optimistic ordering. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "Existing private OHLCV admission and cash-funded execution are separate from new B91 fictional intrabar outcome envelope: prior-stipulated positive-price long position, opening-trigger precedence, noncontinuous stop print interval, fixed conservative target, no-trigger close mark, exact conditional fee, both orders retained; optional complete-declared event sequence must reconcile OHLC and clocks, no true fill/source claim. Exhaustive 15,625 sequences/105 unique OHLC groups independent outcome bounds. Actual approved event/quote evidence, liquidity/fill calibration and separately predeclared costed study integration remain. See reports/financial_intrabar_outcome_bounds_b91.md.",
+      "milestone": "DOT-review-data + B91"
     },
     {
       "id": "Q108",
