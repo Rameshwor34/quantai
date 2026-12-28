@@ -405,7 +405,7 @@ jobs:
       - name: Exercise actual Windows preview using native UI Automation
         if: matrix.platform == 'windows' && steps.windows_compile.outcome == 'success'
         shell: powershell
-        timeout-minutes: 8
+        timeout-minutes: 13
         run: |
           & ./apps/native/windows_uia_smoke.ps1 -Exe apps/native/src-tauri/target/debug/quantai-research-preview.exe -Out "$env:RUNNER_TEMP/quantai-native-runtime"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

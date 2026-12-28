@@ -54,6 +54,40 @@ function Test-Label([string] $Actual, [string] $Expected, [bool] $Prefix) {
     return [string]::Equals($a, $b, [StringComparison]::OrdinalIgnoreCase)
 }
 
+function New-ProviderCondition([string]$Name, [string[]]$Kinds, [bool]$Prefix, [string]$AutomationId) {
+    # Avoid materializing the entire WebView accessibility subtree for prefix and ID queries.
+    $conditions = [System.Collections.Generic.List[System.Windows.Automation.Condition]]::new()
+    if ($Kinds.Count -gt 0) {
+        $types = @{
+            'ControlType.Hyperlink' = [System.Windows.Automation.ControlType]::Hyperlink
+            'ControlType.Button' = [System.Windows.Automation.ControlType]::Button
+            'ControlType.Edit' = [System.Windows.Automation.ControlType]::Edit
+        }
+        $kindConditions = [System.Collections.Generic.List[System.Windows.Automation.Condition]]::new()
+        foreach ($kind in $Kinds) {
+            Assert-QA ($types.ContainsKey($kind)) "unsupported UIA control type: $kind"
+            $kindConditions.Add([System.Windows.Automation.PropertyCondition]::new(
+                [System.Windows.Automation.AutomationElement]::ControlTypeProperty, $types[$kind]))
+        }
+        if ($kindConditions.Count -eq 1) { $conditions.Add($kindConditions[0]) }
+        else { $conditions.Add([System.Windows.Automation.OrCondition]::new($kindConditions.ToArray())) }
+    }
+    if (-not $Prefix) {
+        $nameCondition = [System.Windows.Automation.PropertyCondition]::new(
+            [System.Windows.Automation.AutomationElement]::NameProperty, $Name,
+            [System.Windows.Automation.PropertyConditionFlags]::IgnoreCase)
+        if ($AutomationId) {
+            $idCondition = [System.Windows.Automation.PropertyCondition]::new(
+                [System.Windows.Automation.AutomationElement]::AutomationIdProperty, $AutomationId)
+            $conditions.Add([System.Windows.Automation.OrCondition]::new([System.Windows.Automation.Condition[]]@($nameCondition, $idCondition)))
+        }
+        else { $conditions.Add($nameCondition) }
+    }
+    if ($conditions.Count -eq 0) { return [System.Windows.Automation.Condition]::TrueCondition }
+    if ($conditions.Count -eq 1) { return $conditions[0] }
+    return [System.Windows.Automation.AndCondition]::new($conditions.ToArray())
+}
+
 # The same boundary predicates are run before native launch on the real Windows VM.
 function Test-Helpers {
     $viewport = [System.Drawing.Rectangle]::new(10, 20, 500, 700)
@@ -66,7 +100,18 @@ function Test-Helpers {
     Assert-QA (Test-Label '  Start   guided rehearsal ' 'Start guided rehearsal' $false) 'normalized exact marker rejected'
     Assert-QA (-not (Test-Label 'Start guided rehearsal other' 'Start guided rehearsal' $false)) 'ambiguous marker accepted'
     Assert-QA (Test-Label '1 of 10 steps executed - synthetic' '1 of 10 steps executed' $true) 'result prefix rejected'
-    Write-Host 'Windows UIA boundary helpers: 9/9 passed'
+    $prefixQuery = New-ProviderCondition 'Project Launcher' @('ControlType.Hyperlink') $true ''
+    Assert-QA ($prefixQuery -is [System.Windows.Automation.PropertyCondition] -and
+        $prefixQuery.Property -eq [System.Windows.Automation.AutomationElement]::ControlTypeProperty -and
+        $prefixQuery.Value -eq [System.Windows.Automation.ControlType]::Hyperlink) 'prefix link query lacks provider-side type'
+    $idQuery = New-ProviderCondition 'Find a tool by name, task or evidence mode' @('ControlType.Edit') $false 'tool-search'
+    Assert-QA ($idQuery -is [System.Windows.Automation.AndCondition] -and $idQuery.GetConditions().Count -eq 2) 'edit query lacks combined provider conditions'
+    $exactQuery = New-ProviderCondition 'Run next step' @('ControlType.Button') $false ''
+    Assert-QA ($exactQuery -is [System.Windows.Automation.AndCondition] -and $exactQuery.GetConditions().Count -eq 2) 'exact action query lacks type and name'
+    $unsupportedTypeRejected = $false
+    try { [void](New-ProviderCondition 'unsupported' @('ControlType.Window') $false '') } catch { $unsupportedTypeRejected = $true }
+    Assert-QA $unsupportedTypeRejected 'unreviewed type accepted'
+    Write-Host 'Windows UIA boundary helpers: 13/13 passed'
 }
 Test-Helpers
 if ($SelfTest) { exit 0 }
@@ -87,19 +132,33 @@ $script:Result = [ordered]@{
     schema = 'quantai-windows-uia-smoke-v1'
     scope = 'CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.'
     passed = $false
-    helper_checks = 9
+    helper_checks = 13
     checks = @()
-    diagnostics = [ordered]@{ window_owned = $false; profile_removed = $false; process_exited = $false }
+    diagnostics = [ordered]@{ window_owned = $false; profile_removed = $false; process_exited = $false; current_phase = "initialize"; last_completed_phase = ""; phase_elapsed_seconds = [ordered]@{} }
 }
 $oldProfile = $env:WEBVIEW2_USER_DATA_FOLDER
 $oldArgs = $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
 $oldTrace = $env:QUANTAI_NATIVE_CI_TRACE
 $oldDpi = [IntPtr]::Zero
+$script:PhaseClock = [System.Diagnostics.Stopwatch]::StartNew()
 
 function Write-Receipt {
     $script:Result.checks = $script:Checks.ToArray()
     $json = $script:Result | ConvertTo-Json -Depth 10
-    [IO.File]::WriteAllText((Join-Path $outPath 'native-windows-uia.json'), $json + "`n", [Text.UTF8Encoding]::new($false))
+    $receiptPath = Join-Path $outPath 'native-windows-uia.json'
+    $pendingPath = Join-Path $outPath 'native-windows-uia.pending'
+    [IO.File]::WriteAllText($pendingPath, $json + "`n", [Text.UTF8Encoding]::new($false))
+    if ([IO.File]::Exists($receiptPath)) { [IO.File]::Replace($pendingPath, $receiptPath, $null) }
+    else { [IO.File]::Move($pendingPath, $receiptPath) }
+}
+function Set-Phase([string]$Next) {
+    $previous = $script:Result.diagnostics.current_phase
+    $script:Result.diagnostics.phase_elapsed_seconds[$previous] = [Math]::Round($script:PhaseClock.Elapsed.TotalSeconds, 3)
+    $script:Result.diagnostics.last_completed_phase = $previous
+    $script:Result.diagnostics.current_phase = $Next
+    $script:PhaseClock.Restart()
+    Write-Host "Windows UIA phase: $Next"
+    Write-Receipt
 }
 function Get-OwnedRoot {
     $script:App.Refresh()
@@ -141,15 +200,7 @@ function Find-OwnedElement {
         $visible = [System.Collections.Generic.List[object]]::new()
         $offscreen = [System.Collections.Generic.List[object]]::new()
         foreach ($name in $Names) {
-            # Exact matches use provider-side filtering; prefix is needed for
-            # dynamic status and link names that include their descriptive text.
-            if ($Prefix -or $AutomationId) {
-                $condition = [System.Windows.Automation.Condition]::TrueCondition
-            } else {
-                $condition = [System.Windows.Automation.PropertyCondition]::new(
-                    [System.Windows.Automation.AutomationElement]::NameProperty, $name,
-                    [System.Windows.Automation.PropertyConditionFlags]::IgnoreCase)
-            }
+            $condition = New-ProviderCondition $name $Kinds ([bool]$Prefix) $AutomationId
             try {
                 $elements = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition)
                 foreach ($element in $elements) {
@@ -238,6 +289,7 @@ function Save-Screen([string]$Label, [string[]]$Markers) {
     }
 }
 try {
+    Set-Phase 'launch-window'
     # UIA coordinates and the screenshot crop must use the same physical pixels.
     $oldDpi = [QuantAIWindow]::SetThreadDpiAwarenessContext([IntPtr]::new(-4))
     Assert-QA ($oldDpi -ne [IntPtr]::Zero) 'could not establish per-monitor-v2 DPI context'
@@ -265,20 +317,31 @@ try {
         if ($pattern.Current.CanMaximize) { $pattern.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Maximized) }
     }
     [void](Set-OwnedForeground)
+    Set-Phase 'home-visible-markers'
     [void](Find-OwnedElement -Names @('From research to reproducible evidence'))
     [void](Find-OwnedElement -Names @('Start guided rehearsal') -Kinds @('ControlType.Hyperlink'))
+    Set-Phase 'capture-home'
     Save-Screen 'home' @('From research to reproducible evidence','Start guided rehearsal')
 
+    Set-Phase 'activate-guided'
     Invoke-Owned -Names @('Start guided rehearsal') -Kinds @('ControlType.Hyperlink')
+    Set-Phase 'guided-visible-markers'
     [void](Find-OwnedElement -Names @('Guided Rehearsal'))
     [void](Find-OwnedElement -Names @('Run next step') -Kinds @('ControlType.Button') -Scroll)
+    Set-Phase 'capture-guided'
     Save-Screen 'guided' @('Guided Rehearsal','Run next step')
+    Set-Phase 'activate-generated-step'
     Invoke-Owned -Names @('Run next step') -Kinds @('ControlType.Button')
+    Set-Phase 'generated-step-marker'
     [void](Find-OwnedElement -Names @('1 of 10 steps executed') -Prefix -Scroll)
+    Set-Phase 'capture-guided-result'
     Save-Screen 'guided-result' @('1 of 10 steps executed')
 
+    Set-Phase 'open-shared-directory'
     Invoke-Owned -Names @('Find a tool','Toggle navigation') -Kinds @('ControlType.Button')
+    Set-Phase 'locate-directory-search'
     $search = Find-OwnedElement -Names @('Find a tool by name, task or evidence mode') -Kinds @('ControlType.Edit') -AutomationId 'tool-search' -UniqueAction
+    Set-Phase 'set-directory-search'
     $value = $null
     Assert-QA ($search.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$value)) 'directory search not exposed through ValuePattern'
     $valuePattern = [System.Windows.Automation.ValuePattern]$value
@@ -286,17 +349,31 @@ try {
     $valuePattern.SetValue('Project Launcher')
     for ($tryValue = 0; $tryValue -lt 8 -and $valuePattern.Current.Value -ne 'Project Launcher'; $tryValue++) { Start-Sleep -Milliseconds 250 }
     Assert-QA ($valuePattern.Current.Value -eq 'Project Launcher') 'directory search value did not update'
+    Set-Phase 'activate-project-link'
     Invoke-Owned -Names @('Project Launcher') -Kinds @('ControlType.Hyperlink') -Prefix
+    Set-Phase 'project-visible-markers'
     [void](Find-OwnedElement -Names @('Project Launcher'))
     [void](Find-OwnedElement -Names @('Run generated examples') -Kinds @('ControlType.Button') -Scroll)
+    Set-Phase 'capture-project'
     Save-Screen 'project' @('Project Launcher','Run generated examples')
+    Set-Phase 'activate-generated-project'
     Invoke-Owned -Names @('Run generated examples') -Kinds @('ControlType.Button')
+    Set-Phase 'generated-project-marker'
     [void](Find-OwnedElement -Names @('Generated sample identity confirmed') -Prefix -Scroll -Seconds 40)
+    Set-Phase 'capture-project-result'
     Save-Screen 'project-result' @('Generated sample identity confirmed')
+    Set-Phase 'cleanup'
     $script:Result.passed = $true
 } catch {
+    $script:Result.diagnostics.failed_phase = $script:Result.diagnostics.current_phase
     $script:Result.error = $_.Exception.Message.Substring(0, [Math]::Min(1000, $_.Exception.Message.Length))
 } finally {
+    if ($script:Result.diagnostics.current_phase -ne 'cleanup') {
+        $script:Result.diagnostics.phase_elapsed_seconds[$script:Result.diagnostics.current_phase] = [Math]::Round($script:PhaseClock.Elapsed.TotalSeconds, 3)
+        $script:Result.diagnostics.current_phase = 'cleanup'
+        $script:PhaseClock.Restart()
+        Write-Receipt
+    }
     if ($null -ne $script:App) {
         try {
             $script:App.Refresh()
@@ -330,6 +407,11 @@ try {
     $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $oldArgs
     $env:QUANTAI_NATIVE_CI_TRACE = $oldTrace
     if ($oldDpi -ne [IntPtr]::Zero) { [void][QuantAIWindow]::SetThreadDpiAwarenessContext($oldDpi) }
+    $script:Result.diagnostics.phase_elapsed_seconds['cleanup'] = [Math]::Round($script:PhaseClock.Elapsed.TotalSeconds, 3)
+    if ($script:Result.diagnostics.profile_removed -and ($null -eq $script:App -or $script:Result.diagnostics.process_exited)) {
+        $script:Result.diagnostics.last_completed_phase = 'cleanup'
+        $script:Result.diagnostics.current_phase = 'complete'
+    }
     Write-Receipt
 }
 Write-Host ($script:Result | ConvertTo-Json -Depth 10)

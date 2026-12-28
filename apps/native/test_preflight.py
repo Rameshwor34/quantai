@@ -185,6 +185,27 @@ class WindowsUIASourceGateCases(unittest.TestCase):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, source)
 
+    def test_provider_filter_and_phase_receipts_preserve_the_actual_route(self):
+        from pathlib import Path
+
+        source = Path(__file__).with_name("windows_uia_smoke.ps1").read_text(encoding="utf-8")
+        filter_start = source.index("function New-ProviderCondition")
+        filter_end = source.index("function Test-Helpers")
+        query = source[filter_start:filter_end]
+        for token in ("::ControlTypeProperty", "::AutomationIdProperty", "::NameProperty",
+                      ".AndCondition", ".OrCondition", "unsupported UIA control type"):
+            self.assertIn(token, query)
+        phases = ("open-shared-directory", "locate-directory-search", "set-directory-search",
+                  "activate-project-link", "project-visible-markers", "capture-project",
+                  "activate-generated-project", "generated-project-marker", "capture-project-result")
+        locations = [source.index(f"Set-Phase '{phase}'") for phase in phases]
+        self.assertEqual(locations, sorted(locations))
+        phase_source = source[source.index("function Set-Phase"):source.index("function Get-OwnedRoot")]
+        for token in ("current_phase", "last_completed_phase", "phase_elapsed_seconds", "Write-Receipt"):
+            self.assertIn(token, phase_source)
+        self.assertIn("failed_phase", source)
+        self.assertIn("helper_checks = 13", source)
+
     def test_uia_and_existing_cdp_remain_independent_required_steps(self):
         from pathlib import Path
 
