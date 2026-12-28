@@ -2,6 +2,8 @@
 
 This milestone connects the [strict financial replay](financial_validity_milestone_a1.md) and [risk definitions](financial_validity_milestone_a2.md) to the existing pinned commercial-source policy, rather than replacing the source register or manufacturing data. It addresses the input-contract portion of Q101–Q103 and helps enforce Q006/Q041/Q081/Q304 boundaries. **No real source, rights, market validity, or launch gate has been cleared.**
 
+> **Forward compatibility (B87):** v1 `none_declared` remains unchanged, but a declaration-only known-error quarantine now fails closed. Use the [v2 explicit exclusion contract](financial_source_quarantine_contract_v2.md) for current builds. The historical A3 receipt below remains unchanged.
+
 ## Why this matters
 
 A valid file hash alone cannot establish that a market observation was available to a historical investor, or that its provider permits derived commercial products. The local finance entry point must not simply accept a `locally_authorized_research` label and compute headline results from unsupported sources. It now fails before replay if that scope lacks a complete source contract. Existing synthetic examples are unaffected, and the output explicitly distinguishes them from caller-declared source evidence.

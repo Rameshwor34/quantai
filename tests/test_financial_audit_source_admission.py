@@ -116,3 +116,133 @@ def test_post_decision_cost_inputs_not_admitted_and_known_errors_block():
     p["source_contract"]["roles"]["returns"]["known_error_status"] = "unresolved"
     with pytest.raises(ValueError, match="must be quarantined"):
         audit(p)
+
+
+def with_v2_quarantine(p):
+    p["source_contract"]["schema"] = "quantai-finance-source-contract-v2"
+    for info in p["source_contract"]["roles"].values():
+        info["quarantine"] = None
+    return p
+
+
+def declare_quarantine(p, role, receipts=(), rows=()):
+    info = p["source_contract"]["roles"][role]
+    info["known_error_status"] = "quarantined_declared"
+    info["quarantine"] = {"excluded_source_receipt_sha256": list(receipts),
+                          "excluded_input_row_sha256": list(rows),
+                          "review_receipt_sha256": "c" * 64}
+
+
+def test_v1_quarantine_declaration_cannot_substitute_for_row_exclusion():
+    p = synthetic_payload()
+    p["source_contract"]["roles"]["returns"]["known_error_status"] = "quarantined_declared"
+    with pytest.raises(ValueError, match="explicit v2 exclusion receipt"):
+        audit(p)
+
+
+def test_v2_no_declared_known_errors_does_not_assert_no_errors():
+    p = with_v2_quarantine(synthetic_payload())
+    source = audit(p)["source_admission"]
+    assert source["quarantine"] == {
+        "status": "declared_exclusions_absent_from_admitted_rows",
+        "excluded_source_receipts": 0, "excluded_input_rows": 0,
+        "all_known_errors_independently_identified": False, "source_truth_verified": False,
+    }
+    assert source["source_correctness_verified"] is False
+
+
+def test_v2_valid_exclusions_withhold_nothing_and_do_not_change_metrics():
+    p = with_v2_quarantine(synthetic_payload())
+    old = audit(synthetic_payload())
+    declare_quarantine(p, "returns", receipts=("b" * 64,), rows=("e" * 64,))
+    result = audit(p)
+    assert result["metrics"] == old["metrics"]
+    q = result["source_admission"]["quarantine"]
+    assert q["excluded_source_receipts"] == q["excluded_input_rows"] == 1
+    assert not q["all_known_errors_independently_identified"]
+    assert result["source_admission"]["role_support"]["returns"]["quarantine_declarations"] == {
+        "excluded_source_receipts": 1, "excluded_input_rows": 1}
+    assert result["source_admission"]["commercial_release_cleared"] is False
+
+
+def test_known_bad_source_receipt_refused_in_same_and_other_role():
+    # A role-level declaration cannot accidentally leave a second operand using
+    # a source file that was quarantined in the original role.
+    p = with_v2_quarantine(synthetic_payload())
+    declare_quarantine(p, "returns", receipts=(D,))
+    with pytest.raises(ValueError, match="quarantined source receipt"):
+        audit(p)
+    p = with_v2_quarantine(synthetic_payload())
+    for r in p["source_contract"]["roles"]["returns"]["records"]:
+        r["source_receipt_sha256"] = "b" * 64
+    declare_quarantine(p, "returns", receipts=(D,))
+    with pytest.raises(ValueError, match="weights includes a quarantined"):
+        audit(p)
+
+
+def test_known_bad_input_row_refused_even_with_new_source_receipt():
+    p = with_v2_quarantine(synthetic_payload())
+    rec = p["source_contract"]["roles"]["returns"]["records"][1]
+    bad_row = rec["row_sha256"]
+    rec["source_receipt_sha256"] = "b" * 64
+    declare_quarantine(p, "returns", rows=(bad_row,))
+    with pytest.raises(ValueError, match="quarantined source receipt or input row"):
+        audit(p)
+
+
+def test_declared_corrected_replacement_with_new_bytes_and_row_can_replay():
+    p = with_v2_quarantine(synthetic_payload())
+    rec = p["source_contract"]["roles"]["returns"]["records"][1]
+    old_row = rec["row_sha256"]
+    p["returns"][1][0] = .03
+    rec["row_sha256"] = _row_digest("returns", p["dates"][1], p["assets"], p["returns"][1])
+    rec["source_receipt_sha256"] = "b" * 64
+    declare_quarantine(p, "returns", rows=(old_row,))
+    result = audit(p)
+    assert result["metrics"]["net"]["total_return"] != audit(synthetic_payload())["metrics"]["net"]["total_return"]
+    assert not result["source_admission"]["source_correctness_verified"]
+
+
+@pytest.mark.parametrize("changes",[
+    {"excluded_source_receipt_sha256":[],"excluded_input_row_sha256":[]},
+    {"excluded_source_receipt_sha256":["b"*64,"b"*64]},
+    {"excluded_source_receipt_sha256":["B"*64]},
+    {"excluded_input_row_sha256":["bad"]},
+    {"excluded_input_row_sha256":("e"*64,)},
+    {"review_receipt_sha256":None},
+    {"undeclared_field":True},
+])
+def test_v2_quarantine_receipt_malformed_fails_closed(changes):
+    p = with_v2_quarantine(synthetic_payload())
+    declare_quarantine(p,"returns",receipts=("b"*64,))
+    p["source_contract"]["roles"]["returns"]["quarantine"].update(changes)
+    with pytest.raises(ValueError):
+        audit(p)
+
+
+def test_v2_incomplete_or_inconsistent_declaration_refused():
+    p = with_v2_quarantine(synthetic_payload())
+    info=p["source_contract"]["roles"]["returns"]
+    info["known_error_status"]="quarantined_declared"
+    with pytest.raises(ValueError):
+        audit(p)
+    p=with_v2_quarantine(synthetic_payload())
+    declare_quarantine(p,"returns",receipts=("b"*64,))
+    p["source_contract"]["roles"]["returns"]["known_error_status"]="none_declared"
+    with pytest.raises(ValueError):
+        audit(p)
+    p=with_v2_quarantine(synthetic_payload())
+    del p["source_contract"]["roles"]["returns"]["quarantine"]
+    with pytest.raises(ValueError):
+        audit(p)
+    p=synthetic_payload()
+    p["source_contract"]["schema"]=[]
+    with pytest.raises(ValueError):
+        audit(p)
+
+
+def test_shared_exclusion_digests_counted_once_not_distinct_errors():
+    p = with_v2_quarantine(synthetic_payload())
+    declare_quarantine(p,"returns",receipts=("b"*64,))
+    declare_quarantine(p,"benchmark_returns",receipts=("b"*64,))
+    assert audit(p)["source_admission"]["quarantine"]["excluded_source_receipts"]==1
