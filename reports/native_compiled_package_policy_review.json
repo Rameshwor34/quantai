@@ -1,0 +1,608 @@
+{
+  "schema": "quantai-compiled-native-package-policy-review-v1",
+  "source_parent": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+  "scope": "Development/debug compiled metadata policy, no actual release, signing entitlement inspection, runtime anti-exploit, device privacy or commercial certification. Actual new compiled-artifact gate is unverified until hosted native CI.",
+  "historical_observation": {
+    "source_commit": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
+    "run_id": 52294656594,
+    "job_id": 161730885290,
+    "apk_sha256": "8eaf536eec1b0a8837be2e9d297cab4f76753d4163b84df06df5ad46ee2964fa",
+    "stage_sha256": "0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53",
+    "exact_aapt_dump_permissions_output": [
+      "2026-12-28T12:36:02.8001586Z package: org.quantai.research.preview",
+      "2026-12-28T12:36:02.8002048Z uses-permission: name='android.permission.INTERNET'",
+      "2026-12-28T12:36:02.8002637Z permission: org.quantai.research.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "2026-12-28T12:36:02.8003692Z uses-permission: name='org.quantai.research.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+    ],
+    "selected_lines_sha256": "2f28314a626fa29f17b8b9a1e1e25cdfd1f4737c021fff2d4cb609ddf7b34aa0",
+    "interpretation": "Actual previous merged APK listed Internet and an application-scoped DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, unlike the source manifest Internet-only permission. Official AndroidX Core source declares this generated permission signature-protected; the historical aapt permissions log does not independently demonstrate the actual protection level or exported components, so the new APK Analyzer check must do that."
+  },
+  "references": [
+    "https://developer.android.com/tools/apkanalyzer",
+    "https://developer.android.com/guide/topics/manifest/permission-element",
+    "https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/core/core/src/main/AndroidManifest.xml",
+    "https://android.googlesource.com/platform/frameworks/support.git/+/refs/heads/androidx-asynclayoutinflater-release/profileinstaller/profileinstaller/src/main/AndroidManifest.xml",
+    "https://developer.apple.com/documentation/BundleResources/Information-Property-List/UIFileSharingEnabled",
+    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format"
+  ],
+  "policy": {
+    "android": "Required official SDK apkanalyzer manifest print on actual APK. Check exact identity, min26/target37, Internet plus exact generated signature self-receiver permission, reject conditional/additional permissions, shared UID/permission namespace, backup/cleartext/network override, legacy storage, private providers, allow only expected launcher and AndroidX protected profile receiver exports. Retain actual binary/decoded manifest and decoder launcher hashes plus component inventory. APK hash rechecked after metadata review.",
+    "ios": "Actual compiled simulator Info.plist identity, display, iPhoneSimulator platform, no protected-resource purpose keys, no transport exceptions, background modes, URL scheme types or shared-document access, digest and minimum OS recorded. Executable hash checked after metadata review. No signed-entitlement/privacy manifest assurance.",
+    "windows": "Actual PE32+ x64 optional header bounds and dynamic-base/NX flags required; high-entropy VA and CFG flag recorded, exact file hash rechecked. Flags are not runtime exploit mitigation proof."
+  },
+  "verification": {
+    "compiled_new_artifacts": "pending next hosted build; no actual gate pass claimed",
+    "synthetic_package_policy_test_methods": 8,
+    "previous_native_preflight_test_methods": 33,
+    "ios_navigation_test_methods": 6,
+    "contrast_filter_unit_methods": 3,
+    "pinned_ruff": "passed",
+    "synthetic_negative_controls": "extra/duplicate/conditional permissions, wrong identity/SDK, shared UID, permission namespace, non-signature self permission, backup/cleartext/legacy storage/network override, unexpected exports and provider, unprotected profile receiver, altered launcher, malformed/oversized XML, decoder failure, iOS identity/simulator/privacy/transport/background/URL/file sharing/symlink, PE architecture/optional-header/NX/ASLR/truncated header.; shared UID/permission namespace, legacy external storage, iOS bundle Info.plist symlink.",
+    "workflow_yaml_parsed": true
+  },
+  "source_hashes": {
+    "apps/native/package_policy.py": "b431dddbd0cc68306c430b75fb24321df95049fd7a766cc347f9fbd5dd892bb3",
+    "apps/native/binary_receipt.py": "35dc2facdf9b4cad7e3324de8aeb244c854a3ee2539fb3302461944f59dd98e4",
+    "apps/native/test_package_policy.py": "6a648af26187d89f2afadd47131bd4706502e38a413cdd59418179b5c259ad4a",
+    ".github/workflows/ci.yml": "09401300f2c320a92c82c6532b74e0f4e636b12087fe5b961b4795738b3bae73",
+    "apps/native/README.md": "2246e4bbe158b285085304b33f0587ee6d241ce32d3b95e7ac0e4238b27b3009"
+  },
+  "previous_group_revision_hosted_web": {
+    "summary_sha256": "ef271879facc8ee93baa290f229120d112f323763b15de8798f2b1d3b5fda25e",
+    "commit": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+    "run": 52299656523,
+    "job": 161743086721,
+    "receipts": {
+      "scoped": {
+        "artifact_id": 18050824473,
+        "zip_sha256": "a7235e49038f737651f06028efe81cdd20f9806a5cc4a2a148bf38b8bec1a24e",
+        "files": {
+          "quantai-browser-navigation.json": {
+            "sha256": "db01b9ad8386a1031be21569a09bb92786c210b73443f53d9a2a92dc0fd9f7b9",
+            "records": 178,
+            "passing": 178,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-workflows.json": {
+            "sha256": "4f0d08e9eff7227d12b38ac0b80fd19fc97270de95c48e25fd0b0615543c9d7c",
+            "records": 10,
+            "passing": 10,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-accessibility.json": {
+            "sha256": "72415c1837fe7883f9f7fa2eba6758e6634af09a8902d688c51c7329872821f5",
+            "records": 30,
+            "passing": 30,
+            "incomplete_node_counts": {
+              "color-contrast": 2145
+            },
+            "keyboard_scrolls": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Sharpe removed by each safeguard",
+                "client": 356,
+                "scroll": 468,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Exploratory robustness comparisons",
+                "client": 324,
+                "scroll": 425,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Independent source data checks",
+                "client": 324,
+                "scroll": 1225,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Alpha Survival Ladder safeguards",
+                "client": 324,
+                "scroll": 363,
+                "tabIndex": 0,
+                "scrollLeft": 10
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Shapley attribution formula",
+                "client": 322,
+                "scroll": 539,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Research mathematics formulas",
+                "client": 322,
+                "scroll": 577,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Look-ahead test results",
+                "client": 324,
+                "scroll": 799,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical frozen-holdout results",
+                "client": 324,
+                "scroll": 932,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Real dataset source register",
+                "client": 324,
+                "scroll": 1064,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Local synthetic dataset manifest",
+                "client": 324,
+                "scroll": 1012,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Threats to validity and controls",
+                "client": 324,
+                "scroll": 1176,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Synthetic reproducibility commands",
+                "client": 322,
+                "scroll": 569,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "API contract endpoints",
+                "client": 324,
+                "scroll": 879,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Historical synthetic leaderboard",
+                "client": 356,
+                "scroll": 780,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/mine/",
+                "width": 390,
+                "label": "Precomputed mining base-case readings",
+                "client": 324,
+                "scroll": 839,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/risk/",
+                "width": 390,
+                "label": "Fitted portfolio-risk method comparison",
+                "client": 324,
+                "scroll": 645,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/",
+                "width": 390,
+                "label": "Home comparison",
+                "client": 324,
+                "scroll": 427,
+                "tabIndex": 0,
+                "scrollLeft": 4
+              }
+            ],
+            "named_chart_groups": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              },
+              {
+                "route": "/evidence/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              }
+            ]
+          }
+        }
+      },
+      "root": {
+        "artifact_id": 18052646076,
+        "zip_sha256": "8bda619fc88d0d415dbb9d91606354a6a05c58b7084b67b23920aeee15d01f5e",
+        "files": {
+          "quantai-browser-root-navigation.json": {
+            "sha256": "891f22e0aecca345e52fb7bf4efdf0b387af1812b7f5b60f9a46aa5bbbf63a30",
+            "records": 178,
+            "passing": 178,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-root-workflows.json": {
+            "sha256": "c37ed43cf84fdeace0df64ef0708f8622e718c3673b29d6e784c43941a57877a",
+            "records": 10,
+            "passing": 10,
+            "incomplete_node_counts": {},
+            "keyboard_scrolls": [],
+            "named_chart_groups": []
+          },
+          "quantai-browser-root-accessibility.json": {
+            "sha256": "38720c0e6c69bb31a53dca30ab69d794e7351b2ca085d3700f1d4278df38336e",
+            "records": 30,
+            "passing": 30,
+            "incomplete_node_counts": {
+              "color-contrast": 2145
+            },
+            "keyboard_scrolls": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Sharpe removed by each safeguard",
+                "client": 356,
+                "scroll": 468,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Exploratory robustness comparisons",
+                "client": 324,
+                "scroll": 425,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Independent source data checks",
+                "client": 324,
+                "scroll": 1225,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical and corrected synthetic replay comparison",
+                "client": 324,
+                "scroll": 1089,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Alpha Survival Ladder safeguards",
+                "client": 324,
+                "scroll": 363,
+                "tabIndex": 0,
+                "scrollLeft": 12
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Shapley attribution formula",
+                "client": 322,
+                "scroll": 539,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Research mathematics formulas",
+                "client": 322,
+                "scroll": 577,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Look-ahead test results",
+                "client": 324,
+                "scroll": 799,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Historical frozen-holdout results",
+                "client": 324,
+                "scroll": 932,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Real dataset source register",
+                "client": 324,
+                "scroll": 1064,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Local synthetic dataset manifest",
+                "client": 324,
+                "scroll": 1012,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Threats to validity and controls",
+                "client": 324,
+                "scroll": 1176,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Synthetic reproducibility commands",
+                "client": 322,
+                "scroll": 569,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "API contract endpoints",
+                "client": 324,
+                "scroll": 879,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Historical synthetic leaderboard",
+                "client": 356,
+                "scroll": 780,
+                "tabIndex": 0,
+                "scrollLeft": 2
+              },
+              {
+                "route": "/mine/",
+                "width": 390,
+                "label": "Precomputed mining base-case readings",
+                "client": 324,
+                "scroll": 839,
+                "tabIndex": 0,
+                "scrollLeft": 3
+              },
+              {
+                "route": "/risk/",
+                "width": 390,
+                "label": "Fitted portfolio-risk method comparison",
+                "client": 324,
+                "scroll": 645,
+                "tabIndex": 0,
+                "scrollLeft": 1
+              },
+              {
+                "route": "/",
+                "width": 390,
+                "label": "Home comparison",
+                "client": 324,
+                "scroll": 427,
+                "tabIndex": 0,
+                "scrollLeft": 4
+              }
+            ],
+            "named_chart_groups": [
+              {
+                "route": "/evidence/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 390,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 390,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              },
+              {
+                "route": "/evidence/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/method/",
+                "width": 1440,
+                "label": "Selected true breach probability contrast",
+                "textMarker": "Shared probability axis",
+                "accessibleSnapshotSha256": "6256b4b7766ba9f6458ea75283f45d2afc50e82eae51c613fe0a71753154e9ca"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Corrected paired seed confidence interval plots",
+                "textMarker": "own axis includes zero",
+                "accessibleSnapshotSha256": "fdcaa0f96d7d9972efd40208be83cd2fa4c04f666d3ef115850ad8fe0c145fa0"
+              },
+              {
+                "route": "/btcx/",
+                "width": 1440,
+                "label": "Shared versus naive range comparison",
+                "textMarker": "Shared exact",
+                "accessibleSnapshotSha256": "a798f9226b9e0c607a9fd19ab8dd45e244694f8423917e4388895d616b5c976f"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

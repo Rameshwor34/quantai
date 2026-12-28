@@ -2301,7 +2301,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "blocked_external_evidence",
-      "remaining": "Scoped local-first threat model (untrusted files, paths, archive expansion, sensitive output, software supply chain), prioritized OWASP controls and independent review of actual supported distribution. No public assurance label from tests or scan counts. Review: reports/financial_remaining_research_product_gaps.md.",
+      "remaining": "Scoped local-first threat model (untrusted files, paths, archive expansion, sensitive output, software supply chain), prioritized OWASP controls and independent review of actual supported distribution. No public assurance label from tests or scan counts. Review: reports/financial_remaining_research_product_gaps.md. | Actual prior 9947 hosted compiled APK aapt dump listed Internet plus exact AndroidX self-receiver permission (job161730885290); source manifest check alone did not establish compiled protection level. New fail-closed compiled debug metadata gate uses official APK Analyzer XML for exact package/positive permission set, signature receiver declaration, SDK, backup/cleartext/exports, actual iOS simulator Info.plist policy and x64 Windows PE ASLR/NX header flags; 8 synthetic unit methods plus retained 33 source/6 iOS harness/3 contrast methods, pinned Ruff. New actual hosted gate pending, no independent security, runtime privacy, signed release or commercial assurance. See reports/native_compiled_package_policy_review.json.",
       "milestone": "DOT-review-research"
     },
     {

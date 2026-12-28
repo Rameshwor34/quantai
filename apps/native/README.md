@@ -148,3 +148,31 @@ navigation result is recorded separately. No system storage permission or arbitr
 selection is requested; local tests reject unknown or ambiguous picker controls. This
 manual-picker candidate does not imply successful user-file, physical-device or store QA
 until the actual hosted result is recorded.
+
+
+### Actual debug-preview evidence and compiled-package policy
+
+The hosted review revision `9947bbd` completed the web suite and actual Windows,
+Android and iOS navigation/generated result preview tests. The independently
+verified receipts and sampled nonblank frames are recorded in
+`reports/product_9947_native_validation.json`. The Android emulator exercised
+the actual system file picker using the bundled generated receipt, and the iOS
+simulator executed its named XCUITest. These are development-preview tests, not
+physical-device, store, subscription, privacy certification or financial validation.
+
+Source-only permissions checks are not enough to establish what dependency
+merging emitted into a compiled APK. The hosted Android gate now requires the
+official [APK Analyzer](https://developer.android.com/tools/apkanalyzer)
+to decode the actual debug APK manifest. The previously observed compiled
+permission dump is documented separately. The gate checks the merged package and
+SDK identity, the narrow Internet and package-local signature permission set,
+backup/cleartext policy, and exported-component boundaries. It records the binary
+manifest and decoded XML digests and rejects unexpected metadata.
+The compiled iOS check reads the actual simulator bundle Info.plist, including
+its identity, usage descriptions, transport exceptions, background modes and
+file-sharing boundary. The Windows check verifies x64 PE32+ dynamic-base/NX
+header flags. These are additional fail-closed build metadata checks, not proof
+of runtime network privacy, signed entitlements, exploit resistance, source
+rights or store approval. The historical debug-build receipts remain unchanged.
+A new actual hosted run is required for evidence that the strengthened checks
+pass on current compiled artifacts.

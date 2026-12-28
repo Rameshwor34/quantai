@@ -7,6 +7,7 @@ import json
 import zipfile
 from pathlib import Path, PurePosixPath
 
+from package_policy import review_apk, review_ios, review_pe
 from stage import EXTRA_NATIVE, RECEIPT, STAGE, inventory
 
 
@@ -78,16 +79,28 @@ def main() -> int:
     parser.add_argument("--platform",choices=("android","ios","windows"),required=True)
     parser.add_argument("--path",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--apkanalyzer",type=Path,help="Official Android SDK APK Analyzer; required for Android")
     args=parser.parse_args()
     staged=json.loads(RECEIPT.read_text(encoding="utf-8"))
     if inventory(STAGE)!=staged["files"]:
         raise ValueError("source stage changed")
     if args.platform == "android":
+        if args.apkanalyzer is None:
+            parser.error("Android compiled receipt requires --apkanalyzer")
         result=check_apk(args.path,staged["files"])
+        result["compiled_package_policy"]=review_apk(args.path,args.apkanalyzer)
+        if sha_file(args.path)!={k:result[k] for k in ("bytes","sha256")}:
+            raise ValueError("APK changed during compiled metadata review")
     elif args.platform == "ios":
         result=check_ios(args.path,staged["files"])
+        result["compiled_package_policy"]=review_ios(args.path)
+        if sha_file(args.path/"App")!=result["executable"]:
+            raise ValueError("simulator executable changed during compiled metadata review")
     else:
         result=check_windows(args.path)
+        result["compiled_package_policy"]=review_pe(args.path)
+        if sha_file(args.path)!={k:result[k] for k in ("bytes","sha256")}:
+            raise ValueError("PE changed during compiled metadata review")
     receipt={"schema":"quantai-native-debug-build-v1","platform":args.platform,"stage_sha256":staged["sha256"],
              "scope":"CI development/debug compile only; not release signed, distributed, installed, or device-tested.","result":result}
     text=json.dumps(receipt,indent=2)+"\n"
