@@ -6445,6 +6445,253 @@
       "base": "/",
       "chromium": "158.0.8127.0",
       "scope": "Actual local browser and generated fixture workflows on the preceding candidate source; no native physical device claim."
+    },
+    "scoped": {
+      "navigation_receipt_sha256": "b24a6708e4bc28820f358c74b576d3210868f636d4efff695bcfbfdd16697c9b",
+      "navigation_records": 178,
+      "navigation_passed": 176,
+      "navigation_failures": [
+        {
+          "route": "/singapore-survey/",
+          "width": 1440,
+          "mode": "directory-click",
+          "menuLayoutShiftPx": 0.0,
+          "jsErrors": [],
+          "jsErrorPaths": [],
+          "failedRequests": [],
+          "issues": [
+            "browser-exception: Locator.scroll_into_view_if_needed: Timeout 6779ms exceeded.\nCall log:\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+          ]
+        },
+        {
+          "route": "/tic-holdings/",
+          "width": 1440,
+          "mode": "directory-click",
+          "jsErrors": [],
+          "jsErrorPaths": [],
+          "failedRequests": [],
+          "issues": [
+            "browser-exception: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#mobile-navigation\") to be visible\n    26 \u00d7 locator resolved to hidden <nav hidden=\"\" id=\"mobile-navigation\" aria-label=\"Tool directory\" class=\"qa-tool-directory absolute inset-x-0 top-full overflow-y-auto overscroll-contain border-t border-white/10 bg-ink-950 shadow-panel\">\u2026</nav>\n"
+          ]
+        }
+      ],
+      "counts_by_width_and_mode": [
+        {
+          "width": "1440",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "1440",
+          "mode": "directory-click",
+          "count": 20
+        },
+        {
+          "width": "1440",
+          "mode": "home-action-and-reload",
+          "count": 3
+        },
+        {
+          "width": "320",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "390",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "390",
+          "mode": "directory-click",
+          "count": 20
+        },
+        {
+          "width": "390",
+          "mode": "home-action-and-reload",
+          "count": 3
+        },
+        {
+          "width": "390",
+          "mode": "synthetic-safe-area-geometry",
+          "count": 1
+        },
+        {
+          "width": "390",
+          "mode": "touch-keyboard-directory-focus",
+          "count": 1
+        },
+        {
+          "width": "844",
+          "mode": "synthetic-safe-area-geometry",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "data-failure-retry",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "manifest",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "unknown-route-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-offline-client-click-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-offline-document-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-router-payload-document-recovery",
+          "count": 1
+        }
+      ],
+      "workflow_receipt_sha256": "f471e657717b08c566617922f056eab2d5ac18b232a099f7d20f24ab1d7870ed",
+      "workflow_checks": [
+        {
+          "width": 390,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 5931,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 390,
+          "step": "project-generated-handoff-files",
+          "passed": true,
+          "elapsed_ms": 13397,
+          "families": 3,
+          "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+          "receipt_file_checksum_matches": 3,
+          "manifest_and_print_exclude_file_checksums": true,
+          "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 390,
+          "step": "project-to-desk-offline-handoff",
+          "passed": true,
+          "elapsed_ms": 10190,
+          "admitted_receipts": 3,
+          "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+          "negative_controls": 2,
+          "offline_http_requests": 0,
+          "storage_unchanged": true,
+          "reset": true
+        },
+        {
+          "width": 390,
+          "step": "manual-generated-file-admission",
+          "passed": true,
+          "elapsed_ms": 13168,
+          "manual_generated_file": true,
+          "paired_rows": 6,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 390,
+          "step": "preflight-pin-progress-and-review",
+          "passed": true,
+          "elapsed_ms": 13053,
+          "observed_pin_lengths": [
+            0,
+            16,
+            32,
+            48,
+            64
+          ],
+          "invalid_format_disabled": true,
+          "exact_local_pin_match": true,
+          "reset": true,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 41162,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "project-generated-handoff-files",
+          "passed": true,
+          "elapsed_ms": 3075,
+          "families": 3,
+          "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+          "receipt_file_checksum_matches": 3,
+          "manifest_and_print_exclude_file_checksums": true,
+          "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "project-to-desk-offline-handoff",
+          "passed": true,
+          "elapsed_ms": 3306,
+          "admitted_receipts": 3,
+          "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+          "negative_controls": 2,
+          "offline_http_requests": 0,
+          "storage_unchanged": true,
+          "reset": true
+        },
+        {
+          "width": 1440,
+          "step": "manual-generated-file-admission",
+          "passed": true,
+          "elapsed_ms": 3050,
+          "manual_generated_file": true,
+          "paired_rows": 6,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "preflight-pin-progress-and-review",
+          "passed": true,
+          "elapsed_ms": 2283,
+          "observed_pin_lengths": [
+            0,
+            16,
+            32,
+            48,
+            64
+          ],
+          "invalid_format_disabled": true,
+          "exact_local_pin_match": true,
+          "reset": true,
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        }
+      ],
+      "workflow_failures": [],
+      "base": "/quantai/app/",
+      "chromium": "158.0.8127.0",
+      "scope": "Actual local browser and generated fixture workflows on the preceding candidate source; no native physical device claim."
     }
   },
   "published_review_repeat_native_status": {
@@ -6458,5 +6705,804 @@
     "ios_job_id": 161706532753,
     "ios": "cancelled while queued, zero recorded steps; not a runtime failure; prior exact b9 iOS actual navigation success retained",
     "deployment": "skipped"
+  },
+  "scoped_directory_timeout_diagnostic": {
+    "scope": "Retain initial failure, then separate exact same static export genuine ordered clicks. No app runtime changes. A failure may leave a directory open; the test harness now records state, abandons the failed tab, and restarts subsequent cases independently without retrying or waiving the failed case. The second timeout could be a cascade but this was not observed directly. Neither initial timeout executed the destination click; direct load confirmed both destination headings on three widths.",
+    "initial_direct_controls": [
+      {
+        "route": "/singapore-survey/",
+        "width": 1440,
+        "mode": "direct",
+        "status": 200,
+        "heading": "Singapore Monetary Survey Review",
+        "textLength": 1044,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "background": "rgb(5, 9, 12)",
+        "recovery": false,
+        "errors": [],
+        "activePath": "/quantai/app/singapore-survey/",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": []
+      },
+      {
+        "route": "/singapore-survey/",
+        "width": 390,
+        "mode": "direct",
+        "status": 200,
+        "heading": "Singapore Monetary Survey Review",
+        "textLength": 1044,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "background": "rgb(5, 9, 12)",
+        "recovery": false,
+        "errors": [],
+        "activePath": "/quantai/app/singapore-survey/",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": []
+      },
+      {
+        "route": "/tic-holdings/",
+        "width": 1440,
+        "mode": "direct",
+        "status": 200,
+        "heading": "Treasury TIC Holdings Review",
+        "textLength": 991,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "background": "rgb(5, 9, 12)",
+        "recovery": false,
+        "errors": [],
+        "activePath": "/quantai/app/tic-holdings/",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": []
+      },
+      {
+        "route": "/tic-holdings/",
+        "width": 390,
+        "mode": "direct",
+        "status": 200,
+        "heading": "Treasury TIC Holdings Review",
+        "textLength": 991,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "background": "rgb(5, 9, 12)",
+        "recovery": false,
+        "errors": [],
+        "activePath": "/quantai/app/tic-holdings/",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": []
+      },
+      {
+        "route": "/singapore-survey/",
+        "width": 320,
+        "mode": "direct",
+        "status": 200,
+        "heading": "Singapore Monetary Survey Review",
+        "textLength": 1044,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "background": "rgb(5, 9, 12)",
+        "recovery": false,
+        "errors": [],
+        "activePath": "/quantai/app/singapore-survey/",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": []
+      },
+      {
+        "route": "/tic-holdings/",
+        "width": 320,
+        "mode": "direct",
+        "status": 200,
+        "heading": "Treasury TIC Holdings Review",
+        "textLength": 991,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "background": "rgb(5, 9, 12)",
+        "recovery": false,
+        "errors": [],
+        "activePath": "/quantai/app/tic-holdings/",
+        "jsErrors": [],
+        "jsErrorPaths": [],
+        "failedRequests": [],
+        "issues": []
+      }
+    ],
+    "targeted_repeats": [
+      {
+        "round": 1,
+        "sha256": "b716ebbee67b256eda9e19ce28ccde03208532ffba9d4ee9cd8dde692d826d86",
+        "receipt": {
+          "schema": 1,
+          "base": "/quantai/app/",
+          "chromium": "158.0.8127.0",
+          "records": [
+            {
+              "route": "/evidence/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "What survives on real data",
+              "textLength": 20256,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/evidence/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/macro-feature-review/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Macro Feature Review",
+              "textLength": 1305,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/macro-feature-review/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/funding-reference/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Funding Reference Review",
+              "textLength": 1092,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/funding-reference/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/singapore-survey/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Singapore Monetary Survey Review",
+              "textLength": 1044,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/singapore-survey/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/tic-holdings/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Treasury TIC Holdings Review",
+              "textLength": 991,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/tic-holdings/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/evidence/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "What survives on real data",
+              "textLength": 20256,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/evidence/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/macro-feature-review/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Macro Feature Review",
+              "textLength": 1305,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/macro-feature-review/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/funding-reference/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Funding Reference Review",
+              "textLength": 1092,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/funding-reference/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/singapore-survey/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Singapore Monetary Survey Review",
+              "textLength": 1044,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/singapore-survey/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/tic-holdings/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Treasury TIC Holdings Review",
+              "textLength": 991,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/tic-holdings/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            }
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "sha256": "b716ebbee67b256eda9e19ce28ccde03208532ffba9d4ee9cd8dde692d826d86",
+        "receipt": {
+          "schema": 1,
+          "base": "/quantai/app/",
+          "chromium": "158.0.8127.0",
+          "records": [
+            {
+              "route": "/evidence/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "What survives on real data",
+              "textLength": 20256,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/evidence/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/macro-feature-review/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Macro Feature Review",
+              "textLength": 1305,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/macro-feature-review/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/funding-reference/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Funding Reference Review",
+              "textLength": 1092,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/funding-reference/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/singapore-survey/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Singapore Monetary Survey Review",
+              "textLength": 1044,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/singapore-survey/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/tic-holdings/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Treasury TIC Holdings Review",
+              "textLength": 991,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/tic-holdings/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/evidence/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "What survives on real data",
+              "textLength": 20256,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/evidence/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/macro-feature-review/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Macro Feature Review",
+              "textLength": 1305,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/macro-feature-review/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/funding-reference/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Funding Reference Review",
+              "textLength": 1092,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/funding-reference/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/singapore-survey/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Singapore Monetary Survey Review",
+              "textLength": 1044,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/singapore-survey/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/tic-holdings/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Treasury TIC Holdings Review",
+              "textLength": 991,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/tic-holdings/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            }
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "sha256": "b716ebbee67b256eda9e19ce28ccde03208532ffba9d4ee9cd8dde692d826d86",
+        "receipt": {
+          "schema": 1,
+          "base": "/quantai/app/",
+          "chromium": "158.0.8127.0",
+          "records": [
+            {
+              "route": "/evidence/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "What survives on real data",
+              "textLength": 20256,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/evidence/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/macro-feature-review/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Macro Feature Review",
+              "textLength": 1305,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/macro-feature-review/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/funding-reference/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Funding Reference Review",
+              "textLength": 1092,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/funding-reference/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/singapore-survey/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Singapore Monetary Survey Review",
+              "textLength": 1044,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/singapore-survey/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/tic-holdings/",
+              "width": 1440,
+              "mode": "direct",
+              "status": 200,
+              "heading": "Treasury TIC Holdings Review",
+              "textLength": 991,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/tic-holdings/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/evidence/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "What survives on real data",
+              "textLength": 20256,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/evidence/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/macro-feature-review/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Macro Feature Review",
+              "textLength": 1305,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/macro-feature-review/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/funding-reference/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Funding Reference Review",
+              "textLength": 1092,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/funding-reference/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/singapore-survey/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Singapore Monetary Survey Review",
+              "textLength": 1044,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/singapore-survey/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            },
+            {
+              "route": "/tic-holdings/",
+              "width": 1440,
+              "mode": "directory-click",
+              "menuLayoutShiftPx": 0.0,
+              "heading": "Treasury TIC Holdings Review",
+              "textLength": 991,
+              "viewport": 1440,
+              "scrollWidth": 1440,
+              "background": "rgb(5, 9, 12)",
+              "recovery": false,
+              "errors": [],
+              "activePath": "/quantai/app/tic-holdings/",
+              "jsErrors": [],
+              "jsErrorPaths": [],
+              "failedRequests": [],
+              "issues": []
+            }
+          ]
+        }
+      }
+    ],
+    "targeted_checks_passed": 30,
+    "targeted_checks_total": 30,
+    "exact_route_sequence": [
+      "/evidence/",
+      "/macro-feature-review/",
+      "/funding-reference/",
+      "/singapore-survey/",
+      "/tic-holdings/"
+    ],
+    "test_only_source_sha256": "2128964e3eb67946eaebaa92e6b3b5b81b191afab04d6a5c5314b3941ee453e0",
+    "full_scoped_navigation_rerun": {
+      "sha256": "50830f0b6f2a2d4ee75083d88383ac3a8547f8f18fd4e31e3d4f028133059b6e",
+      "records": 178,
+      "passed": 178,
+      "failures": [],
+      "base": "/quantai/app/",
+      "chromium": "158.0.8127.0",
+      "counts_by_width_and_mode": [
+        {
+          "width": "1440",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "1440",
+          "mode": "directory-click",
+          "count": 20
+        },
+        {
+          "width": "1440",
+          "mode": "home-action-and-reload",
+          "count": 3
+        },
+        {
+          "width": "320",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "390",
+          "mode": "direct",
+          "count": 41
+        },
+        {
+          "width": "390",
+          "mode": "directory-click",
+          "count": 20
+        },
+        {
+          "width": "390",
+          "mode": "home-action-and-reload",
+          "count": 3
+        },
+        {
+          "width": "390",
+          "mode": "synthetic-safe-area-geometry",
+          "count": 1
+        },
+        {
+          "width": "390",
+          "mode": "touch-keyboard-directory-focus",
+          "count": 1
+        },
+        {
+          "width": "844",
+          "mode": "synthetic-safe-area-geometry",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "data-failure-retry",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "manifest",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "unknown-route-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-offline-client-click-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-offline-document-recovery",
+          "count": 1
+        },
+        {
+          "width": "n/a",
+          "mode": "web-router-payload-document-recovery",
+          "count": 1
+        }
+      ],
+      "same_candidate_runtime_source": true,
+      "test_harness_only_changes": true
+    }
+  },
+  "scope_summary": {
+    "successful_final_local_navigation_checks": 356,
+    "initial_scoped_local_nav_failures_preserved": 2,
+    "local_workflow_checks": 20,
+    "full_catalog_automated_accessibility_states": 168,
+    "genuine_keyboard_scroll_checks": 38,
+    "targeted_directory_diagnostic_checks": 30,
+    "qualification": "Actual final local static browser tests; initial scoped 176/178 timeout evidence remains. Root navigation was performed before test-only failure reset change; application runtime source identical. The hosted native jobs were on b9, not this UI source revision; fresh CI required. No WCAG conformance, physical device, store or commercial certification."
   }
 }

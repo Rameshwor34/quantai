@@ -31,6 +31,8 @@ def arguments():
     parser.add_argument("--screenshots", type=Path)
     parser.add_argument("--baseline", action="store_true", help="Before the recovery/manifest work")
     parser.add_argument("--landing-only", action="store_true", help="Only verify visible home actions and delayed transitions")
+    parser.add_argument("--directory-sequence", nargs="+", help="Diagnostic: verify direct headings then the specified genuine directory-click sequence, using catalog paths.")
+    parser.add_argument("--directory-width", type=int, choices=(390,1440), default=1440)
     parser.add_argument("--safe-area-only", action="store_true", help="Only verify synthetic nonzero safe-area geometry and actual directory links")
     parser.add_argument("--offline-only", action="store_true", help="Only verify actual offline document and client click recovery")
     args = parser.parse_args()
@@ -186,6 +188,21 @@ async def run(args, origin):
             except Exception as error:
                 issues.append(f"browser-exception: {str(error)[:1500]}")
             record.update(jsErrors=errors.copy(), jsErrorPaths=error_paths.copy(), failedRequests=failed.copy())
+            if click and issues:
+                # A failed scroll/click may leave the drawer open: do not let the next
+                # route's toggle act on that stale state. Retain the failed check;
+                # independently restart the following click case, not retry this one.
+                record["reset_after_failed_click"]=True
+                try:
+                    record["failure_directory_state"]=await page.evaluate("""() => {
+                      const d=document.querySelector('#mobile-navigation');
+                      return {path:location.pathname,hidden:d?.hidden,scrollTop:d?.scrollTop,
+                        activeId:document.activeElement?.id,activeTag:document.activeElement?.tagName};
+                    }""")
+                except Exception as diagnostic_error:
+                    record["failure_directory_state_error"]=str(diagnostic_error)[:500]
+                await page.close()
+                page=None
             await add(record, issues)
         await context.close()
 
@@ -389,6 +406,19 @@ async def run(args, origin):
             launch["executable_path"] = args.chromium
         browser = await playwright.chromium.launch(**launch)
         print(f"Browser {browser.version}; {len(routes)} catalog routes; base {base}", flush=True)
+        if args.directory_sequence:
+            subset=args.directory_sequence
+            if any(route not in routes for route in subset):
+                raise ValueError("directory sequence requires exact catalog route paths")
+            width=args.directory_width
+            await worker(browser,width,subset)
+            if all((width,route) in headings for route in subset):
+                await worker(browser,width,subset,True)
+            else:
+                await add({"mode":"directory-click"},["direct-heading-baseline-incomplete"])
+            version=browser.version
+            await browser.close()
+            return {"schema":1,"base":base,"chromium":version,"records":records}
         if args.safe_area_only:
             await safe_area_geometry(browser)
             version=browser.version
