@@ -327,3 +327,35 @@ customer-file, or screen-reader conclusion follows.
 The newer Windows job 161639576707 cleared source verification and compiled a
 native debug executable, entering the actual UI Automation step. The complete
 Windows interaction and iOS XCUITest outcomes are not yet established here.
+
+### Actual Windows native route and directory success; cleanup timeout remains
+
+Exact revision `d698da1`, [run 52267715466 job
+161639576707](https://github.com/Rameshwor34/quantai/actions/runs/52267715466),
+artifact 18038548953: the native Windows executable actually compiled, 17/17
+provider helpers ran, the six direct home/guided/generated-result/home/project/
+generated-project-result checkpoints rendered, and the independent shared
+directory search and Guided Rehearsal rendered. The actual provider exposed
+Expand for the disclosure. All **seven** foreground client PNG byte hashes and
+sampled pixel-color/light metrics were independently recomputed. The app process
+was confirmed exited. The last checkpoint was `read-owned-trace`; profile
+deletion was not confirmed and the hosted UIA step actually timed out after 13
+minutes. Its premature `passed:true` checkpoint is therefore not a final pass.
+The subsequent separately owned WebView2 diagnostic observed local native page
+load, received no debug endpoint responses, and independently cleaned its profile.
+These are different lanes: the real native UIA navigation worked despite absent
+debugging transport. Exact receipts and failure bounds are preserved in
+`reports/native_hosted_debug_evidence.json`.
+
+Candidate correction: remove optional trace reading from mandatory UIA cleanup;
+independent failure-only diagnosis still captures traces. Admit cleanup only for
+an exact GUID-named direct child of the hosted CI temporary directory, rejecting
+reparse-point roots. A separately launched owned deletion helper has a 15-second
+watchdog and at most three attempts; only that helper can be killed for timeout.
+Require the app to exit and the isolated directory to be gone, as well as both
+native navigation gates and no recorded checkpoint error, before writing a true
+final result. The diagnostic WebView2 route now runs only when the required native
+UIA gate fails; it never overrides a failure. Four new native helper assertions
+test admitted and rejected paths and actual owned nested-directory deletion on
+Windows. Actual native cleanup rerun is still required; the prior navigation
+success and whole-job failure are both retained.

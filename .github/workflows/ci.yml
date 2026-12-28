@@ -434,6 +434,7 @@ jobs:
           node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --no-sign --ci -- --locked
           python binary_receipt.py --platform windows --path src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-debug.json"
       - name: Exercise actual Windows preview using native UI Automation
+        id: windows_uia
         if: matrix.platform == 'windows' && steps.windows_compile.outcome == 'success'
         shell: powershell
         timeout-minutes: 13
@@ -441,7 +442,7 @@ jobs:
           & ./apps/native/windows_uia_smoke.ps1 -Exe apps/native/src-tauri/target/debug/quantai-research-preview.exe -Out "$env:RUNNER_TEMP/quantai-native-runtime"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Launch actual Windows WebView2 and exercise research navigation
-        if: ${{ always() && !cancelled() && matrix.platform == 'windows' && steps.windows_compile.outcome == 'success' }}
+        if: ${{ always() && !cancelled() && matrix.platform == 'windows' && steps.windows_compile.outcome == 'success' && steps.windows_uia.outcome != 'success' }}
         shell: pwsh
         timeout-minutes: 5
         run: |

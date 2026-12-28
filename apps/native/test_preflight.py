@@ -340,7 +340,7 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         for token in ("current_phase", "last_completed_phase", "phase_elapsed_seconds", "Write-Receipt"):
             self.assertIn(token, phase_source)
         self.assertIn("failed_phase", source)
-        self.assertIn("helper_checks = 17", source)
+        self.assertIn("helper_checks = 21", source)
 
     def test_atomic_phase_checkpoint_uses_typed_null_and_does_not_prevent_cleanup(self):
         from pathlib import Path
@@ -368,7 +368,21 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         self.assertLess(source.index("navigation_passed = $true"),source.index("Set-Phase 'open-shared-directory'"))
         self.assertEqual(source.count("-AllowExpansion"),1)
 
-    def test_uia_and_existing_cdp_remain_independent_required_steps(self):
+    def test_uia_cleanup_is_owned_bounded_and_final_pass_requires_cleanup(self):
+        from pathlib import Path
+
+        source = Path(__file__).with_name("windows_uia_smoke.ps1").read_text(encoding="utf-8")
+        for marker in ("Test-OwnedPreviewPath", "Remove-OwnedPreviewDirectory",
+                       "ReparsePoint", "child.WaitForExit(15000)", "child.Kill()",
+                       "profile_cleanup_attempts", "bounded owned cleanup did not remove probe"):
+            self.assertIn(marker, source)
+        self.assertNotIn("read-owned-trace", source)
+        self.assertNotIn("Get-Content -LiteralPath $logPath", source)
+        gate = source[source.index("$script:Result.passed = ($script:Result.navigation_passed"):]
+        for marker in ("directory_passed", "process_exited", "profile_removed", "phase_checkpoint_error"):
+            self.assertIn(marker, gate)
+
+    def test_uia_is_required_and_cdp_is_independent_failure_diagnostic(self):
         from pathlib import Path
 
         workflow = (Path(__file__).resolve().parents[2]/".github/workflows/ci.yml").read_text(encoding="utf-8")
@@ -378,6 +392,8 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         self.assertIn("steps.windows_compile.outcome == 'success'", workflow[uia:cdp])
         self.assertNotIn("continue-on-error", workflow[uia:cdp])
         self.assertIn("always() && !cancelled()", workflow[cdp:cdp+420])
+        self.assertIn("steps.windows_uia.outcome != 'success'", workflow[cdp:cdp+420])
+        self.assertIn("id: windows_uia", workflow[uia:cdp])
         self.assertIn("windows_runtime_smoke.py", workflow[cdp:cdp+700])
         self.assertIn("windows_uia_smoke.ps1", workflow[uia:cdp])
 

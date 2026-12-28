@@ -4088,5 +4088,206 @@
       },
       "emulator_cleanup": "complete"
     }
+  },
+  "windows_actual_all_navigation_cleanup_timeout_18038548953": {
+    "commit": "d698da1cdc9377bbb2bf89b43bb32edd6192577f",
+    "run_id": 52267715466,
+    "job_id": 161639576707,
+    "artifact_id": 18038548953,
+    "zip_sha256": "278c09e0dc205c4fee943fb4feaeade85a19c101aae43db68cc7557e345b4c70",
+    "uia_json_sha256": "c1f4a668a33914fef57ba92028fda2a91815d6077b6ba8117a9be78992dda291",
+    "cdp_json_sha256": "a152dce18b1d325c1b7482c580eff3103aff0b320ec3eed49cd6d65e04bae612",
+    "build_json_sha256": "69ae7cbc61accefa3b920ffd24ea17f66d94fc1cc24db833309fd6d2bf0401c9",
+    "all_seven_png_hashes_and_pixel_metrics_independently_recomputed": true,
+    "actual_job_conclusion": "failure",
+    "actual_uia_step": "timeout after 13 minutes",
+    "scope": "Seven actual foreground native UIA checkpoints, including direct guided and project navigation and directory search/Expand. UIA checkpoint recorded passed:true prior to mandatory cleanup, but final job failed; process exited, profile removal not recorded. Optional owned trace read phase was last checkpoint; precise blocking call not independently established. Independent CDP endpoint also failed after local page load and profile cleanup complete.",
+    "uia_receipt": {
+      "schema": "quantai-windows-uia-smoke-v1",
+      "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+      "passed": true,
+      "helper_checks": 17,
+      "checks": [
+        {
+          "screen": "home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Start guided rehearsal"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364"
+        },
+        {
+          "screen": "guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        },
+        {
+          "screen": "guided-result",
+          "verified_markers": [
+            "1 of 10 steps executed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 162,
+          "sampled_light_pixels": 80,
+          "png_sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0"
+        },
+        {
+          "screen": "return-home",
+          "verified_markers": [
+            "From research to reproducible evidence",
+            "Validate local files"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 125,
+          "sampled_light_pixels": 52,
+          "png_sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251"
+        },
+        {
+          "screen": "project",
+          "verified_markers": [
+            "Project Launcher",
+            "Run generated examples"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 87,
+          "sampled_light_pixels": 18,
+          "png_sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7"
+        },
+        {
+          "screen": "project-result",
+          "verified_markers": [
+            "Generated sample identity confirmed"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 93,
+          "sampled_light_pixels": 26,
+          "png_sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189"
+        },
+        {
+          "screen": "directory-guided",
+          "verified_markers": [
+            "Guided Rehearsal",
+            "Run next step"
+          ],
+          "width": 1024,
+          "height": 697,
+          "sampled_distinct_colors": 161,
+          "sampled_light_pixels": 82,
+          "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+        }
+      ],
+      "diagnostics": {
+        "window_owned": true,
+        "profile_removed": false,
+        "process_exited": true,
+        "current_phase": "cleanup",
+        "last_completed_phase": "directory-guided-markers",
+        "phase_elapsed_seconds": {
+          "initialize": 0.098,
+          "launch-window": 1.815,
+          "home-visible-markers": 6.306,
+          "capture-home": 0.326,
+          "activate-guided": 0.013,
+          "activate-guided/foreground": 0.004,
+          "activate-guided/find-control": 0.048,
+          "activate-guided/select-pattern": 0.01,
+          "activate-guided/action-Invoke": 0.047,
+          "activate-guided/action-complete": 0.009,
+          "guided-visible-markers": 0.534,
+          "capture-guided": 0.068,
+          "activate-generated-step": 0.003,
+          "activate-generated-step/foreground": 0.004,
+          "activate-generated-step/find-control": 0.035,
+          "activate-generated-step/select-pattern": 0.005,
+          "activate-generated-step/action-Invoke": 0.027,
+          "activate-generated-step/action-complete": 0.025,
+          "generated-step-marker": 0.213,
+          "capture-guided-result": 0.045,
+          "return-home-link": 0.003,
+          "return-home-link/foreground": 0.004,
+          "return-home-link/find-control": 0.043,
+          "return-home-link/select-pattern": 0.005,
+          "return-home-link/action-Invoke": 0.032,
+          "return-home-link/action-complete": 0.009,
+          "return-home-markers": 0.172,
+          "activate-project-link": 0.005,
+          "activate-project-link/foreground": 0.032,
+          "activate-project-link/find-control": 0.052,
+          "activate-project-link/select-pattern": 0.009,
+          "activate-project-link/action-Invoke": 0.028,
+          "activate-project-link/action-complete": 0.004,
+          "project-visible-markers": 0.985,
+          "capture-project": 0.053,
+          "activate-generated-project": 0.003,
+          "activate-generated-project/foreground": 0.004,
+          "activate-generated-project/find-control": 0.028,
+          "activate-generated-project/select-pattern": 0.005,
+          "activate-generated-project/action-Invoke": 0.005,
+          "activate-generated-project/action-complete": 0.007,
+          "generated-project-marker": 0.179,
+          "capture-project-result": 0.042,
+          "direct-navigation-complete": 0.003,
+          "open-shared-directory": 0.003,
+          "open-shared-directory/foreground": 0.004,
+          "open-shared-directory/find-control": 0.053,
+          "open-shared-directory/select-pattern": 0.014,
+          "open-shared-directory/action-Expand": 0.026,
+          "open-shared-directory/action-complete": 0.009,
+          "locate-directory-search": 0.487,
+          "set-directory-search": 0.301,
+          "activate-directory-guided-link": 0.003,
+          "activate-directory-guided-link/foreground": 0.004,
+          "activate-directory-guided-link/find-control": 0.035,
+          "activate-directory-guided-link/select-pattern": 0.005,
+          "activate-directory-guided-link/action-Invoke": 0.037,
+          "activate-directory-guided-link/action-complete": 0.008,
+          "directory-guided-markers": 0.143
+        },
+        "directory_action_pattern": "Expand",
+        "cleanup_phase": "read-owned-trace"
+      },
+      "navigation_passed": true,
+      "directory_passed": true
+    },
+    "cdp_receipt": {
+      "schema": "quantai-windows-runtime-smoke-v1",
+      "passed": false,
+      "checks": [],
+      "diagnostics": {
+        "endpoint_responses": 0,
+        "last_target_classes": [],
+        "last_endpoint_error": "URLError",
+        "process_returncode_before_cleanup": null,
+        "process_returncode_after_cleanup": 1,
+        "native_trace": [
+          "QUANTAI_CI native-start",
+          "QUANTAI_CI native-setup",
+          "QUANTAI_CI page-load Started scheme=http local=true path=/",
+          "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+        ],
+        "profile_cleanup": "complete",
+        "profile_cleanup_retry": {
+          "state": "complete",
+          "attempts": 1,
+          "last_error": null
+        }
+      },
+      "error": "no QuantAI local WebView2 target after bounded startup wait"
+    }
   }
 }

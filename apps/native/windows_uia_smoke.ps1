@@ -128,6 +128,49 @@ function New-ProviderCondition([string]$Name, [string[]]$Kinds, [bool]$Prefix, [
     return [System.Windows.Automation.AndCondition]::new($conditions.ToArray())
 }
 
+# Cleanup may not block on redirected log streams or a remote filesystem operation.
+# Admit only the exact direct child naming convention created by this CI harness.
+function Test-OwnedPreviewPath([string]$Root, [string]$Path) {
+    $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd([char[]]@([char]92, [char]47))
+    $full = [IO.Path]::GetFullPath($Path)
+    return ([string]::Equals([IO.Path]::GetDirectoryName($full), $rootFull, [StringComparison]::OrdinalIgnoreCase) -and
+        [IO.Path]::GetFileName($full) -match '^quantai-uia-[0-9a-f]{32}$')
+}
+function Remove-OwnedPreviewDirectory([string]$Root, [string]$Path) {
+    Assert-QA (Test-OwnedPreviewPath $Root $Path) 'refusing to clean outside the exact owned CI directory'
+    $full = [IO.Path]::GetFullPath($Path)
+    $attempts = @()
+    for ($n = 0; $n -lt 3 -and (Test-Path -LiteralPath $full -ErrorAction Stop); $n++) {
+        Assert-QA (Test-Path -LiteralPath $full -PathType Container -ErrorAction Stop) "owned cleanup path is not a directory"
+        Assert-QA (([IO.File]::GetAttributes($full) -band [IO.FileAttributes]::ReparsePoint) -eq 0) 'refusing reparse-point cleanup root'
+        # The child command receives only the admitted, quoted literal path.
+        # It cannot keep the parent waiting longer than its watchdog.
+        $literal = "'" + $full.Replace("'", "''") + "'"
+        $command = '$ErrorActionPreference = "Stop"; $p = ' + $literal + '; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction Stop }; if (Test-Path -LiteralPath $p) { exit 2 }; exit 0'
+        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+        $child = $null
+        try {
+            $child = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand',$encoded) -PassThru -WindowStyle Hidden
+            $finished = $child.WaitForExit(15000)
+            if (-not $finished) {
+                $child.Kill()
+                [void]$child.WaitForExit(3000)
+            }
+            $code = if ($child.HasExited) { $child.ExitCode } else { $null }
+            $attempts += [ordered]@{ timeout = (-not $finished); exit_code = $code }
+        } catch {
+            $attempts += [ordered]@{ error = $_.Exception.GetType().Name }
+            if ($null -ne $child) {
+                try { if (-not $child.HasExited) { $child.Kill(); [void]$child.WaitForExit(3000) } } catch {}
+            }
+        } finally {
+            if ($null -ne $child) { $child.Dispose() }
+        }
+        if (Test-Path -LiteralPath $full -ErrorAction Stop) { Start-Sleep -Seconds 1 }
+    }
+    return [ordered]@{ removed = (-not (Test-Path -LiteralPath $full -ErrorAction Stop)); attempts = $attempts }
+}
+
 # The same boundary predicates are run before native launch on the real Windows VM.
 function Test-Helpers {
     $viewport = [System.Drawing.Rectangle]::new(10, 20, 500, 700)
@@ -175,7 +218,15 @@ function Test-Helpers {
         $bounded = $_.Exception.Message -match 'exceeded bound'
     }
     Assert-QA $bounded 'blocking provider action did not stop at bound'
-    Write-Host 'Windows UIA boundary helpers: 17/17 passed'
+    $cleanupProbe = Join-Path $env:RUNNER_TEMP ('quantai-uia-' + [Guid]::NewGuid().ToString('N'))
+    Assert-QA (Test-OwnedPreviewPath $env:RUNNER_TEMP $cleanupProbe) 'owned cleanup path rejected'
+    Assert-QA (-not (Test-OwnedPreviewPath $env:RUNNER_TEMP $env:RUNNER_TEMP)) 'CI temp root accepted for cleanup'
+    Assert-QA (-not (Test-OwnedPreviewPath $env:RUNNER_TEMP (Join-Path $cleanupProbe 'nested'))) 'nested non-owned cleanup path accepted'
+    [void](New-Item -ItemType Directory -Path (Join-Path $cleanupProbe 'nested') -Force)
+    [IO.File]::WriteAllText((Join-Path $cleanupProbe 'nested\fixture.txt'), 'synthetic cleanup probe')
+    $cleanupResult = Remove-OwnedPreviewDirectory $env:RUNNER_TEMP $cleanupProbe
+    Assert-QA ($cleanupResult.removed -and -not [IO.Directory]::Exists($cleanupProbe)) 'bounded owned cleanup did not remove probe'
+    Write-Host 'Windows UIA boundary helpers: 21/21 passed'
 }
 Test-Helpers
 if ($SelfTest) { exit 0 }
@@ -196,7 +247,9 @@ $script:Result = [ordered]@{
     schema = 'quantai-windows-uia-smoke-v1'
     scope = 'CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.'
     passed = $false
-    helper_checks = 17
+    helper_checks = 21
+    navigation_passed = $false
+    directory_passed = $false
     checks = @()
     diagnostics = [ordered]@{ window_owned = $false; profile_removed = $false; process_exited = $false; current_phase = "initialize"; last_completed_phase = ""; phase_elapsed_seconds = [ordered]@{} }
 }
@@ -458,7 +511,7 @@ try {
     Save-Screen 'directory-guided' @('Guided Rehearsal','Run next step')
     $script:Result.directory_passed = $true
     Set-Phase 'cleanup'
-    $script:Result.passed = $true
+    # A completed UI journey remains provisional until owned cleanup completes.
 } catch {
     $script:Result.diagnostics.failed_phase = $script:Result.diagnostics.current_phase
     $script:Result.error = $_.Exception.Message.Substring(0, [Math]::Min(1000, $_.Exception.Message.Length))
@@ -479,7 +532,7 @@ try {
             if (-not $script:App.HasExited) {
                 # Terminate only the process tree launched above, never another app or all WebView2 processes.
                 $script:Result.diagnostics.cleanup_phase = 'terminate-owned-process'
-                try { Write-Receipt } catch { $script:Result.passed = $false }
+                try { Write-Receipt } catch { $script:Result.diagnostics.phase_checkpoint_error = $_.Exception.GetType().Name }
                 $killer = Start-Process -FilePath taskkill.exe -ArgumentList @('/PID',"$($script:App.Id)",'/T','/F') -PassThru -WindowStyle Hidden
                 if (-not $killer.WaitForExit(15000)) {
                     $killer.Kill()
@@ -492,26 +545,22 @@ try {
             $script:Result.diagnostics.process_exited = $script:App.HasExited
         } catch { $script:Result.diagnostics.process_exited = $false }
     }
-    $script:Result.diagnostics.cleanup_phase = 'read-owned-trace'
-    try { Write-Receipt } catch { $script:Result.passed = $false }
-    try {
-        $trace = @()
-        foreach ($name in @('stdout.log','stderr.log')) {
-            $logPath = Join-Path $tempPath $name
-            if (Test-Path -LiteralPath $logPath) {
-                $trace += @(Get-Content -LiteralPath $logPath | Where-Object { $_ -match '^QUANTAI_CI ' } | Select-Object -Last 20)
-            }
-        }
-        $script:Result.diagnostics.native_trace = $trace
-    } catch { $script:Result.diagnostics.trace_unavailable = $true }
+    # Optional trace collection must not delay mandatory owned cleanup.
+    # The independent diagnostic gate captures native traces after a primary failure.
+    $script:Result.diagnostics.trace_collection = 'omitted_from_primary_cleanup'
     $script:Result.diagnostics.cleanup_phase = 'remove-owned-profile'
-    try { Write-Receipt } catch { $script:Result.passed = $false }
-    for ($n = 0; $n -lt 5 -and (Test-Path -LiteralPath $tempPath); $n++) {
-        try { Remove-Item -LiteralPath $tempPath -Recurse -Force -ErrorAction Stop } catch { Start-Sleep -Seconds 1 }
+    try { Write-Receipt } catch {
+        $script:Result.diagnostics.phase_checkpoint_error = $_.Exception.GetType().Name
     }
-    $script:Result.diagnostics.profile_removed = -not (Test-Path -LiteralPath $tempPath)
+    try {
+        $cleanupResult = Remove-OwnedPreviewDirectory $runTemp $tempPath
+        $script:Result.diagnostics.profile_removed = $cleanupResult.removed
+        $script:Result.diagnostics.profile_cleanup_attempts = $cleanupResult.attempts
+    } catch {
+        $script:Result.diagnostics.profile_removed = $false
+        $script:Result.diagnostics.profile_cleanup_exception = $_.Exception.GetType().Name
+    }
     if (-not $script:Result.diagnostics.profile_removed -or ($null -ne $script:App -and -not $script:Result.diagnostics.process_exited)) {
-        $script:Result.passed = $false
         $script:Result.diagnostics.cleanup_error = 'owned CI preview process or isolated profile remained after cleanup'
     }
     $env:WEBVIEW2_USER_DATA_FOLDER = $oldProfile
@@ -523,6 +572,10 @@ try {
         $script:Result.diagnostics.last_completed_phase = 'cleanup'
         $script:Result.diagnostics.current_phase = 'complete'
     }
+    # A checkpoint written earlier is never a complete-platform pass.
+    $script:Result.passed = ($script:Result.navigation_passed -and $script:Result.directory_passed -and
+        $script:Result.diagnostics.process_exited -and $script:Result.diagnostics.profile_removed -and
+        -not ($script:Result.Contains('error')) -and -not ($script:Result.diagnostics.Contains('phase_checkpoint_error')))
     Write-Receipt
 }
 Write-Host ($script:Result | ConvertTo-Json -Depth 10)
