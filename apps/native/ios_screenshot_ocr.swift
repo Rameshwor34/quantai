@@ -13,7 +13,8 @@ try handler.perform([request])
 let lines: [[String: Any]] = (request.results ?? []).compactMap { observation in
     guard let text = observation.topCandidates(1).first?.string else { return nil }
     let bounds = observation.boundingBox
-    return ["text": text, "top": 1 - bounds.maxY, "bottom": 1 - bounds.minY]
+    return ["text": text, "top": 1 - bounds.maxY, "bottom": 1 - bounds.minY,
+            "left": bounds.minX, "right": bounds.maxX]
 }
 let output = try JSONSerialization.data(withJSONObject: lines)
 FileHandle.standardOutput.write(output)

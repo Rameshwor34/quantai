@@ -37,6 +37,8 @@ test('exact generated shell is extended, second install refuses overwrite',()=>{
     installAndroidPreviewHost(f.dir);
     assert.deepEqual(readFileSync(f.activity),readFileSync(path.join(source,'MainActivity.java')));
     assert.match(readFileSync(f.activity,'utf8'),/EdgeToEdge\.enable\(this\);/);
+    // Capacitor 9.2.1 BridgeActivity exposes a public onDestroy lifecycle method.
+    assert.match(readFileSync(f.activity,'utf8'),/public void onDestroy\(\)/);
     assert.deepEqual(readFileSync(f.policy),readFileSync(path.join(source,'LocalHistoryPolicy.java')));
     assert.throws(()=>installAndroidPreviewHost(f.dir),/Unexpected Android Activity/);
   } finally { f.close(); }

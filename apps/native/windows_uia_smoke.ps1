@@ -101,9 +101,11 @@ function Test-Helpers {
     Assert-QA (-not (Test-Label 'Start guided rehearsal other' 'Start guided rehearsal' $false)) 'ambiguous marker accepted'
     Assert-QA (Test-Label '1 of 10 steps executed - synthetic' '1 of 10 steps executed' $true) 'result prefix rejected'
     $prefixQuery = New-ProviderCondition 'Project Launcher' @('ControlType.Hyperlink') $true ''
+    # PropertyCondition normalizes managed ControlType to its integer ID.
     Assert-QA ($prefixQuery -is [System.Windows.Automation.PropertyCondition] -and
         $prefixQuery.Property -eq [System.Windows.Automation.AutomationElement]::ControlTypeProperty -and
-        $prefixQuery.Value -eq [System.Windows.Automation.ControlType]::Hyperlink) 'prefix link query lacks provider-side type'
+        $prefixQuery.Value -is [int] -and
+        $prefixQuery.Value -eq [System.Windows.Automation.ControlType]::Hyperlink.Id) 'prefix link query lacks provider-side type'
     $idQuery = New-ProviderCondition 'Find a tool by name, task or evidence mode' @('ControlType.Edit') $false 'tool-search'
     Assert-QA ($idQuery -is [System.Windows.Automation.AndCondition] -and $idQuery.GetConditions().Count -eq 2) 'edit query lacks combined provider conditions'
     $exactQuery = New-ProviderCondition 'Run next step' @('ControlType.Button') $false ''

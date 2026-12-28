@@ -111,6 +111,53 @@ class NativeRuntimeMarkerCases(unittest.TestCase):
         self.assertFalse(all(markers([row("From research to reproducible evidence"),row("Browse tools",.025)]).values()))
 
 
+    def test_ios_duo_uses_observed_primary_geometry_not_a_relaxed_top_band(self):
+        from ios_runtime_smoke import layout_mode, markers
+        primary={"id":"1","width":1398,"height":2034}
+        mode=layout_mode("iPhone Duo",[1398,2034],primary)
+        self.assertEqual(mode,"observed_duo_primary_right_status_strip")
+        def row(text,left,right,top,bottom):
+            return dict(text=text,left=left,right=right,top=top,bottom=bottom)
+        heading=row("From research to reproducible evidence",.06,.70,.27,.35)
+        browse=row("Browse tools",.58,.76,.03,.06)
+        clock=row("8:01",.86,.95,.12,.15)
+        self.assertTrue(all(markers([heading,browse,clock],mode).values()))
+        self.assertFalse(all(markers([heading,browse,clock]).values()))
+        self.assertFalse(all(markers([heading,browse],mode).values()))
+        self.assertFalse(all(markers([heading,row("Browse tools",.78,.90,.03,.06),clock],mode).values()))
+        self.assertFalse(all(markers([heading,browse,row("8:01",.75,.81,.12,.15)],mode).values()))
+        self.assertFalse(all(markers([heading,browse,row("8:01",.86,.95,.55,.58)],mode).values()))
+        self.assertEqual(layout_mode("iPhone Duo",[1398,2034],None),"unreviewed_multi_display")
+        self.assertEqual(layout_mode("iPhone Duo",[2034,1398],primary),"unreviewed_multi_display")
+        self.assertEqual(layout_mode("iPhone 18 Pro",[1206,2622]),"conventional_top_status_band")
+
+    def test_ios_cleanup_retries_only_owned_simulator_and_confirms_absence(self):
+        import subprocess
+        from unittest.mock import patch
+
+        from ios_runtime_smoke import cleanup_owned_simulator
+        device="11111111-2222-3333-4444-555555555555"
+        timeout=subprocess.TimeoutExpired("shutdown",60)
+        failed=subprocess.CompletedProcess([],1)
+        success=subprocess.CompletedProcess([],0)
+        with patch("ios_runtime_smoke.subprocess.run",side_effect=[timeout,failed,success,success]) as run, \
+                patch("ios_runtime_smoke.cmd",return_value='{"devices":{"runtime":[{"udid":"'+device+'"}]}}'):
+            state,attempts=cleanup_owned_simulator(device)
+            self.assertEqual(state,"complete")
+            self.assertEqual(attempts,[{"shutdown":"TimeoutExpired","delete":1},{"shutdown":0,"delete":0}])
+            self.assertEqual([call.args[0] for call in run.call_args_list],
+                             [["xcrun","simctl",verb,device] for verb in ("shutdown","delete","shutdown","delete")])
+        with patch("ios_runtime_smoke.subprocess.run",side_effect=[success,failed]), \
+                patch("ios_runtime_smoke.cmd",return_value='{"devices":{"runtime":[]}}'):
+            state,attempts=cleanup_owned_simulator(device)
+            self.assertEqual(state,"complete")
+            self.assertTrue(attempts[0]["confirmed_absent"])
+        with patch("ios_runtime_smoke.subprocess.run") as run:
+            with self.assertRaises(ValueError):
+                cleanup_owned_simulator("all")
+            run.assert_not_called()
+
+
 class IOSRuntimeDeviceCases(unittest.TestCase):
     def test_prefer_observed_compatible_model_even_when_not_precreated(self):
         from ios_runtime_smoke import choose_device_type

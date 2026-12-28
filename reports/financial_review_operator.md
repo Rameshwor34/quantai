@@ -59,3 +59,5 @@ runs this gate; CI rerun pending. The local evidence covers eight dependency ver
 six operations, not a fully resolved dependency set, Windows/macOS install, physical
 device operation, independent financial confirmation, customer data/rights, support SLA,
 licensing or release permission. All Q286/Q289/Q299/Q300 statuses remain partial.
+
+Hosted a855 run 52250049785 reached the new wheel gate and failed at build receipt creation, not six-case financial execution: the runner had no installed `wheel` distribution metadata although its setuptools build completed. The required CI gate now explicitly installs the observed builder version `wheel==0.48.0` before building. Local installed-wheel evidence is unchanged; the hosted complete installation and six-case verification remains pending.

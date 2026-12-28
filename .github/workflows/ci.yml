@@ -77,6 +77,8 @@ jobs:
       - name: Exercise actual installed finance-review wheel outside the checkout
         run: |
           set -euo pipefail
+          # Builder metadata is explicit; setuptools alone can build without installed wheel metadata.
+          python -m pip install "wheel==0.48.0"
           python scripts/build_local_package.py build --revision "$(git rev-parse HEAD)" --out-dir "$RUNNER_TEMP/quantai-finance-wheel"
           wheels=("$RUNNER_TEMP"/quantai-finance-wheel/*.whl)
           test "${#wheels[@]}" -eq 1 && test -f "${wheels[0]}"

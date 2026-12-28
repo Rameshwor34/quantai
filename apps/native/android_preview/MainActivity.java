@@ -178,7 +178,7 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
-    protected void onDestroy() {
+    public void onDestroy() {
         startupGeneration++;
         startupHandler.removeCallbacksAndMessages(null);
         super.onDestroy();

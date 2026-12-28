@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 APP_ID="org.quantai.research.preview"
+DEVICE_ID=re.compile(r"[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}")
 
 
 def cmd(*parts, timeout=180):
@@ -23,13 +24,46 @@ def cmd(*parts, timeout=180):
     return result.stdout
 
 
-def markers(lines):
-    # OCR only receives synthetic app screenshots. Keep marker booleans and the
-    # navigation label position, not arbitrary recognized text.
+def layout_mode(device_type, screenshot_dimensions, primary_display=None):
+    """Only admit the two screenshot layouts previously independently inspected."""
+    if device_type=="iPhone Duo":
+        if screenshot_dimensions==[1398,2034] and primary_display=={"id":"1","width":1398,"height":2034}:
+            return "observed_duo_primary_right_status_strip"
+        return "unreviewed_multi_display"
+    if primary_display is not None or not re.search(r"^iPhone .*\d+",device_type):
+        return "unreviewed_multi_display"
+    if len(screenshot_dimensions)!=2 or not 0<screenshot_dimensions[0]<screenshot_dimensions[1]:
+        return "unreviewed_display"
+    return "conventional_top_status_band"
+
+
+def markers(lines, mode="conventional_top_status_band"):
+    # OCR only receives synthetic app screenshots. Keep marker booleans and
+    # geometry decisions, never transcribe arbitrary recognized text into receipts.
     text=re.sub(r"[^a-z0-9]+"," "," ".join(row["text"] for row in lines).lower())
-    browse=[float(row["top"]) for row in lines if "browse tools" in row["text"].lower() and 0<=float(row["top"])<=1]
+    browse=[row for row in lines if "browse tools" in row["text"].lower() and 0<=float(row["top"])<=1]
+    clear=False
+    if mode=="conventional_top_status_band":
+        clear=any(float(row["top"])>=.07 for row in browse)
+    elif mode=="observed_duo_primary_right_status_strip":
+        # Independently inspected Duo screenshot has separate right-side status
+        # chromed region, not a top bar over the left app pane. Require actual OCR
+        # of a clock in that right strip and bound the navigation label completely
+        # to the left pane, with a positive horizontal gap to the status clock.
+        def geometry(row):
+            try:
+                left,right,top,bottom=(float(row[k]) for k in ("left","right","top","bottom"))
+            except (KeyError,TypeError,ValueError):
+                return None
+            if 0<=left<right<=1 and 0<=top<bottom<=1:
+                return (left,right,top,bottom)
+            return None
+        clocks=[box for row in lines if re.fullmatch(r"\d{1,2}:\d{2}", row["text"].strip())
+                and (box:=geometry(row)) and box[0]>=.82 and box[3]<=.25]
+        labels=[box for row in browse if (box:=geometry(row)) and box[1]<=.80 and box[3]<=.25]
+        clear=any(label[1]+.025<=clock[0] for label in labels for clock in clocks)
     return {"research_heading":"from research to reproducible evidence" in text,
-            "browse_tools":bool(browse),"navigation_clear_of_status_band":any(top>=.07 for top in browse)}
+            "browse_tools":bool(browse),"navigation_clear_of_status_band":clear}
 
 
 def choose_device_type(types, runtime, registered):
@@ -89,6 +123,33 @@ def capture_home(device: str, screenshot: Path, result: dict):
     result["screenshot_sha256"]=hashlib.sha256(raw).hexdigest()
 
 
+def cleanup_owned_simulator(device):
+    """Bounded retries on the exact newly created simulator; no global actions."""
+    if not DEVICE_ID.fullmatch(device):
+        raise ValueError("unexpected owned simulator identifier")
+    attempts=[]
+    for _ in range(2):
+        record={}
+        for action in ("shutdown","delete"):
+            try:
+                proc=subprocess.run(["xcrun","simctl",action,device],
+                                    capture_output=True,check=False,timeout=60)
+                record[action]=proc.returncode
+            except (OSError,subprocess.TimeoutExpired) as exc:
+                record[action]=type(exc).__name__
+        attempts.append(record)
+        if record["delete"]==0:
+            return "complete",attempts
+        try:
+            devices=json.loads(cmd("xcrun","simctl","list","devices","-j",timeout=30))["devices"]
+            if all(d.get("udid")!=device for entries in devices.values() for d in entries):
+                record["confirmed_absent"]=True
+                return "complete",attempts
+        except (RuntimeError,ValueError,KeyError,subprocess.TimeoutExpired):
+            record["absence_unverified"]=True
+    return "cleanup_unverified",attempts
+
+
 def run(app: Path,out: Path):
     if platform.system()!="Darwin" or not os.environ.get("CI"):
         raise RuntimeError("iOS runtime smoke is restricted to a macOS CI preview runner")
@@ -98,7 +159,7 @@ def run(app: Path,out: Path):
     device=None
     ocr_temp=None
     result={"schema":"quantai-ios-runtime-smoke-v1","passed":False,
-            "scope":"Actual CI simulator launch and offline screenshot recognition of home and navigation label beyond a normalized 7% top band; not button interactions, exact device-safe-area measurement, physical device or signed release.","stages":[]}
+            "scope":"Actual CI simulator launch and offline home/navigation OCR; conventional 7% top-band clearance or separately inspected Duo primary-display right-strip geometry; not button interactions, exact device-safe-area measurement, physical device or signed release.","stages":[]}
     try:
         # Compile once before booting the resource-intensive simulator. The first
         # swift interpreted attempt timed out while the actual home screenshot existed.
@@ -116,7 +177,7 @@ def run(app: Path,out: Path):
         registered=json.loads(cmd("xcrun","simctl","list","devices","available","-j"))["devices"].get(runtime["identifier"],[])
         dtype=choose_device_type(types,runtime,registered)
         device=cmd("xcrun","simctl","create","QuantAI-CI-preview",dtype["identifier"],runtime["identifier"]).strip()
-        if not re.fullmatch(r"[0-9A-Fa-f-]{36}",device):
+        if not DEVICE_ID.fullmatch(device):
             device=None
             raise RuntimeError("unexpected simulator identifier")
         result.update(runtime=runtime["version"],device_type=dtype["name"])
@@ -137,7 +198,8 @@ def run(app: Path,out: Path):
             if "screenshot_captured" not in result["stages"]:
                 result["stages"].append("screenshot_captured")
             lines=json.loads(cmd(str(ocr),str(screenshot),timeout=60))
-            result["home_markers"]=markers(lines)
+            result["layout_mode"]=layout_mode(result["device_type"],result["screenshot_dimensions"],result.get("primary_display"))
+            result["home_markers"]=markers(lines,result["layout_mode"])
             print(f"Home marker attempt {_+1}: {result['home_markers']}",flush=True)
             if all(result["home_markers"].values()):
                 result.update(passed=True,screenshot_sha256=hashlib.sha256(screenshot.read_bytes()).hexdigest(),startup_seconds=round(time.monotonic()-started,2))
@@ -154,12 +216,7 @@ def run(app: Path,out: Path):
                 result.update(passed=False,ocr_cleanup_error=type(e).__name__)
         if device:
             # Only this newly created CI simulator, never the user's devices.
-            try:
-                subprocess.run(["xcrun","simctl","shutdown",device],capture_output=True,check=False,timeout=60)
-                delete=subprocess.run(["xcrun","simctl","delete",device],capture_output=True,check=False,timeout=60)
-                result["simulator_cleanup"]="complete" if delete.returncode==0 else "delete_failed"
-            except (OSError,subprocess.TimeoutExpired):
-                result["simulator_cleanup"]="cleanup_unverified"
+            result["simulator_cleanup"],result["simulator_cleanup_attempts"]=cleanup_owned_simulator(device)
             if result["simulator_cleanup"]!="complete":
                 result.update(passed=False,cleanup_error="CI-owned iOS simulator deletion not confirmed")
     return result

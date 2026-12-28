@@ -728,5 +728,548 @@
       }
     },
     "interpretation": "Actual CI-owned Windows native UI Automation and independently inspected client screenshots: readable home, Guided Rehearsal and generated first-step result; 9 helper checks passed. The UIA step timed out before project navigation and confirmed cleanup; CDP remained unavailable. No complete runtime pass."
+  },
+  "windows_actual_partial_18031826167": {
+    "run_id": 52245732005,
+    "job_id": 161567646262,
+    "artifact_id": 18031826167,
+    "artifact_zip_sha256": "72a055f8c8834aa14619bcb2050daf56d46d0be0366f5181f2684297f563e577",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "11fb0731b8f493e319f2e056d2530da2b9c25789ddea0f01fbf64dae3cbec840",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "windows",
+          "stage_sha256": "3a754b030e4910034aa69517b51ef0a0103af5b413aafadda0e29ca8fe443220",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 16968192,
+            "sha256": "2ac72847dae3c3ce0594a76d453c0e24b2b5a55e630ca5d9189d1533fadb6fbf",
+            "frontend_stage_verified_before_compile": true,
+            "embedded_assets_not_extracted": true
+          }
+        }
+      },
+      "native-windows-runtime-receipt.json": {
+        "sha256": "a152dce18b1d325c1b7482c580eff3103aff0b320ec3eed49cd6d65e04bae612",
+        "receipt": {
+          "schema": "quantai-windows-runtime-smoke-v1",
+          "passed": false,
+          "checks": [],
+          "diagnostics": {
+            "endpoint_responses": 0,
+            "last_target_classes": [],
+            "last_endpoint_error": "URLError",
+            "process_returncode_before_cleanup": null,
+            "process_returncode_after_cleanup": 1,
+            "native_trace": [
+              "QUANTAI_CI native-start",
+              "QUANTAI_CI native-setup",
+              "QUANTAI_CI page-load Started scheme=http local=true path=/",
+              "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+            ],
+            "profile_cleanup": "complete",
+            "profile_cleanup_retry": {
+              "state": "complete",
+              "attempts": 1,
+              "last_error": null
+            }
+          },
+          "error": "no QuantAI local WebView2 target after bounded startup wait"
+        }
+      },
+      "native-windows-uia.json": {
+        "sha256": "790619d4baabe37b0b3d7f61c12ce359b08db6cf0757c2a2947096bf2f3e9097",
+        "receipt": {
+          "schema": "quantai-windows-uia-smoke-v1",
+          "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+          "passed": false,
+          "helper_checks": 9,
+          "checks": [
+            {
+              "screen": "home",
+              "verified_markers": [
+                "From research to reproducible evidence",
+                "Start guided rehearsal"
+              ],
+              "width": 1024,
+              "height": 697,
+              "sampled_distinct_colors": 125,
+              "sampled_light_pixels": 52,
+              "png_sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364"
+            },
+            {
+              "screen": "guided",
+              "verified_markers": [
+                "Guided Rehearsal",
+                "Run next step"
+              ],
+              "width": 1024,
+              "height": 697,
+              "sampled_distinct_colors": 161,
+              "sampled_light_pixels": 82,
+              "png_sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b"
+            },
+            {
+              "screen": "guided-result",
+              "verified_markers": [
+                "1 of 10 steps executed"
+              ],
+              "width": 1024,
+              "height": 697,
+              "sampled_distinct_colors": 162,
+              "sampled_light_pixels": 80,
+              "png_sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0"
+            }
+          ],
+          "diagnostics": {
+            "window_owned": true,
+            "profile_removed": false,
+            "process_exited": false
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "native-windows-uia-guided-result.png": {
+        "sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0",
+        "width": 1024,
+        "height": 697
+      },
+      "native-windows-uia-guided.png": {
+        "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+        "width": 1024,
+        "height": 697
+      },
+      "native-windows-uia-home.png": {
+        "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+        "width": 1024,
+        "height": 697
+      }
+    },
+    "interpretation": "Same three UIA screens reported but project route timed out; separate CDP endpoint absent, owned profile cleanup now confirmed complete after one attempt. No full Windows runtime pass."
+  },
+  "ios_actual_home_18031447410": {
+    "run_id": 52249618052,
+    "job_id": 161579517130,
+    "artifact_id": 18031447410,
+    "artifact_zip_sha256": "3350e14996e05e19c398e739be3955697ffba264c618c6919350e2476014edc8",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "b2b164fc14528637b26e2be64ec5f9a177f667261cade1ddc82bd976cd2ad842",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "ios",
+          "stage_sha256": "29da1cc827e3be5b0361db6bf6aa4ae78e9a889715d74d8ce3c2c9ebb1705a18",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "executable": {
+              "bytes": 72976,
+              "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+            },
+            "exact_frontend_files": 525,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ]
+          }
+        }
+      },
+      "native-ios-runtime-receipt.json": {
+        "sha256": "75b3beb34849ef27409a11e97b0cacf51cfa87f54e6e9c907f72f72f70dc0ffe",
+        "receipt": {
+          "schema": "quantai-ios-runtime-smoke-v1",
+          "passed": true,
+          "scope": "Actual CI simulator launch and offline screenshot recognition of home and navigation label beyond a normalized 7% top band; not button interactions, exact device-safe-area measurement, physical device or signed release.",
+          "stages": [
+            "ocr_compiled",
+            "simulator_booted",
+            "preview_installed",
+            "preview_launched",
+            "screenshot_captured"
+          ],
+          "runtime": "27.2",
+          "device_type": "iPhone 18 Pro",
+          "screenshot_dimensions": [
+            1206,
+            2622
+          ],
+          "screenshot_sha256": "3d46de041eab300cedf38d5330e6a5d05c79477cf8ba67fc9f4ae042d17bf26a",
+          "home_markers": {
+            "research_heading": true,
+            "browse_tools": true,
+            "navigation_clear_of_status_band": true
+          },
+          "startup_seconds": 33.81,
+          "simulator_cleanup": "complete"
+        }
+      }
+    },
+    "screenshots": {
+      "native-ios-home.png": {
+        "sha256": "3d46de041eab300cedf38d5330e6a5d05c79477cf8ba67fc9f4ae042d17bf26a",
+        "width": 1206,
+        "height": 2622
+      }
+    },
+    "interpretation": "Actual iPhone 18 Pro debug simulator installed and launched; home screenshot independently visually inspected, clear top-status navigation and legible local content; OCR all true and cleanup complete. No route interaction, physical-device, signing or store claims."
+  },
+  "ios_actual_duo_18032586931": {
+    "run_id": 52250049785,
+    "job_id": 161581228399,
+    "artifact_id": 18032586931,
+    "artifact_zip_sha256": "a1446ab63d5b8cc11f1357667d58dfe27a00815dd6a4e46a4cfcac27bd48a9fa",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "2a0c62757ac3b857fe5b007465ab894498a0c5423a2b0897b65ea8b428790709",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "ios",
+          "stage_sha256": "124d8aab6661c2e1a32d43ff24baeab57928cc20dc7894c402ee78061729183b",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "executable": {
+              "bytes": 72976,
+              "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+            },
+            "exact_frontend_files": 525,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ]
+          }
+        }
+      },
+      "native-ios-runtime-receipt.json": {
+        "sha256": "476306ed8000d23b303f62b45b028e0b0221a8d6743b0b5c44ec8f54c7cbbe5d",
+        "receipt": {
+          "schema": "quantai-ios-runtime-smoke-v1",
+          "passed": false,
+          "scope": "Actual CI simulator launch and offline screenshot recognition of home and navigation label beyond a normalized 7% top band; not button interactions, exact device-safe-area measurement, physical device or signed release.",
+          "stages": [
+            "ocr_compiled",
+            "simulator_booted",
+            "preview_installed",
+            "preview_launched",
+            "screenshot_captured"
+          ],
+          "runtime": "27.2",
+          "device_type": "iPhone Duo",
+          "primary_display": {
+            "id": "1",
+            "width": 1398,
+            "height": 2034
+          },
+          "display_selection": "unique simulated primary display from simctl ambiguity diagnostic",
+          "screenshot_dimensions": [
+            1398,
+            2034
+          ],
+          "screenshot_sha256": "15582bcd44d3dcb34c2d1f812b8acc343f678ad6f243c4d14c1733d510b708de",
+          "home_markers": {
+            "research_heading": true,
+            "browse_tools": true,
+            "navigation_clear_of_status_band": false
+          },
+          "error": "Command '('/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/quantai-ios-ocr-58y42f6w/recognize', '/Users/runner/work/_temp/quantai-native-runtime/native-ios-home.png')' timed out after 60 seconds",
+          "simulator_cleanup": "cleanup_unverified",
+          "cleanup_error": "CI-owned iOS simulator deletion not confirmed"
+        }
+      }
+    },
+    "screenshots": {
+      "native-ios-home.png": {
+        "sha256": "15582bcd44d3dcb34c2d1f812b8acc343f678ad6f243c4d14c1733d510b708de",
+        "width": 1398,
+        "height": 2034
+      }
+    },
+    "interpretation": "Actual iPhone Duo primary screenshot independently inspected; app navigational labels and heading rendered clearly on left, distinct status indicators in right strip. Conventional 7% top rule did not fit this layout; OCR geometry/cleanup failed under that gate, so this remains a failed runtime receipt."
+  },
+  "windows_provider_helper_failure_18032500381": {
+    "run_id": 52249618052,
+    "job_id": 161579517157,
+    "artifact_id": 18032500381,
+    "artifact_zip_sha256": "4903ab1e5bf26e50019578390a5cf88e264f69877aaca3f66124d6b985106747",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "46cafcec2729f033c61a4b938b9bee6ef99592b5d80f609ea0e140690d6c054b",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "windows",
+          "stage_sha256": "29da1cc827e3be5b0361db6bf6aa4ae78e9a889715d74d8ce3c2c9ebb1705a18",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 16968192,
+            "sha256": "d95cf4d8e3f817acc6d58b5db6332952c0caf16c4156c1991b527cb4c8ce8451",
+            "frontend_stage_verified_before_compile": true,
+            "embedded_assets_not_extracted": true
+          }
+        }
+      },
+      "native-windows-runtime-receipt.json": {
+        "sha256": "a152dce18b1d325c1b7482c580eff3103aff0b320ec3eed49cd6d65e04bae612",
+        "receipt": {
+          "schema": "quantai-windows-runtime-smoke-v1",
+          "passed": false,
+          "checks": [],
+          "diagnostics": {
+            "endpoint_responses": 0,
+            "last_target_classes": [],
+            "last_endpoint_error": "URLError",
+            "process_returncode_before_cleanup": null,
+            "process_returncode_after_cleanup": 1,
+            "native_trace": [
+              "QUANTAI_CI native-start",
+              "QUANTAI_CI native-setup",
+              "QUANTAI_CI page-load Started scheme=http local=true path=/",
+              "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+            ],
+            "profile_cleanup": "complete",
+            "profile_cleanup_retry": {
+              "state": "complete",
+              "attempts": 1,
+              "last_error": null
+            }
+          },
+          "error": "no QuantAI local WebView2 target after bounded startup wait"
+        }
+      }
+    },
+    "screenshots": {},
+    "interpretation": "UIA boundary self-test failed before actual route activation because its ControlType Value comparison used managed object rather than normalized ID; separate CDP unavailable but owned profile cleanup complete. No runtime UIA pass."
+  },
+  "windows_provider_helper_failure_18031619202": {
+    "run_id": 52250049785,
+    "job_id": 161581229096,
+    "artifact_id": 18031619202,
+    "artifact_zip_sha256": "de4b68874f7491d084b06b62084a2759be107050d50d55968ce1bbb0e90ba35f",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "0544242f971ba2cb23658fc7570e84dce9185612343aeec9839ba241630e1b39",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "windows",
+          "stage_sha256": "124d8aab6661c2e1a32d43ff24baeab57928cc20dc7894c402ee78061729183b",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 16968192,
+            "sha256": "4bef3794ad9f01fe0ea152262873b574812a444f7999b21f7ac02fbfc2ad1746",
+            "frontend_stage_verified_before_compile": true,
+            "embedded_assets_not_extracted": true
+          }
+        }
+      },
+      "native-windows-runtime-receipt.json": {
+        "sha256": "a152dce18b1d325c1b7482c580eff3103aff0b320ec3eed49cd6d65e04bae612",
+        "receipt": {
+          "schema": "quantai-windows-runtime-smoke-v1",
+          "passed": false,
+          "checks": [],
+          "diagnostics": {
+            "endpoint_responses": 0,
+            "last_target_classes": [],
+            "last_endpoint_error": "URLError",
+            "process_returncode_before_cleanup": null,
+            "process_returncode_after_cleanup": 1,
+            "native_trace": [
+              "QUANTAI_CI native-start",
+              "QUANTAI_CI native-setup",
+              "QUANTAI_CI page-load Started scheme=http local=true path=/",
+              "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+            ],
+            "profile_cleanup": "complete",
+            "profile_cleanup_retry": {
+              "state": "complete",
+              "attempts": 1,
+              "last_error": null
+            }
+          },
+          "error": "no QuantAI local WebView2 target after bounded startup wait"
+        }
+      }
+    },
+    "screenshots": {},
+    "interpretation": "Repeated same UIA pre-launch helper failure; CDP unavailable and owned profile cleanup complete. No runtime UIA pass."
+  },
+  "android_source_exact_18032280289": {
+    "run_id": 52249618052,
+    "job_id": 161577593015,
+    "artifact_id": 18032280289,
+    "artifact_zip_sha256": "75d5f92823ad767343409b47573d00efca5faecb8b54e37d2294cdfa629b501c",
+    "receipts": {
+      "quantai-native-source-preview.json": {
+        "sha256": "eb1e4d49c0f0422c21b81dba60965eecb044f68de629724b171998a033cddd06",
+        "receipt": {
+          "schema": "quantai-native-source-preflight-v1",
+          "scope": "Generated source-only preview; not compiled, signed, installed, or device-tested; no store or payment activation.",
+          "stage": {
+            "sha256": "29da1cc827e3be5b0361db6bf6aa4ae78e9a889715d74d8ce3c2c9ebb1705a18",
+            "file_count": 525,
+            "bytes": 16329778
+          },
+          "tool_versions": {
+            "@capacitor/core": "9.2.1",
+            "@capacitor/cli": "9.2.1",
+            "@capacitor/android": "9.2.1",
+            "@capacitor/ios": "9.2.1",
+            "@tauri-apps/cli": "2.13.1"
+          },
+          "android": {
+            "platform": "android",
+            "source_files": 525,
+            "source_bytes": 16329778,
+            "stage_sha256": "29da1cc827e3be5b0361db6bf6aa4ae78e9a889715d74d8ce3c2c9ebb1705a18",
+            "exact_payload": true,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ],
+            "permissions": [
+              "android.permission.INTERNET"
+            ],
+            "backup": false,
+            "cleartext": false,
+            "google_services": false,
+            "host_source_sha256": {
+              "MainActivity.java": "79ec7aac91023d05fd9024a767850b12859e6e572e53af9ba298fdc329e48091",
+              "LocalHistoryPolicy.java": "f8b513dfd9042ba8dcb1af4fa04ed87dc4b3024088fe7333653ce6241b94ec7d"
+            },
+            "background_color": "#05090c",
+            "min_sdk": 26,
+            "compile_sdk": 37,
+            "target_sdk": 37,
+            "gradle": "9.8.2",
+            "gradle_wrapper_sha256": "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98",
+            "gradle_distribution_sha256": "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf",
+            "splash": {
+              "count": 11,
+              "assets": [
+                {
+                  "file": "android/app/src/main/res/drawable/splash.png",
+                  "width": 480,
+                  "height": 320,
+                  "sha256": "4f0449ac59d7e41c1942d2d9545a66d44b38da46377c285697aad3c5447f986d"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-land-hdpi/splash.png",
+                  "width": 800,
+                  "height": 480,
+                  "sha256": "fd3f4d9af28502191eba28dcdd4becd2041fccdae5d14eb3cfbb3ae5e56b2c07"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-land-mdpi/splash.png",
+                  "width": 480,
+                  "height": 320,
+                  "sha256": "4f0449ac59d7e41c1942d2d9545a66d44b38da46377c285697aad3c5447f986d"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-land-xhdpi/splash.png",
+                  "width": 1280,
+                  "height": 720,
+                  "sha256": "f5abb81273405236d4cff267ef7484472258801f97a0e4f607a11bf86a803425"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-land-xxhdpi/splash.png",
+                  "width": 1600,
+                  "height": 960,
+                  "sha256": "3eb6de88d8e620c3241717ffb2b51851a0a8ebd1610da572e0eae5b00f4d0459"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-land-xxxhdpi/splash.png",
+                  "width": 1920,
+                  "height": 1280,
+                  "sha256": "db176a7e6949b3b316839c6de6611e363194423fac53eb78c92eae33681fb4d6"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-port-hdpi/splash.png",
+                  "width": 480,
+                  "height": 800,
+                  "sha256": "30ee2354d31083f10df7c4e78142f50e5bb6eaa2edf7f1639e2f4deac0a18c92"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-port-mdpi/splash.png",
+                  "width": 320,
+                  "height": 480,
+                  "sha256": "44a54c57bab388a26785f7497821394a9524b84464d1c5820d171dc500739157"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-port-xhdpi/splash.png",
+                  "width": 720,
+                  "height": 1280,
+                  "sha256": "b71f2be89528fbbc5ed3dcaa0254cb6c5f52220918f0cbf41e6bc61cfa7e0ff7"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-port-xxhdpi/splash.png",
+                  "width": 960,
+                  "height": 1600,
+                  "sha256": "581f8247ef3e3a2a47fadde1a7565e6128f49648dff08c494911fbfe52f87dff"
+                },
+                {
+                  "file": "android/app/src/main/res/drawable-port-xxxhdpi/splash.png",
+                  "width": 1280,
+                  "height": 1920,
+                  "sha256": "84c8bc093cb131616daffd1dc22597b81fad2e785bc259d43d1bf15d7b3056ba"
+                }
+              ]
+            }
+          },
+          "ios": {
+            "platform": "ios",
+            "source_files": 525,
+            "source_bytes": 16329778,
+            "stage_sha256": "29da1cc827e3be5b0361db6bf6aa4ae78e9a889715d74d8ce3c2c9ebb1705a18",
+            "exact_payload": true,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ],
+            "usage_description_permissions": 0,
+            "splash": {
+              "count": 3,
+              "assets": [
+                {
+                  "file": "ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-1.png",
+                  "width": 2732,
+                  "height": 2732,
+                  "sha256": "5dcd7d1bfd9d40d8136eec18039e6dbbc0484f0c793d2e9be34179889e8d4670"
+                },
+                {
+                  "file": "ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-2.png",
+                  "width": 2732,
+                  "height": 2732,
+                  "sha256": "5dcd7d1bfd9d40d8136eec18039e6dbbc0484f0c793d2e9be34179889e8d4670"
+                },
+                {
+                  "file": "ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732.png",
+                  "width": 2732,
+                  "height": 2732,
+                  "sha256": "5dcd7d1bfd9d40d8136eec18039e6dbbc0484f0c793d2e9be34179889e8d4670"
+                }
+              ]
+            }
+          },
+          "desktop": {
+            "official_config_schema_validated": true,
+            "root_frontend": "../web",
+            "bridge_permissions": [],
+            "bundle_active": false,
+            "tauri_rust_crate_version": "2.13.1",
+            "rust_target_version": "1.92",
+            "cargo_lock_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
+            "compiled": false
+          },
+          "unverified": [
+            "Android SDK build and WebView routing",
+            "iOS Xcode build, WKWebView and signing",
+            "desktop native WebView build and locked dependency audit",
+            "native device file picker, local data, offline/refresh, accessibility and security tests",
+            "commercial rights, privacy/store review, billing and subscriptions"
+          ]
+        }
+      }
+    },
+    "screenshots": {},
+    "interpretation": "Source-only generated native stage passed exact 525-file gate and corrected host hashes. Android SDK compilation subsequently failed on inherited public onDestroy visibility; no compiled or runtime claim."
   }
 }
