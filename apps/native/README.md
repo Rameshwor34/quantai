@@ -1,0 +1,60 @@
+# QuantAI native preview bootstrap
+
+This source-only bootstrap reuses the verified **root-path** static research terminal for
+Android (Capacitor), iOS (Capacitor with Swift Package Manager), and desktop (Tauri).
+It is not a signed app, store release, financial service, or subscription implementation.
+The application identifier `org.quantai.research.preview` is provisional for local testing.
+Do not publish it without a final unique identifier, data-rights review and release authorization.
+
+## Local development
+
+Use Python 3.12 with the project's locked Python dependencies (including Pillow), and
+Node 24 or newer (the pinned Capacitor CLI requires Node >=24). Install the isolated pinned
+QA tools with `python -m pip install -r apps/native/requirements-qa.txt` from repo root.
+In `apps/web` run `npm ci`, then in `apps/native`:
+
+```sh
+npm ci --ignore-scripts
+npm run build:web
+npm run stage:web
+npm run scaffold:android
+npm run scaffold:ios
+npm run scaffold:desktop
+```
+
+Choose one or more platform commands. The generator refuses to overwrite an existing native
+project. Root staging verifies the exact published 323 evidence artifacts and install manifest,
+rejects symlinks/non-web files and unexpected roots, checks all catalog page static assets,
+and refuses to replace a modified or unrecognized stage. A previously verified pristine stage
+may be refreshed. The web build uses blank API and base-path variables; never stage the
+GitHub Pages subpath build. For an already verified root build:
+
+```sh
+node bootstrap.mjs android --source /absolute/path/to/root-export
+```
+
+`PYTHON` can select the correct Python executable. The bootstrap disables optional CLI telemetry,
+uses local assets (no remote server URL, no external navigation allowlist), and generates icons
+and splash images from existing QuantAI branding. Android does not enable cleartext HTTP or
+app backup, and requests Internet permission only; desktop declares no native bridge permissions,
+uses a local-resource CSP and leaves bundling disabled. Android uses the official Gradle 9.8.2
+wrapper and independently published JAR/complete-distribution SHA-256 pins ([Gradle checksums](https://gradle.org/release-checksums/#9.8.2));
+the preview omits Google Services integration and explicitly targets the template SDK 37.
+Run `npm run verify:preflight` after all three source scaffolds to independently verify the
+source manifest, permissions, Gradle pins, payloads, native branding and Tauri configuration schema.
+Generated directories and verified
+public payloads are ignored so private data, build intermediates and platform credentials are not
+committed. Do not place user datasets or secrets in `web` or native assets.
+
+## Acceptance gates still open
+
+The source generators and exact mobile web payload copied successfully in Linux; native compilers,
+SDKs and real devices are separate requirements. The Android SDK 37/Gradle 9.8.2/JDK supporting Java 21 (minimum SDK 26), macOS Xcode with
+iOS target 16.0,
+and Rust >=1.92/native WebView toolchains must be installed on supported hosts. Lock Rust transitive
+dependencies on a supported build host before release. Run actual local device/browser tests
+for deep links, reload/navigation, file import/export, offline generated workflows, keyboard,
+responsive layout, memory, privacy, permissions and accessibility. Test iOS and Android signing
+and distribution in approved test channels only, without selling or collecting financial data.
+The web-only CI receipt and native source bootstrap are not an APK, AAB, IPA, signed desktop
+installer, approved store listing, subscription system or claim of production readiness.

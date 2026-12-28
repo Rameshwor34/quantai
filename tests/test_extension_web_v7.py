@@ -42,8 +42,9 @@ def test_mobile_navigation_closes_on_escape_and_restores_focus():
     source = read("components/SiteHeader.tsx")
     assert 'aria-controls="mobile-navigation"' in source
     assert 'e.key==="Escape"' in source
-    assert "menuButton.current?.focus()" in source
-    assert 'document.getElementById("content")?.focus()' in source
+    assert "menuButton.current?.focus({preventScroll:true})" in source
+    assert "if(directoryOpen.current)return;" in source
+    assert 'document.getElementById("content")?.focus({preventScroll:true})' in source
 
 
 def test_malformed_catalog_retry_and_fail_closed_error_view():

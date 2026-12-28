@@ -1,0 +1,26 @@
+{
+  "name": "quantai-native-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Root-export packaging preflight for QuantAI's research-only native preview. No store publishing or billing.",
+  "scripts": {
+    "build:web": "node bootstrap.mjs build-web",
+    "stage:web": "node bootstrap.mjs stage",
+    "scaffold:android": "node bootstrap.mjs android",
+    "scaffold:ios": "node bootstrap.mjs ios",
+    "scaffold:desktop": "node bootstrap.mjs desktop",
+    "verify:preflight": "node bootstrap.mjs verify"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/ios": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "@tauri-apps/cli": "2.13.1"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

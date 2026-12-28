@@ -204,3 +204,45 @@ passed in both builds. Prior failing root and hosted observations are preserved 
 this local evidence does not establish the new hosted CI is green. The original hosted
 run's full lint-and-test and secret-scan jobs passed, only its browser job failed.
 See `reports/product_navigation_subpath_overlay_receipt.json`.
+
+
+Hosted independent confirmation: [CI run 161](https://github.com/Rameshwor34/quantai/actions/runs/52227959415)
+for overlay commit `709c91ca` passed the web-build job using official browser Chromium
+151.0.7922.34, with 132/132 Pages and 132/132 root checks, matching the local Chromium 158
+matrix. Its browser receipts were uploaded (Pages artifact 18024085103 SHA-256
+`4b2ae92a9e6e0980a721872354ecdae050d99cdd90654d0ff7762ac13fb2b86d`; root artifact
+18021554818 SHA-256 `61e904e815b53be0024fda6748d7ed9461308822851179dcfefbb59cfed22f56`).
+This is independent hosted browser verification, not a production or device test.
+
+Native source preview: the pinned Capacitor 9.2.1 and Tauri CLI 2.13.1 generators
+ran locally to create Android, iOS (Swift Package Manager) and desktop sources from the
+same verified root build. Exactly 525 root files (16,317,562 bytes) matched byte-for-byte
+in the Android and iOS copied assets, with only two expected official Cordova shim files
+added. Desktop config schema validated; its frontend points to the same verified root
+stage, has no native bridge permissions, limits local resource requests and disables
+release bundling. Android app backup and cleartext HTTP disabled, Internet-only manifest,
+Google Services removed, target SDK 37 explicitly declared; the official Gradle 9.8.2
+wrapper JAR hash independently matched the [Gradle release checksums](https://gradle.org/release-checksums/#9.8.2)
+and complete distribution SHA-256 pinned. The native original QuantAI icon and 11 Android
+and 3 iOS launch images were generated and checked nonblank. iOS declares no usage-description
+permissions or arbitrary transport allowance. Source generators and preview integrity/privacy
+checks are reproducible in `apps/native/`; all generated native projects, staged assets,
+credentials and intermediates remain ignored. See `reports/native_source_preview_receipt.json`.
+The native project uses provisional `org.quantai.research.preview`, Node >=24, Android
+SDK37 (minimum 26), Java21, iOS target16 and desktop Rust1.92+, plus platform SDK and
+WebView dependencies. Native compiler/device tests, Rust transitive lock, release signing,
+store/legal rights, billing and paid access remain **unverified**. CI generates and verifies
+source previews only; no signed or executable native binary or deployment is claimed.
+
+
+The hosted overlay run's browser and secret-scan jobs passed, but its Python unit job
+failed one old source-string check that demanded `.focus()` rather than the new
+`.focus({preventScroll:true})` despite the real keyboard/escape browser regressions passing.
+That assertion now checks the deliberate prevent-scroll focus and stale-directory guard;
+the five legacy checks plus six native stage boundary tests pass. Six stage tests include
+linked/private path, scoped root, unknown/modified stage, payload tamper/extra and byte-budget
+rejection; four native policy tests reject remote/mobile plugins, remote/bridge desktop config
+and release activation. Native npm audit returned zero known advisories for the locked npm
+packages as checked on 2026-12-28; this does not cover native SDK/Rust/Gradle runtime risks.
+The repository size guard reported 0.971 GB, below 10 GB; no original public artifacts changed.
+The new combined hosted CI must pass before a release/merge decision.
