@@ -1897,5 +1897,161 @@
         }
       }
     }
+  },
+  "windows_atomic_io_failure_18034866279": {
+    "run_id": 52255728287,
+    "job_id": 161599832330,
+    "artifact_id": 18034866279,
+    "artifact_zip_sha256": "c19e39f84e02ab5005b48cd5eaeaee7ea501a2cd463834a1cc7c4ac49af27484",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "4f0b2d8844fbdac78e915e17902c2fbad8a17290888a998dfb2c80f8c28f1db5",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "windows",
+          "stage_sha256": "854c0f3e36e056e7689b582cecd8fd3c7ea94bb72802d001676a1d54428faf86",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 16968192,
+            "sha256": "1971ea30658ed8dbcef0edc183dfea03d50277067041c0a9d5b9f29ba29a9d7a",
+            "frontend_stage_verified_before_compile": true,
+            "embedded_assets_not_extracted": true
+          }
+        }
+      },
+      "native-windows-runtime-receipt.json": {
+        "sha256": "a152dce18b1d325c1b7482c580eff3103aff0b320ec3eed49cd6d65e04bae612",
+        "receipt": {
+          "schema": "quantai-windows-runtime-smoke-v1",
+          "passed": false,
+          "checks": [],
+          "diagnostics": {
+            "endpoint_responses": 0,
+            "last_target_classes": [],
+            "last_endpoint_error": "URLError",
+            "process_returncode_before_cleanup": null,
+            "process_returncode_after_cleanup": 1,
+            "native_trace": [
+              "QUANTAI_CI native-start",
+              "QUANTAI_CI native-setup",
+              "QUANTAI_CI page-load Started scheme=http local=true path=/",
+              "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+            ],
+            "profile_cleanup": "complete",
+            "profile_cleanup_retry": {
+              "state": "complete",
+              "attempts": 1,
+              "last_error": null
+            }
+          },
+          "error": "no QuantAI local WebView2 target after bounded startup wait"
+        }
+      },
+      "native-windows-uia.json": {
+        "sha256": "d89c8eed3e221b5fab71dca9c37d9b42817a0514b711669d0272c9bdda516f33",
+        "receipt": {
+          "schema": "quantai-windows-uia-smoke-v1",
+          "scope": "CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.",
+          "passed": false,
+          "helper_checks": 13,
+          "checks": [],
+          "diagnostics": {
+            "window_owned": false,
+            "profile_removed": false,
+            "process_exited": false,
+            "current_phase": "launch-window",
+            "last_completed_phase": "initialize",
+            "phase_elapsed_seconds": {
+              "initialize": 0.1
+            }
+          }
+        }
+      }
+    },
+    "screenshots": {},
+    "interpretation": "Corrected provider conditions passed all 13 native boundary helpers. Phase launch checkpoint created; next atomic receipt replacement threw a Windows .NET path-form ArgumentException before home marker check, and only first partial checkpoint retained. CDP unavailable; its separate owned profile cleanup complete. No new UIA route result."
+  },
+  "ios_actual_repeat_home_18033509910": {
+    "run_id": 52255728287,
+    "job_id": 161599832411,
+    "artifact_id": 18033509910,
+    "artifact_zip_sha256": "39d4133a7156d1c8ab852ff0add127c625a8da292fd46e785f3011d36f600df9",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "2d3077a75ed13a3335bfbf641b5f89b12b0b65eefc211040808826907e34f6f5",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "ios",
+          "stage_sha256": "854c0f3e36e056e7689b582cecd8fd3c7ea94bb72802d001676a1d54428faf86",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "executable": {
+              "bytes": 72976,
+              "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+            },
+            "exact_frontend_files": 525,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ]
+          }
+        }
+      },
+      "native-ios-runtime-receipt.json": {
+        "sha256": "af89463844447c89e9c70d788e98d23742c6d0d12b56fd22a544ca65105fb7b2",
+        "receipt": {
+          "schema": "quantai-ios-runtime-smoke-v1",
+          "passed": true,
+          "scope": "Actual CI simulator launch and offline home/navigation OCR; conventional 7% top-band clearance or separately inspected Duo primary-display right-strip geometry; not button interactions, exact device-safe-area measurement, physical device or signed release.",
+          "stages": [
+            "ocr_compiled",
+            "simulator_booted",
+            "preview_installed",
+            "preview_launched",
+            "screenshot_captured"
+          ],
+          "runtime": "27.2",
+          "device_type": "iPhone 18 Pro",
+          "screenshot_dimensions": [
+            1206,
+            2622
+          ],
+          "screenshot_sha256": "5dc2c1cb00a9e31b37e17d143ddd09359645363ce5acdd619badb60f4ffe0994",
+          "layout_mode": "conventional_top_status_band",
+          "home_markers": {
+            "research_heading": true,
+            "browse_tools": true,
+            "navigation_clear_of_status_band": true
+          },
+          "startup_seconds": 62.32,
+          "simulator_cleanup": "complete",
+          "simulator_cleanup_attempts": [
+            {
+              "shutdown": 0,
+              "delete": 0
+            }
+          ]
+        }
+      }
+    },
+    "screenshots": {
+      "native-ios-home.png": {
+        "sha256": "5dc2c1cb00a9e31b37e17d143ddd09359645363ce5acdd619badb60f4ffe0994",
+        "width": 1206,
+        "height": 2622,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 84,
+          "dark_fraction": 0.931939,
+          "light_fraction": 0.019531,
+          "dominant_bin_fraction": 0.714247
+        }
+      }
+    },
+    "interpretation": "Actual second iPhone 18 Pro iOS 27.2 debug simulator home launch/OCR success after source correction, independently visually inspected readable nav and content; conventional status band clear, owned deletion confirmed first attempt; no full route or physical-device claim."
   }
 }

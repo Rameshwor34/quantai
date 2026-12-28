@@ -15,8 +15,22 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:CI -ne 'true' -or $env:RUNNER_OS -ne
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase, System.Drawing, System.Windows.Forms
 Add-Type -TypeDefinition @'
 using System;
+using System.IO;
+using System.Text;
 using System.Runtime.InteropServices;
 public static class QuantAIWindow {
+    // Typed CLR null avoids Windows PowerShell's string coercion in File.Replace.
+    // The destination and randomly named pending file are in the same owned directory.
+    public static void WriteAtomicText(string path, string text) {
+        string pending = path + "." + Guid.NewGuid().ToString("N") + ".pending";
+        try {
+            File.WriteAllText(pending, text, new UTF8Encoding(false));
+            if (File.Exists(path)) File.Replace(pending, path, null);
+            else File.Move(pending, path);
+        } finally {
+            if (File.Exists(pending)) File.Delete(pending);
+        }
+    }
     [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
     [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
@@ -113,7 +127,20 @@ function Test-Helpers {
     $unsupportedTypeRejected = $false
     try { [void](New-ProviderCondition 'unsupported' @('ControlType.Window') $false '') } catch { $unsupportedTypeRejected = $true }
     Assert-QA $unsupportedTypeRejected 'unreviewed type accepted'
-    Write-Host 'Windows UIA boundary helpers: 13/13 passed'
+    # Exercise both actual Windows filesystem branches before launching the app.
+    $helperDir = Join-Path $env:RUNNER_TEMP ('quantai-uia-atomic-' + [Guid]::NewGuid().ToString('N'))
+    [void](New-Item -ItemType Directory -Path $helperDir)
+    try {
+        $helperPath = Join-Path $helperDir 'phase.json'
+        [QuantAIWindow]::WriteAtomicText($helperPath, '{"phase":"started"}')
+        Assert-QA ([IO.File]::ReadAllText($helperPath) -eq '{"phase":"started"}') 'atomic initial phase write failed'
+        [QuantAIWindow]::WriteAtomicText($helperPath, '{"phase":"next"}')
+        Assert-QA (([IO.File]::ReadAllText($helperPath) -eq '{"phase":"next"}') -and
+            @((Get-ChildItem -LiteralPath $helperDir -Force)).Count -eq 1) 'atomic phase replacement failed'
+    } finally {
+        Remove-Item -LiteralPath $helperDir -Force -Recurse
+    }
+    Write-Host 'Windows UIA boundary helpers: 15/15 passed'
 }
 Test-Helpers
 if ($SelfTest) { exit 0 }
@@ -134,7 +161,7 @@ $script:Result = [ordered]@{
     schema = 'quantai-windows-uia-smoke-v1'
     scope = 'CI-owned debug preview, native UI Automation actions and actual foreground client-area pixels; generated inputs only; no CDP, physical hardware, screen-reader, store or financial clearance claim.'
     passed = $false
-    helper_checks = 13
+    helper_checks = 15
     checks = @()
     diagnostics = [ordered]@{ window_owned = $false; profile_removed = $false; process_exited = $false; current_phase = "initialize"; last_completed_phase = ""; phase_elapsed_seconds = [ordered]@{} }
 }
@@ -148,10 +175,7 @@ function Write-Receipt {
     $script:Result.checks = $script:Checks.ToArray()
     $json = $script:Result | ConvertTo-Json -Depth 10
     $receiptPath = Join-Path $outPath 'native-windows-uia.json'
-    $pendingPath = Join-Path $outPath 'native-windows-uia.pending'
-    [IO.File]::WriteAllText($pendingPath, $json + "`n", [Text.UTF8Encoding]::new($false))
-    if ([IO.File]::Exists($receiptPath)) { [IO.File]::Replace($pendingPath, $receiptPath, $null) }
-    else { [IO.File]::Move($pendingPath, $receiptPath) }
+    [QuantAIWindow]::WriteAtomicText($receiptPath, $json + "`n")
 }
 function Set-Phase([string]$Next) {
     $previous = $script:Result.diagnostics.current_phase
@@ -374,7 +398,11 @@ try {
         $script:Result.diagnostics.phase_elapsed_seconds[$script:Result.diagnostics.current_phase] = [Math]::Round($script:PhaseClock.Elapsed.TotalSeconds, 3)
         $script:Result.diagnostics.current_phase = 'cleanup'
         $script:PhaseClock.Restart()
-        Write-Receipt
+        # A receipt I/O error must never skip owned process/profile cleanup.
+        try { Write-Receipt } catch {
+            $script:Result.passed = $false
+            $script:Result.diagnostics.phase_checkpoint_error = $_.Exception.GetType().Name
+        }
     }
     if ($null -ne $script:App) {
         try {

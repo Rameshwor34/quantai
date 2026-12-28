@@ -251,7 +251,20 @@ class WindowsUIASourceGateCases(unittest.TestCase):
         for token in ("current_phase", "last_completed_phase", "phase_elapsed_seconds", "Write-Receipt"):
             self.assertIn(token, phase_source)
         self.assertIn("failed_phase", source)
-        self.assertIn("helper_checks = 13", source)
+        self.assertIn("helper_checks = 15", source)
+
+    def test_atomic_phase_checkpoint_uses_typed_null_and_does_not_prevent_cleanup(self):
+        from pathlib import Path
+
+        source=Path(__file__).with_name("windows_uia_smoke.ps1").read_text(encoding="utf-8")
+        self.assertIn("File.Replace(pending, path, null)",source)
+        self.assertIn("Guid.NewGuid().ToString",source)
+        self.assertIn("[QuantAIWindow]::WriteAtomicText($receiptPath",source)
+        self.assertIn("atomic initial phase write failed",source)
+        self.assertIn("atomic phase replacement failed",source)
+        self.assertIn("phase_checkpoint_error",source)
+        self.assertLess(source.index("phase_checkpoint_error"),source.index("taskkill.exe"))
+        self.assertNotIn("::Replace($pendingPath, $receiptPath, $null)",source)
 
     def test_uia_and_existing_cdp_remain_independent_required_steps(self):
         from pathlib import Path
