@@ -31,7 +31,7 @@
     "windows": "Actual PE32+ x64 optional header bounds and dynamic-base/NX flags required; high-entropy VA and CFG flag recorded, exact file hash rechecked. Flags are not runtime exploit mitigation proof."
   },
   "verification": {
-    "compiled_new_artifacts": "pending next hosted build; no actual gate pass claimed",
+    "compiled_new_artifacts": "Hosted run 52304310587 actually completed successfully on Android, Windows and iOS; see actual_new_run_completed. No release assurance.",
     "synthetic_package_policy_test_methods": 8,
     "previous_native_preflight_test_methods": 33,
     "ios_navigation_test_methods": 6,
@@ -627,7 +627,7 @@
     "independently_verified_navigation_frames": 24,
     "ios_simulator": "iPhone Duo 27.2"
   },
-  "actual_new_run_partial": {
+  "actual_new_run_completed": {
     "source_commit": "40207e55f75dcf30468a7083df5e5c8720e3b9f5",
     "run_id": 52304310587,
     "windows": {
@@ -1310,7 +1310,7 @@
         }
       }
     },
-    "remaining": "Actual iOS simulator compiled plist and runtime receipt still pending. Windows and Android compiled metadata checks and actual preview jobs passed; emitted policy claims, ZIPs and navigation screenshot pixel metrics independently reviewed. No independent reparse of omitted binary package.",
+    "remaining": "Actual hosted debug/simulator compiled policy gates and real preview runtime tests passed for all three platforms. Exact ZIP identities, screenshot pixel gates, receipt assertions and compiled policy claim consistency independently reviewed. Raw compiled binaries omitted from artifacts, so no independent metadata reparse. No signed release, physical-device, user-data, network behavior, screen-reader, security or commercial clearance.",
     "android": {
       "artifact_id": 18055151190,
       "artifact_zip_sha256": "f165536a249a2a7505ade639a7bf2e9ef38194cd9c8426e1e5b3b0d6fbdd7a94",
@@ -1648,6 +1648,211 @@
         ],
         "pin_value_visible_in_accessibility": true
       }
-    }
+    },
+    "ios": {
+      "artifact_id": 18056915523,
+      "job_id": 161762876044,
+      "artifact_zip_sha256": "867845cdab9a0c543f79792b48361c21b55aa0ab51604a6e8bd145d04b158168",
+      "build_receipt_sha256": "58cf01c4ab13892fe5d87cd2d0f41b2f1d673d94164f1e53e34bfebc102da7b9",
+      "build_receipt": {
+        "schema": "quantai-native-debug-build-v1",
+        "platform": "ios",
+        "stage_sha256": "e60f10afcb9e23cfa10ac863773486d548614f9a82c3f82d5efe1bac2e3e35c0",
+        "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+        "result": {
+          "executable": {
+            "bytes": 72976,
+            "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+          },
+          "exact_frontend_files": 526,
+          "extra": [
+            "cordova.js",
+            "cordova_plugins.js"
+          ],
+          "compiled_package_policy": {
+            "info_plist_sha256": "6041d835c2076c2de761bb64c1afdf6c4f6a4305d0ec55d70693cf5e4aec1baa",
+            "bundle_identifier": "org.quantai.research.preview",
+            "display_name": "QuantAI Research",
+            "platform": "iPhoneSimulator",
+            "minimum_os_version": "16.0",
+            "usage_description_keys": [],
+            "transport_security_exceptions": false,
+            "background_modes": [],
+            "custom_url_types": [],
+            "file_sharing": false,
+            "opening_documents_in_place": false,
+            "scope": "Actual compiled simulator Info.plist only; not signed entitlements, privacy manifest clearance, real device prompts, networking or App Store approval."
+          }
+        }
+      },
+      "compiled_policy_receipt_present": true,
+      "compiled_policy_receipt_consistency": {
+        "consistent_with_declared_gate": true,
+        "binary_metadata_independently_reparsed": false
+      },
+      "compiled_binary_not_available_for_metadata_reparse": true,
+      "home_receipt_sha256": "fe06bb65a9d4fec51beb94181376a95eef8cf3914d53975e819949dcf13cf6b6",
+      "navigation_receipt_sha256": "e5181611498bd2169589e9bbe1eb7bf34a0ca9bd3ece5a7435a790104ee0f1cb",
+      "navigation_frames": [
+        {
+          "screen": "home",
+          "sha256": "aa35fa202794f175c5341a8ec5fd9830ba5ed7d30a120fb9a4fafacca407dffa",
+          "dimensions": [
+            1206,
+            2622
+          ],
+          "verified_metrics": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 84,
+            "dark_fraction": 0.931939,
+            "light_fraction": 0.019531,
+            "dominant_bin_fraction": 0.714247
+          }
+        },
+        {
+          "screen": "guided",
+          "sha256": "e32745d2409b43ceb53c7d3959c56571f1e07c340cf341a2ccbd152fba30e50e",
+          "dimensions": [
+            1206,
+            2622
+          ],
+          "verified_metrics": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 87,
+            "dark_fraction": 0.924832,
+            "light_fraction": 0.016981,
+            "dominant_bin_fraction": 0.422472
+          }
+        },
+        {
+          "screen": "guided-result",
+          "sha256": "e0abb852b830378ca26888a6c325cc78314e2139060f9ac278d4e8b39cd0c97d",
+          "dimensions": [
+            1206,
+            2622
+          ],
+          "verified_metrics": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 78,
+            "dark_fraction": 0.929986,
+            "light_fraction": 0.010417,
+            "dominant_bin_fraction": 0.687934
+          }
+        },
+        {
+          "screen": "return-home",
+          "sha256": "03fc34b2f63d640bea54066bf1c488c495a1c4abb4c2c26de28d1897bf1efdfd",
+          "dimensions": [
+            1206,
+            2622
+          ],
+          "verified_metrics": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 84,
+            "dark_fraction": 0.931939,
+            "light_fraction": 0.019531,
+            "dominant_bin_fraction": 0.714247
+          }
+        },
+        {
+          "screen": "project",
+          "sha256": "1b2ae100fbb2ec41ced6d95b6a514c92fb992ad7a46600c8a6f5871bfa68ef20",
+          "dimensions": [
+            1206,
+            2622
+          ],
+          "verified_metrics": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 86,
+            "dark_fraction": 0.941461,
+            "light_fraction": 0.012343,
+            "dominant_bin_fraction": 0.352159
+          }
+        },
+        {
+          "screen": "project-result",
+          "sha256": "15257044cb7909ea3876a895bcbc3fad4430476328c4c092e1b201ebde164dd3",
+          "dimensions": [
+            1206,
+            2622
+          ],
+          "verified_metrics": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 68,
+            "dark_fraction": 0.94987,
+            "light_fraction": 0.011285,
+            "dominant_bin_fraction": 0.687147
+          }
+        }
+      ],
+      "home_frame_sha256": "a8208d1411a2af0d8d7d114d3e83ff8cc38b80385111628b5a198f66f9c57043",
+      "cleanup_verified": true,
+      "runtime": "27.2",
+      "device_type": "iPhone 18 Pro",
+      "test_counts": {
+        "totalTestCount": 1,
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "home_markers": {
+        "research_heading": true,
+        "browse_tools": true,
+        "navigation_clear_of_status_band": true
+      },
+      "bundle_before_test": {
+        "executable": {
+          "bytes": 40208,
+          "sha256": "a5b51974997493cf69de4c502f5e8c83d04efb0badda52bc2e1a77fe1f8865e7"
+        },
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      },
+      "bundle_after_test": {
+        "executable": {
+          "bytes": 40208,
+          "sha256": "a5b51974997493cf69de4c502f5e8c83d04efb0badda52bc2e1a77fe1f8865e7"
+        },
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      },
+      "home_simulator_cleanup": "complete",
+      "navigation_simulator_cleanup": "complete"
+    },
+    "workflow_conclusion": "success; deploy skipped",
+    "stage_sha256": "e60f10afcb9e23cfa10ac863773486d548614f9a82c3f82d5efe1bac2e3e35c0",
+    "verified_navigation_frames": 24,
+    "verified_separate_ios_home_frame": true,
+    "full_reviewer_receipt_sha256": "e2ce03065804a7c1402d333fc27bb8bbdb82316dbb1121d074d27d4a0d6d543e"
   }
 }
