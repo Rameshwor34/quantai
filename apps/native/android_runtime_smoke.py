@@ -120,16 +120,30 @@ def pin_edit_control(items):
     if len(labeled)>1 or len(fields)>1:
         raise RuntimeError("ambiguous preview receipt pin edit field")
     labels=match_nodes(items,"Separately supplied expected SHA-256")
-    if len(fields)!=1 or len(labels)!=1:
+    progress=[node for node in items if bounds(node) and
+              any(re.match(r"\d{1,2} of 64 SHA-256 characters entered\.",node.get(k,""))
+                  for k in ("text","content-desc"))]
+    if len(fields)!=1 or len(labels)>1 or len(progress)>1:
         return None
     left,top,right,bottom=bounds(fields[0])
-    lx,ly,rx,ry=bounds(labels[0])
-    overlap=max(0,min(right,rx)-max(left,lx))
-    # The observed on-screen label is above the sole editable input; require
-    # spatial association and same app ownership from the filtered tree.
-    if overlap>0 and top>=ly and top-ry<=2*(bottom-top):
-        return fields[0]
+    # The exact label or new app-rendered progress caption above the sole
+    # editable input must spatially associate with that control.
+    for label in [*labels,*progress]:
+        lx,ly,rx,ry=bounds(label)
+        overlap=max(0,min(right,rx)-max(left,lx))
+        if overlap>0 and top>=ly and top-ry<=2*(bottom-top):
+            return fields[0]
     return None
+
+
+def ready_preview_action(items,label):
+    """Only an enabled, uniquely identified owned action, never its disabled label."""
+    matches=[node for node in match_nodes(items,label)
+             if node.get("enabled")=="true" and
+             (node.get("clickable")=="true" or node.get("class")=="android.widget.Button")]
+    if len(matches)>1:
+        raise RuntimeError("ambiguous enabled preview action")
+    return matches[0] if matches else None
 
 
 def bounds(node):
@@ -349,7 +363,16 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
         call("shell","input","tap",str(x),str(y))
         gate["pin_edit_class"]=field["class"]
         gate["pin_edit_bounds"]=[left,top,right,bottom]
-        call("shell","input","text",PREFLIGHT_SAMPLE_SHA256)
+        # Enter a bounded synthetic pin in chunks, with real React-rendered
+        # progress after every chunk. This catches truncated native input or a
+        # control that received keystrokes without updating its app state.
+        find("0 of 64 SHA-256 characters entered",exact=False)
+        for end in (16,32,48,64):
+            require(foreground()=="preview","preview lost foreground during pin entry")
+            call("shell","input","text",PREFLIGHT_SAMPLE_SHA256[end-16:end])
+            find(f"{end} of 64 SHA-256 characters entered",exact=False)
+            gate.setdefault("observed_pin_lengths",[]).append(end)
+        find("Format accepted; match not verified.",exact=False)
         # Only dismiss an observed open emulator IME, not a real Back on the app.
         ime=call("shell","dumpsys","input_method",timeout=15)
         if re.search(r"\b(?:mInputShown|isInputShown)=true\b",ime):
@@ -363,7 +386,26 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
         require(not visible_pins or visible_pins==[PREFLIGHT_SAMPLE_SHA256],"visible synthetic pin value mismatch")
         gate["pin_value_visible_in_accessibility"]=bool(visible_pins)
         gate["stages"].append("separately_known_fixture_pin_entered")
-        tap("Review native receipt",scroll=True)
+        # A disabled label is not an action. Require the exact enabled UI control
+        # after the visible length and format checks, then perform the real tap.
+        review=None
+        deadline=time.monotonic()+45
+        scrolls=0
+        while time.monotonic()<deadline:
+            require(foreground()=="preview","preview lost foreground before review")
+            review=ready_preview_action(dump(),"Review native receipt")
+            if review is not None:
+                break
+            if scrolls<4:
+                call("shell","input","swipe",str(width//2),str(int(height*.76)),str(width//2),str(int(height*.28)),"450")
+                scrolls+=1
+            time.sleep(.7)
+        require(review is not None,"enabled native receipt review action not found")
+        left,top,right,bottom=bounds(review)
+        x,y=(left+right)//2,(top+bottom)//2
+        require(0<x<width and 0<y<height and foreground()=="preview","review tap outside owned preview")
+        call("shell","input","tap",str(x),str(y))
+        gate["stages"].append("enabled_review_action_tapped")
         capture("local-receipt-reviewed","Receipt reviewed locally; original source not recomputed.",exact=False,scroll=True)
         find("Supplied file pin matched. Independence not established.",exact=False,scroll=True)
         gate["stages"].append("local_receipt_review_confirmed")

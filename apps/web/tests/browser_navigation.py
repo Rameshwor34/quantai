@@ -32,7 +32,10 @@ def arguments():
     parser.add_argument("--baseline", action="store_true", help="Before the recovery/manifest work")
     parser.add_argument("--landing-only", action="store_true", help="Only verify visible home actions and delayed transitions")
     parser.add_argument("--safe-area-only", action="store_true", help="Only verify synthetic nonzero safe-area geometry and actual directory links")
+    parser.add_argument("--offline-only", action="store_true", help="Only verify actual offline document and client click recovery")
     args = parser.parse_args()
+    if sum((args.baseline,args.landing_only,args.safe_area_only,args.offline_only))>1:
+        parser.error("choose only one targeted test mode")
     if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*", args.base):
         parser.error("base must be an absolute slash-terminated local path")
     return args
@@ -358,11 +361,16 @@ async def run(args, origin):
             version = browser.version
             await browser.close()
             return {"schema":1,"base":base,"chromium":version,"records":records}
-        await asyncio.gather(*(worker(browser, width, routes[i::2]) for width in (390, 1440) for i in range(2)))
-        if all((width, route) in headings for width in (390, 1440) for route in routes):
-            await asyncio.gather(worker(browser, 1440, routes[1::2], True), worker(browser, 390, routes[2::2], True))
-        else:
-            await add({"mode": "directory-click"}, ["direct-heading-baseline-incomplete"])
+        if not args.offline_only:
+            await asyncio.gather(*(worker(browser, width, routes[i::2]) for width in (390, 1440) for i in range(2)))
+            # A 320 CSS-pixel phone viewport exposes reflow failures hidden at 390.
+            # Keep it a separate bounded batch rather than increasing worker concurrency.
+            if not args.baseline:
+                await asyncio.gather(*(worker(browser, 320, routes[i::2]) for i in range(2)))
+            if all((width, route) in headings for width in (390, 1440) for route in routes):
+                await asyncio.gather(worker(browser, 1440, routes[1::2], True), worker(browser, 390, routes[2::2], True))
+            else:
+                await add({"mode": "directory-click"}, ["direct-heading-baseline-incomplete"])
         if not args.baseline:
             # Isolated scenarios retain failure receipts instead of aborting the entire matrix.
             async def scenario(name, check):
@@ -451,6 +459,83 @@ async def run(args, origin):
                 if record["online_unknown_status"]!=404:
                     issues.append("worker-masked-online-404")
 
+            async def verify_offline_click(page,record,issues):
+                # A direct document test is not proof a normal client route link
+                # handles a network loss. Exercise a genuine, not forced, home click.
+                await page.goto(origin+base,wait_until="networkidle")
+                await page.wait_for_function("navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith('quantai-offline-worker.js')",timeout=20000)
+                target=origin+base+"project-launcher/"
+                main_responses=[]
+                def inspect(response):
+                    if response.url==target and response.request.is_navigation_request() and response.request.frame==page.main_frame:
+                        main_responses.append(response.status)
+                page.on("response",inspect)
+                link=page.get_by_role("link",name="Validate local files",exact=True).first
+                if await link.get_attribute("href")!=base+"project-launcher/":
+                    issues.append("offline-click-destination-invalid")
+                await page.context.set_offline(True)
+                try:
+                    await page.wait_for_function("navigator.onLine === false",timeout=10000)
+                    await link.click()
+                    await page.wait_for_url(target,timeout=25000)
+                    await page.get_by_role("heading",name="Connection unavailable",exact=True).wait_for(state="visible",timeout=25000)
+                    retry=page.get_by_role("button",name="Retry this page",exact=True)
+                    home=page.get_by_role("link",name="Return to research home",exact=True)
+                    if not await retry.is_visible() or await home.get_attribute("href")!=base:
+                        issues.append("offline-click-recovery-controls")
+                    if await page.locator("script,iframe,[data-route-state]").count():
+                        issues.append("offline-click-unexpected-app-or-script")
+                    if await page.evaluate("document.documentElement.scrollWidth>innerWidth+2"):
+                        issues.append("offline-click-overflow")
+                    if await page.evaluate("caches.keys()"):
+                        issues.append("offline-click-worker-cached-content")
+                    if args.screenshots:
+                        await page.screenshot(path=str(args.screenshots/"offline-click-recovery-390.png"))
+                finally:
+                    record["offline_main_document_responses"]=main_responses.copy()
+                    record["offline_final_path"]=urlsplit(page.url).path
+                    await page.context.set_offline(False)
+                if main_responses!=[503]:
+                    issues.append("offline-click-not-exact-503-document")
+                async with page.expect_navigation(wait_until="networkidle",timeout=25000) as navigation:
+                    await page.get_by_role("button",name="Retry this page",exact=True).click()
+                recovered=await navigation.value
+                record["retry_status"]=recovered.status if recovered else None
+                await page.get_by_role("heading",name="Project Launcher",exact=True).wait_for(state="visible")
+                if record["retry_status"]!=200 or await page.evaluate("caches.keys()"):
+                    issues.append("offline-click-retry-failed-or-cached")
+
+            async def verify_router_payload_document(page,record,issues):
+                await page.goto(origin+base,wait_until="networkidle")
+                await page.wait_for_function("navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith('quantai-offline-worker.js')",timeout=20000)
+                target=origin+base+"project-launcher/"
+                payload=target+"index.txt?_rsc=synthetic-test"
+                # If a framework fallback attempts to open an internal RSC
+                # payload in the address bar, it must never expose that payload.
+                online=await page.goto(payload,wait_until="networkidle")
+                record["online_status"]=online.status if online else None
+                record["online_path"]=urlsplit(page.url).path
+                await page.get_by_role("heading",name="Project Launcher",exact=True).wait_for(state="visible")
+                if online is None or online.status!=200 or page.url!=target:
+                    issues.append("router-payload-online-not-canonical")
+                await page.context.set_offline(True)
+                try:
+                    offline=await page.goto(payload,wait_until="domcontentloaded",timeout=25000)
+                    record["offline_status"]=offline.status if offline else None
+                    record["offline_path"]=urlsplit(page.url).path
+                    await page.get_by_role("heading",name="Connection unavailable",exact=True).wait_for(state="visible")
+                    if offline is None or offline.status!=503 or page.url!=target:
+                        issues.append("router-payload-offline-not-canonical")
+                finally:
+                    await page.context.set_offline(False)
+                async with page.expect_navigation(wait_until="networkidle",timeout=25000) as recovered:
+                    await page.get_by_role("button",name="Retry this page",exact=True).click()
+                response=await recovered.value
+                record["retry_status"]=response.status if response else None
+                await page.get_by_role("heading",name="Project Launcher",exact=True).wait_for(state="visible")
+                if response is None or response.status!=200 or page.url!=target:
+                    issues.append("router-payload-retry-not-real-route")
+
             async def retry_data(page,record,issues):
                 blocked = []
                 async def unavailable(route):
@@ -466,11 +551,15 @@ async def run(args, origin):
                 if not blocked:
                     issues.append("data-failure-not-exercised")
 
-            await scenario("unknown-route-recovery",recover_unknown)
-            await scenario("manifest",verify_manifest)
+            if not args.offline_only:
+                await scenario("unknown-route-recovery",recover_unknown)
+                await scenario("manifest",verify_manifest)
             await scenario("web-offline-document-recovery",verify_offline_recovery)
-            await scenario("data-failure-retry",retry_data)
-        if not args.baseline:
+            await scenario("web-offline-client-click-recovery",verify_offline_click)
+            await scenario("web-router-payload-document-recovery",verify_router_payload_document)
+            if not args.offline_only:
+                await scenario("data-failure-retry",retry_data)
+        if not args.baseline and not args.offline_only:
             await landing_actions(browser)
             await mobile_directory_focus(browser)
             await safe_area_geometry(browser)

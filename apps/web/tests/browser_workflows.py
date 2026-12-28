@@ -231,6 +231,42 @@ async def run(args, origin):
                 return {"manual_generated_file":True,"paired_rows":6,"offline_http_requests":0,"storage_unchanged":True}
             if args.only in (None,"manual"):
                 await step("manual-generated-file-admission",sample_manual)
+            async def preflight_pin_progress():
+                await open_route("/source-preflight/","Source Preflight Review")
+                before=await offline_begin()
+                source=(WEB/"src/lib/sourcePreflightReview.ts").read_text(encoding="utf-8")
+                samples,_=json.JSONDecoder().raw_decode(source.split("export const PF_DEMOS=",1)[1])
+                text,pin=samples[0]
+                raw=text.encode()
+                require(digest(raw)==pin=="96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a","unexpected public synthetic receipt")
+                await page.locator("#preflight-file").set_input_files({"name":"preflight-generated.json","mimeType":"application/json","buffer":raw})
+                field=page.get_by_label("Expected file SHA-256",exact=True)
+                progress=page.locator("#preflight-pin-status")
+                review=page.get_by_role("button",name="Review native receipt",exact=True)
+                await expect(progress).to_contain_text("0 of 64 SHA-256 characters entered")
+                await expect(review).to_be_disabled()
+                await field.fill("g"*64)
+                await expect(progress).to_contain_text("Use only lowercase hexadecimal characters")
+                await expect(review).to_be_disabled()
+                await field.fill("")
+                for end in (16,32,48,64):
+                    await field.press_sequentially(pin[end-16:end])
+                    await expect(progress).to_contain_text(f"{end} of 64 SHA-256 characters entered")
+                    if end<64:
+                        await expect(review).to_be_disabled()
+                await expect(progress).to_contain_text("Format accepted; match not verified.")
+                await expect(review).to_be_enabled()
+                await review.click()
+                await page.get_by_text("Receipt reviewed locally; original source not recomputed.",exact=True).wait_for()
+                await page.get_by_text("Supplied file pin matched. Independence not established.",exact=True).wait_for()
+                await expect(field).to_have_value("")
+                await page.get_by_role("button",name="Clear / cancel",exact=True).click()
+                await page.get_by_text("No receipt selected (256 KiB max)",exact=True).wait_for()
+                await expect(review).to_be_disabled()
+                await offline_end(before)
+                return {"observed_pin_lengths":[0,16,32,48,64],"invalid_format_disabled":True,"exact_local_pin_match":True,"reset":True,"offline_http_requests":0,"storage_unchanged":True}
+            if args.only in (None,"preflight"):
+                await step("preflight-pin-progress-and-review",preflight_pin_progress)
             await ctx.close()
         version=browser.version
         await browser.close()
@@ -244,7 +280,7 @@ def main():
     p.add_argument("--receipt",type=Path,required=True)
     p.add_argument("--chromium")
     p.add_argument("--screenshots",type=Path)
-    p.add_argument("--only",choices=("guided","project","desk","manual"),help="Optional targeted check; full matrix by default.")
+    p.add_argument("--only",choices=("guided","project","desk","manual","preflight"),help="Optional targeted check; full matrix by default.")
     args=p.parse_args()
     if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*",args.base):
         p.error("base must be slash-terminated local path")

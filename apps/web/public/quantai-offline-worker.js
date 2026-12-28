@@ -46,6 +46,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2b64e;outline-offset:3p
 </body>
 </html>`;
 
+  // Exact static Next export routes, checked against the catalog in unit tests.
+  // The .txt files are router payloads, never normal document destinations.
+  const routePaths = new Set(["","evidence/","model-evidence/","macro-feature-review/","oi-interval-review/","funding-reference/","uk-spot-coverage/","singapore-survey/","broad-dollar-reference/","tic-holdings/","tic-prior-context/","tic-stock-flow/","btc-regional-attribution/","industry-weighting/","btcx/","mine/","market-intake/","session-ledger/","source-coverage/","asia-pacific/","treasury-coverage/","method/","source-preflight/","validate/","forecast/","ledger/","risk/","portfolio/","portfolio-tables/","snapshot-bridge/","portfolio-stress/","stress-review/","paper/","paper-risk/","demo-tour/","project-launcher/","evidence-desk/","change-control/","buyer-scorecard/","trial-evaluation/","buyer-readiness/"]);
+  function routerDocumentTarget(request) {
+    const url = new URL(request.url);
+    const relative = url.pathname.slice(scope.pathname.length);
+    if (!relative.endsWith("index.txt")) return null;
+    const route = relative.slice(0,-"index.txt".length);
+    if (!routePaths.has(route)) return null;
+    return new URL(scope.pathname+route, scope.origin).href;
+  }
+
   function eligible(request) {
     if (request.method !== "GET" || request.mode !== "navigate" || request.destination !== "document") return false;
     const url = new URL(request.url);
@@ -58,6 +70,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2b64e;outline-offset:3p
   self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
   self.addEventListener("fetch", event => {
     if (!eligible(event.request)) return;
+    const canonical = routerDocumentTarget(event.request);
+    if (canonical) {
+      event.respondWith(Promise.resolve(Response.redirect(canonical,302)));
+      return;
+    }
     event.respondWith(fetch(event.request, { cache: "no-store" }).catch(() =>
       new Response(page, {
         status: 503,

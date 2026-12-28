@@ -274,3 +274,35 @@ interrupt of only its owned xcodebuild before killing that process if necessary.
 A timeout remains a failure even if the process exits zero during the grace period.
 Unfinalized result bundles are reported explicitly. Three new local watchdog contract
 tests and the three prior source/receipt tests pass. Actual full iOS rerun required.
+
+### Android actual pin-input and Windows source-byte follow-up
+
+In [Android job 161626207660](https://github.com/Rameshwor34/quantai/actions/runs/52263561792/job/161626207660),
+six-screen navigation and actual system file selection passed again. The unique edit
+control was found and received the known pin; the exact failure screenshot shows its
+prefix visibly entered, but the review action remains disabled-looking and the view
+says Awaiting local receipt. The accessible complete value was not exposed and the
+expected local review never appeared. Do not presume the accepted pin length or
+exact cause. The candidate exposes a non-secret character count and explicit format
+feedback, disables capitalization/correction, and the real emulator harness now
+enters the fixed pin in four chunks with **app-rendered** progress observations,
+requires format accepted and the actual enabled unique review button, then the exact
+pin-matched local review and clearing. No raw file or pin is silently accepted.
+
+[Windows job 161626208412](https://github.com/Rameshwor34/quantai/actions/runs/52263561792/job/161626208412)
+failed **before** compilation at the exact worker byte check. The old exported worker
+and Linux source matched (3941 bytes); a fresh isolated Git clone simulation with
+autocrlf=true and the prior attributes produced 4014 CRLF bytes. The narrow explicit
+LF worker attribute produces the exact 3941 bytes in the same simulation, preserving
+the unchanged fail-closed publication check. Actual Windows checkout bytes were not
+captured, so the cause is consistent with rather than proven by the hosted failure.
+A new actual checkout unit test independently enforces this policy and rejects CRLF
+worker modifications. Exact receipts and failure screenshot hash are in
+product_click_native_input_regression.json. Native rerun remains required.
+
+The new preflight UI independently passed the actual local production root static
+export browser task at 390 and 1440 CSS pixels (Chromium 158.0.8127.0). Both tests
+observed 0/16/32/48/64 app-rendered character counts, invalid-format disabling,
+the actual enabled control, matching generated receipt review and clearing, zero
+offline HTTP requests and unchanged browser storage. This verifies the shared
+web input controls, not the Android native keyboard or system-picker rerun.

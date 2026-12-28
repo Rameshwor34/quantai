@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -131,3 +132,27 @@ def test_reviewed_recovery_worker_bytes_required(tmp_path):
     target.write_bytes(source.read_bytes() + b"// changed")
     with pytest.raises(ValueError, match="recovery worker"):
         mod.check_recovery_worker(tmp_path)
+
+def test_recovery_worker_exact_checkout_under_windows_autocrlf(tmp_path):
+    # Match the real Windows build's checkout conversion; do not normalize
+    # potentially altered worker bytes in the publication validator.
+    path="apps/web/public/quantai-offline-worker.js"
+    raw=(ROOT/path).read_bytes()
+    repo=tmp_path/"repo"
+    repo.mkdir()
+    checkout=tmp_path/"checkout"
+    checkout.mkdir()
+    (repo/path).parent.mkdir(parents=True)
+    (repo/path).write_bytes(raw)
+    (repo/".gitattributes").write_bytes((ROOT/".gitattributes").read_bytes())
+    def git(*args):
+        return subprocess.run(["git","-C",str(repo),*args],check=True,capture_output=True)
+    git("init","-q")
+    git("-c","core.autocrlf=false","add",path,".gitattributes")
+    git("-c","core.autocrlf=true","checkout-index","--prefix="+checkout.as_posix()+"/",path)
+    assert (checkout/path).read_bytes()==raw
+    app=tmp_path/"app"
+    app.mkdir()
+    (app/"quantai-offline-worker.js").write_bytes(raw.replace(b"\n",b"\r\n"))
+    with pytest.raises(ValueError,match="recovery worker"):
+        load("publish_site").check_recovery_worker(app)

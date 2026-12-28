@@ -289,3 +289,30 @@ and the Project Launcher heading, and the online unknown route returned true 404
 The full artifact identities and exact selected recovery records are preserved in
 `reports/hosted_web_offline_recovery_review.json`. This does not yet verify a real
 offline client-side link click, installability on actual devices or production traffic.
+
+### Actual offline-click defect and narrow-screen verification
+
+The exact pre-fix hosted root export (artifact 18035598660; commit `62747ef8`) was
+retrieved and independently exercised with integrity-verified Chromium 158.0.8127.0.
+The expanded matrix passed 176/177 checks including **41/41 distinct 320 CSS-pixel
+direct routes**, no document overflow, and all previous online checks. The new real
+offline home-link click failed twice: after the actual 'Validate local files' click,
+the static Next router navigated to `/project-launcher/index.txt` instead of the clean
+canonical route, despite direct offline document recovery passing. The exact prior
+receipt hashes and failures are preserved in product_click_native_input_regression.json.
+
+Correction: the existing web-only active worker redirects **top-level GET
+documents** requesting an exact known static router `index.txt` path to its
+canonical route, dropping internal query parameters; ordinary RSC requests remain
+untouched, as do unknown text files. The explicit worker route list is checked
+against the single catalog. No global link-click handler is needed: the worker-only
+correction independently passed all three actual root Chromium cases (direct offline
+document, genuine offline link click and direct internal router-payload recovery).
+Each offline result was the canonical route at 503 and Retry returned the real
+Project Launcher at 200. The internal payload direct online case also rendered the
+actual route at 200. This preserves ordinary navigation handlers and avoids
+intercepting application-specific click behavior. The expanded hosted gate adds
+all 320px routes, actual offline click and canonical payload recovery on both builds.
+No claim of corrected scoped/hosted runtime until those independent reruns.
+
+Local source and boundary verification: 15 publication tests (including actual autocrlf checkout), 32 native QA helper tests, one browser handler test, v50's two generated examples and 18 hostile controls, worker route-catalog/no-cache tests, TypeScript typecheck and Ruff passed. The verified candidate root export retains all 323 committed public demo bytes (snapshot SHA-256 ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418).

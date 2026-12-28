@@ -274,8 +274,23 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
                          "android.widget.EditText")
         self.assertIsNone(pin_edit_control([label,dict(field,bounds="[40,500][330,540]")]))
         self.assertIsNone(pin_edit_control([label,dict(field,**{"class":"android.widget.TextView"})]))
+        progress={"text":"0 of 64 SHA-256 characters entered. Enter or paste the separately supplied lowercase hexadecimal pin.","bounds":"[40,300][330,400]"}
+        self.assertEqual(pin_edit_control([label,progress,dict(field,bounds="[40,410][330,450]")])["bounds"],"[40,410][330,450]")
+        self.assertIsNone(pin_edit_control([dict(progress,text="Other edit status"),dict(field,bounds="[40,410][330,450]")]))
         with self.assertRaises(RuntimeError):
             pin_edit_control([label,field,dict(field,bounds="[40,650][330,700]")])
+
+    def test_ready_preview_action_rejects_disabled_and_ambiguous_buttons(self):
+        from android_runtime_smoke import ready_preview_action
+
+        button={"text":"Review native receipt","bounds":"[20,200][250,250]",
+                "class":"android.widget.Button","enabled":"true","clickable":"true"}
+        self.assertEqual(ready_preview_action([button],"Review native receipt"),button)
+        self.assertIsNone(ready_preview_action([dict(button,enabled="false")],"Review native receipt"))
+        self.assertIsNone(ready_preview_action([dict(button,**{"class":"android.widget.TextView","clickable":"false"})],"Review native receipt"))
+        self.assertIsNone(ready_preview_action([button],"Review generated receipt"))
+        with self.assertRaises(RuntimeError):
+            ready_preview_action([button,dict(button,bounds="[30,260][260,310]")],"Review native receipt")
 
     def test_exact_positive_receipt_marker_does_not_match_empty_state(self):
         from android_runtime_smoke import match_nodes

@@ -24,7 +24,10 @@ for(const [protocol,host,base,native] of [
   ["https:","","",false],["https:","example.com","%2e%2e",false],
 ]) assert.equal(webRecoveryScope(protocol,host,base,native),null,`${protocol}${host}/${base}`);
 
+const catalog=[...fs.readFileSync(path.join(web,"src/lib/routeCatalog.ts"),"utf8").matchAll(/\{href:"([^"]+)"/g)].map(x=>x[1]);
 const worker=fs.readFileSync(path.join(web,"public/quantai-offline-worker.js"),"utf8");
+const documentRoutes=JSON.parse(worker.match(/const routePaths = new Set\((\[[^\n]+\])\);/)[1]);
+assert.deepEqual(documentRoutes,catalog.map(route=>route.slice(1)));
 function harness(scope){
   const listeners=new Map(), calls=[];
   const self={registration:{scope},addEventListener:(type,fn)=>listeners.set(type,fn),
@@ -56,6 +59,16 @@ async function run(){
       assert.equal(online.status,status);assert.equal(await online.text(),"online");
       assert.equal(h.calls.at(-1)[1].cache,"no-store");
     }
+    const beforeCanonical=h.calls.length;
+    for(const route of documentRoutes){
+      const redirect=await h.dispatch(req(scope+route+"index.txt?_rsc=not-exposed"));
+      assert.equal(redirect.status,302);
+      assert.equal(redirect.headers.get("location"),scope+route);
+    }
+    assert.equal(h.calls.length,beforeCanonical);
+    const payload=await h.dispatch(req(scope+"data/index.txt"));
+    assert.equal(payload.status,503); // prior genuine online status, not canonicalized
+    assert.equal(h.dispatch(req(target+"index.txt",{mode:"cors",destination:""})),null);
     h.fail(true);
     const offline=await h.dispatch(req(target+"?private-marker=not-reflected"));
     assert.equal(offline.status,503);assert.equal(offline.headers.get("cache-control"),"no-store");
