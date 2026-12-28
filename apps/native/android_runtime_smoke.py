@@ -64,18 +64,18 @@ def screen_quality(png, width, height):
         require(image.format == "PNG" and image.size == (width, height),"unexpected native screenshot format/dimensions")
         # Exclude status/navigation bars and side borders; require actual content contrast.
         core=image.convert("RGB").crop((width//20,height//10,width-width//20,height-height//10))
-        sample=core.resize((72,128),Image.Resampling.BOX)
+        sample=core.resize((144,256),Image.Resampling.BOX)
         pixels=list(sample.get_flattened_data())
     count=len(pixels)
     palette=Counter(tuple(channel//16 for channel in rgb) for rgb in pixels)
     dark=sum(max(rgb)<80 for rgb in pixels)/count
     light=sum(max(rgb)>130 for rgb in pixels)/count
     dominant=max(palette.values())/count
-    # The two independently inspected dark guided frames had 55/67 palette bins,
-    # >93% dark samples, >0.9% light samples and dominant color <69%; the white
-    # startup frame had one palette bin. This deliberately rejects bland frames.
+    # The original 72x128 sample averaged away thin, legible text on an actual
+    # project result. Double both spatial dimensions, retain identical numerical
+    # thresholds, and continue requiring fresh owned markers around capture.
     visible=len(palette)>=12 and dark>=.5 and light>=.004 and dominant<=.92
-    return {"visible_content_pixels":visible,"sample_palette_bins":len(palette),"dark_fraction":round(dark,6),
+    return {"visible_content_pixels":visible,"sample_grid":[144,256],"sample_palette_bins":len(palette),"dark_fraction":round(dark,6),
             "light_fraction":round(light,6),"dominant_bin_fraction":round(dominant,6)}
 
 

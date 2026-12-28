@@ -1271,5 +1271,631 @@
     },
     "screenshots": {},
     "interpretation": "Source-only generated native stage passed exact 525-file gate and corrected host hashes. Android SDK compilation subsequently failed on inherited public onDestroy visibility; no compiled or runtime claim."
+  },
+  "android_actual_repaired_partial_18033418119": {
+    "run_id": 52255728287,
+    "job_id": 161599832398,
+    "artifact_id": 18033418119,
+    "artifact_zip_sha256": "1f6461e9e1702433fc98dbdee6413b51a02dc6a7d0638be045bf7ffc4b8b99da",
+    "receipts": {
+      "quantai-native-debug.json": {
+        "sha256": "706b9507787d2e9569dd80d8ca289b3cf8841044f2833cf09cd44c32136312a0",
+        "receipt": {
+          "schema": "quantai-native-debug-build-v1",
+          "platform": "android",
+          "stage_sha256": "854c0f3e36e056e7689b582cecd8fd3c7ea94bb72802d001676a1d54428faf86",
+          "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+          "result": {
+            "bytes": 9600362,
+            "sha256": "1f1bb9cd413806b7bd0c2bd21d8e5996aacf5ed4008fa955b8ab00b1bf008939",
+            "exact_frontend_files": 525,
+            "extra": [
+              "cordova.js",
+              "cordova_plugins.js"
+            ]
+          }
+        }
+      },
+      "native-android-runtime-receipt.json": {
+        "sha256": "d19bd605e7e68c0faa6ff0993386a0feaafb6543f53387bff282a7588686fb57",
+        "receipt": {
+          "schema": "quantai-android-runtime-smoke-v1",
+          "passed": false,
+          "scope": "Actual isolated Android 15/API35 emulator with synthetic app inputs; no physical device, release signing, billing, or OS network privacy claim.",
+          "stages": [
+            "avd_created",
+            "emulator_booted",
+            "preview_installed",
+            "preview_launched"
+          ],
+          "checks": [
+            {
+              "screen": "home",
+              "marker": "From research to",
+              "marker_bounds": [
+                84,
+                571,
+                997,
+                742
+              ],
+              "screenshot_sha256": "baa9c08f50b6932edd2dd186c5ca551a7707255320384350e0d8ed8392152846",
+              "frame_attempts": 1,
+              "pixel_gate": {
+                "visible_content_pixels": true,
+                "sample_palette_bins": 65,
+                "dark_fraction": 0.92079,
+                "light_fraction": 0.013455,
+                "dominant_bin_fraction": 0.605469
+              },
+              "rejected_frames": [],
+              "navigation_label_bounds": [
+                758,
+                159,
+                1042,
+                259
+              ]
+            },
+            {
+              "screen": "guided",
+              "marker": "Guided Rehearsal",
+              "marker_bounds": [
+                199,
+                304,
+                430,
+                340
+              ],
+              "screenshot_sha256": "c6dfca376bd5b2872788e64220a2b0abca7f4cddd397d6025155e8c68ffeef8b",
+              "frame_attempts": 1,
+              "pixel_gate": {
+                "visible_content_pixels": true,
+                "sample_palette_bins": 67,
+                "dark_fraction": 0.945421,
+                "light_fraction": 0.016168,
+                "dominant_bin_fraction": 0.481228
+              },
+              "rejected_frames": [],
+              "tap_from_previous": [
+                312,
+                1161
+              ]
+            },
+            {
+              "screen": "guided-result",
+              "marker": "1 of 10 steps executed",
+              "marker_bounds": [
+                84,
+                1424,
+                829,
+                1469
+              ],
+              "screenshot_sha256": "43cef5801f9226b1feca6320e2d0b7fcf62f76a473f0231c128bb9612e402afc",
+              "frame_attempts": 1,
+              "pixel_gate": {
+                "visible_content_pixels": true,
+                "sample_palette_bins": 56,
+                "dark_fraction": 0.932075,
+                "light_fraction": 0.009874,
+                "dominant_bin_fraction": 0.663411
+              },
+              "rejected_frames": [],
+              "tap_from_previous": [
+                265,
+                2122
+              ]
+            },
+            {
+              "screen": "back-home",
+              "marker": "From research to",
+              "marker_bounds": [
+                84,
+                571,
+                997,
+                742
+              ],
+              "screenshot_sha256": "c942ea72ee28320af6a35af2c308afbefc64d4d5b43ec2cb78ba77b6213f5c67",
+              "frame_attempts": 1,
+              "pixel_gate": {
+                "visible_content_pixels": true,
+                "sample_palette_bins": 65,
+                "dark_fraction": 0.92079,
+                "light_fraction": 0.013455,
+                "dominant_bin_fraction": 0.605469
+              },
+              "rejected_frames": []
+            },
+            {
+              "screen": "project",
+              "marker": "Project Launcher",
+              "marker_bounds": [
+                199,
+                304,
+                422,
+                340
+              ],
+              "screenshot_sha256": "50058a34908e10d8397c18a4e15f8864b4e9f538dbc7b59be3b16bcd0a3ae256",
+              "frame_attempts": 1,
+              "pixel_gate": {
+                "visible_content_pixels": true,
+                "sample_palette_bins": 62,
+                "dark_fraction": 0.954536,
+                "light_fraction": 0.008138,
+                "dominant_bin_fraction": 0.355252
+              },
+              "rejected_frames": [],
+              "tap_from_previous": [
+                753,
+                1161
+              ]
+            }
+          ],
+          "emulator_version": [
+            "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)"
+          ],
+          "image_revision": [
+            "Pkg.Revision=2"
+          ],
+          "api_level": 35,
+          "webview_provider": [
+            "Current WebView Update Service state",
+            "  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)",
+            "  Minimum targetSdkVersion: 33"
+          ],
+          "display_pixels": [
+            1080,
+            2400
+          ],
+          "before_native_back_foreground": "preview",
+          "after_native_back_foreground": "preview",
+          "failed_frame_check": {
+            "screen": "project-result",
+            "marker": "Generated sample identity confirmed",
+            "marker_bounds": [
+              84,
+              1099,
+              997,
+              1207
+            ],
+            "rejected_frames": [
+              {
+                "attempt": 1,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 2,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 3,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 4,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 5,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 6,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 7,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              },
+              {
+                "attempt": 8,
+                "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+                "visible_content_pixels": false,
+                "sample_palette_bins": 49,
+                "dark_fraction": 0.955512,
+                "light_fraction": 0.003472,
+                "dominant_bin_fraction": 0.669922
+              }
+            ]
+          },
+          "error": "no verified nonblank owned preview frame: project-result",
+          "failure_foreground": "preview",
+          "failure_screenshot_sha256": "daf2db13e5d3ddf3e9ecf97bdc4044ca0113fa67a0a4701c40114ca755ebc953",
+          "emulator_cleanup": "complete"
+        }
+      }
+    },
+    "screenshots": {
+      "native-android-back-home.png": {
+        "sha256": "c942ea72ee28320af6a35af2c308afbefc64d4d5b43ec2cb78ba77b6213f5c67",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      "native-android-failure.png": {
+        "sha256": "daf2db13e5d3ddf3e9ecf97bdc4044ca0113fa67a0a4701c40114ca755ebc953",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 65,
+          "dark_fraction": 0.942654,
+          "light_fraction": 0.015137,
+          "dominant_bin_fraction": 0.710531
+        }
+      },
+      "native-android-guided-result.png": {
+        "sha256": "43cef5801f9226b1feca6320e2d0b7fcf62f76a473f0231c128bb9612e402afc",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 83,
+          "dark_fraction": 0.916368,
+          "light_fraction": 0.019694,
+          "dominant_bin_fraction": 0.708903
+        }
+      },
+      "native-android-guided.png": {
+        "sha256": "c6dfca376bd5b2872788e64220a2b0abca7f4cddd397d6025155e8c68ffeef8b",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 98,
+          "dark_fraction": 0.915365,
+          "light_fraction": 0.02162,
+          "dominant_bin_fraction": 0.516059
+        }
+      },
+      "native-android-home.png": {
+        "sha256": "baa9c08f50b6932edd2dd186c5ca551a7707255320384350e0d8ed8392152846",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      "native-android-project-result-rejected-first.png": {
+        "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 65,
+          "dark_fraction": 0.942654,
+          "light_fraction": 0.015137,
+          "dominant_bin_fraction": 0.710531
+        }
+      },
+      "native-android-project-result-rejected-last.png": {
+        "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 65,
+          "dark_fraction": 0.942654,
+          "light_fraction": 0.015137,
+          "dominant_bin_fraction": 0.710531
+        }
+      },
+      "native-android-project.png": {
+        "sha256": "50058a34908e10d8397c18a4e15f8864b4e9f538dbc7b59be3b16bcd0a3ae256",
+        "width": 1080,
+        "height": 2400,
+        "replayed_candidate_pixel_gate": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 90,
+          "dark_fraction": 0.925239,
+          "light_fraction": 0.016981,
+          "dominant_bin_fraction": 0.377333
+        }
+      }
+    },
+    "interpretation": "Actual Android SDK compiled corrected lifecycle, installed and launched. First home dark and readable, guided interaction and generated result, actual OS Back restored home, Project Launcher rendered, generated example marker and visible synthetic project result rendered. Former low-resolution pixel gate false-negative on eight identical legible project-result frames. Independent visual inspection and replay at 144x256 with identical qualification thresholds pass the final frame; original hosted runtime failure retained. Full automated rerun pending. Emulator cleanup complete."
+  },
+  "pixel_sampling_resolution_replay": {
+    "interpretation": "Same qualification thresholds, doubled spatial sampling from 72x128 to 144x256 to retain distributed thin text contrast. No new native runtime pass asserted; these are exact recorded image replays.",
+    "actual_pngs": {
+      "18028789207/native-android-guided-result.png": {
+        "sha256": "acb2917238e4bd2271b4a75795bc8188c9c62de0d2226766c557bddab9775781",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 82,
+          "dark_fraction": 0.917236,
+          "light_fraction": 0.019287,
+          "dominant_bin_fraction": 0.712674
+        }
+      },
+      "18028789207/native-android-guided.png": {
+        "sha256": "0fe1d4fa370003952064b4137b426842791250a750fadc8b955215bfe91b7e7a",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 98,
+          "dark_fraction": 0.915365,
+          "light_fraction": 0.02162,
+          "dominant_bin_fraction": 0.516059
+        }
+      },
+      "18028789207/native-android-home.png": {
+        "sha256": "9729dd2f480e6d1f9e32fd53ce7d2e84e17e19259835f84fff62daac1ee95ac5",
+        "quality": {
+          "visible_content_pixels": false,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 1,
+          "dark_fraction": 0.0,
+          "light_fraction": 1.0,
+          "dominant_bin_fraction": 1.0
+        }
+      },
+      "18029923935/native-android-guided-result.png": {
+        "sha256": "f3e49af4b5fbe515fc4a30a957c1a5080ae00d7ca33fab7eeef83de7c4bebe3a",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 78,
+          "dark_fraction": 0.912598,
+          "light_fraction": 0.015001,
+          "dominant_bin_fraction": 0.698215
+        }
+      },
+      "18029923935/native-android-guided.png": {
+        "sha256": "37305c3a3e3a574573160b70ba426299d557775394722538de04900ecd13b6a6",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 98,
+          "dark_fraction": 0.915365,
+          "light_fraction": 0.02162,
+          "dominant_bin_fraction": 0.516059
+        }
+      },
+      "18029923935/native-android-home.png": {
+        "sha256": "d91f86e3fe4463624daea490d2d9c26b2de1724861ecf0a039cd6fc00de5adca",
+        "quality": {
+          "visible_content_pixels": false,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 1,
+          "dark_fraction": 0.0,
+          "light_fraction": 1.0,
+          "dominant_bin_fraction": 1.0
+        }
+      },
+      "18033418119/native-android-back-home.png": {
+        "sha256": "c942ea72ee28320af6a35af2c308afbefc64d4d5b43ec2cb78ba77b6213f5c67",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      "18033418119/native-android-failure.png": {
+        "sha256": "daf2db13e5d3ddf3e9ecf97bdc4044ca0113fa67a0a4701c40114ca755ebc953",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 65,
+          "dark_fraction": 0.942654,
+          "light_fraction": 0.015137,
+          "dominant_bin_fraction": 0.710531
+        }
+      },
+      "18033418119/native-android-guided-result.png": {
+        "sha256": "43cef5801f9226b1feca6320e2d0b7fcf62f76a473f0231c128bb9612e402afc",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 83,
+          "dark_fraction": 0.916368,
+          "light_fraction": 0.019694,
+          "dominant_bin_fraction": 0.708903
+        }
+      },
+      "18033418119/native-android-guided.png": {
+        "sha256": "c6dfca376bd5b2872788e64220a2b0abca7f4cddd397d6025155e8c68ffeef8b",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 98,
+          "dark_fraction": 0.915365,
+          "light_fraction": 0.02162,
+          "dominant_bin_fraction": 0.516059
+        }
+      },
+      "18033418119/native-android-home.png": {
+        "sha256": "baa9c08f50b6932edd2dd186c5ca551a7707255320384350e0d8ed8392152846",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 87,
+          "dark_fraction": 0.897434,
+          "light_fraction": 0.029514,
+          "dominant_bin_fraction": 0.677246
+        }
+      },
+      "18033418119/native-android-project-result-rejected-first.png": {
+        "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 65,
+          "dark_fraction": 0.942654,
+          "light_fraction": 0.015137,
+          "dominant_bin_fraction": 0.710531
+        }
+      },
+      "18033418119/native-android-project-result-rejected-last.png": {
+        "sha256": "e4cf256df9fdb7781401c1d3488654b5cb0e617e8b8cffdc0db3dce26ec59e2c",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 65,
+          "dark_fraction": 0.942654,
+          "light_fraction": 0.015137,
+          "dominant_bin_fraction": 0.710531
+        }
+      },
+      "18033418119/native-android-project.png": {
+        "sha256": "50058a34908e10d8397c18a4e15f8864b4e9f538dbc7b59be3b16bcd0a3ae256",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 90,
+          "dark_fraction": 0.925239,
+          "light_fraction": 0.016981,
+          "dominant_bin_fraction": 0.377333
+        }
+      },
+      "18031447410/native-ios-home.png": {
+        "sha256": "3d46de041eab300cedf38d5330e6a5d05c79477cf8ba67fc9f4ae042d17bf26a",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 84,
+          "dark_fraction": 0.931939,
+          "light_fraction": 0.019531,
+          "dominant_bin_fraction": 0.714247
+        }
+      },
+      "18032586931/native-ios-home.png": {
+        "sha256": "15582bcd44d3dcb34c2d1f812b8acc343f678ad6f243c4d14c1733d510b708de",
+        "quality": {
+          "visible_content_pixels": true,
+          "sample_grid": [
+            144,
+            256
+          ],
+          "sample_palette_bins": 76,
+          "dark_fraction": 0.936578,
+          "light_fraction": 0.019368,
+          "dominant_bin_fraction": 0.614393
+        }
+      }
+    }
   }
 }

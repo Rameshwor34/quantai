@@ -294,6 +294,7 @@ jobs:
         run: |
           python -m pip install -r apps/native/requirements-qa.txt
           python -m unittest discover -s apps/native -p test_preflight.py
+          python -m unittest discover -s apps/native/ios_ui_preview -p test_navigation.py
           node --test apps/native/android_preview/tests/install-host.test.mjs
           npm ci --ignore-scripts --prefix apps/native
           npm run --prefix apps/native scaffold:android
@@ -325,7 +326,7 @@ jobs:
             runner: windows-2025
             scaffold: desktop
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 35
+    timeout-minutes: ${{ matrix.platform == 'ios' && 55 || 35 }}
     concurrency:
       group: quantai-native-preview-${{ github.event.pull_request.number }}-${{ matrix.platform }}
       # Keep an active diagnostic build running; only newer pending candidates supersede pending ones.
@@ -393,6 +394,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "system-images;android-35;default;x86_64"
           python apps/native/android_runtime_smoke.py --apk apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile iOS simulator bundle without code signing
+        id: ios_compile
         if: matrix.platform == 'ios'
         shell: bash
         run: |
@@ -405,6 +407,12 @@ jobs:
         timeout-minutes: 15
         run: |
           python apps/native/ios_runtime_smoke.py --app "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-runtime"
+      - name: Exercise real research navigation and generated results with XCUITest
+        if: ${{ always() && !cancelled() && matrix.platform == 'ios' && steps.ios_compile.outcome == 'success' }}
+        shell: bash
+        timeout-minutes: 28
+        run: |
+          python apps/native/ios_ui_preview/run_navigation.py --project apps/native/ios/App/App.xcodeproj --derived "$RUNNER_TEMP/quantai-ios-ui" --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile Windows local debug executable without a bundle or signing
         id: windows_compile
         if: matrix.platform == 'windows'

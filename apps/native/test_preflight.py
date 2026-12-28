@@ -378,6 +378,33 @@ class AndroidRenderedFrameCases(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             screen_quality(encode(content),1080,2400)
 
+    def test_thin_light_content_not_averaged_out_by_coarse_sampling(self):
+        import io
+
+        from android_runtime_smoke import screen_quality
+        from PIL import Image, ImageDraw
+
+        image=Image.new("RGB",(1080,2400),"#05090c")
+        d=ImageDraw.Draw(image)
+        # Thin, deterministic synthetic lines over several dark panels.
+        for j in range(8):
+            y=280+j*230
+            d.rounded_rectangle((90,y,990,y+180),radius=8,fill=(12+j,25+j,32+j),
+                                outline=(29+j*6,61,70+j*3),width=2)
+        for i in range(20):
+            x=135+(i%3)*28
+            y=320+i*75
+            d.line((x,y,x+550-(i%4)*60,y),fill=(208,227,230),width=4)
+        coarse=image.crop((54,240,1026,2160)).resize((72,128),Image.Resampling.BOX)
+        pixels=list(coarse.get_flattened_data())
+        self.assertLess(sum(max(rgb)>130 for rgb in pixels)/len(pixels),.004)
+        encoded=io.BytesIO()
+        image.save(encoded,format="PNG")
+        result=screen_quality(encoded.getvalue(),1080,2400)
+        self.assertEqual(result["sample_grid"],[144,256])
+        self.assertTrue(result["visible_content_pixels"])
+        self.assertGreaterEqual(result["light_fraction"],.004)
+
     def test_native_foreground_classifies_own_activity_without_returning_other_app(self):
         from android_runtime_smoke import foreground_state
 

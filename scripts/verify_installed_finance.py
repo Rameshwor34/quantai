@@ -26,6 +26,8 @@ CASES = {
     "perpetual-economics": "crypto_perpetual_economics.synthetic.json",
 }
 
+PUBLIC_OPTION_FIXTURE_SHA256 = "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c"
+
 IDENTITY = """
 import importlib.metadata as meta, json, platform, sys
 from pathlib import Path
@@ -37,7 +39,7 @@ assert p != Path(sys.base_prefix).resolve(), "requires a disposable virtual envi
 assert loc.is_relative_to(p), "module is not from the isolated installation"
 assert Path(dist.locate_file("quantai")).resolve() == loc, "distribution/import path mismatch"
 print(json.dumps({"prefix":str(p),"modules":str(loc),"version":dist.version,
- "python":platform.python_version(),"platform":sys.platform,
+ "python":platform.python_version(),"platform":sys.platform,"machine":platform.machine(),
  "dependency_versions":{n:meta.version(n) for n in
  ("numpy","pandas","scipy","scikit-learn","cvxpy","duckdb","polars","pyarrow")}}))
 """
@@ -48,6 +50,30 @@ sys.path.insert(0, sys.argv[1])
 from quantai.research.finance_workbench import run_finance_review
 print(json.dumps(run_finance_review(sys.argv[2],Path(sys.argv[3]),sys.argv[4]),allow_nan=False))
 """
+
+
+# Publish only numerical backend labels/versions, not installation paths,
+# hostname or arbitrary environment variables.
+SOLVER_PROFILE = """
+import json,numpy,scipy
+profile={}
+for module in (numpy,scipy):
+    deps=module.show_config(mode="dicts").get("Build Dependencies",{})
+    profile[module.__name__] = {
+        kind:{key:deps[kind].get(key) for key in ("name","version")}
+        for kind in ("blas","lapack") if isinstance(deps.get(kind),dict)
+    }
+print(json.dumps(profile,allow_nan=False))
+"""
+
+
+def fixed_option_diagnostic(kind: str, pin: str, actual: dict, backend: dict) -> dict | None:
+    # Only the exact checked-in stipulated synthetic fixture is a public
+    # diagnostic. A changed pin or other model never publishes report values.
+    if kind!="option-chain" or pin!=PUBLIC_OPTION_FIXTURE_SHA256:
+        return None
+    return {"fixture_sha256":pin,"native_report_sha256":actual["native_report_sha256"],
+            "backend":backend,"synthetic_report":actual["native_report"]}
 
 
 def digest(raw: bytes) -> str:
@@ -95,6 +121,7 @@ def verify(repo: Path, revision: str, wheel: Path, expected: str, python: Path) 
         if doctor["schema"] != "quantai-doctor-v1" or doctor["quantai_version"] != info["version"]:
             raise ValueError("installed console doctor failed")
         cases = []
+        option_diagnostic = None
         for kind, name in CASES.items():
             raw = run(["git", "show", f"{revision}:scripts/fixtures/{name}"], repo).stdout
             pin = digest(raw)
@@ -118,9 +145,13 @@ def verify(repo: Path, revision: str, wheel: Path, expected: str, python: Path) 
             cases.append({"operation": kind, "fixture": name, "input_sha256": pin,
                           "native_report_sha256": actual["native_report_sha256"],
                           "source_equal": True, "incorrect_pin_rejected": True})
+            if kind=="option-chain" and pin==PUBLIC_OPTION_FIXTURE_SHA256:
+                backend=json.loads(run([str(python),"-I","-B","-c",SOLVER_PROFILE],cwd).stdout)
+                option_diagnostic=fixed_option_diagnostic(kind,pin,actual,backend)
     return {"schema": "quantai-installed-finance-v1", "revision": revision, "wheel": info,
             "source_parity": parity, "installed_module_bytes_match": True, "console_doctor": True,
             "runtime": identity, "cases": cases, "passed": True,
+            "fixed_public_option_chain_diagnostic": option_diagnostic,
             "scope": "Actual locally installed wheel with available dependency profile, six synthetic source-parity cases; not dependency completeness, user-install, financial validation, licensing, deployment or distribution approval."}
 
 
