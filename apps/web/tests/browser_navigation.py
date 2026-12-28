@@ -57,6 +57,20 @@ class Handler(SimpleHTTPRequestHandler):
         super().send_error(code, message, explain)
 
 
+def delayed_route_handler(delayed, delay_seconds=1.2):
+    """Record and delay an intercepted request using Playwright's one-argument API.
+
+    The recording list belongs to this closure, not the callback signature:
+    Playwright supplies a Request as argument two whenever a handler declares two
+    positional parameters, even when the second one has a default.
+    """
+    async def slow_request(request_route):
+        delayed.append(urlsplit(request_route.request.url).path)
+        await asyncio.sleep(delay_seconds)
+        await request_route.continue_()
+    return slow_request
+
+
 async def run(args, origin):
     base = args.base
     routes = list(dict.fromkeys(re.findall(r'\{href:"([^"]+)"', (WEB / "src/lib/routeCatalog.ts").read_text())))
@@ -189,10 +203,7 @@ async def run(args, origin):
                 try:
                     await page.goto(origin + base, wait_until="networkidle")
                     if route == "/source-preflight/":
-                        async def slow_request(request_route, delayed=delayed):
-                            delayed.append(urlsplit(request_route.request.url).path)
-                            await asyncio.sleep(1.2)
-                            await request_route.continue_()
+                        slow_request = delayed_route_handler(delayed)
                         def matcher(url):
                             return urlsplit(url).path.startswith(base + "source-preflight") and urlsplit(url).path.endswith(".txt")
                         await page.route(matcher, slow_request)

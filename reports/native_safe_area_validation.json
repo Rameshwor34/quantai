@@ -181,5 +181,135 @@
     "scope": "Independent one-page browser diagnostic; not a route matrix."
   },
   "correction": "Store measured content/border height only; add live safe top directly in CSS, so updated inset does not rely on ResizeObserver. Observe both header and inner content. Rerun exact corrected static export.",
-  "intermediate_aborted_attempt": "Numeric polling retry recorded portrait measurement timeout and was stopped during the second viewport; no completed receipt. The direct polling diagnostic retained the subsequent actual stale measurement and overflowing directory."
+  "intermediate_aborted_attempt": "Numeric polling retry recorded portrait measurement timeout and was stopped during the second viewport; no completed receipt. The direct polling diagnostic retained the subsequent actual stale measurement and overflowing directory.",
+  "hosted_candidate_a45e1d4": {
+    "revision": "a45e1d4af640b648d15e4ce719fb79f2d4641d0b",
+    "run_id": 52237817347,
+    "job_id": 161540127096,
+    "artifact_id": 18027545858,
+    "zip_sha256": "fd69168fcb8f99a7f8ec9b1bafc61ee31f2b7fffea419e3ef585deef6a656c0c",
+    "navigation_receipt_sha256": "eb23c8097b6189287a87766f2aa3dfbb3611788c26b0f2d070c4b5c6dbd9e7e1",
+    "base": "/quantai/app/",
+    "chromium": "151.0.7922.34",
+    "total_checks": 134,
+    "passed_checks": 132,
+    "safe_area_checks": [
+      {
+        "mode": "synthetic-safe-area-geometry",
+        "width": 390,
+        "height": 844,
+        "insets": {
+          "top": 62,
+          "right": 0,
+          "bottom": 34,
+          "left": 0
+        },
+        "header_measurement": {
+          "measured": 169,
+          "actual": 169
+        },
+        "header_controls": [
+          {
+            "x": 258.765625,
+            "y": 71,
+            "width": 115.234375,
+            "height": 38
+          },
+          {
+            "x": 16,
+            "y": 76,
+            "width": 172.953125,
+            "height": 28
+          }
+        ],
+        "directory": {
+          "x": 0,
+          "y": 168,
+          "width": 390,
+          "height": 641
+        },
+        "footer_scroll": {
+          "y": 8309,
+          "max": 8309
+        },
+        "footer": {
+          "x": 0,
+          "y": 671.0625,
+          "width": 390,
+          "height": 139.125
+        },
+        "issues": []
+      },
+      {
+        "mode": "synthetic-safe-area-geometry",
+        "width": 844,
+        "height": 390,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "header_measurement": {
+          "measured": 86.5,
+          "actual": 86.5
+        },
+        "header_controls": [
+          {
+            "x": 660.765625,
+            "y": 9,
+            "width": 115.234375,
+            "height": 38
+          },
+          {
+            "x": 68,
+            "y": 14,
+            "width": 172.953125,
+            "height": 28
+          }
+        ],
+        "directory": {
+          "x": 44,
+          "y": 85.5,
+          "width": 756,
+          "height": 282.5
+        },
+        "footer_scroll": {
+          "y": 6478,
+          "max": 6478
+        },
+        "footer": {
+          "x": 44,
+          "y": 292.4375,
+          "width": 756,
+          "height": 76.75
+        },
+        "issues": []
+      }
+    ],
+    "failed_checks": [
+      {
+        "mode": "home-action-and-reload",
+        "route": "/source-preflight/",
+        "width": 390,
+        "transitionSamples": [],
+        "delayedRequests": [],
+        "issues": [
+          "landing-exception: Page.evaluate: 'Request' object has no attribute 'append'"
+        ]
+      },
+      {
+        "mode": "home-action-and-reload",
+        "route": "/source-preflight/",
+        "width": 1440,
+        "transitionSamples": [],
+        "delayedRequests": [],
+        "issues": [
+          "landing-exception: Page.evaluate: 'Request' object has no attribute 'append'"
+        ]
+      }
+    ],
+    "scope": "Hosted Pages export, both injected geometries passed and activated Project Launcher. Two unrelated delayed source-preflight landing harness failures caused overall web-build failure and native matrix skip. No native render/release confirmation.",
+    "repair": "Playwright 1.62 callback mapper passes Route and Request when two positional parameters are present, including a default. A closure factory with one positional parameter and isolated recording list replaces the incorrect callback. Pinned mapper regression passed locally; actual corrected browser run pending."
+  }
 }
