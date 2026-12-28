@@ -2,9 +2,12 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from quantai.data.dated_classification_review import dated_classification_review
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from quantai.data.dated_classification_review import dated_classification_review  # noqa: E402
 
 
 def main():
