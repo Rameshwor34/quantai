@@ -119,5 +119,88 @@
     "checkout_cargo_lock_sha256": "62514477c5322fbc64ac04ab0e269eab0d8cae1878fe1da95b598c008e12babc",
     "cargo_lock_lf_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
     "interpretation": "Compilation succeeded. Native WebView2 launch smoke did not attach within 90 seconds; no route was checked. Failure is not proof of a black screen or a route bug, nor proof of a render. Cargo.lock checkout uses CRLF; normalizing only CRLF to LF exactly matches the tracked pinned lock."
+  },
+  "ios_runtime_followup": {
+    "review_revision": "372173d7a6f2066291d7b9ff3f887146137edec5",
+    "run_id": 52232470190,
+    "job_id": 161525213791,
+    "artifact_id": 18025652588,
+    "artifact_zip_sha256": "5825cd4681781294b630d82bd84f69e571f21376c551290d08bde4e0b6165d88",
+    "binary_receipt_sha256": "2a0a4233d1d291fd5f692d1ddd4f611b25d0443b13f8463fa04a11c5193ee7a8",
+    "binary_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "ios",
+      "stage_sha256": "e1e82c0c7bb03966d245fb91dcbaf94aa317d2a49b89bd4205648aed893bb58b",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "executable": {
+          "bytes": 72976,
+          "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+        },
+        "exact_frontend_files": 525,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      }
+    },
+    "runtime_receipt_sha256": "0804631e7f29c6bab073caa5d4bebca2956abc21a14238c292bf7afff36b0850",
+    "runtime_receipt": {
+      "schema": "quantai-ios-runtime-smoke-v1",
+      "passed": false,
+      "scope": "Actual CI simulator launch and offline screenshot recognition of the home view, not button interactions, physical device or signed release.",
+      "runtime": "27.2",
+      "device_type": "iPhone 18 Pro",
+      "error": "Command '('swift', '/Users/runner/work/quantai/quantai/apps/native/ios_screenshot_ocr.swift', '/Users/runner/work/_temp/quantai-native-runtime/native-ios-home.png')' timed out after 45 seconds",
+      "simulator_cleanup": "complete"
+    },
+    "screenshot_sha256": "e50e715c8915f2262f085c2bae57645f750996700d8176f3d42156189d9c6acf",
+    "screenshot_dimensions": [
+      1206,
+      2622
+    ],
+    "visual_observation": "Actual iPhone 18 Pro simulator screenshot visibly renders the QuantAI home title, three workflow links and Backtest Lab link, with branded colors and readable body. The native status-bar overlay obscures the sticky top branding and Browse tools control. The automated OCR timed out after 45 seconds; no automated runtime pass, native button interaction or physical device claim."
+  },
+  "windows_runtime_diagnostic_followup": {
+    "review_revision": "ebe979c091df402085d1edf038b9a8a401160b3d",
+    "run_id": 52235102486,
+    "job_id": 161533484989,
+    "artifact_id": 18025713773,
+    "artifact_zip_sha256": "0be30d7470c0a85d8c92742c0ed3b1afd51d47c836fcfc2f79fd2ec428499fd3",
+    "binary_receipt_sha256": "9bf6283321649f9e25c3c85f1ad2526ccd272d9f4dcd673e35228bb06e38c0db",
+    "binary_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "windows",
+      "stage_sha256": "a82ee10215003b2e71759e782806eb036d2603512e8e55078dcc718137ef5774",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 16966656,
+        "sha256": "48a406caa7e835f73802c02dbdd42c5852dcaf8991549de3288692c7103fcba5",
+        "frontend_stage_verified_before_compile": true,
+        "embedded_assets_not_extracted": true
+      }
+    },
+    "runtime_receipt_sha256": "a3da4c168a8680edc50bb95d9afda9957f4e30a0d534b63e76c22cf2ce6f18d1",
+    "runtime_receipt": {
+      "schema": "quantai-windows-runtime-smoke-v1",
+      "passed": false,
+      "checks": [],
+      "diagnostics": {
+        "endpoint_responses": 0,
+        "last_target_classes": [],
+        "last_endpoint_error": "URLError",
+        "process_returncode_before_cleanup": null,
+        "process_returncode_after_cleanup": 1,
+        "native_trace": [
+          "QUANTAI_CI native-start",
+          "QUANTAI_CI native-setup",
+          "QUANTAI_CI page-load Started scheme=http local=true path=/",
+          "QUANTAI_CI page-load Finished scheme=http local=true path=/"
+        ]
+      },
+      "error": "no QuantAI local WebView2 target after bounded startup wait"
+    },
+    "cargo_lock_lf_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
+    "interpretation": "Native Tauri setup and an HTTP local root page-load Started and Finished event were observed in the actual debug-child trace. The app remained running until CI cleanup, but the isolated CDP endpoint returned zero responses. No text/render/route checks or screenshot, so the native runtime UI gate still fails. Do not confuse unavailable inspection transport with a demonstrated blank page."
   }
 }

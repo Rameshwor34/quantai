@@ -148,7 +148,10 @@ async def run(exe: Path, out: Path):
             diagnostics["process_returncode_after_cleanup"]=process.poll()
             stream.flush()
         diagnostics["native_trace"]=native_trace(log)
-        return result
+    diagnostics["profile_cleanup"]="incomplete" if Path(temp).exists() else "complete"
+    if diagnostics["profile_cleanup"]!="complete":
+        result.update(passed=False,cleanup_error="temporary CI WebView2 profile remains after cleanup")
+    return result
 
 
 def main():

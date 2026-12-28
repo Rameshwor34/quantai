@@ -11,6 +11,20 @@ export default function SiteHeader(){
  const [open,setOpen]=useState(false),[group,setGroup]=useState<Group|null>(null),[query,setQuery]=useState(""),[mode,setMode]=useState<EvidenceMode|null>(null);
  const root=useRef<HTMLElement>(null),menuButton=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),directory=useRef<HTMLElement>(null),focusContent=useRef(false),directoryOpen=useRef(false);
  const results=directoryResults(query,group,mode);
+ // The absolute directory must stay inside the usable viewport even when the native
+ // status area, breadcrumbs, font size, orientation or window size changes.
+ useEffect(()=>{
+  const header=root.current;if(!header)return;
+  // Measure only content and border. CSS adds the live top inset independently,
+  // so an OS inset change never needs to wait for a ResizeObserver callback.
+  const measure=()=>{
+   const top=Number.parseFloat(getComputedStyle(header).paddingTop)||0;
+   document.documentElement.style.setProperty("--qa-header-content-height",`${header.getBoundingClientRect().height-top}px`);
+  };
+  measure();const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(measure):null;observer?.observe(header);if(header.firstElementChild)observer?.observe(header.firstElementChild);
+  window.addEventListener("resize",measure);
+  return()=>{observer?.disconnect();window.removeEventListener("resize",measure);document.documentElement.style.removeProperty("--qa-header-content-height");};
+ },[]);
  function restoreTrigger(){if(menuButton.current?.getClientRects().length){menuButton.current?.focus({preventScroll:true});return;}const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[aria-label="Toggle navigation"],button[aria-label="Find a tool"]')??[]).find(b=>b.getClientRects().length>0);alternate?.focus({preventScroll:true});}
  function close(restore=false){directoryOpen.current=false;setOpen(false);setGroup(null);setQuery("");setMode(null);if(restore)restoreTrigger();}
  function disclose(e:MouseEvent<HTMLButtonElement>,selected:Group|null){
@@ -58,7 +72,7 @@ export default function SiteHeader(){
   const next=directoryFocusIndex(e.key,currentIndex,links.length);
   if(next!==null){e.preventDefault();links[next].focus({preventScroll:true});links[next].scrollIntoView({block:"nearest"});}
  }
- return <header ref={root} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close(true);}}} className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/95 backdrop-blur-md">
+ return <header ref={root} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close(true);}}} className="qa-site-header sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/95 backdrop-blur-md">
   <div className="mx-auto max-w-7xl px-4 sm:px-6">
    <div className="flex min-h-14 items-center gap-3 py-2">
     <Link href="/" prefetch={false} onClick={e=>follow(e,"/")} className="group flex shrink-0 items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">
@@ -78,7 +92,7 @@ export default function SiteHeader(){
     {active&&<span className={"inline-flex min-w-0 items-center gap-1.5 text-[11px] "+(active.mode==="historical_evidence"?"text-risk":"text-muted")}><span className={"h-1.5 w-1.5 shrink-0 rounded-full "+(active.mode==="historical_evidence"?"bg-risk":"bg-money")}/>{MODE_LABEL[active.mode]}</span>}
    </div>
   </div>
-  <nav ref={directory} id="mobile-navigation" aria-label="Tool directory" hidden={!open} onKeyDown={directoryKeys} className="absolute inset-x-0 top-full max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-ink-950 shadow-panel">
+  <nav ref={directory} id="mobile-navigation" aria-label="Tool directory" hidden={!open} onKeyDown={directoryKeys} className="qa-tool-directory absolute inset-x-0 top-full overflow-y-auto overscroll-contain border-t border-white/10 bg-ink-950 shadow-panel">
    <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
     <div className="flex flex-wrap items-end gap-3">
      <label className="min-w-0 flex-1 text-xs font-semibold text-muted" htmlFor="tool-search">Find a tool by name, task or evidence mode<input id="tool-search" ref={search} type="search" value={query} autoComplete="off" spellCheck={false} maxLength={120} aria-describedby="directory-key-hint" onChange={e=>setQuery(e.target.value)} placeholder="e.g. forecast, ledger, buyer" className="mt-1 block w-full min-w-0 rounded-md border border-white/15 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money"/></label>

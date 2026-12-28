@@ -4,6 +4,13 @@
 
 :root {
   color-scheme: dark;
+  /* WebKit notch/home indicator and modern Android edge-to-edge. Capacitor's
+     compatibility variables, if present, are preferred to platform env fallbacks. */
+  --qa-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --qa-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --qa-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --qa-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  scroll-padding-top: calc(var(--qa-header-content-height, 110px) + var(--qa-safe-top));
 }
 
 html,
@@ -21,6 +28,26 @@ body {
   background-size: auto, auto, 44px 44px, 44px 44px;
   color: #d9e4ea;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Background spans the full surface; controls remain inside the usable area. */
+.qa-app-shell {
+  padding-inline: var(--qa-safe-left) var(--qa-safe-right);
+  padding-bottom: var(--qa-safe-bottom);
+  min-height: 100dvh;
+}
+.qa-site-header { padding-top: var(--qa-safe-top); }
+.qa-tool-directory {
+  max-height: max(0px, calc(100vh - var(--qa-header-content-height, 110px) - var(--qa-safe-top) - var(--qa-safe-bottom)));
+  max-height: max(0px, calc(100dvh - var(--qa-header-content-height, 110px) - var(--qa-safe-top) - var(--qa-safe-bottom)));
+}
+.qa-skip-link:focus {
+  top: calc(0.75rem + var(--qa-safe-top));
+  left: calc(0.75rem + var(--qa-safe-left));
+}
+@media print {
+  .qa-app-shell { padding: 0; min-height: 0; }
+  .qa-site-header { padding-top: 0; }
 }
 
 ::selection {

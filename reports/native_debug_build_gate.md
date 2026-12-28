@@ -106,3 +106,73 @@ in hosted CI, not inferred from local config/diagnostic unit tests.
 References: [Tauri config](https://v2.tauri.app/reference/config/), [Tauri 2.13.1 asset resolver](https://docs.rs/crate/tauri/latest/source/src/manager/mod.rs),
 [official Microsoft WebView2 debugging](https://learn.microsoft.com/en-us/microsoft-edge/webview2/how-to/debug-visual-studio-code),
 [Playwright WebView2](https://playwright.dev/python/docs/webview2).
+
+## iOS screenshot proves home render and exposes a native safe-area defect — 05:52 UTC
+
+[iOS job 161525213791](https://github.com/Rameshwor34/quantai/actions/runs/52232470190/job/161525213791)
+compiled the iOS simulator bundle and matched all 525 staged frontend files, then
+created, booted, installed and launched an iPhone 18 Pro (iOS 27.2) disposable simulator.
+The independent download of [artifact 18025652588](https://github.com/Rameshwor34/quantai/actions/runs/52232470190/artifacts/18025652588)
+matched its published ZIP SHA-256 `5825cd4681781294b630d82bd84f69e571f21376c551290d08bde4e0b6165d88`.
+An actual 1206×2622 screenshot (SHA-256 `e50e715c8915f2262f085c2bae57645f750996700d8176f3d42156189d9c6acf`)
+visibly shows the QuantAI landing heading, four research action links and correctly
+rendered body. The status bar, however, obscures the sticky header branding and Browse
+tools control. This is a genuine device-form-factor UI defect, not a black screen.
+The original automated test remains failed because executing the interpreted Swift OCR
+helper timed out after 45 seconds. The simulator was deleted successfully. No native
+link activation or physical-device pass is claimed.
+
+The candidate explicitly enables the standard viewport-fit cover behavior and uses
+safe-area variables for the header, left/right app content, footer, focused skip link and
+absolute tool directory. A resize observer measures the actual sticky header so the
+menu stays within the usable screen when it wraps or the window rotates. The mobile
+safe-area geometry browser probe uses known synthetic insets, including portrait and
+landscape; actual iOS safe-area behavior must still be checked on a new simulator
+screenshot. The OCR helper is compiled once before simulator start, retains a bounded
+launch and receipt, and now requires the visible Browse tools marker below an explicit
+normalized top band as well as the rendered home heading. It does not claim exact
+native safe-area measurement or button interaction from text recognition alone.
+
+Sources: [WebKit safe-area guidance](https://webkit.org/blog/7929/designing-websites-for-iphone-x/),
+[Next.js viewport metadata](https://nextjs.org/docs/app/api-reference/functions/generate-viewport),
+[Capacitor native system bars](https://next.capacitorjs.com/docs/apis/system-bars).
+
+A second Windows run, `92c5f4fb37c146e048c37a94247ffc255f08050f` [job 161530205033](https://github.com/Rameshwor34/quantai/actions/runs/52233954339/job/161530205033),
+compiled but the temporary WebView2 profile still had a locked file during cleanup,
+preventing the old script from writing its runtime receipt. This newer log is explicit
+that WebView2 created a profile; it does not establish that the app rendered. The
+new diagnostic changes separately preserve startup and cleanup outcomes.
+
+## Android native navigation candidate
+
+Use official [Android SDK system-image tools](https://developer.android.com/tools/sdkmanager),
+[AVD manager](https://developer.android.com/tools/avdmanager), [emulator command line](https://developer.android.com/studio/run/emulator-commandline),
+and [GitHub standard Linux runner hardware acceleration](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+The new Android gate installs the official `system-images;android-35;default;x86_64`
+AOSP image on a standard public CI runner and boots a newly created disposable AVD;
+API 35 is a compatibility target, not the API 37 target SDK. No Google account, physical
+device, real client data, GPS/camera access or release credentials are used. The script
+refuses any pre-existing device, verifies emulator identity / API level, uses a single
+explicit emulator serial, installs only the generated debug APK, and chooses actual
+tap coordinates from visible app-owned accessibility nodes. It checks home, guided
+rehearsal first generated step, native Back, local project launcher and generated project
+result; captures native screen PNG digests and retains failure receipts. The isolated
+AVD is stopped and deleted, and tests do not enable the remote debugging bridge.
+The two new parser unit cases reject foreign and invalid/zero-area nodes. They do
+not establish that the emulator boots or that native app screens pass; only hosted
+execution and actual screenshots can establish those facts. No store publication,
+physical-device or licensed financial product claim follows from this gate.
+
+The subsequent [iOS job 161530205732](https://github.com/Rameshwor34/quantai/actions/runs/52233954339/job/161530205732) selected a different iPhone Duo simulator on the same 27.2 runtime and failed at app launch (NSPOSIXErrorDomain code 3, no process handle). No screenshot was captured. The revised selection prefers the previously observed compatible iPhone 18 Pro when the runtime supports it; a synthetic test checks that pre-created device inventory cannot override that choice. This is a repeatability correction, not proof the failure was caused by the model or that a future launch passes.
+
+## Windows diagnostics separate local load from inspection transport — 06:03 UTC
+
+[Windows diagnostic job 161533484989](https://github.com/Rameshwor34/quantai/actions/runs/52235102486/job/161533484989) for `ebe979c091df402085d1edf038b9a8a401160b3d` compiled the debug app, observed `native-start`, `native-setup`, actual local root HTTP page-load `Started` and `Finished`, and the process remained alive until cleanup. The isolated CDP endpoint returned zero responses (`URLError`) during the bounded startup wait. Exact independently downloaded ZIP SHA-256 `0be30d7470c0a85d8c92742c0ed3b1afd51d47c836fcfc2f79fd2ec428499fd3`; the runtime receipt is still a failure with zero text/render/route checks. This is evidence that the app initialized and the WebView loaded a local root document, not visual verification. The outstanding issue is the inspection transport; avoid disabling browser security or assuming a blank screen. The next separate gate should use Windows' own accessibility automation against the CI-owned native window and actual cropped screenshots without requiring CDP. Retain all transport failures.
+
+### Browser safe-area probe caught a second concrete defect
+
+The first production root candidate compiled and typechecked with all 46 static pages and 323 unchanged data files. The first synthetic-inset probe timed out waiting for a header measure and observed the landscape footer before scrolling had completed. After instrumenting the harness and checking the actual final scroll, its real Chromium 158 rerun passed landscape but identified a material portrait navigation defect: synthetic top inset 62px, sticky header actual height 148.5px, cached measured height 86.5px, and absolute directory bottom beyond the 34px reserved bottom inset. An independent browser diagnostic showed the header Browse tools control was at y=71px (inside the safe area), so this is specifically a menu-height measurement race, not a blank route. The failure receipts and subsequent correction are retained in `reports/native_safe_area_validation.json`.
+
+Measure the header content and border only; add the live top safe-area inset separately in CSS for directory height and scroll padding. This does not depend on a ResizeObserver notification when only the safe-area padding changes. Observe the inner content in addition to the header for wrap/resizing. The exact corrected production export and new actual iOS screenshot require reruns.
+
+The next old-source iOS diagnostic run ([job 161533485485](https://github.com/Rameshwor34/quantai/actions/runs/52235102486/job/161533485485)) again selected iPhone 18 Pro / iOS 27.2 and timed out executing interpreted OCR after taking the screenshot. This is before the compiled OCR helper and safe-area correction; neither later fix has passed hosted testing yet.

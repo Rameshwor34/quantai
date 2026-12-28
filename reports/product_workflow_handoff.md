@@ -91,3 +91,18 @@ processing, no observed browser storage change, no unexpected retained report af
 clear. The browser clipboard copy path explicitly presented manual fallback in this
 headless environment. Both static builds compiled and passed TypeScript checks.
 The actual hosted fresh CI of these additional workflow tests remains pending.
+
+## Hosted confirmation of the exact handoff revision
+
+[Hosted web-build job 161527897702](https://github.com/Rameshwor34/quantai/actions/runs/52233954339/job/161527897702)
+for `92c5f4fb37c146e048c37a94247ffc255f08050f` independently ran the official Chromium
+151.0.7922.34 against the exact root and `/quantai/app/` static production exports:
+132/132 navigation/recovery checks for each build and 8/8 private workflow checks for
+each, for **264/264 navigation and 16/16 workflow checks** total. All hosted web-build,
+Python lint-and-test and Gitleaks jobs passed; native runtime is a separate gate. A
+redundant local rerun first encountered a missing Chromium wrapper target, then began
+with the existing verified Chromium 158 binary but recorded two timeouts (BTC-X heading
+locator and Mine page load) and was stopped during resource contention. These are not
+rerun as passing browser cases; the complete independent hosted sweep on this revision
+is the positive evidence. The later safe-area candidate changes UI geometry and adds
+explicit nonzero-inset browser probes; it requires its own checks.

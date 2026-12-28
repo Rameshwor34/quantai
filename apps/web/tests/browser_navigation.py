@@ -31,6 +31,7 @@ def arguments():
     parser.add_argument("--screenshots", type=Path)
     parser.add_argument("--baseline", action="store_true", help="Before the recovery/manifest work")
     parser.add_argument("--landing-only", action="store_true", help="Only verify visible home actions and delayed transitions")
+    parser.add_argument("--safe-area-only", action="store_true", help="Only verify synthetic nonzero safe-area geometry and actual directory links")
     args = parser.parse_args()
     if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*", args.base):
         parser.error("base must be an absolute slash-terminated local path")
@@ -188,12 +189,12 @@ async def run(args, origin):
                 try:
                     await page.goto(origin + base, wait_until="networkidle")
                     if route == "/source-preflight/":
-                        async def slow_request(request_route):
+                        async def slow_request(request_route, delayed=delayed):
                             delayed.append(urlsplit(request_route.request.url).path)
                             await asyncio.sleep(1.2)
                             await request_route.continue_()
-                        matcher = lambda url: (urlsplit(url).path.startswith(base + "source-preflight") and
-                                               urlsplit(url).path.endswith(".txt"))
+                        def matcher(url):
+                            return urlsplit(url).path.startswith(base + "source-preflight") and urlsplit(url).path.endswith(".txt")
                         await page.route(matcher, slow_request)
                     link = page.get_by_role("link", name=name, exact=True).first
                     click_task = asyncio.create_task(link.click())
@@ -257,12 +258,89 @@ async def run(args, origin):
         await add({"mode":"touch-keyboard-directory-focus","width":390},issues)
         await context.close()
 
+    async def safe_area_geometry(browser):
+        # A desktop Chromium viewport has zero OS cutout insets. Deliberately inject
+        # known values into the same CSS variables to test layout mechanics, not to
+        # claim real iOS/Android inset measurement. Native screenshots remain separate.
+        for width,height,top,right,bottom,left in ((390,844,62,0,34,0),(844,390,0,44,21,44)):
+            context=await browser.new_context(viewport={"width":width,"height":height},is_mobile=True,has_touch=True,reduced_motion="reduce")
+            page=await context.new_page()
+            record={"mode":"synthetic-safe-area-geometry","width":width,"height":height,"insets":{"top":top,"right":right,"bottom":bottom,"left":left}}
+            issues=[]
+            try:
+                await page.goto(origin+base,wait_until="networkidle")
+                meta=await page.locator('meta[name="viewport"]').get_attribute("content")
+                if "viewport-fit=cover" not in (meta or ""):
+                    issues.append("missing-viewport-fit-cover")
+                await page.add_style_tag(content=f":root {{ --qa-safe-top:{top}px; --qa-safe-right:{right}px; --qa-safe-bottom:{bottom}px; --qa-safe-left:{left}px; }}")
+                for _ in range(40):
+                    measure=await page.evaluate("""() => ({measured:(parseFloat(document.documentElement.style.getPropertyValue('--qa-header-content-height'))||0)+(parseFloat(getComputedStyle(document.querySelector('.qa-site-header')).paddingTop)||0),actual:document.querySelector('.qa-site-header').getBoundingClientRect().height})""")
+                    if abs(measure["measured"]-measure["actual"])<1:
+                        break
+                    await asyncio.sleep(.5)
+                record["header_measurement"]=measure
+                if abs(measure["measured"]-measure["actual"])>=1:
+                    issues.append("header-measurement-not-reconciled")
+                trigger=page.get_by_role("button",name="Toggle navigation")
+                brand=page.locator('header a:not([data-directory-link])[href="'+base+'"]')
+                controls=[await trigger.bounding_box(),await brand.bounding_box()]
+                record["header_controls"]=controls
+                if any(not b or b["y"]<top or b["x"]<left or b["x"]+b["width"]>width-right+1 for b in controls):
+                    issues.append("header-control-under-inset")
+                before=await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
+                await trigger.tap()
+                menu=page.locator("#mobile-navigation")
+                await menu.wait_for(state="visible")
+                box=await menu.bounding_box()
+                record["directory"]=box
+                if not box or box["y"]<top or box["y"]+box["height"]>height-bottom+2 or box["x"]<left-1 or box["x"]+box["width"]>width-right+1:
+                    issues.append("directory-outside-safe-viewport")
+                after=await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
+                if abs(after-before)>2:
+                    issues.append("safe-area-directory-reflow")
+                if await page.evaluate("document.documentElement.scrollWidth")>width+2:
+                    issues.append("safe-area-horizontal-overflow")
+                if args.screenshots:
+                    args.screenshots.mkdir(parents=True,exist_ok=True)
+                    await page.screenshot(path=str(args.screenshots/f"safe-area-menu-{width}.png"))
+                link=page.locator(f'a[data-directory-link="true"][href="{base}project-launcher/"]')
+                await link.scroll_into_view_if_needed(timeout=10000)
+                await link.tap()
+                await page.wait_for_url(origin+base+"project-launcher/")
+                await page.get_by_role("heading",name="Project Launcher",exact=True).wait_for(state="visible")
+                if await page.locator('[data-route-state]').count():
+                    issues.append("safe-area-link-recovery")
+                await page.goto(origin+base,wait_until="networkidle")
+                await page.add_style_tag(content=f":root {{ --qa-safe-top:{top}px; --qa-safe-right:{right}px; --qa-safe-bottom:{bottom}px; --qa-safe-left:{left}px; }}")
+                await page.locator("footer").scroll_into_view_if_needed(timeout=20000)
+                for _ in range(20):
+                    scroll=await page.evaluate("""() => {window.scrollTo({top:document.scrollingElement.scrollHeight,behavior:'instant'});return {y:scrollY,max:document.scrollingElement.scrollHeight-innerHeight};}""")
+                    if abs(scroll["max"]-scroll["y"])<3:
+                        break
+                    await asyncio.sleep(.3)
+                record["footer_scroll"]=scroll
+                if abs(scroll["max"]-scroll["y"])>=3:
+                    issues.append("did-not-reach-document-bottom")
+                footer=await page.locator("footer").bounding_box()
+                record["footer"]=footer
+                if not footer or footer["y"]+footer["height"]>height-bottom+2:
+                    issues.append("footer-under-bottom-inset")
+            except Exception as error:
+                issues.append(f"safe-area-exception: {str(error)[:1000]}")
+            await add(record,issues)
+            await context.close()
+
     async with async_playwright() as playwright:
         launch = {"headless": True, "args": ["--disable-dev-shm-usage", "--enable-unsafe-swiftshader"]}
         if args.chromium:
             launch["executable_path"] = args.chromium
         browser = await playwright.chromium.launch(**launch)
         print(f"Browser {browser.version}; {len(routes)} catalog routes; base {base}", flush=True)
+        if args.safe_area_only:
+            await safe_area_geometry(browser)
+            version=browser.version
+            await browser.close()
+            return {"schema":1,"base":base,"chromium":version,"records":records}
         if args.landing_only:
             await landing_actions(browser)
             await mobile_directory_focus(browser)
@@ -339,6 +417,7 @@ async def run(args, origin):
         if not args.baseline:
             await landing_actions(browser)
             await mobile_directory_focus(browser)
+            await safe_area_geometry(browser)
         version = browser.version
         await browser.close()
         return {"schema":1,"base":base,"chromium":version,"records":records}

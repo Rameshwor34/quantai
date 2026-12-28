@@ -349,6 +349,20 @@ jobs:
           if test -x "$ANDROID_HOME/build-tools/37.0.0/aapt"; then "$ANDROID_HOME/build-tools/37.0.0/aapt" dump permissions app/build/outputs/apk/debug/app-debug.apk; fi
           cd ../../..
           python apps/native/binary_receipt.py --platform android --path apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-debug.json"
+      - name: Launch Android emulator and exercise actual local research screens
+        if: matrix.platform == 'android'
+        shell: bash
+        timeout-minutes: 22
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+          test -e /dev/kvm
+          if ! test -r /dev/kvm || ! test -w /dev/kvm; then
+            sudo chgrp "$(id -gn)" /dev/kvm
+            sudo chmod g+rw /dev/kvm
+          fi
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "system-images;android-35;default;x86_64"
+          python apps/native/android_runtime_smoke.py --apk apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile iOS simulator bundle without code signing
         if: matrix.platform == 'ios'
         shell: bash
@@ -359,7 +373,7 @@ jobs:
       - name: Launch iOS simulator and recognize the local home screen
         if: matrix.platform == 'ios'
         shell: bash
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           python apps/native/ios_runtime_smoke.py --app "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile Windows local debug executable without a bundle or signing

@@ -2365,8 +2365,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Target one onboarding + result interpretation task with Windows Narrator/NVDA, accessible chart alternatives, focus order and live error/status; consented analyst feedback where possible. Record actual observations and limitations, not WCAG certification. Review: reports/financial_remaining_research_product_gaps.md. | P-workflow actual keyboard Space start, visible focus/status and labeled file/receipt controls, generated navigation and result review at 390/1440 in both static builds, print privacy and visual inspection; no Narrator/NVDA, native device or consented assistive-tech evaluation and no WCAG claim. See reports/product_workflow_handoff.md.",
-      "milestone": "DOT-review-research + P-workflow"
+      "remaining": "Target one onboarding + result interpretation task with Windows Narrator/NVDA, accessible chart alternatives, focus order and live error/status; consented analyst feedback where possible. Record actual observations and limitations, not WCAG certification. Review: reports/financial_remaining_research_product_gaps.md. | P-workflow actual keyboard Space start, visible focus/status and labeled file/receipt controls, generated navigation and result review at 390/1440 in both static builds, print privacy and visual inspection; no Narrator/NVDA, native device or consented assistive-tech evaluation and no WCAG claim. See reports/product_workflow_handoff.md. | P-native-safe-area actual iPhone 18 Pro simulator home screenshot rendered but revealed status-bar overlap of the sticky navigation. Candidate uses viewport-fit cover, safe-area spacing and measured directory bounds; exact root production build compiled and typechecked. Actual repaired native simulator navigation, Android/Windows interactive proof, physical devices, assistive technology and independent usability remain pending. See reports/native_debug_build_gate.md.",
+      "milestone": "DOT-review-research + P-workflow + P-native-safe-area"
     },
     {
       "id": "Q299",

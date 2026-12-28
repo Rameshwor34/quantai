@@ -101,11 +101,26 @@ class BinaryReceiptCases(unittest.TestCase):
 class NativeRuntimeMarkerCases(unittest.TestCase):
     def test_ios_ocr_requires_actual_home_specific_text(self):
         from ios_runtime_smoke import markers
-        self.assertEqual(markers(["From research to", "reproducible evidence", "Browse tools"]),
-                         {"research_heading":True,"browse_or_lab":True})
-        self.assertEqual(markers(["QuantAI Research", "Loading", "Open"]),
-                         {"research_heading":False,"browse_or_lab":False})
-        self.assertFalse(all(markers(["From research to reproducible evidence"]).values()))
+        def row(text,top=.2):
+            return {"text":text,"top":top,"bottom":top+.02}
+        self.assertEqual(markers([row("From research to"),row("reproducible evidence"),row("Browse tools",.1)]),
+                         {"research_heading":True,"browse_tools":True,"navigation_clear_of_status_band":True})
+        self.assertEqual(markers([row("QuantAI Research"),row("Loading"),row("Open")]),
+                         {"research_heading":False,"browse_tools":False,"navigation_clear_of_status_band":False})
+        self.assertFalse(all(markers([row("From research to reproducible evidence"),row("Backtest Lab")]).values()))
+        self.assertFalse(all(markers([row("From research to reproducible evidence"),row("Browse tools",.025)]).values()))
+
+
+class IOSRuntimeDeviceCases(unittest.TestCase):
+    def test_prefer_observed_compatible_model_even_when_not_precreated(self):
+        from ios_runtime_smoke import choose_device_type
+        types=[{"name":"iPhone Duo","identifier":"duo"},{"name":"iPhone 18 Pro","identifier":"pro"}]
+        runtime={"supportedDeviceTypes":[{"identifier":"duo"},{"identifier":"pro"}]}
+        registered=[{"name":"iPhone Duo","deviceTypeIdentifier":"duo","isAvailable":True}]
+        self.assertEqual(choose_device_type(types,runtime,registered)["identifier"],"pro")
+        self.assertEqual(choose_device_type(types,{"supportedDeviceTypes":["duo"]},registered)["identifier"],"duo")
+        with self.assertRaises(RuntimeError):
+            choose_device_type(types,{"supportedDeviceTypes":["not-supported"]},registered)
 
 
 class WindowsRuntimeDiagnosticCases(unittest.TestCase):
@@ -132,3 +147,21 @@ class WindowsRuntimeDiagnosticCases(unittest.TestCase):
             log=Path(tmp)/"launch.log"
             log.write_text("private stray stdout\nQUANTAI_CI native-start\nQUANTAI_CI native-setup\nprivate stderr\n",encoding="utf-8")
             self.assertEqual(native_trace(log),["QUANTAI_CI native-start","QUANTAI_CI native-setup"])
+
+
+class AndroidRuntimeAccessibilityCases(unittest.TestCase):
+    def test_only_app_owned_visible_nodes_are_eligible(self):
+        from android_runtime_smoke import bounds, match_nodes, nodes
+        xml=b'<hierarchy><node package="other.app" text="Browse tools" clickable="true" bounds="[0,0][90,90]"/><node package="org.quantai.research.preview" text="Browse tools" clickable="false" bounds="[90,90][100,99]"/><node package="org.quantai.research.preview" content-desc="Browse tools" clickable="true" bounds="[70,60][110,110]"/><node package="org.quantai.research.preview" text="Browse tools" clickable="true" bounds="[1,1][1,1]"/></hierarchy>'
+        rows=nodes(xml)
+        self.assertEqual(len(rows),3)
+        matches=match_nodes(rows,"Browse tools")
+        self.assertEqual(len(matches),2)
+        self.assertEqual(bounds(matches[0]),(70,60,110,110))
+        self.assertEqual(match_nodes(rows,"Browse"),[])
+        self.assertEqual(len(match_nodes(rows,"browse",exact=False)),2)
+
+    def test_invalid_or_zero_area_nodes_cannot_be_tapped(self):
+        from android_runtime_smoke import bounds
+        for value in ("[3,3][3,5]","[-1,2][2,3]","[5,5][4,4]","invalid",""):
+            self.assertIsNone(bounds({"bounds":value}))

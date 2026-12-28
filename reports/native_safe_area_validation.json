@@ -1,0 +1,185 @@
+{
+  "schema": "quantai-safe-area-geometry-review-v1",
+  "scope": "Real Chromium layout of static root export with deliberately injected synthetic safe-area values. It does not measure OS cutouts or prove repaired native simulator UI.",
+  "initial_root_production_build": "Compiled and type-checked, 46/46 static pages generated; 323 public data artifacts byte-identical.",
+  "prior_attempts": [
+    {
+      "sha256": "568435d6257eac88ec926f1b691486758e5954248d0d691b543c22231ed8cc03",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "records": [
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 390,
+            "height": 844,
+            "insets": {
+              "top": 62,
+              "right": 0,
+              "bottom": 34,
+              "left": 0
+            },
+            "issues": [
+              "safe-area-exception: Page.wait_for_function: Timeout 30000ms exceeded."
+            ]
+          },
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 844,
+            "height": 390,
+            "insets": {
+              "top": 0,
+              "right": 44,
+              "bottom": 21,
+              "left": 44
+            },
+            "header_controls": [
+              {
+                "x": 665.640625,
+                "y": 9,
+                "width": 110.359375,
+                "height": 38
+              },
+              {
+                "x": 68,
+                "y": 14,
+                "width": 166,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 44,
+              "y": 85.5,
+              "width": 756,
+              "height": 282.5
+            },
+            "footer": {
+              "x": 44,
+              "y": 3994.4375,
+              "width": 756,
+              "height": 76.75
+            },
+            "issues": [
+              "footer-under-bottom-inset"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "ae06f2432d212f2a17e6172454d9690b90164644172e0a6af1bd1dd51b5d1a3f",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "records": [
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 390,
+            "height": 844,
+            "insets": {
+              "top": 62,
+              "right": 0,
+              "bottom": 34,
+              "left": 0
+            },
+            "header_measurement": {
+              "measured": 86.5,
+              "actual": 148.5
+            },
+            "header_controls": [
+              {
+                "x": 263.640625,
+                "y": 71,
+                "width": 110.359375,
+                "height": 38
+              },
+              {
+                "x": 16,
+                "y": 76,
+                "width": 166,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 0,
+              "y": 147.5,
+              "width": 390,
+              "height": 723.5
+            },
+            "footer_scroll": {
+              "y": 8107,
+              "max": 8107
+            },
+            "footer": {
+              "x": 0,
+              "y": 671.0625,
+              "width": 390,
+              "height": 139.125
+            },
+            "issues": [
+              "header-measurement-not-reconciled",
+              "directory-outside-safe-viewport"
+            ]
+          },
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 844,
+            "height": 390,
+            "insets": {
+              "top": 0,
+              "right": 44,
+              "bottom": 21,
+              "left": 44
+            },
+            "header_measurement": {
+              "measured": 86.5,
+              "actual": 86.5
+            },
+            "header_controls": [
+              {
+                "x": 665.640625,
+                "y": 9,
+                "width": 110.359375,
+                "height": 38
+              },
+              {
+                "x": 68,
+                "y": 14,
+                "width": 166,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 44,
+              "y": 85.5,
+              "width": 756,
+              "height": 282.5
+            },
+            "footer_scroll": {
+              "y": 6462,
+              "max": 6462
+            },
+            "footer": {
+              "x": 44,
+              "y": 292.4375,
+              "width": 756,
+              "height": 76.75
+            },
+            "issues": []
+          }
+        ]
+      }
+    }
+  ],
+  "direct_browser_observation": {
+    "width": 390,
+    "synthetic_inset_top": 62,
+    "header_height": 148.5,
+    "browse_tools_y": 71,
+    "scope": "Independent one-page browser diagnostic; not a route matrix."
+  },
+  "correction": "Store measured content/border height only; add live safe top directly in CSS, so updated inset does not rely on ResizeObserver. Observe both header and inner content. Rerun exact corrected static export.",
+  "intermediate_aborted_attempt": "Numeric polling retry recorded portrait measurement timeout and was stopped during the second viewport; no completed receipt. The direct polling diagnostic retained the subsequent actual stale measurement and overflowing directory."
+}

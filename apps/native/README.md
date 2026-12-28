@@ -106,3 +106,18 @@ connection can be distinguished from wrong origin, invalid navigation or a real 
 failure. It does not change the content security policy, bridge permissions, release
 config or navigation pass requirements. See the exact receipt and failure above in
 `reports/native_hosted_debug_evidence.json` and `reports/native_debug_build_gate.md`.
+
+The iPhone 18 Pro simulator actual screenshot rendered the home view but exposed a
+system status-area overlap at the navigation header. The responsive web client now
+accounts for top/bottom/side safe areas and the measured sticky header; a synthetic
+portrait/landscape layout probe plus a new real simulator screenshot must demonstrate
+it. The Swift Vision helper is compiled once before booting the simulator and verifies
+the Browse tools label as well as the home heading. The initial OCR timeout is retained.
+
+The Android candidate uses a newly created CI-only API 35 AOSP x86_64 emulator with
+hardware acceleration, no Google account, and the existing debug APK. Actual taps are
+selected from visible QuantAI-owned accessibility-tree bounds: home → guided rehearsal
+→ generated step → native Back → local project → generated project. Screenshots and
+compact receipts are retained; this does not enable remote debugging, introduce a new
+bridge capability, or imply release/physical-device readiness. If the official system
+image, KVM, boot or an actual route fails, the job fails rather than claiming a pass.
