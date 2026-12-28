@@ -48,3 +48,50 @@ class NativePolicyCases(unittest.TestCase):
         config["plugins"]={"opener":{}}
         with self.assertRaises(ValueError):
             check_desktop_config(config,self.capabilities)
+
+
+class BinaryReceiptCases(unittest.TestCase):
+    def test_apk_hashes_are_exact_and_extra_files_rejected(self):
+        import hashlib
+        import tempfile
+        import zipfile
+        from pathlib import Path
+
+        from binary_receipt import check_apk
+        with tempfile.TemporaryDirectory() as tmp:
+            apk=Path(tmp)/"fixture.apk"
+            payload=b"fictional public asset"
+            expected={"index.html":{"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest()}}
+            def write(extra=False, altered=False):
+                with zipfile.ZipFile(apk,"w") as z:
+                    z.writestr("AndroidManifest.xml",b"fixture")
+                    z.writestr("classes.dex",b"fixture")
+                    z.writestr("assets/public/index.html",b"wrong" if altered else payload)
+                    z.writestr("assets/public/cordova.js",b"")
+                    z.writestr("assets/public/cordova_plugins.js",b"")
+                    if extra:
+                        z.writestr("assets/public/private.json",b"{}")
+            write()
+            self.assertEqual(check_apk(apk,expected)["exact_frontend_files"],1)
+            write(extra=True)
+            with self.assertRaises(ValueError):
+                check_apk(apk,expected)
+            write(altered=True)
+            with self.assertRaises(ValueError):
+                check_apk(apk,expected)
+
+    def test_windows_requires_real_pe_header_shape(self):
+        import tempfile
+        from pathlib import Path
+
+        from binary_receipt import check_windows
+        with tempfile.TemporaryDirectory() as tmp:
+            exe=Path(tmp)/"fixture.exe"
+            header=bytearray(64)
+            header[:2]=b"MZ"
+            header[60:64]=(64).to_bytes(4,"little")
+            exe.write_bytes(header+b"PE\x00\x00"+b"synthetic fixture")
+            self.assertTrue(check_windows(exe)["embedded_assets_not_extracted"])
+            exe.write_bytes(b"not an executable")
+            with self.assertRaises(ValueError):
+                check_windows(exe)

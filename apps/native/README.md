@@ -58,3 +58,20 @@ responsive layout, memory, privacy, permissions and accessibility. Test iOS and 
 and distribution in approved test channels only, without selling or collecting financial data.
 The web-only CI receipt and native source bootstrap are not an APK, AAB, IPA, signed desktop
 installer, approved store listing, subscription system or claim of production readiness.
+
+## Hosted debug compilation gate
+
+The review CI `native-debug` matrix downloads the same verified `web-root-out` artifact
+from its prerequisite web/source-preview job, repeats the root staging and native source
+generation, then invokes platform compilers on standard public GitHub-hosted runners.
+Android `assembleDebug` uses the independently pinned Gradle distribution and Java 21;
+iOS uses the Xcode 27 runner with a generic iOS simulator target and no code signing;
+Windows builds a Tauri debug executable with Rust 1.92.0, no bundle or signing, and records
+its resolved Cargo lock. The evidence artifact contains only small build receipts and the
+Cargo lock, not downloadable native binaries or release installers. APK and simulator
+app receipts compare the actual packaged asset bytes to the verified stage; desktop
+receipt checks the PE executable and records the pre-compile stage (not an extracted
+embedded asset proof). No physical-device or native runtime execution is claimed. Review
+any runner or compiler failure openly; do not bypass, loosen SDK/security checks, or sign
+an app merely to obtain a passing workflow. All platforms remain subject to actual device
+UI/private-file QA, licensing and store gates.

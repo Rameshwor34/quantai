@@ -281,6 +281,97 @@ jobs:
           path: ${{ runner.temp }}/quantai-native-source-preview.json
           if-no-files-found: warn
 
+  native-debug:
+    # Standard public-repository runners only; no stores, release signing, or binary upload.
+    if: github.event_name == 'pull_request'
+    needs: [web-build]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+            scaffold: android
+          - platform: ios
+            runner: xcode-27
+            scaffold: ios
+          - platform: windows
+            runner: windows-2025
+            scaffold: desktop
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    concurrency:
+      group: quantai-native-preview-${{ github.event.pull_request.number }}-${{ matrix.platform }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+    env:
+      CI: "true"
+      CAP_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/native/package-lock.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: web-root-out
+          path: apps/web/out
+      - name: Reverify root assets and generate local source preview
+        shell: bash
+        run: |
+          python -m pip install -r apps/native/requirements-qa.txt
+          npm ci --ignore-scripts --prefix apps/native
+          npm run --prefix apps/native scaffold:${{ matrix.scaffold }}
+      - name: Compile Android debug APK and verify packaged public assets
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          javac -version
+          test -d "$ANDROID_HOME/platforms/android-37.0" || test -d "$ANDROID_HOME/platforms/android-37"
+          cd apps/native/android
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+          if test -x "$ANDROID_HOME/build-tools/37.0.0/aapt"; then "$ANDROID_HOME/build-tools/37.0.0/aapt" dump permissions app/build/outputs/apk/debug/app-debug.apk; fi
+          cd ../../..
+          python apps/native/binary_receipt.py --platform android --path apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-debug.json"
+      - name: Compile iOS simulator bundle without code signing
+        if: matrix.platform == 'ios'
+        shell: bash
+        run: |
+          xcodebuild -version
+          xcodebuild -project apps/native/ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Debug -derivedDataPath "$RUNNER_TEMP/quantai-ios" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          python apps/native/binary_receipt.py --platform ios --path "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-debug.json"
+      - name: Compile Windows local debug executable without a bundle or signing
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        working-directory: apps/native
+        run: |
+          rustup toolchain install 1.92.0 --profile minimal
+          $env:RUSTUP_TOOLCHAIN = '1.92.0'
+          rustc --version
+          cargo --version
+          cargo generate-lockfile --manifest-path src-tauri/Cargo.toml
+          Copy-Item src-tauri/Cargo.lock "$env:RUNNER_TEMP/quantai-native-Cargo.lock"
+          node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --no-sign --ci -- --locked
+          python binary_receipt.py --platform windows --path src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-debug.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-debug-receipt-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/quantai-native-debug.json
+            ${{ runner.temp }}/quantai-native-Cargo.lock
+          retention-days: 7
+          if-no-files-found: warn
+
   deploy:
     # OIDC only. Both the role and a separately approved deployment opt-in must be configured.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != '' && vars.QUANTAI_DEPLOY_ENABLED == 'true'
