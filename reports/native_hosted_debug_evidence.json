@@ -3321,5 +3321,59 @@
       }
     },
     "interpretation": "Six-screen synthetic navigation passed, real system com.android.documentsui picker opened and selected exact staged redacted generated receipt, three additional local receipt screens rendered with selected fixture name. Actual screenshot independently inspected shows separately supplied expected SHA-256 field, but accessible label Expected file SHA-256 was not exposed to the previous exact matcher; review not executed. Cleanup complete. No private-file acceptance."
+  },
+  "ios_actual_navigation_timeout_18037073148": {
+    "review_revision": "7e928e0fe2a299745ace643d6b7f65c59143d9ef",
+    "run_id": 52258956983,
+    "job_id": 161610455644,
+    "artifact_id": 18037073148,
+    "zip_sha256": "6ec2e4ee91b17f4ed8abe5ddca0c4f4df2948e75820b0c6f0a24bd241d89d41d",
+    "navigation_receipt_sha256": "5bb807ffd4c4457668acf486882e707d808253af720e45efa3e47508d8270c73",
+    "home_receipt_sha256": "1ec211428880d2771a31499b3e74646849969d19b1be81b7697e672f09026bd5",
+    "home_png_sha256": "c8fb3936c64adfae4bb6a9127304177bfb901be2513335c1b82f9d81f600a95e",
+    "runtime": "27.2",
+    "device_type": "iPhone Duo",
+    "passed": false,
+    "stages": [
+      "test_target_generated",
+      "exact_test_app_compiled",
+      "owned_simulator_booted"
+    ],
+    "bundle_before_test": {
+      "executable": {
+        "bytes": 40208,
+        "sha256": "a5b51974997493cf69de4c502f5e8c83d04efb0badda52bc2e1a77fe1f8865e7"
+      },
+      "exact_frontend_files": 525,
+      "extra": [
+        "cordova.js",
+        "cordova_plugins.js"
+      ]
+    },
+    "logged_app_attachment_names_and_test_seconds": [
+      [
+        "quantai-native-home",
+        51.98
+      ],
+      [
+        "quantai-native-guided",
+        70.14
+      ],
+      [
+        "quantai-native-guided-result",
+        82.6
+      ]
+    ],
+    "logged_home_link_tap_test_seconds": 85.87,
+    "watchdog_elapsed_seconds": 479.740136958,
+    "result_bundle_finalized": false,
+    "simulator_cleanup": "complete",
+    "simulator_cleanup_attempts": [
+      {
+        "shutdown": 0,
+        "delete": 0
+      }
+    ],
+    "scope": "Three XCUITest attachment creation events logged; actual PNGs unavailable because timeout prevented XCResult finalization. Independent home gate artifact separate. No full UI test pass or accepted screenshot evidence for the three attachments."
   }
 }

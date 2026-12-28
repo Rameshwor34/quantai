@@ -277,3 +277,15 @@ offline Project Launcher document recovery, visible controls with no horizontal 
 online retry to the real Project Launcher and unmasked actual 404.
 The official hosted browser build and actual scenario results remain pending; no
 production deployment or native-preview acceptance is inferred from mocked worker tests.
+
+Hosted confirmation: [run 52262031513](https://github.com/Rameshwor34/quantai/actions/runs/52262031513)
+on commit `62747ef8` passed the web-build, lint/unit and secret-scan jobs. Both browser
+artifacts were retrieved independently and the ZIP, individual JSON SHA-256 hashes,
+and all result records verified. Chromium 151.0.7922.34 passed 135/135 navigation and
+8/8 generated workflow checks per build (270 and 16 combined). Each exact active worker
+reported the expected scope/script and empty Cache Storage; the actual offline direct
+document returned 503 with the visible branded recovery controls, retry returned 200
+and the Project Launcher heading, and the online unknown route returned true 404.
+The full artifact identities and exact selected recovery records are preserved in
+`reports/hosted_web_offline_recovery_review.json`. This does not yet verify a real
+offline client-side link click, installability on actual devices or production traffic.

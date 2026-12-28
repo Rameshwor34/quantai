@@ -327,7 +327,7 @@ jobs:
             runner: windows-2025
             scaffold: desktop
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: ${{ matrix.platform == 'ios' && 55 || matrix.platform == 'android' && 45 || 35 }}
+    timeout-minutes: ${{ matrix.platform == 'ios' && 70 || matrix.platform == 'android' && 45 || 35 }}
     concurrency:
       group: quantai-native-preview-${{ github.event.pull_request.number }}-${{ matrix.platform }}
       # Keep an active diagnostic build running; only newer pending candidates supersede pending ones.
@@ -411,7 +411,7 @@ jobs:
       - name: Exercise real research navigation and generated results with XCUITest
         if: ${{ always() && !cancelled() && matrix.platform == 'ios' && steps.ios_compile.outcome == 'success' }}
         shell: bash
-        timeout-minutes: 28
+        timeout-minutes: 40
         run: |
           python apps/native/ios_ui_preview/run_navigation.py --project apps/native/ios/App/App.xcodeproj --derived "$RUNNER_TEMP/quantai-ios-ui" --out "$RUNNER_TEMP/quantai-native-runtime"
       - name: Compile Windows local debug executable without a bundle or signing

@@ -7,9 +7,11 @@ import json
 import os
 import platform
 import re
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from patch_project import NAME, SCHEME, install
@@ -92,11 +94,29 @@ def screenshot_evidence(manifest, folder, out):
     return metadata
 
 
-def xcode(args, timeout):
-    # Stream Apple tooling output to CI job logs, retain only bounded status in JSON.
-    result=subprocess.run(args,timeout=timeout,check=False)
-    if result.returncode:
-        raise RuntimeError(f"xcodebuild {args[-1]} failed ({result.returncode})")
+def xcode(args, timeout, *, interrupt_grace=45):
+    # Stream Apple tooling output to CI. On a timed-out owned test process,
+    # first request interruption so Xcode can finalize its result bundle.
+    # Even a successful exit during grace does not convert timeout to a pass.
+    with subprocess.Popen(args) as process:
+        try:
+            code=process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired as exc:
+            interrupted=False
+            if process.poll() is None:
+                process.send_signal(signal.SIGINT)
+                interrupted=True
+            try:
+                process.wait(timeout=interrupt_grace)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+            raise RuntimeError(
+                f"xcodebuild {args[-1]} exceeded {timeout}s; "
+                f"owned process interrupt requested={interrupted}, final exit={process.returncode}"
+            ) from exc
+        if code:
+            raise RuntimeError(f"xcodebuild {args[-1]} failed ({code})")
 
 
 def run(project,derived,out):
@@ -109,7 +129,7 @@ def run(project,derived,out):
         raise ValueError("derived data and receipts must stay in the owned CI temporary directory")
     receipt={"schema":"quantai-ios-navigation-xcuitest-v1","passed":False,
              "scope":"Actual iOS simulator app-owned accessibility actions and six nonblank screenshots of synthetic workflows only; no physical device, private files, screen-reader or release claim.",
-             "stages":[],"test":TEST}
+             "stages":[],"test":TEST,"elapsed_seconds":{}}
     device=None
     try:
         receipt["project"]=install(project)
@@ -133,17 +153,32 @@ def run(project,derived,out):
               "-configuration","Debug","-destination",f"id={device}","-derivedDataPath",str(derived),
               "-parallel-testing-enabled","NO","CODE_SIGNING_ALLOWED=NO","CODE_SIGNING_REQUIRED=NO"]
         # Build exact test target and verify the tested app payload before launch.
-        xcode([*base,"build-for-testing"],timeout=480)
+        build_start=time.monotonic()
+        try:
+            xcode([*base,"build-for-testing"],timeout=480)
+        finally:
+            receipt["elapsed_seconds"]["build_for_testing"]=round(time.monotonic()-build_start,3)
         app=derived/"Build"/"Products"/"Debug-iphonesimulator"/"App.app"
         receipt["bundle_before_test"]=check_ios(app,stage["files"])
         receipt["stages"].append("exact_test_app_compiled")
-        cmd("xcrun","simctl","bootstatus",device,"-b",timeout=360)
+        boot_start=time.monotonic()
+        try:
+            cmd("xcrun","simctl","bootstatus",device,"-b",timeout=360)
+        finally:
+            receipt["elapsed_seconds"]["bootstatus"]=round(time.monotonic()-boot_start,3)
         receipt["stages"].append("owned_simulator_booted")
         with tempfile.TemporaryDirectory(prefix="quantai-ios-test-",dir=temp) as directory:
             root=Path(directory)
             result=root/"navigation.xcresult"
             try:
-                xcode([*base,f"-only-testing:{TEST}","-resultBundlePath",str(result),"test-without-building"],timeout=480)
+                test_start=time.monotonic()
+                try:
+                    # Actual hosted run reached three accepted attachments at test
+                    # time 82.6s but was terminated by the 480s overall watchdog.
+                    # Allow startup + AX UI journey + xcresult finalization.
+                    xcode([*base,f"-only-testing:{TEST}","-resultBundlePath",str(result),"test-without-building"],timeout=1200)
+                finally:
+                    receipt["elapsed_seconds"]["test_without_building"]=round(time.monotonic()-test_start,3)
                 receipt["stages"].append("xcode_test_command_succeeded")
                 summary=json.loads(cmd("xcrun","xcresulttool","get","test-results","summary","--path",str(result)))
                 receipt["test_counts"]={key:summary.get(key) for key in ("totalTestCount","passedTests","failedTests","skippedTests")}
@@ -152,7 +187,9 @@ def run(project,derived,out):
                     raise ValueError("exact single named route test did not pass")
                 receipt["stages"].append("exact_named_test_passed")
             finally:
-                if result.is_dir():
+                if result.is_dir() and not (result/"Info.plist").is_file():
+                    receipt["screenshot_error"]="Xcode did not finalize the result bundle Info.plist"
+                elif result.is_dir():
                     # Export only synthetic app screenshot attachments, not raw logs.
                     attachments=root/"attachments"
                     attachments.mkdir()

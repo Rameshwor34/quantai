@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+import signal
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 from xml.etree import ElementTree
 
 from patch_project import APP, NAME, PROJECT, TARGET, patch_project, scheme_xml
 from PIL import Image, ImageDraw
-from run_navigation import LABELS, exact_test_passed, screenshot_evidence, summary_passed
+from run_navigation import LABELS, exact_test_passed, screenshot_evidence, summary_passed, xcode
 
 
 class PreviewProjectCases(unittest.TestCase):
@@ -60,6 +63,42 @@ class PreviewReceiptCases(unittest.TestCase):
         self.assertFalse(exact_test_passed({"testNodes":[{**node,"result":"Skipped"}]}))
         self.assertFalse(exact_test_passed({"testNodes":[node,node]}))
         self.assertFalse(exact_test_passed({"testNodes":[{**node,"nodeIdentifier":"UnrelatedTest"}]}))
+
+    def test_xcode_timeout_keeps_failure_and_requests_owned_interrupt(self):
+        args=["xcodebuild","test-without-building"]
+        process=MagicMock()
+        process.__enter__.return_value=process
+        process.poll.return_value=None
+        process.returncode=0
+        process.wait.side_effect=[subprocess.TimeoutExpired(args,1200),0]
+        with patch("run_navigation.subprocess.Popen",return_value=process):
+            with self.assertRaisesRegex(RuntimeError,"exceeded 1200s"):
+                xcode(args,1200)
+        process.send_signal.assert_called_once_with(signal.SIGINT)
+        process.kill.assert_not_called()
+
+    def test_xcode_timeout_grace_expiry_kills_only_owned_process(self):
+        args=["xcodebuild","test-without-building"]
+        process=MagicMock()
+        process.__enter__.return_value=process
+        process.poll.return_value=None
+        process.returncode=-9
+        process.wait.side_effect=[subprocess.TimeoutExpired(args,1200),
+                                  subprocess.TimeoutExpired(args,45),-9]
+        with patch("run_navigation.subprocess.Popen",return_value=process):
+            with self.assertRaisesRegex(RuntimeError,"final exit=-9"):
+                xcode(args,1200)
+        process.send_signal.assert_called_once_with(signal.SIGINT)
+        process.kill.assert_called_once()
+
+    def test_xcode_success_does_not_interrupt(self):
+        process=MagicMock()
+        process.__enter__.return_value=process
+        process.wait.return_value=0
+        with patch("run_navigation.subprocess.Popen",return_value=process):
+            xcode(["xcodebuild","build-for-testing"],480)
+        process.send_signal.assert_not_called()
+        process.kill.assert_not_called()
 
     def test_screenshot_admission_rejects_flat_duplicate_and_traversing_files(self):
         with tempfile.TemporaryDirectory() as directory:

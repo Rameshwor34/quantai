@@ -1,0 +1,81 @@
+{
+  "schema": "quantai-hosted-web-offline-recovery-review-v1",
+  "commit": "62747ef84079df6df74591fe33aa5bce988d6612",
+  "run_id": 52262031513,
+  "job_id": 161618034656,
+  "scope": "Independent artifact verification of synthetic localhost root and scoped static builds; no live production, actual offline click, physical device, installation, WCAG, or financial evidence claim.",
+  "builds": [
+    {
+      "artifact_id": 18037215622,
+      "zip_sha256": "71f9aebd01cb6588a9785ef2d9298285748c756032d7b03062730ad8c50ef62d",
+      "navigation_member": "quantai-browser-root-navigation.json",
+      "navigation_sha256": "5d79135dc29a593d1030c7ab529eb4f11ce5bb5dfa31985b24fdc5e82c139d73",
+      "workflow_member": "quantai-browser-root-workflows.json",
+      "workflow_sha256": "573ab194a32daafff644c3eae429e0a3e9d2993770c6acf9eaf60cbb4ebdaaef",
+      "base": "/",
+      "chromium": "151.0.7922.34",
+      "navigation_passed": 135,
+      "workflow_passed": 8,
+      "navigation_modes": {
+        "data-failure-retry": 1,
+        "direct": 82,
+        "directory-click": 40,
+        "home-action-and-reload": 6,
+        "manifest": 1,
+        "synthetic-safe-area-geometry": 2,
+        "touch-keyboard-directory-focus": 1,
+        "unknown-route-recovery": 1,
+        "web-offline-document-recovery": 1
+      },
+      "recovery": {
+        "mode": "web-offline-document-recovery",
+        "worker": {
+          "scope": "http://127.0.0.1:42233/",
+          "script": "http://127.0.0.1:42233/quantai-offline-worker.js",
+          "cacheNames": []
+        },
+        "offline_status": 503,
+        "retry_status": 200,
+        "online_unknown_status": 404,
+        "issues": []
+      }
+    },
+    {
+      "artifact_id": 18035598458,
+      "zip_sha256": "3f1976f7e347a1edfde4285c5fa01d15cdb1632b09f7e0b222c2d12eb99745ed",
+      "navigation_member": "quantai-browser-navigation.json",
+      "navigation_sha256": "8b896b373a3966eec25b180d802c6cebd4a93ab083dc5f76b844ef0aae079d07",
+      "workflow_member": "quantai-browser-workflows.json",
+      "workflow_sha256": "50a0b2acc8edd1aa58abacc950ce27f93aad6c7cda5fac1d4cf5fa27614107fd",
+      "base": "/quantai/app/",
+      "chromium": "151.0.7922.34",
+      "navigation_passed": 135,
+      "workflow_passed": 8,
+      "navigation_modes": {
+        "data-failure-retry": 1,
+        "direct": 82,
+        "directory-click": 40,
+        "home-action-and-reload": 6,
+        "manifest": 1,
+        "synthetic-safe-area-geometry": 2,
+        "touch-keyboard-directory-focus": 1,
+        "unknown-route-recovery": 1,
+        "web-offline-document-recovery": 1
+      },
+      "recovery": {
+        "mode": "web-offline-document-recovery",
+        "worker": {
+          "scope": "http://127.0.0.1:45125/quantai/app/",
+          "script": "http://127.0.0.1:45125/quantai/app/quantai-offline-worker.js",
+          "cacheNames": []
+        },
+        "offline_status": 503,
+        "retry_status": 200,
+        "online_unknown_status": 404,
+        "issues": []
+      }
+    }
+  ],
+  "total_navigation_passed": 270,
+  "total_workflow_passed": 16
+}

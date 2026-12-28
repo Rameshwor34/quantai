@@ -251,3 +251,26 @@ An actual user-selected document is a distinct native workflow not exercised by 
 The 4e Windows artifact [18036716394](https://github.com/Rameshwor34/quantai/actions/runs/52258304924/artifacts/18036716394) independently matched ZIP SHA `16158b291088a491a101368efd3e60c03af22f7c17e5ac217f4fa9c6a0ba9170`. The actual Windows UIA JSON SHA `84834d06c7aaabe68e74a37f64d55c7251d49829e57c689b1af14b21694566af` recorded 15/15 helpers and three verified screens (home, Guided Rehearsal, generated first step); the typed atomic writer now works. It specifically rejected the found directory control because no InvokePattern was exposed, not because there was proof of an actual blank window. The failure was recorded at open-shared-directory in 0.043 seconds; runner subsequently timed out in incomplete cleanup. The candidate permits only reviewed disclosure patterns for that one directory button (Invoke if present, otherwise ExpandCollapse when collapsed or Toggle when off), with granular phases and a bounded helper thread as recommended for [InvokePattern](https://learn.microsoft.com/en-us/dotnet/api/system.windows.automation.invokepattern.invoke?view=netframework-4.8.1). Direct actual home-brand/Validate local files route and generated project result are exercised before the separate shared directory search/link journey, so even a later disclosure defect cannot erase earlier route proof. Cleanup bounds the exact process-tree helper, terminates only the owned app if needed, and persists scoped cleanup phases; actual provider/17-helper and complete route rerun pending. No global input, coordinate clicks, WebView URL forcing or CDP requirement relaxation.
 
 The 734a Android artifact [18036840780](https://github.com/Rameshwor34/quantai/actions/runs/52260582845/artifacts/18036840780) matches ZIP SHA `045091a6315a16945353592039ccb511c2ce7a784674ecd5c146d5cac5307d4b`, runtime JSON SHA `3cb31e5c7ea2d01c7deaa9e193ef54d9fee11f6e263b5ad2248104a8d9ec98f6`. The six-screen route passed again, then the actual Android DocumentsUI picker opened and selected the exact staged synthetic receipt, returning to the app with file name and Receipt selected status visible; independently inspected screenshot is clear. The prior test could not find the expected aria-label for the empty pin field even though the visible label was "Separately supplied expected SHA-256". No review result yet. The corrected selector admits only a unique app-owned editable control: exact accessible label if present, otherwise unique EditText spatially associated with the actual observed visible label. An exposed 64-character pin must match exactly; where WebView does not expose the value, the actual successful pin-matched local review remains required. Tests reject hidden/unrelated/ambiguous fields. Local 31 native policy/marker cases and full Ruff passed. Preserve this partial file-picker result, not full private-file or production acceptance.
+
+### First actual iOS full-route attempt: accepted in-test frames, outer watchdog expired
+
+[Job 161610455644](https://github.com/Rameshwor34/quantai/actions/runs/52258956983/job/161610455644)
+compiled the exact UI-test app (525 verified root frontend files and two Cordova shims),
+booted iPhone Duo on iOS 27.2, and ran the actual named XCUITest. The log observed
+three attachment additions after in-test branded-pixel and accessibility checks: home
+(51.98s), guided (70.14s), and guided-result (82.60s). The actual QuantAI home link
+was tapped at 85.87s and AX queries for the return-home marker followed. The 480s outer
+watchdog interrupted the run (reported elapsed 479.740s); the XCResult Info.plist was
+not finalized, so none of those three attachments can be independently verified.
+The earlier separate home screenshot is included in artifact 18037073148; the full
+navigation receipt remains **failed**. Both owned shutdown and deletion returned zero.
+Exact ZIP, receipt and screenshot hashes are recorded in native_hosted_debug_evidence.json.
+
+The candidate keeps all six actual markers, app ownership, screenshot checks, exact
+single-test pass and pre/post executable/payload requirements. It expands the overall
+test command budget from 480s to 1200s for process startup, AX interaction and result
+finalization; records build/boot/test elapsed times; and requests a bounded graceful
+interrupt of only its owned xcodebuild before killing that process if necessary.
+A timeout remains a failure even if the process exits zero during the grace period.
+Unfinalized result bundles are reported explicitly. Three new local watchdog contract
+tests and the three prior source/receipt tests pass. Actual full iOS rerun required.
