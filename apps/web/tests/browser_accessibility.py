@@ -26,12 +26,42 @@ AXE_SHA256 = "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c"
 ROUTES = (
     "/", "/project-launcher/", "/source-preflight/", "/demo-tour/",
     "/evidence-desk/", "/portfolio-tables/", "/paper-risk/", "/trial-evaluation/",
+    "/evidence/", "/method/", "/btcx/", "/mine/", "/risk/", "/paper/",
 )
+SCROLL_REGIONS = {
+    "/evidence/": ("Historical and corrected synthetic replay comparison", "Sharpe removed by each safeguard",
+                   "Exploratory robustness comparisons", "Independent source data checks"),
+    "/method/": ("Historical and corrected synthetic replay comparison",
+                 "Alpha Survival Ladder safeguards", "Shapley attribution formula",
+                 "Research mathematics formulas", "Look-ahead test results",
+                 "Historical frozen-holdout results", "Real dataset source register",
+                 "Local synthetic dataset manifest", "Threats to validity and controls",
+                 "Synthetic reproducibility commands", "API contract endpoints"),
+    "/btcx/": ("Historical synthetic leaderboard",),
+    "/mine/": ("Precomputed mining base-case readings",),
+    "/risk/": ("Fitted portfolio-risk method comparison",),
+}
+# An initial shell can be fully rendered before its asynchronous stored data.
+# Require actual research sections so a loading state cannot hide violations.
+DATA_READY_HEADINGS = {
+    "/method/": ("Research question", "Dataset register"),
+    "/evidence/": ("Is the data genuine?", "Robustness"),
+    "/btcx/": ("Historical synthetic leaderboard",),
+    "/mine/": ("Readings A–B — precomputed base case",),
+    "/risk/": ("Fitted method comparison",),
+    "/paper/": ("Verified synthetic result",),
+}
 TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa")
 
 
 async def run(args, origin: str, axe_file: Path) -> dict:
     records = []
+    if args.all_routes:
+        catalog = (WEB / "src/lib/routeCatalog.ts").read_text()
+        routes = tuple(dict.fromkeys(re.findall(r'\{href:"([^"]+)"', catalog)))
+    else:
+        routes = ROUTES[:8] if args.historical_labels else ROUTES
+    assert routes[0] == "/" and len(routes) > 1
     async with async_playwright() as playwright:
         launch = {"headless": True}
         if args.chromium:
@@ -50,7 +80,7 @@ async def run(args, origin: str, axe_file: Path) -> dict:
                     else:
                         await route.abort()
                 await context.route("**/*", local_only)
-                for route_path in ROUTES:
+                for route_path in routes:
                     page = await context.new_page()
                     external = []
                     error_messages = []
@@ -93,6 +123,8 @@ async def run(args, origin: str, axe_file: Path) -> dict:
                             "issues": issues, "externalHosts": sorted(set(external)),
                             "pageErrors": list(error_messages), **result,
                         }
+                        if state=="loaded" and not args.historical_labels:
+                            record["dataReadyHeadings"]=list(DATA_READY_HEADINGS.get(route_path,()))
                         records.append(record)
                         print(width, route_path, state,
                               "violations", [(v["id"], len(v["nodes"])) for v in result["violations"]],
@@ -112,8 +144,26 @@ async def run(args, origin: str, axe_file: Path) -> dict:
                                 await page.locator("div.overflow-x-auto.mt-3 table").wait_for(state="visible", timeout=30000)
                             else:
                                 await page.get_by_role("region", name="Scrollable full-window stored metrics, B minus A", exact=True).wait_for(state="visible", timeout=30000)
+                        if not args.historical_labels:
+                            for heading in DATA_READY_HEADINGS.get(route_path, ()):
+                                await page.get_by_role("heading", name=heading, exact=True).wait_for(state="visible", timeout=60000)
                         await page.add_script_tag(path=str(axe_file))
                         await scan("loaded", response)
+                        if width == 390 and not args.historical_labels:
+                            checks = []
+                            for label in SCROLL_REGIONS.get(route_path, ()):
+                                region = page.get_by_role("region", name=label, exact=True)
+                                await region.scroll_into_view_if_needed()
+                                sizes = await region.evaluate("(e) => ({client:e.clientWidth, scroll:e.scrollWidth, tabIndex:e.tabIndex})")
+                                await region.focus()
+                                if sizes["scroll"] <= sizes["client"] or sizes["tabIndex"] != 0:
+                                    raise RuntimeError(f"{label} is not a genuinely overflowing keyboard region")
+                                await region.evaluate("(e)=>{e.scrollLeft=0}")
+                                await page.keyboard.press("ArrowRight")
+                                await page.wait_for_function("(label) => document.activeElement.getAttribute('aria-label')===label && document.activeElement.scrollLeft>0", arg=label, timeout=5000)
+                                checks.append({"label":label,**sizes,"scrollLeft":await region.evaluate("(e)=>e.scrollLeft")})
+                            if checks:
+                                records[-1]["keyboardScrollRegions"] = checks
                         if route_path == "/":
                             label = ("Toggle navigation" if width == 390 else "Find a tool") if args.historical_labels else ("Browse tools" if width == 390 else "Find tools")
                             await page.get_by_role("button", name=label, exact=True).click()
@@ -143,7 +193,7 @@ async def run(args, origin: str, axe_file: Path) -> dict:
             browser_version = browser.version
             await browser.close()
     return {"schema":1,"base":args.base,"chromium":browser_version,"axeVersion":AXE_VERSION,
-            "axeSha256":AXE_SHA256,"wcagTags":list(TAGS),"historicalLabels":args.historical_labels,"records":records,
+            "axeSha256":AXE_SHA256,"wcagTags":list(TAGS),"historicalLabels":args.historical_labels,"allRoutes":args.all_routes,"routes":list(routes),"records":records,
             "scope":"Automated checks on rendered synthetic product states, not conformance certification."}
 
 
@@ -153,6 +203,7 @@ def main():
     parser.add_argument("--out",type=Path,default=WEB/"out")
     parser.add_argument("--receipt",type=Path,required=True)
     parser.add_argument("--chromium")
+    parser.add_argument("--all-routes",action="store_true",help="Scan every route in the shared catalog rather than the representative CI set.")
     parser.add_argument("--historical-labels",action="store_true",help="Reproduce the d698 pre-fix control labels. Detected violations still fail.")
     args=parser.parse_args()
     if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*",args.base):
@@ -178,8 +229,9 @@ def main():
     args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
     records=receipt["records"]
     failures=[r for r in records if r["issues"] or r.get("violations")]
-    expected=2*(len(ROUTES)+1)
-    print(f"{len(records)-len(failures)}/{expected} representative accessibility states passed",flush=True)
+    expected=2*(len(receipt["routes"])+1)
+    scope = "full-catalog" if args.all_routes else "representative"
+    print(f"{len(records)-len(failures)}/{expected} {scope} accessibility states passed ({len(records)} records)",flush=True)
     return bool(failures or len(records)!=expected)
 
 
