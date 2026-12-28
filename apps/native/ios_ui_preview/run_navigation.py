@@ -49,14 +49,15 @@ def exact_test_passed(tree):
     return found==["Passed"]
 
 
-def screenshot_evidence(manifest, folder, out):
-    """Admit exactly the six named app attachments; independently check PNG pixels."""
-    candidates={label:[] for label in LABELS}
+def screenshot_evidence(manifest, folder, out, *, diagnostic=False):
+    """Admit named app attachments; diagnostic frames never count toward success."""
+    labels=("lookup-failure",) if diagnostic else LABELS
+    candidates={label:[] for label in labels}
     def walk(value):
         if isinstance(value,dict):
             name,file=value.get("suggestedHumanReadableName"),value.get("exportedFileName")
             if isinstance(name,str) and isinstance(file,str):
-                for label in LABELS:
+                for label in labels:
                     if re.fullmatch(r"quantai-native-"+re.escape(label)+r"(?:\.png|_[^/\\]+\.png)?",name):
                         candidates[label].append(file)
             for item in value.values():
@@ -85,7 +86,7 @@ def screenshot_evidence(manifest, folder, out):
             if image.format!="PNG" or width<200 or height<300 or width*height>16_000_000:
                 raise ValueError("unexpected screenshot format or dimensions")
         quality=screen_quality(raw,width,height)
-        if not quality["visible_content_pixels"]:
+        if not diagnostic and not quality["visible_content_pixels"]:
             raise ValueError("saved screenshot rejected by independent branded-content pixel gate")
         target=out/f"native-ios-ui-{label}.png"
         target.write_bytes(raw)
@@ -197,6 +198,7 @@ def run(project,derived,out):
                         cmd("xcrun","xcresulttool","export","attachments","--path",str(result),"--output-path",str(attachments))
                         manifest=json.loads((attachments/"manifest.json").read_text(encoding="utf-8"))
                         receipt["screenshots"]=screenshot_evidence(manifest,attachments,out)
+                        receipt["lookup_failure_diagnostics"]=screenshot_evidence(manifest,attachments,out,diagnostic=True)
                     except (OSError,ValueError,RuntimeError,subprocess.TimeoutExpired) as exc:
                         receipt["screenshot_error"]=str(exc)[:500]
             if len(receipt.get("screenshots",[]))!=len(LABELS):

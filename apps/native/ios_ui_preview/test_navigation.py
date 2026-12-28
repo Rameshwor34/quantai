@@ -130,5 +130,24 @@ class PreviewReceiptCases(unittest.TestCase):
                 screenshot_evidence(manifest[:1],source,out)
 
 
+    def test_lookup_failure_is_retained_separately_and_not_a_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            source=root/"attachments"
+            out=root/"safe"
+            source.mkdir()
+            out.mkdir()
+            Image.new("RGB",(360,640),(0,0,0)).save(source/"failure.png")
+            manifest=[{"suggestedHumanReadableName":"quantai-native-lookup-failure.png",
+                       "exportedFileName":"failure.png"}]
+            self.assertEqual(screenshot_evidence(manifest,source,out),[])
+            result=screenshot_evidence(manifest,source,out,diagnostic=True)
+            self.assertEqual([x["screen"] for x in result],["lookup-failure"])
+            self.assertFalse(result[0]["quality"]["visible_content_pixels"])
+            self.assertTrue((out/"native-ios-ui-lookup-failure.png").is_file())
+            with self.assertRaises(ValueError):
+                screenshot_evidence(manifest*2,source,out,diagnostic=True)
+
+
 if __name__=="__main__":
     unittest.main()

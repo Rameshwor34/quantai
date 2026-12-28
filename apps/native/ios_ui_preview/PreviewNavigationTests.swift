@@ -54,6 +54,13 @@ final class PreviewNavigationTests: XCTestCase {
             if scroll && attempt >= 2 { app.swipeUp() }
             RunLoop.current.run(until: Date().addingTimeInterval(0.7))
         }
+        // Retain a separate diagnostic image of the actual final lookup state.
+        // It is never counted as a successful navigation screenshot.
+        try foreground()
+        let diagnostic = XCTAttachment(screenshot: app.screenshot())
+        diagnostic.name = "quantai-native-lookup-failure"
+        diagnostic.lifetime = .keepAlways
+        add(diagnostic)
         throw PreviewFailure.missingVisibleElement(label)
     }
 
@@ -131,7 +138,8 @@ final class PreviewNavigationTests: XCTestCase {
         try capture("home", marker: "From research to", prefix: true)
         try tap("Start guided rehearsal")
         try capture("guided", marker: "Choose the evidence mode")
-        try tap("Run next step", scroll: true)
+        // The primary action must be directly reachable on the entry screen.
+        try tap("Run next step")
         try capture("guided-result", marker: "1 of 10 steps executed", prefix: true, scroll: true)
         // This is a real normal navigation link, not a forced webview URL.
         try tap("QuantAI", prefix: true)
