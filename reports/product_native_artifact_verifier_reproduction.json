@@ -3,9 +3,9 @@
   "source_parent": "40207e55f75dcf30468a7083df5e5c8720e3b9f5",
   "scope": "Reusable independent verification of pinned historical actual native artifact ZIPs. Recomputes screenshot digests, dimensions and pixel gate metrics; recorded UI actions/OCR/cleanup not independently rerun. The compiled binaries are not in these ZIPs, so no independent binary metadata reparse, physical device, screen-reader or release assurance.",
   "script": "apps/native/review_debug_artifacts.py",
-  "script_sha256": "b6a1119fe22d541127439e191e64810c7c77b7b1f5ce01fd0a70f7afddd616b5",
+  "script_sha256": "819aff0e4f34d46d596e0b5a3d4405505b6a6173cb844db404d38af67f8fccf2",
   "requirements": "Python with locked Pillow==13.0.0. Supply independently verified original GitHub artifact ZIP SHA-256 pins. Source commit is declared by the caller and should be tied to verified workflow run provenance separately.",
-  "unit_test_methods": 4,
+  "unit_test_methods": 5,
   "cases": [
     {
       "source_commit": "b9a8624e761796c0c844db3cab5dafdcbe42fcee",
@@ -15,7 +15,7 @@
         "android": 18042589975,
         "ios": 18046216634
       },
-      "receipt_sha256": "4408e0da369be304815bdfe246d1f121a7d1c44a754213ada01c3b316b1c27ed",
+      "receipt_sha256": "56cceb0597007a9bdc7c80a92565cf9dd5cb1c26374797800bf88deb030448e5",
       "actual_navigation_frame_metrics_matched_prior": 24,
       "actual_separate_ios_home_hash_matched_prior": true,
       "receipt": {
@@ -38,6 +38,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "runtime_receipt_sha256": "cef010886836645d31cb3227d7fea88883beab2420b47f3b7453030b207c765e",
           "navigation_frames": [
@@ -147,6 +148,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "runtime_receipt_sha256": "2f4e3e5ac7dbba6b9a0f52ed480906c9df15f3e88f4b05e08a36ff609af208ea",
           "navigation_frames": [
@@ -411,6 +413,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "home_receipt_sha256": "46231528e98313e7a365f34cd19e885f020beaf5f147d2f309b0cbc5634e77de",
           "navigation_receipt_sha256": "313f5dc33f3e9667f60ece4f79d2bdf262a1a9aefb510ad1679e1a06b3e2f7c0",
@@ -544,7 +547,8 @@
         "stage_sha256": "e9c5c6bc826fa71bd2f6c804e97aa4d3122f143100338ddf5b24a243d3bfac5f",
         "verified_navigation_frames": 24,
         "verified_separate_ios_home_frame": true
-      }
+      },
+      "previous_reviewer_receipt_sha256": "4408e0da369be304815bdfe246d1f121a7d1c44a754213ada01c3b316b1c27ed"
     },
     {
       "source_commit": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
@@ -554,7 +558,7 @@
         "android": 18051446165,
         "ios": 18049958667
       },
-      "receipt_sha256": "fcc8b3b510aa8a2fa5e741b7f8fe42cc9df6dedcd8aa9f75d7b268dcdfd7702f",
+      "receipt_sha256": "f3230f12053f6ac16db56c49c67ed3b3990534449ee30192592b6e522599a181",
       "actual_navigation_frame_metrics_matched_prior": 24,
       "actual_separate_ios_home_hash_matched_prior": true,
       "receipt": {
@@ -577,6 +581,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "runtime_receipt_sha256": "65b83225dfd71fd055661921dfbef3c11de2cb17f7c331c43519aaaea54d05f4",
           "navigation_frames": [
@@ -686,6 +691,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "runtime_receipt_sha256": "a16e30c404a451553ed067e2ec7464ccb65836dd7c35dc205730eab7ea3d153d",
           "navigation_frames": [
@@ -950,6 +956,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "home_receipt_sha256": "a498f9fe2ed28e9b06e2b82b86f75267a599a63126e89e386df2a7e79265eef5",
           "navigation_receipt_sha256": "574e70f9d20997b6665d28509047ebf30721e0aa043b86140ac04011daf39a9d",
@@ -1083,7 +1090,8 @@
         "stage_sha256": "0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53",
         "verified_navigation_frames": 24,
         "verified_separate_ios_home_frame": true
-      }
+      },
+      "previous_reviewer_receipt_sha256": "fcc8b3b510aa8a2fa5e741b7f8fe42cc9df6dedcd8aa9f75d7b268dcdfd7702f"
     },
     {
       "source_commit": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
@@ -1093,7 +1101,7 @@
         "android": 18053605881,
         "ios": 18054305801
       },
-      "receipt_sha256": "0e87883e364a45189f396df8a9b7ddba780c81d63760041434ce477da522332c",
+      "receipt_sha256": "79bd74e16563eca6493d4ce6642a91c843d7606dc5acdad4a0c076ab87a166f0",
       "actual_navigation_frame_metrics_matched_prior": 24,
       "actual_separate_ios_home_hash_matched_prior": true,
       "receipt": {
@@ -1116,6 +1124,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "runtime_receipt_sha256": "3dfd2da4f7f1a26391faeaab9526aa199dfaa7e55a0cd0289c94ce943a65f714",
           "navigation_frames": [
@@ -1225,6 +1234,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "runtime_receipt_sha256": "8e8f2937a4547237a1d544f010b6dbcf35c4503c7bd8a46a8a37bd47cbe07dbd",
           "navigation_frames": [
@@ -1489,6 +1499,7 @@
             }
           },
           "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
           "compiled_binary_not_available_for_metadata_reparse": true,
           "home_receipt_sha256": "52e743aadf2616b438c82c5c39cec9f33ff4faaaad946604ac323253cc4e9f6a",
           "navigation_receipt_sha256": "c27aaa84c6282712de67860175a2e337b5dd5dc62b1a5f6dd51ea3f1fc368a7c",
@@ -1622,9 +1633,11 @@
         "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
         "verified_navigation_frames": 24,
         "verified_separate_ios_home_frame": true
-      }
+      },
+      "previous_reviewer_receipt_sha256": "0e87883e364a45189f396df8a9b7ddba780c81d63760041434ce477da522332c"
     }
   ],
   "total_actual_navigation_frames_with_prior_metric_match": 72,
-  "separate_ios_home_hashes_matched": 3
+  "separate_ios_home_hashes_matched": 3,
+  "compiled_policy_consistency_extension": "If the new compiled package metadata field is present, verify exact policy claim consistency, including expected Android permission set and exported inventory, iOS simulator/privacy metadata and Windows header bit/boolean relationships. Binary decoder results are not independently recomputed because binaries are not present in receipt ZIPs. The historical three sets omit this field and have null consistency. This backwards-compatible revision reproduced all72 prior frame metrics and three home hashes again."
 }

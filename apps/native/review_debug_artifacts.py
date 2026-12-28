@@ -85,6 +85,55 @@ def read_json(archive,name):
     return result,digest(raw)
 
 
+def check_compiled_policy_receipt(platform, policy):
+    """Check claims in a compiled metadata receipt, never reparse unavailable binaries."""
+    require(type(policy) is dict,"invalid compiled package policy receipt")
+    app_id="org.quantai.research.preview"
+    def pin(key):
+        require(isinstance(policy.get(key),str) and HEX.fullmatch(policy[key]),
+                "missing compiled metadata digest: "+key)
+    if platform=="android":
+        for key in ("binary_manifest_sha256","decoded_manifest_sha256","decoder_launcher_sha256"):
+            pin(key)
+        require(policy.get("package")==app_id and policy.get("min_sdk")==26 and policy.get("target_sdk")==37
+                and policy.get("permissions")==["android.permission.INTERNET",app_id+".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"]
+                and policy.get("self_receiver_permission_protection")=="signature"
+                and policy.get("backup_allowed") is False and policy.get("cleartext_allowed") is False,
+                "compiled Android policy receipt is inconsistent")
+        inventory=policy.get("component_inventory")
+        exported=policy.get("exported_components")
+        require(type(inventory) is list and type(exported) is list and all(type(x) is dict for x in inventory+exported),
+                "invalid Android component inventory")
+        require([x for x in inventory if x.get("exported") is True]==exported
+                and all(x.get("exported") is False for x in inventory if x.get("type")=="provider")
+                and sum(x.get("type")=="activity" and x.get("name")==app_id+".MainActivity" for x in exported)==1,
+                "inconsistent Android exported-component receipt")
+        for x in exported:
+            require((x.get("type")=="activity" and x.get("name")==app_id+".MainActivity")
+                    or (x.get("type")=="receiver" and x.get("name")=="androidx.profileinstaller.ProfileInstallReceiver"
+                        and x.get("permission")=="android.permission.DUMP"),
+                    "unexpected Android exported component in receipt")
+    elif platform=="ios":
+        pin("info_plist_sha256")
+        require(policy.get("bundle_identifier")==app_id and policy.get("display_name")=="QuantAI Research"
+                and policy.get("platform")=="iPhoneSimulator" and policy.get("usage_description_keys")==[]
+                and policy.get("transport_security_exceptions") is False and policy.get("background_modes")==[]
+                and policy.get("custom_url_types")==[] and policy.get("file_sharing") is False
+                and policy.get("opening_documents_in_place") is False,"compiled iOS policy receipt is inconsistent")
+    elif platform=="windows":
+        value=policy.get("dll_characteristics_hex")
+        require(type(value) is str and re.fullmatch(r"0x[0-9a-f]{4}",value) is not None
+                and policy.get("machine")=="x86_64" and policy.get("optional_header")=="PE32+",
+                "invalid Windows PE metadata receipt")
+        bits=int(value,16)
+        require(bits&0x40 and bits&0x100,"Windows policy receipt lacks required flags")
+        for name,flag in (("dynamic_base",0x40),("nx_compatible",0x100),("high_entropy_va",0x20),("guard_cf_flag",0x4000)):
+            require(policy.get(name) is bool(bits&flag),"inconsistent PE characteristics flag: "+name)
+    else:
+        raise ValueError("unknown compiled package platform")
+    return {"consistent_with_declared_gate":True,"binary_metadata_independently_reparsed":False}
+
+
 def verify_build(archive,platform):
     build,sha=read_json(archive,"quantai-native-debug.json")
     require(build.get("schema")=="quantai-native-debug-build-v1" and build.get("platform")==platform
@@ -99,8 +148,10 @@ def verify_build(archive,platform):
     if platform in ("ios","android"):
         require(type(result.get("exact_frontend_files")) is int and result["exact_frontend_files"]>0,
                 "missing compiled frontend file count")
+    policy=check_compiled_policy_receipt(platform,result["compiled_package_policy"]) if "compiled_package_policy" in result else None
     return {"build_receipt_sha256":sha,"build_receipt":build,
             "compiled_policy_receipt_present":"compiled_package_policy" in result,
+            "compiled_policy_receipt_consistency":policy,
             "compiled_binary_not_available_for_metadata_reparse":True}
 
 

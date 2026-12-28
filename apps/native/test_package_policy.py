@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
+import json
 import plistlib
 import subprocess
 import tempfile
@@ -9,6 +12,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+import binary_receipt
 from package_policy import (
     APP_ID,
     MAX_METADATA,
@@ -176,6 +180,49 @@ class CompiledPEPolicyTests(unittest.TestCase):
                 with self.subTest(data_len=len(raw)),self.assertRaises(ValueError):
                     p.write_bytes(raw)
                     review_pe(p)
+
+
+class BinaryReceiptIntegrationTests(unittest.TestCase):
+    def fixture(self,directory):
+        root=Path(directory)
+        staged=root/"stage-receipt.json"
+        staged.write_text(json.dumps({"sha256":"a"*64,"files":{}}))
+        return root,staged,root/"receipt.json"
+
+    def test_android_decoder_required_and_policy_failure_never_writes_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,staged,out=self.fixture(directory)
+            argv=["binary_receipt","--platform","android","--path",str(root/"test.apk"),"--out",str(out)]
+            with patch.object(binary_receipt,"RECEIPT",staged),patch.object(binary_receipt,"inventory",return_value={}):
+                with patch("sys.argv",argv),contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit) as err:
+                    binary_receipt.main()
+                self.assertEqual(err.exception.code,2)
+                self.assertFalse(out.exists())
+                with patch("sys.argv",argv+["--apkanalyzer",str(root/"apkanalyzer")]),patch.object(binary_receipt,"check_apk",return_value={"bytes":12,"sha256":"b"*64}),patch.object(binary_receipt,"review_apk",side_effect=ValueError("policy refused")),self.assertRaises(ValueError):
+                    binary_receipt.main()
+                self.assertFalse(out.exists())
+
+    def test_success_receipt_contains_actual_metadata_result_and_checks_binary_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,staged,out=self.fixture(directory)
+            argv=["binary_receipt","--platform","windows","--path",str(root/"test.exe"),"--out",str(out)]
+            before={"bytes":12,"sha256":"b"*64}
+            policy={"dynamic_base":True,"nx_compatible":True}
+            with patch.object(binary_receipt,"RECEIPT",staged),patch.object(binary_receipt,"inventory",return_value={}),patch("sys.argv",argv),patch.object(binary_receipt,"check_windows",side_effect=lambda _:dict(before)),patch.object(binary_receipt,"review_pe",return_value=policy):
+                with patch.object(binary_receipt,"sha_file",return_value={"bytes":12,"sha256":"c"*64}),self.assertRaises(ValueError):
+                    binary_receipt.main()
+                self.assertFalse(out.exists())
+                with patch.object(binary_receipt,"sha_file",return_value=before),contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(binary_receipt.main(),0)
+                self.assertEqual(json.loads(out.read_text())["result"]["compiled_package_policy"],policy)
+
+    def test_ios_policy_refusal_never_writes_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,staged,out=self.fixture(directory)
+            argv=["binary_receipt","--platform","ios","--path",str(root/"App.app"),"--out",str(out)]
+            with patch.object(binary_receipt,"RECEIPT",staged),patch.object(binary_receipt,"inventory",return_value={}),patch("sys.argv",argv),patch.object(binary_receipt,"check_ios",return_value={"executable":{"bytes":12,"sha256":"b"*64}}),patch.object(binary_receipt,"review_ios",side_effect=ValueError("plist refused")),self.assertRaises(ValueError):
+                binary_receipt.main()
+            self.assertFalse(out.exists())
 
 
 if __name__=="__main__":

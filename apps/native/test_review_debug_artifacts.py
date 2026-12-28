@@ -10,7 +10,14 @@ import zipfile
 from pathlib import Path
 
 from PIL import Image
-from review_debug_artifacts import mobile_pixels, pinned_zip, read_json, read_png, windows_pixels
+from review_debug_artifacts import (
+    check_compiled_policy_receipt,
+    mobile_pixels,
+    pinned_zip,
+    read_json,
+    read_png,
+    windows_pixels,
+)
 
 
 class ArtifactReviewTests(unittest.TestCase):
@@ -61,6 +68,31 @@ class ArtifactReviewTests(unittest.TestCase):
                         z.writestr("receipt.json",raw)
                     with pinned_zip(p,hashlib.sha256(p.read_bytes()).hexdigest()) as z,self.assertRaises(ValueError):
                         read_json(z,"receipt.json")
+
+    def test_compiled_metadata_claim_consistency_is_not_binary_reparse(self):
+        app_id="org.quantai.research.preview"
+        launcher={"type":"activity","name":app_id+".MainActivity","exported":True}
+        provider={"type":"provider","name":app_id+".Provider","exported":False}
+        android={"binary_manifest_sha256":"a"*64,"decoded_manifest_sha256":"b"*64,"decoder_launcher_sha256":"c"*64,
+                 "package":app_id,"min_sdk":26,"target_sdk":37,
+                 "permissions":["android.permission.INTERNET",app_id+".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"],
+                 "self_receiver_permission_protection":"signature","backup_allowed":False,"cleartext_allowed":False,
+                 "component_inventory":[launcher,provider],"exported_components":[launcher]}
+        ios={"info_plist_sha256":"d"*64,"bundle_identifier":app_id,"display_name":"QuantAI Research",
+             "platform":"iPhoneSimulator","usage_description_keys":[],"transport_security_exceptions":False,
+             "background_modes":[],"custom_url_types":[],"file_sharing":False,"opening_documents_in_place":False}
+        pe={"machine":"x86_64","optional_header":"PE32+","dll_characteristics_hex":"0x0160",
+            "dynamic_base":True,"nx_compatible":True,"high_entropy_va":True,"guard_cf_flag":False}
+        for platform,value in (("android",android),("ios",ios),("windows",pe)):
+            self.assertEqual(check_compiled_policy_receipt(platform,value),
+                             {"consistent_with_declared_gate":True,"binary_metadata_independently_reparsed":False})
+        for platform,value in (("android",{**android,"cleartext_allowed":True}),
+                               ("android",{**android,"exported_components":[launcher,provider]}),
+                               ("ios",{**ios,"transport_security_exceptions":True}),
+                               ("windows",{**pe,"nx_compatible":False}),
+                               ("windows",{**pe,"dll_characteristics_hex":"0x0040"})):
+            with self.subTest(platform=platform),self.assertRaises(ValueError):
+                check_compiled_policy_receipt(platform,value)
 
     def test_image_pin_dimensions_and_nonblank_gate(self):
         image=Image.new("RGB",(320,480),(5,9,12))
