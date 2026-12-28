@@ -97,3 +97,12 @@ reload. Only synthetic local files and debug receipts/screenshots are involved. 
 flags apply to the CI child process only and are never in the release app config. A screenshot
 text check is not an iOS route-navigation test; the Windows smoke does not observe errors before
 CDP attachment. Neither is an actual physical-device, signing/store, legal or financial validity claim.
+
+The first Windows native launch smoke reported no matching WebView2 target after 90s,
+with no route checks. The build succeeded; the runtime did not pass. The local-only
+desktop generator now omits a `devUrl` entirely. Debug-only synthetic-CI tracing records
+native setup/page-load events and sanitized loopback CDP target classes so a missing
+connection can be distinguished from wrong origin, invalid navigation or a real render
+failure. It does not change the content security policy, bridge permissions, release
+config or navigation pass requirements. See the exact receipt and failure above in
+`reports/native_hosted_debug_evidence.json` and `reports/native_debug_build_gate.md`.

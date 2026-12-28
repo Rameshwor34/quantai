@@ -89,5 +89,35 @@
       "org.quantai.research.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
     ],
     "interpretation": "Later normal official-repository build succeeded after earlier HTTP 429. No alternate mirror or dependency substitution. Exact stage asset comparison; neither binary delivery nor native launch."
+  },
+  "windows_runtime_followup": {
+    "review_revision": "372173d7a6f2066291d7b9ff3f887146137edec5",
+    "run_id": 52232470190,
+    "job_id": 161525213742,
+    "artifact_id": 18025216664,
+    "artifact_zip_sha256": "18d6988202183bc5a2d4731192ac1bfa5bed905f3574e72fa9faba533fd5b2a7",
+    "binary_receipt_sha256": "75dd909e4807d3a8e7e7a471ac4df378d0ad552fca5081bf5a952af9b0f86f72",
+    "binary_receipt": {
+      "schema": "quantai-native-debug-build-v1",
+      "platform": "windows",
+      "stage_sha256": "e1e82c0c7bb03966d245fb91dcbaf94aa317d2a49b89bd4205648aed893bb58b",
+      "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+      "result": {
+        "bytes": 16962048,
+        "sha256": "de27d8850994d42fea34c29e77bf2638160e13b57c256a7d0a5065e9d37d0be0",
+        "frontend_stage_verified_before_compile": true,
+        "embedded_assets_not_extracted": true
+      }
+    },
+    "runtime_receipt_sha256": "33e212d842f38e80294e2baed193dce797db8378a31cbc00f8430177c856dd29",
+    "runtime_receipt": {
+      "schema": "quantai-windows-runtime-smoke-v1",
+      "passed": false,
+      "checks": [],
+      "error": "no QuantAI local WebView2 target after bounded startup wait"
+    },
+    "checkout_cargo_lock_sha256": "62514477c5322fbc64ac04ab0e269eab0d8cae1878fe1da95b598c008e12babc",
+    "cargo_lock_lf_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
+    "interpretation": "Compilation succeeded. Native WebView2 launch smoke did not attach within 90 seconds; no route was checked. Failure is not proof of a black screen or a route bug, nor proof of a render. Cargo.lock checkout uses CRLF; normalizing only CRLF to LF exactly matches the tracked pinned lock."
   }
 }

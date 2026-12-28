@@ -44,7 +44,7 @@ def check_local_config(config: dict, ios: bool = False) -> None:
 
 
 def check_desktop_config(config: dict, capabilities: dict) -> None:
-    require(config["identifier"] == APP_ID and config["build"] == {"frontendDist":"../web","devUrl":"http://localhost:3000"},
+    require(config["identifier"] == APP_ID and config["build"] == {"frontendDist":"../web"},
             "desktop preview is not bound to the local stage")
     require(config["bundle"]["active"] is False and capabilities["permissions"] == []
             and capabilities.get("windows") == ["main"] and "remote" not in capabilities

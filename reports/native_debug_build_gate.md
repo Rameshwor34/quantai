@@ -17,7 +17,7 @@ Source basis: [Capacitor Android](https://capacitorjs.com/docs/android), [Capaci
 No Android SDK names are fabricated or locally aliased; the job checks for the official runner-installed `android-37.0` or `android-37` platform and lets the official toolchain report the actual compiler result. A missing platform or compiler is a blocker, not a pass.
 
 The pre-existing hosted exact web/browser and native source checks remain prerequisites.
-Matrix jobs fail independently; obsolete same-PR platform jobs cancel rather than duplicating work.
+Matrix jobs fail independently; running native jobs finish, while newer pending candidates may supersede older pending jobs.
 The binary verifier has two additional synthetic unit cases (ZIP entries and PE header),
 plus the four prior source policy cases. These are unit cases, **not compiled app evidence**.
 At commit preparation, the platform-specific compilers were not available on the local cloud
@@ -78,3 +78,31 @@ These builds occurred on successive review revisions, not a single all-platform 
 and none establishes installation, physical-device navigation or store release readiness.
 Running native platform jobs are allowed to finish when a later commit arrives; new
 pending jobs may supersede other pending candidates, to limit duplicate compilation.
+
+## Windows compile succeeded; actual runtime gate failed — 05:43 UTC
+
+[Windows job 161525213742](https://github.com/Rameshwor34/quantai/actions/runs/52232470190/job/161525213742)
+compiled a 16,962,048-byte debug executable (SHA-256
+`de27d8850994d42fea34c29e77bf2638160e13b57c256a7d0a5065e9d37d0be0`). The runner
+started the process but could not find the expected local WebView2 target during the
+bounded startup wait. The independently retrieved artifact ZIP matched the published
+SHA-256 `18d6988202183bc5a2d4731192ac1bfa5bed905f3574e72fa9faba533fd5b2a7`; its
+runtime receipt is explicitly failed, with zero route checks and no screenshot. Its
+Cargo lock matches the tracked exact lock after CRLF-to-LF normalization; both raw
+digests are retained. Do not diagnose a blank native UI, nor claim it rendered, without
+an observed target. The web smoke and native compiler result remain separate gates.
+
+The next candidate removes the unnecessary desktop development-server URL; only local
+staged assets are configured. The pinned Tauri 2.13.1 resolver already supports
+`/path/index.html` for exported directory routes, so no speculative replacement router
+is added. The smoke now reports whether its isolated loopback CDP endpoint responded,
+what type of target was returned, and opted-in debug CI process page-load milestones
+without URL query strings or debugger connection details. A direct loopback opener
+avoids inherited HTTP proxies. Trace messages compile into debug builds only, require
+both CI and a dedicated trace environment flag, and do not grant any bridge capabilities.
+The exact prior failure remains unchanged. New native runtime success must be observed
+in hosted CI, not inferred from local config/diagnostic unit tests.
+
+References: [Tauri config](https://v2.tauri.app/reference/config/), [Tauri 2.13.1 asset resolver](https://docs.rs/crate/tauri/latest/source/src/manager/mod.rs),
+[official Microsoft WebView2 debugging](https://learn.microsoft.com/en-us/microsoft-edge/webview2/how-to/debug-visual-studio-code),
+[Playwright WebView2](https://playwright.dev/python/docs/webview2).

@@ -14,12 +14,30 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.async_api import async_playwright
+LOCAL_HOST = "tauri.localhost"
 
 
 def require(ok, reason):
     if not ok:
         raise AssertionError(reason)
+
+
+def describe_targets(targets):
+    """Keep target classes only; no titles, IDs, query strings or debugger URLs."""
+    require(isinstance(targets,list),"unexpected WebView2 target response")
+    rows=[]
+    for t in targets:
+        require(isinstance(t,dict),"unexpected WebView2 target entry")
+        u=urlsplit(t.get("url",""))
+        rows.append({"type":str(t.get("type","unknown"))[:30],"scheme":u.scheme,
+                     "origin":"quantai-local" if u.hostname==LOCAL_HOST else "loopback" if u.hostname in ("localhost","127.0.0.1") else "other",
+                     "local_path":u.path[:100] if u.hostname==LOCAL_HOST else None})
+    return rows
+
+
+def native_trace(log):
+    """Only explicitly opt-in native trace lines, not arbitrary child environment/logs."""
+    return [line[:200] for line in log.read_text(encoding="utf-8",errors="replace").splitlines() if line.startswith("QUANTAI_CI ")][-20:]
 
 
 def free_loopback_port():
@@ -43,28 +61,38 @@ async def verify(page, route, heading, out, label):
 
 async def run(exe: Path, out: Path):
     require(os.name=="nt" and os.environ.get("CI"),"native runtime smoke is restricted to a Windows CI preview runner")
+    from playwright.async_api import async_playwright
+
     env={**os.environ}
     port=free_loopback_port()
     endpoint=f"http://127.0.0.1:{port}"
-    with tempfile.TemporaryDirectory(prefix="quantai-webview-ci-") as temp:
+    with tempfile.TemporaryDirectory(prefix="quantai-webview-ci-",ignore_cleanup_errors=True) as temp:
         # Temporary isolated profile and localhost-only CDP, set for this child process only.
+        env["QUANTAI_NATIVE_CI_TRACE"]="1"
         env["WEBVIEW2_USER_DATA_FOLDER"]=str(Path(temp)/"profile")
         env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"]=f"--remote-debugging-port={port} --remote-debugging-address=127.0.0.1"
         log=Path(temp)/"launch.log"
         with log.open("wb") as stream:
             process=subprocess.Popen([str(exe.resolve())],env=env,stdout=stream,stderr=subprocess.STDOUT,cwd=exe.resolve().parent)
             checks=[]
+            diagnostics={"endpoint_responses":0,"last_target_classes":[],"last_endpoint_error":None}
+            result={"schema":"quantai-windows-runtime-smoke-v1","passed":False,"checks":checks,"diagnostics":diagnostics}
+            # No inherited HTTP proxy for a local debugging endpoint.
+            opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
             try:
                 started=time.monotonic()
                 while time.monotonic()-started<90:
                     require(process.poll() is None,"native executable exited before WebView2 became available")
                     try:
-                        with urllib.request.urlopen(endpoint+"/json/list",timeout=2) as response:  # noqa: S310 - explicit loopback
+                        with opener.open(endpoint+"/json/list",timeout=2) as response:  # noqa: S310 - explicit loopback
                             targets=json.load(response)
-                        if any(urlsplit(t.get("url","")).hostname=="tauri.localhost" for t in targets):
+                        diagnostics["endpoint_responses"]+=1
+                        diagnostics["last_target_classes"]=describe_targets(targets)
+                        diagnostics["last_endpoint_error"]=None
+                        if any(t["origin"]=="quantai-local" for t in diagnostics["last_target_classes"]):
                             break
-                    except (OSError,ValueError):
-                        pass
+                    except (OSError,ValueError) as e:
+                        diagnostics["last_endpoint_error"]=type(e).__name__
                     await asyncio.sleep(.6)
                 else:
                     raise RuntimeError("no QuantAI local WebView2 target after bounded startup wait")
@@ -101,13 +129,14 @@ async def run(exe: Path, out: Path):
                         await page.get_by_text("No completed project.",exact=False).wait_for(timeout=10000)
                         require(not errors,"WebView2 post-attach JavaScript error")
                         require(not external,"native preview attempted non-local HTTP request")
-                        return {"schema":"quantai-windows-runtime-smoke-v1","passed":True,"checks":checks,"generated_workflows":2,"nonlocal_http_requests":0,
-                                "scope":"CI debug WebView2 app, locally staged synthetic inputs; no physical-device or signed release claim. Errors prior to CDP attachment are not observed."}
+                        result.update(passed=True,generated_workflows=2,nonlocal_http_requests=0,
+                                      scope="CI debug WebView2 app, locally staged synthetic inputs; no physical-device or signed release claim. JavaScript errors prior to CDP attachment are not observed.")
                     finally:
                         await browser.close()
             except Exception as e:
-                return {"schema":"quantai-windows-runtime-smoke-v1","passed":False,"checks":checks,"error":str(e)[:1500]}
+                result.update(passed=False,error=str(e)[:1500])
             finally:
+                diagnostics["process_returncode_before_cleanup"]=process.poll()
                 if process.poll() is None:
                     # Only this ephemeral preview's child process tree.
                     subprocess.run(["taskkill","/PID",str(process.pid),"/T","/F"],capture_output=True,check=False)
@@ -115,6 +144,11 @@ async def run(exe: Path, out: Path):
                         process.wait(timeout=10)
                     except subprocess.TimeoutExpired:
                         process.kill()
+                        process.wait(timeout=10)
+            diagnostics["process_returncode_after_cleanup"]=process.poll()
+            stream.flush()
+        diagnostics["native_trace"]=native_trace(log)
+        return result
 
 
 def main():

@@ -8,7 +8,7 @@ from preflight import APP_ID, EXPECTED_CSP, check_desktop_config, check_local_co
 class NativePolicyCases(unittest.TestCase):
     def setUp(self):
         self.mobile = {"appId":APP_ID,"appName":"QuantAI Research","webDir":"web"}
-        self.desktop = {"identifier":APP_ID,"build":{"frontendDist":"../web","devUrl":"http://localhost:3000"},
+        self.desktop = {"identifier":APP_ID,"build":{"frontendDist":"../web"},
                         "app":{"windows":[],"security":{"csp":EXPECTED_CSP}},"bundle":{"active":False}}
         self.capabilities = {"permissions":[],"windows":["main"]}
 
@@ -41,9 +41,10 @@ class NativePolicyCases(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_desktop_config(config,self.capabilities)
         config=copy.deepcopy(self.desktop)
-        config["build"]["devUrl"]="https://example.invalid"
-        with self.assertRaises(ValueError):
-            check_desktop_config(config,self.capabilities)
+        for url in ("https://example.invalid", "http://localhost:3000"):
+            config["build"]["devUrl"]=url
+            with self.subTest(url=url),self.assertRaises(ValueError):
+                check_desktop_config(config,self.capabilities)
         config=copy.deepcopy(self.desktop)
         config["plugins"]={"opener":{}}
         with self.assertRaises(ValueError):
@@ -105,3 +106,29 @@ class NativeRuntimeMarkerCases(unittest.TestCase):
         self.assertEqual(markers(["QuantAI Research", "Loading", "Open"]),
                          {"research_heading":False,"browse_or_lab":False})
         self.assertFalse(all(markers(["From research to reproducible evidence"]).values()))
+
+
+class WindowsRuntimeDiagnosticCases(unittest.TestCase):
+    def test_diagnostic_discloses_no_query_or_debugger_connection(self):
+        from windows_runtime_smoke import describe_targets
+        targets=[{"url":"http://tauri.localhost/demo-tour/?secret=private#private","type":"page","title":"PRIVATE","webSocketDebuggerUrl":"ws://127.0.0.1:1/private"},
+                 {"url":"http://localhost:3000/?secret=private","type":"page"},
+                 {"url":"https://example.invalid/private?secret=private","type":"page"}]
+        rows=describe_targets(targets)
+        self.assertEqual([row["origin"] for row in rows],["quantai-local","loopback","other"])
+        self.assertEqual(rows[0]["local_path"],"/demo-tour/")
+        self.assertIsNone(rows[1]["local_path"])
+        self.assertIsNone(rows[2]["local_path"])
+        self.assertNotIn("private",str(rows).lower())
+        with self.assertRaises(AssertionError):
+            describe_targets({"not":"a list"})
+
+    def test_native_trace_only_explicit_ci_markers(self):
+        import tempfile
+        from pathlib import Path
+
+        from windows_runtime_smoke import native_trace
+        with tempfile.TemporaryDirectory() as tmp:
+            log=Path(tmp)/"launch.log"
+            log.write_text("private stray stdout\nQUANTAI_CI native-start\nQUANTAI_CI native-setup\nprivate stderr\n",encoding="utf-8")
+            self.assertEqual(native_trace(log),["QUANTAI_CI native-start","QUANTAI_CI native-setup"])

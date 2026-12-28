@@ -75,13 +75,33 @@ function desktop(){
   run(process.execPath,[tauri,'init','--ci','--app-name','QuantAI Research Preview','--window-title','QuantAI Research','--frontend-dist','../web','--dev-url','http://localhost:3000','--before-dev-command','','--before-build-command','']);
   const cfg=json('src-tauri/tauri.conf.json');
   cfg.identifier='org.quantai.research.preview';
+  // The preview must never depend on a running development web server.
+  delete cfg.build.devUrl;
   const window=cfg.app.windows[0];Object.assign(window,{width:1100,height:760,minWidth:390,minHeight:640});
   // Static research client only. Local resource requests; no remote API or privileged commands.
   cfg.app.security.csp="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
   cfg.bundle.active=false; // This is an unsigned developer preview, not a distributable release.
   put('src-tauri/tauri.conf.json',cfg);
   const caps=json('src-tauri/capabilities/default.json');caps.permissions=[];caps.description='No native bridge capabilities in the research-only preview';put('src-tauri/capabilities/default.json',caps);
-  writeFileSync(path.join(here,'src-tauri/src/lib.rs'),'#[cfg_attr(mobile, tauri::mobile_entry_point)]\npub fn run() {\n  tauri::Builder::default().run(tauri::generate_context!()).expect("error while building QuantAI Research preview");\n}\n');
+  writeFileSync(path.join(here,'src-tauri/src/lib.rs'),`#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+  let builder = tauri::Builder::default();
+  // Trace only isolated synthetic CI launches; never log queries, user data, or release activity.
+  #[cfg(debug_assertions)]
+  let builder = if std::env::var_os("CI").is_some() && std::env::var_os("QUANTAI_NATIVE_CI_TRACE").is_some() {
+    eprintln!("QUANTAI_CI native-start");
+    builder.setup(|_| {
+      eprintln!("QUANTAI_CI native-setup");
+      Ok(())
+    }).on_page_load(|_, payload| {
+      let url = payload.url();
+      let local = matches!(url.host_str(), Some("tauri.localhost") | Some("localhost"));
+      eprintln!("QUANTAI_CI page-load {:?} scheme={} local={} path={}", payload.event(), url.scheme(), local, if local { url.path() } else { "[omitted]" });
+    })
+  } else { builder };
+  builder.run(tauri::generate_context!()).expect("error while building QuantAI Research preview");
+}
+`);
   const cargo=path.join(here,'src-tauri/Cargo.toml');
   const template=readFileSync(cargo,'utf8');
   writeFileSync(cargo,template.replace('name = "app"','name = "quantai-research-preview"').replace('description = "A Tauri App"','description = "QuantAI research-only local preview"').replace('authors = ["you"]','authors = []').replace('version = "2.8.1"','version = "=2.8.1"').replace('version = "2.13.1"','version = "=2.13.1"').replace(/^tauri-plugin-log = .*\n/m,'').replace(/^log = .*\n/m,''));
