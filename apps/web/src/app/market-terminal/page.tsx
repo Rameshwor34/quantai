@@ -40,10 +40,12 @@ export default function MarketTerminal(){
   }catch(e){if(n===generation.current)setError(e instanceof Error?e.message:"Import failed.");}
   finally{if(n===generation.current)setBusy(false);}
  }
- return <main id="market-terminal-workspace" className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
-  <section className="rounded-xl border border-risk/30 bg-ink-850 p-4 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-2"><Badge tone="amber">Read-only · no live feed</Badge><span className="text-xs font-semibold uppercase tracking-widest text-risk">Market intelligence / replay</span></div>
-   <h1 className="mt-3 text-3xl font-semibold text-mist sm:text-4xl">Market Terminal</h1><p className="mt-2 text-sm text-muted">Inspect recorded market observations and their quality, not live quotes.</p>
-   <div className="mt-4 flex flex-wrap gap-2 print:hidden"><Button onClick={demo}>Load generated tape</Button><Button variant="ghost" onClick={reset}>Clear</Button><Link href="/market-intake/" className="min-h-11 rounded border border-white/15 px-3 py-2 text-sm text-mist">Audit OHLCV files</Link></div><p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">Replay a fictional multi-market tape by information time, inspect sequence gaps and stale values, or import an authorized local capture. Nothing is streamed, traded, uploaded or stored by this tool.</p>
+ return <main id="market-terminal-workspace" className="mx-auto max-w-7xl space-y-5 px-4 py-3 sm:px-6 sm:py-6">
+  <section className="rounded-xl border border-risk/30 bg-ink-850 p-3 sm:p-6">
+   <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2"><h1 className="text-2xl font-semibold text-mist sm:text-4xl">Market Terminal</h1><Badge tone="amber">Read-only · no live feed</Badge></div>
+   <div className="mt-2 flex flex-wrap gap-2 print:hidden sm:mt-4"><Button className="min-h-11" onClick={demo}>Load generated tape</Button><Button className="min-h-11" variant="ghost" onClick={reset}>Clear</Button><Link href="/market-intake/" className="min-h-11 rounded border border-white/15 px-3 py-2 text-sm text-mist">Audit OHLCV files</Link></div>
+   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-risk">Market intelligence / replay</p><p className="mt-1 text-sm text-muted">Inspect recorded market observations and their quality, not live quotes.</p>
+   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">Replay a fictional multi-market tape by information time, inspect sequence gaps and stale values, or import an authorized local capture. Nothing is streamed, traded, uploaded or stored by this tool.</p>
   </section>
   <Panel title="1. Evidence clock" subtitle="Replay cutoff uses receipt time; age uses event time. Declared clocks are not source authentication.">
    {!tape?<p className="text-sm text-muted">No tape loaded. All market observations withheld. Load the fictional example or an authorized local JSON tape below.</p>:<>

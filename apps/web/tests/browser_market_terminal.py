@@ -82,11 +82,24 @@ async def run(args, origin):
                 direct = await action.evaluate("""el => {
                     const r=el.getBoundingClientRect(), a=document.querySelector('aside[aria-label="Private local workspace controls"]');
                     const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-                    return {top:r.top,bottom:r.bottom,viewport:innerHeight,scrollY:scrollY,hit:!!hit&&(hit===el||el.contains(hit)),workspaceHeight:a.getBoundingClientRect().height};
+                    return {top:r.top,bottom:r.bottom,height:r.height,viewport:innerHeight,scrollY:scrollY,hit:!!hit&&(hit===el||el.contains(hit)),workspaceHeight:a.getBoundingClientRect().height};
                 }""")
                 record["directEntryGeometry"] = direct
                 assert direct["workspaceHeight"] < 250, "workspace notice monopolizes narrow screen"
                 assert direct["bottom"] <= direct["viewport"] and direct["hit"] and direct["scrollY"] <= 2, direct
+                assert direct["height"] >= 44, "primary touch target is too small"
+                if width == 320:
+                    # A separate adversarial layout state, not a substitute for the real
+                    # direct-entry check above. The failed hosted Chromium 151 run had
+                    # a 198px workspace notice; add 16px of further headroom.
+                    stress = await page.add_style_tag(content='aside[aria-label="Private local workspace controls"]{min-height:214px}')
+                    stressed = await action.evaluate("""el => {
+                        const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+                        return {top:r.top,bottom:r.bottom,viewport:innerHeight,scrollY:scrollY,hit:!!hit&&(hit===el||el.contains(hit))};
+                    }""")
+                    record["expandedNoticeEntryGeometry"] = stressed
+                    assert stressed["bottom"] <= stressed["viewport"] and stressed["hit"] and stressed["scrollY"] <= 2, stressed
+                    await stress.evaluate("el=>el.remove()")
                 await action.click()
                 await page.get_by_text("Fictional generated prices", exact=True).wait_for()
                 btc = page.get_by_role("button", name=re.compile("Bitcoin-style demo"))

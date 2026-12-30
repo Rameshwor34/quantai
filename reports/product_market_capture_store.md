@@ -223,3 +223,34 @@ witness SHA-256 `5f94a015b027e9a5aa90fefc284d3432b2f0d1a79d3a28476a86496aca7cd33
 No test or admission condition is weakened. The [failed hosted run](https://github.com/Rameshwor34/quantai/actions/runs/52812009177)
 remains recorded; it cannot establish browser/native success. The revised job
 requires new end-to-end hosted verification.
+
+## Hosted layout finding: run 52816522328 (December 30, 2026)
+
+The hosted dependency fix worked. The digest-verified parity ZIP
+(`0ce8afe7e9e6264552e9e5e7a530b8084128995421738e30b86610a4802cc0d3`)
+contains all 96 cutoff/clock cases and 288 instrument states; secret scanning and
+the lint/test job passed. A separate hosted scoped-browser ZIP
+(`d8d8eb545f5a443bfae2cbc4d4406e24f3224bb515c450711f5f23a69c61945d`)
+contains 182 navigation records with no reported issues, ten successful workflow
+checks and two of three Market Terminal journeys. The third failed, honestly:
+Chromium 151.0.7922.34 at 320×568 placed the direct-entry primary button at
+y=589–625 with a 198px workspace notice; no hit without scrolling. The 390px and
+desktop journeys passed actual archive import (exact prior SHA), table scrolling
+and loaded automated accessibility checks. Root and native jobs did not run.
+
+The corrective layout keeps the title and read-only badge together, moves the
+primary and secondary actions ahead of descriptive material, and gives both
+buttons a 44px minimum touch target. It does not remove any safety/rights
+information, change the replay algorithm, hide a failed result or weaken the
+existing direct-entry assertion. A separate 320px expanded-notice stress state
+increases the shared notice minimum height to 214px (16px beyond the failed
+hosted observation), then checks a genuine hit with no scrolling before
+restoring the normal layout. Both static builds passed all six Chromium
+152.0.7977.0 journeys with the new assertion and unchanged archive import.
+The exact hosted 151 download was unavailable in the local environment, so
+this is nearby-version testing, not the definitive hosted run. The actual
+geometry and expanded-notice results are in
+`reports/product_market_capture_compact_entry_review.json`; both builds retain
+all 323 historical artifact bytes. The offline-worker and five Python web-quality
+checks also passed. The [failed prior run](https://github.com/Rameshwor34/quantai/actions/runs/52816522328)
+is preserved; hosted Chromium 151 and native packaging must be retested.
