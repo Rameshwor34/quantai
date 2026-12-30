@@ -194,3 +194,32 @@ region, not the document, and ArrowRight moved the scroll position. Actual
 geometry and per-build receipt hashes are preserved in
 `reports/product_market_capture_repair_browser_review.json`. These local results
 do not replace the full hosted job, native builds or accessibility certification.
+
+## Hosted integration finding: run 52812009177 (December 30, 2026)
+
+The repaired commit `8763f10` passed the hosted secret-scan and complete
+lint/test jobs. Three downloaded, digest-verified artifacts independently agree:
+7,847 unit tests and all 26 mandatory leakage tests passed, with one
+policy-admitted optional-generated-graph skip, zero errors/failures. The reported
+PR checkout was `e82af96371a2773523190d952ab1bdb886592737`; 323 committed public
+artifact bytes remained pinned. The archived validation, selection reconciliation
+and skip-policy ZIP SHA-256 values are respectively
+`6fec4e2a2e0f6def80e1e3e0969e206854213097e030bba5617222e89f8ddf37`,
+`2f14756427b4b2ae90ab11645923e2ebfd7ccb4f712fdc41c9590afaa5012236`, and
+`c2ce4613e7b0a162234cc79cf6fd011495a2c63d59a4300df13c9ee324f76a58`.
+These are aggregate JUnit-derived receipts, not independent proof of research
+validity.
+
+The same run's web job passed the Node static suite but failed during Python
+parity import, before actual browser and native verification: the data package
+imports the manifest reader requiring PyYAML, absent in that isolated hosted
+web job. The failure was reproduced in a fresh Python 3.12 virtual environment,
+not just explained from the logs. The workflow now creates a dedicated minimal
+parity environment, installs PyYAML constrained to the existing 6.0.5 project
+pin, checks its dependencies, and executes parity before the costly web build.
+The exact revised workflow block ran in a fresh isolated environment with no
+other research dependencies, returned 96 cases / 288 states and the unchanged
+witness SHA-256 `5f94a015b027e9a5aa90fefc284d3432b2f0d1a79d3a28476a86496aca7cd33d`.
+No test or admission condition is weakened. The [failed hosted run](https://github.com/Rameshwor34/quantai/actions/runs/52812009177)
+remains recorded; it cannot establish browser/native success. The revised job
+requires new end-to-end hosted verification.

@@ -155,6 +155,15 @@ jobs:
           NEXT_PUBLIC_API_BASE: ""
         run: |
           npm ci
+          # The data package imports the manifest reader (PyYAML) even for SQLite replay.
+          # Use the locked project version in an isolated, minimal web-parity environment.
+          python -m venv "$RUNNER_TEMP/quantai-web-parity-venv"
+          "$RUNNER_TEMP/quantai-web-parity-venv/bin/python" -m pip install --constraint ../../requirements-ci-cpu.constraints pyyaml
+          "$RUNNER_TEMP/quantai-web-parity-venv/bin/python" -m pip check
+          node tests/market-capture-parity.cjs --generate "$RUNNER_TEMP/quantai-capture-fictional-input.json"
+          "$RUNNER_TEMP/quantai-web-parity-venv/bin/python" ../../scripts/review_market_capture_parity.py --generated-tapes "$RUNNER_TEMP/quantai-capture-fictional-input.json" --out "$RUNNER_TEMP/quantai-capture-python-replay.json"
+          node tests/market-capture-parity.cjs --check "$RUNNER_TEMP/quantai-capture-python-replay.json" > "$RUNNER_TEMP/quantai-capture-parity.json"
+          cat "$RUNNER_TEMP/quantai-capture-parity.json"
           node tests/offline-worker.cjs
           node tests/extension-web.cjs
           node tests/extension-web-v2.cjs
@@ -235,10 +244,6 @@ jobs:
           node tests/extension-web-v76.cjs
           node tests/extension-web-v77.cjs
           node tests/market-tape.cjs
-          node tests/market-capture-parity.cjs --generate "$RUNNER_TEMP/quantai-capture-fictional-input.json"
-          python ../../scripts/review_market_capture_parity.py --generated-tapes "$RUNNER_TEMP/quantai-capture-fictional-input.json" --out "$RUNNER_TEMP/quantai-capture-python-replay.json"
-          node tests/market-capture-parity.cjs --check "$RUNNER_TEMP/quantai-capture-python-replay.json" > "$RUNNER_TEMP/quantai-capture-parity.json"
-          cat "$RUNNER_TEMP/quantai-capture-parity.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
