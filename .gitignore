@@ -22,6 +22,7 @@ artifacts/
 *.sqlite-wal
 *.sqlite-shm
 *.market-tape.json
+*.market-rights.json
 .quantai-capture-*
 
 # Python

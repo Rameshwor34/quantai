@@ -16,6 +16,8 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
+from quantai.data.market_source_rights import bound_scope, is_bound_scope
+
 SCHEMA = "quantai.market-tape.v1"
 CHAIN_SCHEMA = "quantai-market-capture-chain-v1"
 RECEIPT_SCHEMA = "quantai-market-capture-replay-v1"
@@ -265,7 +267,8 @@ def _verified(conn: sqlite3.Connection, expected_head: str) -> tuple[dict | None
     for number, row in enumerate(rows, 1):
         seq, prev, raw_sha, actual, scope, captured, raw = row
         require(seq == number and prev == head, "broken batch chain")
-        require(scope in RIGHTS and (rights is None or scope == rights), "incompatible rights declaration")
+        require((scope in RIGHTS or is_bound_scope(scope)) and (rights is None or scope == rights),
+                "incompatible rights declaration")
         rights = scope
         capture = stamp(captured)
         require(last_capture is None or capture >= last_capture, "capture clock reverses")
@@ -287,7 +290,8 @@ def _verified(conn: sqlite3.Connection, expected_head: str) -> tuple[dict | None
 
 
 def append(path: Path, raw: bytes, *, expected_raw_sha256: str, expected_head: str,
-           rights_scope: str, captured_at_utc: str) -> dict:
+           rights_scope: str, captured_at_utc: str, rights_record: bytes | None = None,
+           expected_rights_sha256: str | None = None, rights_as_of_utc: str | None = None) -> dict:
     """Atomic compare-and-append. Exact already-stored raw bytes are idempotent
     only when metadata and the caller's current head match.
     """
@@ -298,6 +302,14 @@ def append(path: Path, raw: bytes, *, expected_raw_sha256: str, expected_head: s
     current = parse_tape(raw)
     require(bool(current["events"]) and stamp(current["events"][-1]["receivedUtc"]) <= capture,
             "empty batch or capture before receipt")
+    if rights_scope == RIGHTS[1]:
+        require(type(rights_record) is bytes and type(expected_rights_sha256) is str
+                and type(rights_as_of_utc) is str, "rights or capture require an independent durable rights record")
+        rights_scope = bound_scope(rights_record, expected_rights_sha256, tape=current,
+                                   capture_utc=captured_at_utc, as_of_utc=rights_as_of_utc)
+    else:
+        require(rights_record is None and expected_rights_sha256 is None and rights_as_of_utc is None,
+                "generated scope cannot carry external rights metadata")
     with _open(path, writable=True) as conn:
         tape, rows, head = _verified(conn, expected_head)
         for row in rows:
@@ -375,7 +387,9 @@ def replay_state(tape: dict, cutoff_utc: str) -> list[dict]:
 
 
 def replay(path: Path, *, expected_head: str, cutoff_utc: str,
-           clock: str = "capture_only") -> tuple[dict, bytes | None]:
+           clock: str = "capture_only", rights_record: bytes | None = None,
+           expected_rights_sha256: str | None = None, rights_as_of_utc: str | None = None,
+           require_export_permission: bool = False) -> tuple[dict, bytes | None]:
     """Read-only pinned verification and bounded browser-compatible local tape export.
 
     Default clock uses capture declaration AND row receipt. Retrospective receipt-only
@@ -385,6 +399,21 @@ def replay(path: Path, *, expected_head: str, cutoff_utc: str,
     require(clock in CLOCKS, "unsupported replay clock")
     with _open(path, writable=False) as conn:
         full, rows, head = _verified(conn, expected_head)
+        scope = rows[0][4] if rows else None
+        if scope == RIGHTS[1]:
+            # Legacy external archives have no pinned retention evidence. Preserve
+            # the bytes, but withhold replay rather than invent a rights history.
+            raise ValueError("legacy unbound rights declaration; replay withheld")
+        if is_bound_scope(scope):
+            require(type(rights_record) is bytes and type(expected_rights_sha256) is str
+                    and type(rights_as_of_utc) is str, "replay requires the original pinned rights record")
+            require(full is not None and bound_scope(
+                rights_record, expected_rights_sha256, tape=full, capture_utc=rows[-1][5],
+                as_of_utc=rights_as_of_utc, export=require_export_permission) == scope,
+                "rights record does not match committed archive scope")
+        else:
+            require(rights_record is None and expected_rights_sha256 is None and rights_as_of_utc is None,
+                    "unexpected rights metadata for generated or empty archive")
         admitted = [r for r in rows if clock == "retrospective_declared_receipt" or stamp(r[5]) <= cutoff]
         receipt = {"schema": RECEIPT_SCHEMA, "head_sha256": head, "cutoff_utc": cutoff_utc,
                    "clock": clock, "scope": "local declared capture/receipt only; no live or authenticated evidence",

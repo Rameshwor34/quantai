@@ -21,9 +21,10 @@ from quantai.data.market_capture_store import (  # noqa: E402
     initialize,
     replay,
 )
+from quantai.data.market_source_rights import MAX_RECORD_BYTES, review_rights  # noqa: E402
 
 
-def read_capture(path: Path) -> bytes:
+def read_capture(path: Path, max_bytes: int = MAX_TAPE_BYTES) -> bytes:
     if path.is_symlink() or not path.is_file():
         raise ValueError("source must be a regular non-symlink file")
     flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
@@ -31,8 +32,8 @@ def read_capture(path: Path) -> bytes:
     with os.fdopen(fd, "rb") as f:
         if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
             raise ValueError("source must be a regular file")
-        data = f.read(MAX_TAPE_BYTES + 1)
-    if not 0 < len(data) <= MAX_TAPE_BYTES:
+        data = f.read(max_bytes + 1)
+    if not 0 < len(data) <= max_bytes:
         raise ValueError("source exceeds bounded size")
     return data
 
@@ -74,17 +75,38 @@ def main() -> int:
     check.add_argument("--clock", choices=CLOCKS, default="capture_only")
     check.add_argument("--export-private-tape", type=Path,
                        help="explicitly write exact declared observations to a new local browser-compatible JSON file")
+    for command in (add, check):
+        command.add_argument("--rights-record", type=Path, help="exact local rights metadata; mandatory for external durable capture")
+        command.add_argument("--expected-rights-sha256", help="independently retained rights metadata SHA-256")
+        command.add_argument("--rights-as-of-utc", help="separate declared authority review UTC, not the replay cutoff")
+    rights = commands.add_parser("review-rights", help="review metadata only; connect no feed or store")
+    rights.add_argument("--rights-record", type=Path, required=True)
+    rights.add_argument("--expected-rights-sha256", required=True)
+    rights.add_argument("--rights-as-of-utc", required=True)
     args = parser.parse_args()
     try:
+        metadata = {}
+        if args.command in ("append", "replay", "review-rights"):
+            metadata = {
+                "rights_record": read_capture(args.rights_record, MAX_RECORD_BYTES) if args.rights_record else None,
+                "expected_rights_sha256": args.expected_rights_sha256,
+                "rights_as_of_utc": args.rights_as_of_utc,
+            }
+        if args.command == "review-rights":
+            receipt = review_rights(metadata["rights_record"], metadata["expected_rights_sha256"],
+                                     as_of_utc=metadata["rights_as_of_utc"])
+            print(json.dumps(receipt, sort_keys=True))
+            return 2 if receipt["route"] == "blocked" else 0
         if args.command == "init":
             receipt = initialize(args.db)
         elif args.command == "append":
             receipt = append(args.db, read_capture(args.source), expected_raw_sha256=args.expected_raw_sha256,
                              expected_head=args.expected_head, rights_scope=args.rights_scope,
-                             captured_at_utc=args.captured_at_utc)
+                             captured_at_utc=args.captured_at_utc, **metadata)
         else:
             receipt, data = replay(args.db, expected_head=args.expected_head, cutoff_utc=args.cutoff_utc,
-                                   clock=args.clock)
+                                   clock=args.clock, require_export_permission=args.export_private_tape is not None,
+                                   **metadata)
             if args.export_private_tape is not None:
                 if data is None:
                     raise ValueError("no admitted capture to export")

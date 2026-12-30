@@ -150,7 +150,10 @@ Actual current host, no simultaneous browser workload during final pairing. The
 reproducibility patch maps final optimized source SHA-256
 `55ecb6c35fc0203e12a6cda7dc07ed48ca94e7d985da00c5b2d89685d0495294` to guarded
 prior source SHA-256 `7e0ded9a315768b58309fdf3200086d61837dac0bec16b399ee83169c972db75`.
-To rerun with a trusted local temporary copy (do not overwrite source):
+To rerun the original measured pair, use the exact reviewed pre-rights-admission
+revision `3e27078415b6676b8431855edd11f676a334c920` in a separate local checkout
+(the later rights gate changes the optimized source bytes). In that checkout,
+use a trusted temporary copy (do not overwrite source):
 
 ```bash
 cp src/quantai/data/market_capture_store.py /tmp/market_capture_store.py
