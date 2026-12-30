@@ -35,8 +35,11 @@ def arguments():
     parser.add_argument("--directory-width", type=int, choices=(390,1440), default=1440)
     parser.add_argument("--safe-area-only", action="store_true", help="Only verify synthetic nonzero safe-area geometry and actual directory links")
     parser.add_argument("--offline-only", action="store_true", help="Only verify actual offline document and client click recovery")
+    parser.add_argument("--directory-focus-repeats", type=int, default=0, help="Diagnostic: independent touch-to-keyboard focus journeys (1–40), every failure retained")
     args = parser.parse_args()
-    if sum((args.baseline,args.landing_only,args.safe_area_only,args.offline_only))>1:
+    if not 0 <= args.directory_focus_repeats <= 40:
+        parser.error("directory focus repetitions must be 0–40")
+    if sum((args.baseline,args.landing_only,args.safe_area_only,args.offline_only,bool(args.directory_focus_repeats),bool(args.directory_sequence)))>1:
         parser.error("choose only one targeted test mode")
     if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*", args.base):
         parser.error("base must be an absolute slash-terminated local path")
@@ -264,7 +267,7 @@ async def run(args, origin):
         page = await context.new_page()
         record = {"mode":"touch-keyboard-directory-focus","width":390}
         issues = []
-        await page.add_init_script("""() => {
+        await page.add_init_script("""(() => {
           window.__qaDirectoryEvents=[];
           for (const type of ['pointerdown','pointerup','click','focusin','focusout','keydown','keyup']) {
             document.addEventListener(type,event=>{
@@ -281,9 +284,10 @@ async def run(args, origin):
               if(window.__qaDirectoryEvents.length>40) window.__qaDirectoryEvents.shift();
             },true);
           }
-        }""")
+        })()""")
         try:
             await page.goto(origin + base,wait_until="networkidle")
+            assert await page.evaluate("Array.isArray(window.__qaDirectoryEvents)"), "event trace not installed"
             trigger = page.locator('button[data-directory-trigger="mobile"]')
             await page.get_by_role("button",name="Browse tools",exact=True).wait_for(state="visible")
             before = await page.locator("#content").evaluate("el => el.getBoundingClientRect().top + scrollY")
@@ -301,13 +305,29 @@ async def run(args, origin):
             await page.get_by_role("button",name="Browse tools",exact=True).wait_for(state="visible")
             await page.locator("#mobile-navigation").wait_for(state="hidden")
             await page.wait_for_function("""() => document.querySelector('[data-directory-trigger="mobile"]')?.getAttribute('aria-expanded')==='false'""")
+            touch_events = await page.evaluate("window.__qaDirectoryEvents.slice()")
+            record["touch_events"] = touch_events
+            if sum(e["type"]=="pointerdown" and e["pointerType"]=="touch" and e["target"]=="mobile"
+                   for e in touch_events) != 2:
+                issues.append("touch-trace-missing-two-trigger-presses")
+            # Focus the actual browser page as a physical keyboard would; keep
+            # both document and trigger readiness observable, never synthesize click.
+            await page.bring_to_front()
+            await page.evaluate("window.__qaDirectoryEvents.length=0")
             await trigger.focus()
-            await page.wait_for_function("""() => document.activeElement===document.querySelector('[data-directory-trigger="mobile"]')""")
+            await page.wait_for_function("""() => document.hasFocus()&&document.activeElement===document.querySelector('[data-directory-trigger="mobile"]')""")
             record["keyboard_ready"]=True
             await page.keyboard.press("Space")
             await page.locator("#tool-search").wait_for(state="visible")
             await page.wait_for_function("document.activeElement === document.getElementById('tool-search')")
             record["keyboard_opened"]=True
+            keyboard_events = await page.evaluate("window.__qaDirectoryEvents.slice()")
+            record["keyboard_events"] = keyboard_events
+            if not all(any(e["type"]==typ and e["key"]==" " and e["target"]=="mobile" for e in keyboard_events)
+                       for typ in ("keydown", "keyup")):
+                issues.append("space-key-event-trace-missing")
+            if not any(e["type"]=="click" and e["detail"]==0 and e["target"]=="mobile" for e in keyboard_events):
+                issues.append("keyboard-native-click-trace-missing")
             if await page.locator("#mobile-navigation").evaluate("element => element.scrollTop") != 0:
                 issues.append("directory-did-not-reset-scroll")
             await page.keyboard.press("Escape")
@@ -324,7 +344,8 @@ async def run(args, origin):
                   return {activeId:document.activeElement?.id,activeTag:document.activeElement?.tagName,
                     expanded:t?.getAttribute('aria-expanded'),hidden:d?.hidden,
                     directoryScroll:d?.scrollTop,viewport:{width:innerWidth,height:innerHeight},
-                    scrollY,events:window.__qaDirectoryEvents||[]};
+                    scrollY,documentFocused:document.hasFocus(),traceInstalled:Array.isArray(window.__qaDirectoryEvents),
+                    events:window.__qaDirectoryEvents||[]};
                 }""")
             except Exception as error:
                 record["directory_failure_snapshot_error"]=str(error)[:500]
@@ -419,6 +440,12 @@ async def run(args, origin):
                 await worker(browser,width,subset,True)
             else:
                 await add({"mode":"directory-click"},["direct-heading-baseline-incomplete"])
+            version=browser.version
+            await browser.close()
+            return {"schema":1,"base":base,"chromium":version,"records":records}
+        if args.directory_focus_repeats:
+            for _ in range(args.directory_focus_repeats):
+                await mobile_directory_focus(browser)
             version=browser.version
             await browser.close()
             return {"schema":1,"base":base,"chromium":version,"records":records}

@@ -3,8 +3,10 @@
 This is a bounded **generated** test of the future source adapter boundary, not
 a provider adapter, trading tool, licensed feed, exchange order book, or history
 repair. The previous local-only tape and rights-bound archive remain unchanged:
-the browser cannot presently import this distinct recovery format. The
-rehearsal is deliberately not an external-input or persistence path. Real
+the browser cannot import arbitrary files in this distinct recovery format. A
+separate interactive Market Terminal panel now presents the exact precomputed
+generated Python report at all eleven receipt cutoffs. The rehearsal remains
+deliberately not an external-input or persistence path. Real
 provider integration must implement, document and test its specific protocol
 and rights first; no synthetic identity, independently supplied hash or
 self-declaration authenticates an exchange or grants data rights.
@@ -84,3 +86,33 @@ Audit Q106 stays `partial_evidence_gate`: actual rights-cleared source protocol
 and chronology, executable simultaneous quotes/depth and native fill calibration
 remain absent. Q291/Q298 and the prior 323 financial research artifacts remain
 unchanged. No scientific validity, commercial or release claim.
+
+## Generated browser viewer
+
+The Market Terminal panel reuses the committed generated report directly: one
+select and previous/next/reset controls; separate equity and index status cards,
+current value/sequence only when admitted, previous anchor separately identified,
+old-epoch gap counts, and a provenance hash. It is not an interactive adapter or
+a Python/TypeScript recovery algorithm parity claim. Both scope and root
+production exports, plus actual Chromium 152 at 320, 390 and 1440, passed all
+six existing Market Terminal journeys including the existing local archive
+import and all eleven generated recovery cutoffs (132 instrument-state
+comparisons total). It retained explicit withheld values, no overflow, no
+external/write requests and zero detected tagged accessibility violations in
+the selected loaded scan; incomplete manual contrast reviews remain.
+
+Hosted run 52841959707 for the preceding core failed one mobile
+touch-to-keyboard focus test (181/182). No blank destination was observed.
+The empty diagnostic trace was caused by a noninvoked init-script function,
+independently reproduced in Chromium 152. The corrected harness invokes the
+script, checks trace installation, activates the actual page and verifies
+document/trigger focus before a native Space key, retaining actual touch,
+keydown, keyup, zero-detail click and focus events. This is a test-readiness
+and diagnostic correction, not proof of the timeout's application root cause.
+The corrected local Chromium 152 harness passed 364/364 full root/scoped
+navigation checks and forty additional independent focus journeys, all
+with actual event traces. The core hosted lint job separately passed 7,961
+Python tests (all 26 leakage; one policy-admitted skip), but its web failure
+skipped native builds. The exact failed hosted receipt and local positive/negative evidence are
+preserved in `product_market_recovery_ui_review.json`. Hosted verification of
+the viewer and corrected harness is a separate gate.

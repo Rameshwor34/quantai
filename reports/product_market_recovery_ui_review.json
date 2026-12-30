@@ -1,0 +1,1767 @@
+{
+  "browserJourneys": [
+    {
+      "base": "/",
+      "checks": [
+        {
+          "archivedCaptureImport": {
+            "passed": true,
+            "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+          },
+          "directEntryGeometry": {
+            "bottom": 455,
+            "height": 44,
+            "hit": true,
+            "scrollY": 0,
+            "top": 411,
+            "viewport": 568,
+            "workspaceHeight": 182
+          },
+          "entryGeometry": {
+            "bottom": 199,
+            "hit": true,
+            "scrollY": 256,
+            "top": 155,
+            "viewport": 568
+          },
+          "eventTable": {
+            "clientWidth": 228,
+            "scrollLeft": 3,
+            "scrollWidth": 394
+          },
+          "expandedNoticeEntryGeometry": {
+            "bottom": 487,
+            "hit": true,
+            "scrollY": 0,
+            "top": 443,
+            "viewport": 568
+          },
+          "height": 568,
+          "loadedAccessibility": {
+            "incomplete": [
+              {
+                "count": 8,
+                "id": "color-contrast"
+              }
+            ],
+            "violations": []
+          },
+          "passed": true,
+          "recoveryRehearsal": {
+            "cutoffs": 11,
+            "passed": true,
+            "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+            "states": [
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "not_connected"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 15,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "stale"
+                }
+              ]
+            ]
+          },
+          "width": 320
+        },
+        {
+          "archivedCaptureImport": {
+            "passed": true,
+            "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+          },
+          "directEntryGeometry": {
+            "bottom": 400.5,
+            "height": 44,
+            "hit": true,
+            "scrollY": 0,
+            "top": 356.5,
+            "viewport": 844,
+            "workspaceHeight": 166
+          },
+          "entryGeometry": {
+            "bottom": 400.5,
+            "hit": true,
+            "scrollY": 0,
+            "top": 356.5,
+            "viewport": 844
+          },
+          "eventTable": {
+            "clientWidth": 298,
+            "scrollLeft": 6,
+            "scrollWidth": 394
+          },
+          "height": 844,
+          "loadedAccessibility": {
+            "incomplete": [
+              {
+                "count": 11,
+                "id": "color-contrast"
+              }
+            ],
+            "violations": []
+          },
+          "passed": true,
+          "recoveryRehearsal": {
+            "cutoffs": 11,
+            "passed": true,
+            "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+            "states": [
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "not_connected"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 15,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "stale"
+                }
+              ]
+            ]
+          },
+          "width": 390
+        },
+        {
+          "archivedCaptureImport": {
+            "passed": true,
+            "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+          },
+          "directEntryGeometry": {
+            "bottom": 329.5,
+            "height": 44,
+            "hit": true,
+            "scrollY": 0,
+            "top": 285.5,
+            "viewport": 960,
+            "workspaceHeight": 82
+          },
+          "entryGeometry": {
+            "bottom": 329.5,
+            "hit": true,
+            "scrollY": 0,
+            "top": 285.5,
+            "viewport": 960
+          },
+          "eventTable": {
+            "clientWidth": 680,
+            "scrollLeft": 0,
+            "scrollWidth": 680
+          },
+          "height": 960,
+          "loadedAccessibility": {
+            "incomplete": [
+              {
+                "count": 43,
+                "id": "color-contrast"
+              }
+            ],
+            "violations": []
+          },
+          "passed": true,
+          "recoveryRehearsal": {
+            "cutoffs": 11,
+            "passed": true,
+            "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+            "states": [
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "not_connected"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 15,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "stale"
+                }
+              ]
+            ]
+          },
+          "width": 1440
+        }
+      ],
+      "chromium": "152.0.7977.0",
+      "receiptSha256": "4d37562ce45e5f78f917bba232d03ead6231a2300ff28e0f70ddceadcc664847"
+    },
+    {
+      "base": "/quantai/app/",
+      "checks": [
+        {
+          "archivedCaptureImport": {
+            "passed": true,
+            "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+          },
+          "directEntryGeometry": {
+            "bottom": 455,
+            "height": 44,
+            "hit": true,
+            "scrollY": 0,
+            "top": 411,
+            "viewport": 568,
+            "workspaceHeight": 182
+          },
+          "entryGeometry": {
+            "bottom": 199,
+            "hit": true,
+            "scrollY": 256,
+            "top": 155,
+            "viewport": 568
+          },
+          "eventTable": {
+            "clientWidth": 228,
+            "scrollLeft": 13,
+            "scrollWidth": 394
+          },
+          "expandedNoticeEntryGeometry": {
+            "bottom": 487,
+            "hit": true,
+            "scrollY": 0,
+            "top": 443,
+            "viewport": 568
+          },
+          "height": 568,
+          "loadedAccessibility": {
+            "incomplete": [
+              {
+                "count": 8,
+                "id": "color-contrast"
+              }
+            ],
+            "violations": []
+          },
+          "passed": true,
+          "recoveryRehearsal": {
+            "cutoffs": 11,
+            "passed": true,
+            "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+            "states": [
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "not_connected"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 15,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "stale"
+                }
+              ]
+            ]
+          },
+          "width": 320
+        },
+        {
+          "archivedCaptureImport": {
+            "passed": true,
+            "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+          },
+          "directEntryGeometry": {
+            "bottom": 400.5,
+            "height": 44,
+            "hit": true,
+            "scrollY": 0,
+            "top": 356.5,
+            "viewport": 844,
+            "workspaceHeight": 166
+          },
+          "entryGeometry": {
+            "bottom": 400.5,
+            "hit": true,
+            "scrollY": 0,
+            "top": 356.5,
+            "viewport": 844
+          },
+          "eventTable": {
+            "clientWidth": 298,
+            "scrollLeft": 2,
+            "scrollWidth": 394
+          },
+          "height": 844,
+          "loadedAccessibility": {
+            "incomplete": [
+              {
+                "count": 11,
+                "id": "color-contrast"
+              }
+            ],
+            "violations": []
+          },
+          "passed": true,
+          "recoveryRehearsal": {
+            "cutoffs": 11,
+            "passed": true,
+            "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+            "states": [
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "not_connected"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 15,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "stale"
+                }
+              ]
+            ]
+          },
+          "width": 390
+        },
+        {
+          "archivedCaptureImport": {
+            "passed": true,
+            "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+          },
+          "directEntryGeometry": {
+            "bottom": 329.5,
+            "height": 44,
+            "hit": true,
+            "scrollY": 0,
+            "top": 285.5,
+            "viewport": 960,
+            "workspaceHeight": 82
+          },
+          "entryGeometry": {
+            "bottom": 329.5,
+            "hit": true,
+            "scrollY": 0,
+            "top": 285.5,
+            "viewport": 960
+          },
+          "eventTable": {
+            "clientWidth": 680,
+            "scrollLeft": 0,
+            "scrollWidth": 680
+          },
+          "height": 960,
+          "loadedAccessibility": {
+            "incomplete": [
+              {
+                "count": 43,
+                "id": "color-contrast"
+              }
+            ],
+            "violations": []
+          },
+          "passed": true,
+          "recoveryRehearsal": {
+            "cutoffs": 11,
+            "passed": true,
+            "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+            "states": [
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "not_connected"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "not_connected"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 12,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 10,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "awaiting_snapshot"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": 15,
+                  "status": "continuous"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": 11,
+                  "status": "continuous"
+                }
+              ],
+              [
+                {
+                  "id": "A",
+                  "sequence": null,
+                  "status": "withheld"
+                },
+                {
+                  "id": "B",
+                  "sequence": null,
+                  "status": "stale"
+                }
+              ]
+            ]
+          },
+          "width": 1440
+        }
+      ],
+      "chromium": "152.0.7977.0",
+      "receiptSha256": "6040607070cb2186b5d107746f01f02320721c539bc1fba1d2a33d7fd6b819e5"
+    }
+  ],
+  "diagnostic": {
+    "actualBrowser": "152.0.7977.0",
+    "change": "Invoke init script, assert trace installed, record real touch and keyboard input, bring actual page to front, assert document and trigger focus before actual Space, no retry or synthetic click.",
+    "invokedArrowExpressionExecuted": true,
+    "originalAddInitScriptArrowExpressionExecuted": false,
+    "rootCauseOfKeyboardTimeoutEstablished": false
+  },
+  "focusRepetitions": [
+    {
+      "base": "/quantai/app/",
+      "chromium": "152.0.7977.0",
+      "firstKeyboardEvents": [
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": " ",
+          "pointerType": null,
+          "target": "mobile",
+          "type": "keydown"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": " ",
+          "pointerType": null,
+          "target": "mobile",
+          "type": "keyup"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": null,
+          "target": "mobile",
+          "type": "click"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": null,
+          "target": "mobile",
+          "type": "focusout"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": null,
+          "target": "tool-search",
+          "type": "focusin"
+        }
+      ],
+      "firstTouchEvents": [
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerdown"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerup"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": null,
+          "target": "mobile",
+          "type": "focusin"
+        },
+        {
+          "detail": 1,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "click"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerdown"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerup"
+        },
+        {
+          "detail": 2,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "click"
+        }
+      ],
+      "passed": 20,
+      "receiptSha256": "09c4a4c4f8d0d8c785b06217cfc6edfb9ba55371c4933da7d86dfccae713908b",
+      "total": 20
+    },
+    {
+      "base": "/",
+      "chromium": "152.0.7977.0",
+      "firstKeyboardEvents": [
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": " ",
+          "pointerType": null,
+          "target": "mobile",
+          "type": "keydown"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": " ",
+          "pointerType": null,
+          "target": "mobile",
+          "type": "keyup"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": null,
+          "target": "mobile",
+          "type": "click"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": null,
+          "target": "mobile",
+          "type": "focusout"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": null,
+          "target": "tool-search",
+          "type": "focusin"
+        }
+      ],
+      "firstTouchEvents": [
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerdown"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerup"
+        },
+        {
+          "detail": 0,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": null,
+          "target": "mobile",
+          "type": "focusin"
+        },
+        {
+          "detail": 1,
+          "expanded": "false",
+          "hidden": true,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "click"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerdown"
+        },
+        {
+          "detail": 0,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "pointerup"
+        },
+        {
+          "detail": 2,
+          "expanded": "true",
+          "hidden": false,
+          "key": null,
+          "pointerType": "touch",
+          "target": "mobile",
+          "type": "click"
+        }
+      ],
+      "passed": 20,
+      "receiptSha256": "4acd83850711243966e4a5ef90d31f6083b843b1ad730504ed288e4af9d4c56b",
+      "total": 20
+    }
+  ],
+  "fullLocalNavigation": [
+    {
+      "base": "/quantai/app/",
+      "chromium": "152.0.7977.0",
+      "passed": 182,
+      "receiptSha256": "6b4af683cb092daded7f84a9d1080ab70cdc6f7a99fc0e5c0c72f29694bf1b49",
+      "total": 182,
+      "touchKeyboardRecord": {
+        "issues": [],
+        "keyboard_events": [
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": " ",
+            "pointerType": null,
+            "target": "mobile",
+            "type": "keydown"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": " ",
+            "pointerType": null,
+            "target": "mobile",
+            "type": "keyup"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": null,
+            "target": "mobile",
+            "type": "click"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": null,
+            "target": "mobile",
+            "type": "focusout"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": null,
+            "target": "tool-search",
+            "type": "focusin"
+          }
+        ],
+        "keyboard_opened": true,
+        "keyboard_ready": true,
+        "mode": "touch-keyboard-directory-focus",
+        "touch_events": [
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerdown"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerup"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": null,
+            "target": "mobile",
+            "type": "focusin"
+          },
+          {
+            "detail": 1,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "click"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerdown"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerup"
+          },
+          {
+            "detail": 2,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "click"
+          }
+        ],
+        "width": 390
+      }
+    },
+    {
+      "base": "/",
+      "chromium": "152.0.7977.0",
+      "passed": 182,
+      "receiptSha256": "bc1b8a2d7307df20a41f8021738bb100c600eae72830ce7e5c5c92d7d6e08ba1",
+      "total": 182,
+      "touchKeyboardRecord": {
+        "issues": [],
+        "keyboard_events": [
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": " ",
+            "pointerType": null,
+            "target": "mobile",
+            "type": "keydown"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": " ",
+            "pointerType": null,
+            "target": "mobile",
+            "type": "keyup"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": null,
+            "target": "mobile",
+            "type": "click"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": null,
+            "target": "mobile",
+            "type": "focusout"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": null,
+            "target": "tool-search",
+            "type": "focusin"
+          }
+        ],
+        "keyboard_opened": true,
+        "keyboard_ready": true,
+        "mode": "touch-keyboard-directory-focus",
+        "touch_events": [
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerdown"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerup"
+          },
+          {
+            "detail": 0,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": null,
+            "target": "mobile",
+            "type": "focusin"
+          },
+          {
+            "detail": 1,
+            "expanded": "false",
+            "hidden": true,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "click"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerdown"
+          },
+          {
+            "detail": 0,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "pointerup"
+          },
+          {
+            "detail": 2,
+            "expanded": "true",
+            "hidden": false,
+            "key": null,
+            "pointerType": "touch",
+            "target": "mobile",
+            "type": "click"
+          }
+        ],
+        "width": 390
+      }
+    }
+  ],
+  "generatedRecovery": {
+    "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+    "sources": "Fixed generated Python report in repo; no arbitrary recovery file import or network; does not compute fresh snapshot or repair history.",
+    "typecheckAndRootScopedBuildPassed": true
+  },
+  "hostedCorePassingEvidence": {
+    "checkout": "7c6d832059da44c6bfe36551e49191d0700f49d1",
+    "mainUntouched": "4815a803f655e1b7cfab3efed100d0e04d036694",
+    "receipts": [
+      {
+        "artifactId": 18279825759,
+        "record": {
+          "content_sha256": "cf2f74af3d8ad9099c86827335d0f98156dfbf0c9dd2c2b1fc950265cf0911e5",
+          "declared_profile": "full-ci",
+          "note": "JUnit files are not embedded or uploaded by this receipt; durations are from the reported run.",
+          "passing_report": true,
+          "public_artifact_file_count": 323,
+          "public_artifact_snapshot_sha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418",
+          "revision": "7c6d832059da44c6bfe36551e49191d0700f49d1",
+          "schema": "quantai-test-validation-v1",
+          "scope": "aggregate JUnit-reported test evidence, not cryptographic proof of execution or scientific validity",
+          "source_lock_blob_sha256": "98dea7803a5c0d4ae7a319c0e5f326636d6a6e0555476557cf7dd7de6a3b9065",
+          "suites": {
+            "leakage": {
+              "duration_seconds": 5.284,
+              "errors": 0,
+              "failures": 0,
+              "junit_bytes": 3486,
+              "junit_sha256": "d962946cb3b2d00bbab93bb5fef8bb77342307c900654248af6a19b2ca958017",
+              "passed": 26,
+              "skipped": 0,
+              "suite_count": 1,
+              "tests": 26
+            },
+            "unit": {
+              "duration_seconds": 393.479,
+              "errors": 0,
+              "failures": 0,
+              "junit_bytes": 1038776,
+              "junit_sha256": "87a4dc2a87d7011fbad7c2be3a3e8b1395ee803d8a385e331f1c25b5e7780493",
+              "passed": 7935,
+              "skipped": 1,
+              "suite_count": 1,
+              "tests": 7936
+            }
+          },
+          "total_passed": 7961,
+          "total_skipped": 1,
+          "total_tests": 7962
+        },
+        "zipSha256": "75bdf326aca9577deb074387b7cfbf7b352cf0d8232153342d88c4fa1520a9d5"
+      },
+      {
+        "artifactId": 18279630699,
+        "record": {
+          "admitted": true,
+          "admitted_skips": 1,
+          "content_sha256": "2196f7e3170d7dfa86f451f696e23c4e993b9b1f401a1fefa4e12b8c8e18d4bd",
+          "declared_platform": "linux",
+          "mandatory_leakage_skips": 0,
+          "passed": 7961,
+          "policy_sha256": "095ae360592162d3b7ac171a47b78e6922aaf752b4182b7ada3d2dba64a4ce06",
+          "revision": "7c6d832059da44c6bfe36551e49191d0700f49d1",
+          "schema": "quantai-test-skip-policy-v1",
+          "scope": "exact allowlisted skip reports, not proof of execution, OS or missing prerequisites",
+          "selection_reconciliation_sha256": "9b22c213aa7084eb0742ef64a2eb1f2229d4f037fd0e2e21330504cf57e13f16",
+          "skip_category_counts": {
+            "optional-generated-graph": 1
+          },
+          "skip_identity_sha256": "4bef911ab3e01d75972a2f8bade6f20fea530f00a9756ef83c0e3978e04f831d",
+          "total_reported": 7962,
+          "validation_receipt_sha256": "7db27ae98cb4e0384e21b473e4e5001e401c99d2b6ba468602574e2eb12377eb"
+        },
+        "zipSha256": "c9844b1c9a3845f1a2a9251a83e0f7cf721283c10b48cc714d6fb76cb1313390"
+      },
+      {
+        "artifactId": 18279630697,
+        "record": {
+          "content_sha256": "dcb84485bb8c921921b0a780076f558eba16717b83ef938f5293b78cc0c1f335",
+          "passed": 7961,
+          "profiles": {
+            "leakage": {
+              "count": 26,
+              "identity_sha256": "d6fe0b5300bc7364a646678e1a135495bf37108b0b36353fa616295735f66bd9",
+              "selection_file_sha256": "f7fd3687faafb09a66b6870e8cc330f25ec9206682d1198ff57cc88356509072"
+            },
+            "unit": {
+              "count": 7936,
+              "identity_sha256": "7eab2819463b1253936db593d1ae1c82331252811dba8151451fb2b9ccb119b2",
+              "selection_file_sha256": "9184f00016645ad0ca5545affc3c6a212e1db7accd66a0d8fe60bde5ba60690e"
+            }
+          },
+          "revision": "7c6d832059da44c6bfe36551e49191d0700f49d1",
+          "schema": "quantai-selection-reconciliation-v1",
+          "scope": "exact collected identity set equals JUnit-reported identity set; not cryptographic proof of execution or scientific validity",
+          "selection_matches_junit": true,
+          "skipped": 1,
+          "total_reported": 7962,
+          "validation_receipt_sha256": "7db27ae98cb4e0384e21b473e4e5001e401c99d2b6ba468602574e2eb12377eb"
+        },
+        "zipSha256": "885ba73e6f3242a5d7f8257ed93f12178731ac0d44534c17879d1c8f6e44e181"
+      },
+      {
+        "artifactId": 18279130190,
+        "record": {
+          "available": 72,
+          "cutoff_clock_cases": 96,
+          "instrument_states": 288,
+          "schema": "quantai-market-capture-parity-v1",
+          "scope": "generated only, Python SQLite export vs independent TS browser parser and replay",
+          "tapes": 4,
+          "withheld": 24
+        },
+        "zipSha256": "97da4716e9503776ab69b5ed0a2c8894ec7172c4526ca3c15bf95a68b21138ff"
+      }
+    ]
+  },
+  "hostedFailure": {
+    "artifactId": 18277553479,
+    "chromium": "151.0.7922.34",
+    "failure": {
+      "directory_failure_snapshot": {
+        "activeId": "",
+        "activeTag": "BUTTON",
+        "directoryScroll": 0,
+        "events": [],
+        "expanded": "false",
+        "hidden": true,
+        "scrollY": 0,
+        "viewport": {
+          "height": 844,
+          "width": 390
+        }
+      },
+      "issues": [
+        "directory-focus-exception: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#tool-search\") to be visible\n    64 \u00d7 locator resolved to hidden <input value=\"\" type=\"search\" maxlength=\"120\" id=\"tool-search\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"directory-key-hint\" placeholder=\"e.g. forecast, ledger, buyer\" class=\"mt-1 block w-full min-w-0 rounded-md border border-white/15 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money\"/>\n"
+      ],
+      "keyboard_ready": true,
+      "mode": "touch-keyboard-directory-focus",
+      "width": 390
+    },
+    "jobId": 163577601386,
+    "jsonSha256": "07ff4b44af300002b5e51c1ada639451573bdbb95064e5afce9fcc026e9f0709",
+    "nativeSkippedDueToWebFailure": true,
+    "passed": 181,
+    "runId": 52841959707,
+    "total": 182,
+    "zipSha256": "de7a02110ddc7c89dd16d7f19fe49cf71ba53ca82c9a60929ef20ec83e1a2dca"
+  },
+  "priorPublicArtifactCount": 323,
+  "priorPublicArtifactSnapshotSha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418",
+  "recoveryCoreHead": "b9f0c48cdf8eff60f2584957f22eb6935ff50565",
+  "schema": "quantai-market-recovery-ui-review-v1",
+  "scope": "Generated fixed evidence viewer and browser QA; no actual provider, signed release, physical device, accessibility or financial-validity certification.",
+  "visualSample": [
+    {
+      "scope": "locally visually inspected generated step 9, screenshot not bundled",
+      "sha256": "4ab778ceb1fdf44dd82862133fa44fa51f639288b49842e4ea4fe82dbe76e9b2",
+      "width": 320
+    },
+    {
+      "scope": "locally visually inspected generated step 9, screenshot not bundled",
+      "sha256": "00017ab75d8c389a1dceb005e244122e7f5060f50a1a2802a6480fbdd58f22e7",
+      "width": 1440
+    }
+  ]
+}

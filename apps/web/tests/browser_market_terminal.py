@@ -144,6 +144,53 @@ async def run(args, origin):
                     args.screenshots.mkdir(parents=True, exist_ok=True)
                     await page.evaluate("window.scrollTo(0,0)")
                     await page.screenshot(path=str(args.screenshots / f"market-{width}.png"), full_page=True)
+                # Exact frozen generated receipt, independent of the private tape.
+                # Exercise all eleven information cutoffs, including withheld states,
+                # using the rendered select and previous/next controls.
+                frozen = json.loads((WEB.parent.parent / "reports/product_market_recovery_demo_review.json").read_bytes())
+                recovery = page.get_by_label("Recovery cutoff", exact=True)
+                equity = page.get_by_role("article", name="Fictional equity recovery", exact=True)
+                index = page.get_by_role("article", name="Fictional index recovery", exact=True)
+                await recovery.scroll_into_view_if_needed()
+                recovery_states = []
+                statuses = {"not_connected": "Not connected", "awaiting_snapshot": "Awaiting pinned snapshot",
+                            "continuous": "Contiguous after snapshot", "withheld": "Withheld",
+                            "stale": "Stale — withheld"}
+                for i, cutoff in enumerate(frozen["cutoffs"]):
+                    if i:
+                        await page.get_by_role("button", name="Next cutoff", exact=True).click()
+                    assert await recovery.input_value() == str(i)
+                    state = []
+                    for article, expected in zip((equity, index), cutoff["instruments"], strict=True):
+                        assert await article.get_by_text(statuses[expected["status"]], exact=True).count() == 1
+                        actual = expected["currentObservation"]
+                        if actual is None:
+                            assert await article.get_by_text("— withheld", exact=True).count() == 1
+                            assert await article.get_by_text("10.00 USD", exact=True).count() == 0
+                            assert await article.get_by_text("10.00 POINTS", exact=True).count() == 0
+                        else:
+                            whole, fraction = divmod(int(actual["priceTicks"]), 100)
+                            rendered = f"{whole}.{fraction:02d} {expected['unit']}"
+                            assert await article.get_by_text(rendered, exact=True).count() == 1
+                            assert await article.get_by_text("— withheld", exact=True).count() == 0
+                        assert await article.get_by_text("Current sequence", exact=True).evaluate(
+                            "e=>e.nextElementSibling.textContent"
+                        ) == (str(actual["sequence"]) if actual else "—")
+                        state.append({"id": expected["id"], "status": expected["status"],
+                                      "sequence": actual["sequence"] if actual else None})
+                    assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), "recovery overflow"
+                    recovery_states.append(state)
+                assert await page.get_by_role("button", name="Next cutoff", exact=True).is_disabled()
+                await page.get_by_role("button", name="Previous cutoff", exact=True).click()
+                assert await recovery.input_value() == "9"
+                await recovery.select_option("8")
+                assert await equity.get_by_text("15", exact=True).count() >= 1
+                assert await index.get_by_text("11", exact=True).count() >= 1
+                await page.get_by_role("button", name="Reset rehearsal", exact=True).click()
+                assert await recovery.input_value() == "0"
+                assert await page.get_by_role("button", name="Previous cutoff", exact=True).is_disabled()
+                record["recoveryRehearsal"] = {"cutoffs": len(recovery_states), "states": recovery_states,
+                                               "rawSha256": frozen["rawSha256"], "passed": True}
                 file_input = page.get_by_label("Authorized JSON tape (384 KiB max)")
                 await file_input.set_input_files({"name": "fixture.json", "mimeType": "application/json", "buffer": json.dumps(FIXTURE).encode()})
                 review = page.get_by_role("button", name="Review local capture", exact=True)
@@ -176,6 +223,7 @@ async def run(args, origin):
                     record["archivedCaptureImport"] = {"sha256": hashlib.sha256(archived).hexdigest(), "passed": True}
                 await page.reload(wait_until="networkidle")
                 await page.get_by_text("No tape loaded.", exact=False).wait_for()
+                assert await recovery.input_value() == "0"
                 assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
                 assert not errors and not external and not writes, (errors, external, writes)
                 record["passed"] = True

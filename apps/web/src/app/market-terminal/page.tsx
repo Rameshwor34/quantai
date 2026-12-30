@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {useMemo,useRef,useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
+import MarketRecoveryRehearsal from "@/components/MarketRecoveryRehearsal";
 import {generatedTape,parseTape,TAPE_MAX_BYTES,tapeCutoffs,tapeSnapshot,formatTicks,type Tape,type TapeView,type TapeStatus} from "@/lib/marketTape";
 
 const statusLabel:Record<TapeStatus,string>={no_observation:"No observation",within_declared_age:"Within replay age limit",stale:"Stale — withheld",sequence_gap:"Sequence gap — withheld",conflicting_duplicate:"Conflict — withheld",out_of_order:"Out of order — withheld"};
@@ -76,6 +77,7 @@ export default function MarketTerminal(){
     <div className="mt-3 flex flex-wrap gap-2"><Button disabled={!allowed||!file||busy} onClick={()=>void read()}>Review local capture</Button><Button variant="ghost" onClick={reset}>Discard capture</Button></div>{error&&<p role="alert" className="mt-3 text-sm text-red-300">{error} No result retained.</p>}
     <details className="mt-4 rounded border border-white/10 p-3"><summary className="cursor-pointer text-sm font-semibold text-mist">File contract and limits</summary><p className="mt-2 text-sm text-muted">Version quantai.market-tape.v1. One declared capture session, up to 32 instruments and 1,600 ticks. Each instrument declares ID, market class, display, venue, source, kind (trade or index_value), unit, decimals and firstSequence. Each observation declares instrument, sequence, eventUtc, receivedUtc and positive integer priceTicks as a string. This first version cannot resume after an anomaly; new captures require independent provenance review.</p><p className="mt-2 text-sm text-muted">No public-feed rights or market-data licensing is inferred from successful import. Real trading, wallet and brokerage actions are absent. Clearing or leaving removes UI state, not secure erasure.</p></details>
   </Panel>
-  <Panel title="5. Next market integrations" subtitle="Not connected. Before an adapter ships, verify authorized access, rights, timestamps, sequence behavior, market conventions and operational recovery."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Bitcoin market data","S&P 500 index","US listed shares","NEPSE secondary market"].map(x=><article key={x} className="rounded border border-white/10 p-3"><h3 className="text-sm font-semibold text-mist">{x}</h3><p className="mt-2 text-xs text-muted">Provider and publication rights unverified.</p><Badge tone="muted">Not connected</Badge></article>)}</div></Panel>
+  <MarketRecoveryRehearsal/>
+  <Panel title="6. Next market integrations" subtitle="Not connected. Before an adapter ships, verify authorized access, rights, timestamps, sequence behavior, market conventions and operational recovery."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Bitcoin market data","S&P 500 index","US listed shares","NEPSE secondary market"].map(x=><article key={x} className="rounded border border-white/10 p-3"><h3 className="text-sm font-semibold text-mist">{x}</h3><p className="mt-2 text-xs text-muted">Provider and publication rights unverified.</p><Badge tone="muted">Not connected</Badge></article>)}</div></Panel>
  </main>;
 }
