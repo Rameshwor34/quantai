@@ -1,0 +1,671 @@
+{
+  "cutoffs": [
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:00Z",
+      "framesProcessed": 0,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": null,
+          "gapCount": 0,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "no_connection",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "not_connected",
+          "successfulAnchors": 0,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": null,
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "no_connection",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "not_connected",
+          "successfulAnchors": 0,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:03Z",
+      "framesProcessed": 3,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "connection_needs_pinned_anchor",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "awaiting_snapshot",
+          "successfulAnchors": 0,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": null,
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "no_connection",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "not_connected",
+          "successfulAnchors": 0,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:04Z",
+      "framesProcessed": 4,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": {
+            "ageSeconds": 2,
+            "eventUtc": "2026-01-02T13:00:02Z",
+            "priceTicks": "1000",
+            "sequence": 12
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:04Z",
+            "sequence": 10,
+            "sha256": "aba7a637ea2be749f2255d1903e1ca34aeb4f48013cb5852fcf7136a6ad0eb8b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": null,
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "no_connection",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "not_connected",
+          "successfulAnchors": 0,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:06Z",
+      "framesProcessed": 6,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": {
+            "ageSeconds": 4,
+            "eventUtc": "2026-01-02T13:00:02Z",
+            "priceTicks": "1000",
+            "sequence": 12
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:04Z",
+            "sequence": 10,
+            "sha256": "aba7a637ea2be749f2255d1903e1ca34aeb4f48013cb5852fcf7136a6ad0eb8b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 0,
+            "eventUtc": "2026-01-02T13:00:06Z",
+            "priceTicks": "1000",
+            "sequence": 10
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:07Z",
+      "framesProcessed": 7,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "gap_or_event_clock_reversal",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:04Z",
+            "sequence": 10,
+            "sha256": "aba7a637ea2be749f2255d1903e1ca34aeb4f48013cb5852fcf7136a6ad0eb8b"
+          },
+          "source": "fictional",
+          "status": "withheld",
+          "successfulAnchors": 1,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 1,
+            "eventUtc": "2026-01-02T13:00:06Z",
+            "priceTicks": "1000",
+            "sequence": 10
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:09Z",
+      "framesProcessed": 9,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "gap_or_event_clock_reversal",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:04Z",
+            "sequence": 10,
+            "sha256": "aba7a637ea2be749f2255d1903e1ca34aeb4f48013cb5852fcf7136a6ad0eb8b"
+          },
+          "source": "fictional",
+          "status": "withheld",
+          "successfulAnchors": 1,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 0,
+            "eventUtc": "2026-01-02T13:00:09Z",
+            "priceTicks": "1000",
+            "sequence": 11
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:10Z",
+      "framesProcessed": 10,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e2",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 0,
+          "kind": "trade",
+          "reason": "connection_needs_pinned_anchor",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "awaiting_snapshot",
+          "successfulAnchors": 1,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 1,
+            "eventUtc": "2026-01-02T13:00:09Z",
+            "priceTicks": "1000",
+            "sequence": 11
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:12Z",
+      "framesProcessed": 12,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e2",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 1,
+          "kind": "trade",
+          "reason": "connection_needs_pinned_anchor",
+          "retransmissions": 0,
+          "snapshotAnchor": null,
+          "source": "fictional",
+          "status": "awaiting_snapshot",
+          "successfulAnchors": 1,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 3,
+            "eventUtc": "2026-01-02T13:00:09Z",
+            "priceTicks": "1000",
+            "sequence": 11
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:13Z",
+      "framesProcessed": 13,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": {
+            "ageSeconds": 1,
+            "eventUtc": "2026-01-02T13:00:12Z",
+            "priceTicks": "1000",
+            "sequence": 15
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e2",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 1,
+          "kind": "trade",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:13Z",
+            "sequence": 14,
+            "sha256": "64decb171b61fd6cca132297e76b8eb53e672e722fa9edd05c247209f4fa4747"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 2,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 4,
+            "eventUtc": "2026-01-02T13:00:09Z",
+            "priceTicks": "1000",
+            "sequence": 11
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:17Z",
+      "framesProcessed": 14,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e2",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 1,
+          "kind": "trade",
+          "reason": "disconnected",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:13Z",
+            "sequence": 14,
+            "sha256": "64decb171b61fd6cca132297e76b8eb53e672e722fa9edd05c247209f4fa4747"
+          },
+          "source": "fictional",
+          "status": "withheld",
+          "successfulAnchors": 2,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": {
+            "ageSeconds": 8,
+            "eventUtc": "2026-01-02T13:00:09Z",
+            "priceTicks": "1000",
+            "sequence": 11
+          },
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "pinned_anchor_and_contiguous_suffix",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "continuous",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    },
+    {
+      "actualProviderEntitlementEstablished": false,
+      "cutoffUtc": "2026-01-02T13:00:20Z",
+      "framesProcessed": 14,
+      "headerSha256": "6a29ff68c156d03f6b638c27f357b0a3df1276200337b0fce074fb1ee1c54ffb",
+      "historicalContinuityEstablished": false,
+      "instruments": [
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e2",
+          "gapCount": 1,
+          "id": "A",
+          "ignoredOldEpoch": 1,
+          "kind": "trade",
+          "reason": "disconnected",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:13Z",
+            "sequence": 14,
+            "sha256": "64decb171b61fd6cca132297e76b8eb53e672e722fa9edd05c247209f4fa4747"
+          },
+          "source": "fictional",
+          "status": "withheld",
+          "successfulAnchors": 2,
+          "unit": "USD",
+          "venue": "Fictional Venue"
+        },
+        {
+          "currentObservation": null,
+          "decimals": 2,
+          "discardedPreAnchor": 0,
+          "epoch": "e1",
+          "gapCount": 0,
+          "id": "B",
+          "ignoredOldEpoch": 0,
+          "kind": "index_value",
+          "reason": "observation_aged_out",
+          "retransmissions": 0,
+          "snapshotAnchor": {
+            "receivedUtc": "2026-01-02T13:00:06Z",
+            "sequence": 10,
+            "sha256": "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b"
+          },
+          "source": "fictional",
+          "status": "stale",
+          "successfulAnchors": 1,
+          "unit": "POINTS",
+          "venue": "Fictional Venue"
+        }
+      ],
+      "liveFeedEstablished": false,
+      "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+      "schema": "quantai-market-recovery-replay-v1",
+      "scope": "generated_fictional_only_no_provider_or_history_repair",
+      "session": "generated-session"
+    }
+  ],
+  "rawSha256": "9071b61b24dc9074f037ead3ee36dba5475003df0308bf3e1048b77d8d2b5edd",
+  "scope": "generated fictional rehearsal only; not actual market data or live integration",
+  "snapshotPins": [
+    "aba7a637ea2be749f2255d1903e1ca34aeb4f48013cb5852fcf7136a6ad0eb8b",
+    "0909c77b096d937fb8d5d067b7f495bf85bdff4ed9f89bd53dca98b2733e1a6b",
+    "64decb171b61fd6cca132297e76b8eb53e672e722fa9edd05c247209f4fa4747"
+  ]
+}
