@@ -254,3 +254,41 @@ geometry and expanded-notice results are in
 all 323 historical artifact bytes. The offline-worker and five Python web-quality
 checks also passed. The [failed prior run](https://github.com/Rameshwor34/quantai/actions/runs/52816522328)
 is preserved; hosted Chromium 151 and native packaging must be retested.
+
+## Hosted web success and native source staging finding: run 52822367453
+
+The compact entry correction passed actual hosted Chromium 151.0.7922.34 at
+both deployment scopes. Independently retrieved and digest-verified browser
+ZIPs (scoped `bc84e9480b1e9e25a3e38b9ba6d065b33dc8bf0ee64052fb279736bfe255934a`,
+root `95c4c7a57f849b112e970a355200755d7877363132d1a8e34cb4ed141619906f`) reconcile
+364/364 navigation checks, 20/20 workflows, 60/60 representative automated
+accessibility states (not all pages/manual conformance), 38 keyboard-scroll
+regions and 6/6 Market Terminal complete journeys with the identical archived
+export. The actual 320px primary target is y=427–471; under the deliberate
+214px notice stress it is y=443–487, genuinely hittable at zero scroll in both
+builds. The hosted parity artifact again contains 96 cutoff/clock cases and 288
+matched instrument states. Secret-scan and lint/test passed.
+
+A downstream source-preview gate then rejected the generated root artifact
+because the Market Terminal route was absent from the separately reviewed
+publish/native root allowlist. The exact rejected hosted root ZIP (SHA256
+`230119149a685d9d5585b542d35e6703cf92051105f3366b9d97a19a045fd539`) was
+retrieved and reproduced the rejection locally. The fix explicitly admits only
+the new reviewed route, not arbitrary directories, and adds a fail-fast
+source/catalog/allowlist equality check before every web CI build and to
+publish/native staging; omission, duplicate and unreviewed-route negative
+controls remain fail-closed. The exact hosted scoped and root artifacts now
+pass revised validation. Local Android and iOS source scaffolds copied the
+identical 529-file, 16,487,612-byte root preview (stage SHA256
+`19fab251aae24478097d6bc656b13ca98745bc9226277ba25f33f43c58e1b7d9`, plus
+the two official runtime shims) and desktop source preflight passed official
+schema and permission-policy checks. Native source-only receipt SHA256
+`97fa0cb3dd01a86c9cf131e71566a73336db0ce77895721b633ee777ecee745a`.
+28 focused native/publication/web checks, 62 source-preview policy checks and
+Ruff also passed. Actual receipts are preserved in
+`reports/product_market_capture_native_source_repair_review.json`.
+No underlying financial artifact changed. The previous hosted job failed
+source staging, so compiled native builds were skipped; source-only previews
+are not installed app, physical-device, signed-store or usable live data
+certification. The [preceding run](https://github.com/Rameshwor34/quantai/actions/runs/52822367453)
+remains a failed full pipeline.

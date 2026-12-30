@@ -98,3 +98,27 @@ def test_stage_rejects_linked_receipt_before_validation(tmp_path):
     with pytest.raises(ValueError, match="linked stage or receipt"):
         native.stage(source, tmp_path / "web", receipt)
     assert original.read_text() == "preserve me"
+
+
+def test_reviewed_release_routes_match_catalog_and_page_sources(monkeypatch):
+    import publish_site
+
+    publish_site.check_page_contract()
+    assert "market-terminal" in publish_site.PAGES
+    baseline = publish_site.PAGES
+    for invalid in (
+        tuple(p for p in baseline if p != "market-terminal"),
+        (*baseline, "market-terminal"),
+        (*baseline, "unreviewed-route"),
+    ):
+        monkeypatch.setattr(publish_site, "PAGES", invalid)
+        with pytest.raises(ValueError, match="route allowlist"):
+            publish_site.check_page_contract()
+
+
+def test_native_stage_rejects_unreviewed_web_directory(tmp_path):
+    private = tmp_path / "unreviewed-route"
+    private.mkdir()
+    (private / "index.html").write_text("fictional private artifact")
+    with pytest.raises(ValueError, match="unexpected root preview artifact"):
+        native.validate_root(tmp_path)

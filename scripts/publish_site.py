@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,8 +26,21 @@ ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "codex/project-site"
 SITE = "https://rameshwor34.github.io/quantai/"
 BASE = "quantai/app"
-PAGES = ("", "evidence", "risk", "btcx", "mine", "method", "validate", "paper", "forecast", "portfolio", "evidence-desk", "project-launcher", "portfolio-stress", "stress-review", "ledger", "demo-tour", "market-intake", "paper-risk", "buyer-readiness", "session-ledger", "source-coverage", "model-evidence", "portfolio-tables", "buyer-scorecard", "asia-pacific", "snapshot-bridge", "source-preflight", "treasury-coverage", "change-control", "macro-feature-review", "trial-evaluation", "oi-interval-review", "funding-reference", "uk-spot-coverage", "singapore-survey", "broad-dollar-reference", "tic-holdings", "tic-prior-context", "tic-stock-flow", "btc-regional-attribution", "industry-weighting")
+PAGES = ("", "evidence", "risk", "btcx", "mine", "method", "validate", "paper", "forecast", "portfolio", "evidence-desk", "project-launcher", "portfolio-stress", "stress-review", "ledger", "demo-tour", "market-terminal", "market-intake", "paper-risk", "buyer-readiness", "session-ledger", "source-coverage", "model-evidence", "portfolio-tables", "buyer-scorecard", "asia-pacific", "snapshot-bridge", "source-preflight", "treasury-coverage", "change-control", "macro-feature-review", "trial-evaluation", "oi-interval-review", "funding-reference", "uk-spot-coverage", "singapore-survey", "broad-dollar-reference", "tic-holdings", "tic-prior-context", "tic-stock-flow", "btc-regional-attribution", "industry-weighting")
 ALLOWED = {".html", ".js", ".css", ".json", ".txt", ".woff", ".woff2", ".svg", ".png", ".ico", ".webmanifest"}
+
+
+def check_page_contract() -> None:
+    """Fail closed when the reviewed release allowlist and actual app routes diverge."""
+    src = ROOT / "apps/web/src"
+    app = src / "app"
+    pages = {"" if p.parent == app else p.parent.relative_to(app).as_posix()
+             for p in app.rglob("page.tsx")}
+    catalog_text = (src / "lib/routeCatalog.ts").read_text(encoding="utf-8")
+    catalog = [route.strip("/") for route in re.findall(r'\{href:"([^"]+)"', catalog_text)]
+    allowed = set(PAGES)
+    if len(allowed) != len(PAGES) or len(catalog) != len(set(catalog)) or allowed != set(catalog) or allowed != pages:
+        raise ValueError("reviewed release route allowlist, route catalog and application pages differ")
 
 
 def git(*args: str, cwd: Path = ROOT) -> str:
@@ -45,6 +59,7 @@ class _StaticAssets(HTMLParser):
 
 def check_app(app: Path) -> None:
     """Reject missing assets, bad base paths, links and non-web files."""
+    check_page_contract()
     if app.is_symlink() or app.is_junction():
         raise ValueError("linked build root is not allowed")
     for f in app.rglob("*"):

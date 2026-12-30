@@ -14,7 +14,14 @@ from urllib.parse import unquote, urlsplit
 NATIVE = Path(__file__).resolve().parent
 ROOT = NATIVE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from publish_site import ALLOWED, PAGES, _StaticAssets, check_install_manifest, check_recovery_worker  # noqa: E402
+from publish_site import (  # noqa: E402
+    ALLOWED,
+    PAGES,
+    _StaticAssets,
+    check_install_manifest,
+    check_page_contract,
+    check_recovery_worker,
+)
 
 STAGE = NATIVE / "web"
 RECEIPT = NATIVE / ".web-stage-receipt.json"
@@ -51,6 +58,7 @@ def inventory(root: Path) -> dict[str, dict[str, int | str]]:
 
 
 def validate_root(source: Path) -> dict:
+    check_page_contract()
     files = inventory(source)
     allowed_roots = {"_next", "data", "icons", "404", *PAGES,
                      "index.html", "index.txt", "404.html", "manifest.webmanifest", "icon.svg", "quantai-offline-worker.js"}
