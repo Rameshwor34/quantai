@@ -161,7 +161,8 @@ async def run(args, origin):
                     recovery: !!document.querySelector('[data-route-state]') ||
                         (document.querySelector('#content')?.innerText || '').includes('Research interface unavailable'),
                     errors: [...document.querySelectorAll('#content [role=alert]')].map(x => x.innerText.slice(0,160)),
-                    activePath: location.pathname
+                    activePath: location.pathname,
+                    localWorkspaceHeight: document.querySelector('aside[aria-label="Private local workspace controls"]')?.getBoundingClientRect().height ?? null
                 })""")
                 record.update(info)
                 if not click:
@@ -172,6 +173,8 @@ async def run(args, origin):
                     issues.append("empty-or-recovery-view")
                 if info["scrollWidth"] > width + 2 or info["viewport"] > width + 2:
                     issues.append("horizontal-overflow")
+                if not args.baseline and width<=390 and info["localWorkspaceHeight"] is not None and info["localWorkspaceHeight"] > 250:
+                    issues.append("local-workspace-notice-monopolizes-narrow-viewport")
                 if info["background"] in ("rgba(0, 0, 0, 0)", "rgb(255, 255, 255)"):
                     issues.append("theme-not-applied")
                 if errors:

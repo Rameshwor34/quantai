@@ -234,6 +234,7 @@ jobs:
           node tests/extension-web-v75.cjs
           node tests/extension-web-v76.cjs
           node tests/extension-web-v77.cjs
+          node tests/market-tape.cjs
       - name: Verify built site and data receipt
         run: |
           python -c "from scripts.publish_site import check_app, check_install_manifest, check_recovery_worker; from pathlib import Path; p=Path('apps/web/out'); check_app(p); check_install_manifest(p); check_recovery_worker(p)"
@@ -247,6 +248,7 @@ jobs:
           python apps/web/tests/browser_navigation.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-navigation.json"
           python apps/web/tests/browser_workflows.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-workflows.json"
           python apps/web/tests/browser_guided_entry.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-guided-entry-scoped.json"
+          python apps/web/tests/browser_market_terminal.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-market-terminal-scoped.json"
           python apps/web/tests/browser_accessibility.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-accessibility.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -256,6 +258,7 @@ jobs:
             ${{ runner.temp }}/quantai-browser-navigation.json
             ${{ runner.temp }}/quantai-browser-workflows.json
             ${{ runner.temp }}/quantai-browser-accessibility.json
+            ${{ runner.temp }}/quantai-market-terminal-scoped.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: web-out
@@ -274,6 +277,7 @@ jobs:
           python apps/web/tests/browser_navigation.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-navigation.json"
           python apps/web/tests/browser_workflows.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-workflows.json"
           python apps/web/tests/browser_guided_entry.py --base / --receipt "$RUNNER_TEMP/quantai-guided-entry-root.json"
+          python apps/web/tests/browser_market_terminal.py --base / --receipt "$RUNNER_TEMP/quantai-market-terminal-root.json"
           python apps/web/tests/browser_accessibility.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-accessibility.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -283,6 +287,7 @@ jobs:
             ${{ runner.temp }}/quantai-browser-root-navigation.json
             ${{ runner.temp }}/quantai-browser-root-workflows.json
             ${{ runner.temp }}/quantai-browser-root-accessibility.json
+            ${{ runner.temp }}/quantai-market-terminal-root.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

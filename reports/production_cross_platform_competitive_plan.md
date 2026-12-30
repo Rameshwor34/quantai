@@ -96,6 +96,29 @@ sandbox purchase failures and replay protection before billing launch. This is p
 no payment provider connection, actual pricing, legal entity enrollment, store listing,
 charge, or publishing action has been taken.
 
+### Seller and host eligibility gate (2026-12-29)
+
+[Google's published country table](https://support.google.com/googleplay/android-developer/answer/9306917?hl=en)
+allows Nepal developer registration but not Nepal merchant registration. Do not
+assume native Play monthly sales for a Nepal-based seller. A free [consumption-only
+Android companion](https://support.google.com/googleplay/android-developer/answer/10281818?hl=en)
+can be evaluated for users with existing subscriptions purchased elsewhere, without
+in-app purchase links or checkout. Seller identity, rights, payment-provider product
+acceptance and payout route remain unverified. Apple 3.1.3(b), 3.2.1(viii) and 4.2
+require separate app review; do not assume Android policy applies to iOS. Keep the
+public noncommercial research site separate from commerce: [GitHub Pages' limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+prohibit commercial SaaS hosting. No actual provider, hosting plan, financial service
+or subscription is approved or connected.
+
+### Market Terminal phase 1 (2026-12-30)
+
+The bounded local observation-tape path, described in [the market terminal review](product_market_terminal_replay.md),
+bridges market-data intake to a usable read-only watchlist and point-in-information-time
+replay. Unobserved, stale, gapped and conflicting data are withheld rather than
+marketed as live. An authorized, source-specific read-only adapter must be separately
+evaluated before any current market display or feed integration. No live order,
+wallet, brokerage, payment, commercial rights or deployment is added by this phase.
+
 ## Production/research acceptance order
 
 - Finish verified navigation and root/scoped builds, installable manifest and safe fallback

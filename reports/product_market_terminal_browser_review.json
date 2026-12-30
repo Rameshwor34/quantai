@@ -1,0 +1,407 @@
+{
+  "schema": "quantai-market-terminal-local-review-v1",
+  "scope": "Actual local Chromium static tests on generated and fictional imported data. No actual provider, live quote, real device, user or commercial claim.",
+  "before_workspace_height_320": 466,
+  "before_action_top_320": 801,
+  "receipts": [
+    {
+      "name": "scoped-banner.json",
+      "sha256": "670f3418e4fc16b9d6a3720bcc470ee16929456851e9cad17e5422333635a306",
+      "receipt": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/quantai/app/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "158.0.8127.0",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 261,
+              "bottom": 297,
+              "viewport": 568,
+              "scrollY": 256,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 517,
+              "bottom": 553,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 182
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 7
+                }
+              ]
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 46
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "root-banner.json",
+      "sha256": "e165228e1714f8285f0b5f25a31462a23139cdc3949c5f81b8701f3244e08f8b",
+      "receipt": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "158.0.8127.0",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 261,
+              "bottom": 297,
+              "viewport": 568,
+              "scrollY": 256,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 517,
+              "bottom": 553,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 182
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 7
+                }
+              ]
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 46
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "scoped-directory.json",
+      "sha256": "eff149d5854bb2267c914f95e3f36f9b16799572d3ef4b41acba75459fc14b9b",
+      "receipt": {
+        "schema": 1,
+        "base": "/quantai/app/",
+        "chromium": "158.0.8127.0",
+        "records": [
+          {
+            "route": "/market-terminal/",
+            "width": 390,
+            "mode": "direct",
+            "status": 200,
+            "heading": "Market Terminal",
+            "textLength": 1762,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/market-terminal/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/market-intake/",
+            "width": 390,
+            "mode": "direct",
+            "status": 200,
+            "heading": "Market Data Intake",
+            "textLength": 2007,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/market-intake/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/portfolio/",
+            "width": 390,
+            "mode": "direct",
+            "status": 200,
+            "heading": "Validate portfolio",
+            "textLength": 1078,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/portfolio/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/forecast/",
+            "width": 390,
+            "mode": "direct",
+            "status": 200,
+            "heading": "Validate forecasts",
+            "textLength": 1171,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/forecast/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/ledger/",
+            "width": 390,
+            "mode": "direct",
+            "status": 200,
+            "heading": "Executed Fill Ledger",
+            "textLength": 1715,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/ledger/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/market-terminal/",
+            "width": 390,
+            "mode": "directory-click",
+            "menuLayoutShiftPx": 0.0,
+            "heading": "Market Terminal",
+            "textLength": 1762,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/market-terminal/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/market-intake/",
+            "width": 390,
+            "mode": "directory-click",
+            "menuLayoutShiftPx": 0.0,
+            "heading": "Market Data Intake",
+            "textLength": 2007,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/market-intake/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/portfolio/",
+            "width": 390,
+            "mode": "directory-click",
+            "menuLayoutShiftPx": 0,
+            "heading": "Validate portfolio",
+            "textLength": 1078,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/portfolio/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/forecast/",
+            "width": 390,
+            "mode": "directory-click",
+            "menuLayoutShiftPx": 0.0,
+            "heading": "Validate forecasts",
+            "textLength": 1171,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/forecast/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          },
+          {
+            "route": "/ledger/",
+            "width": 390,
+            "mode": "directory-click",
+            "menuLayoutShiftPx": 0,
+            "heading": "Executed Fill Ledger",
+            "textLength": 1715,
+            "viewport": 390,
+            "scrollWidth": 390,
+            "background": "rgb(5, 9, 12)",
+            "recovery": false,
+            "errors": [],
+            "activePath": "/quantai/app/ledger/",
+            "localWorkspaceHeight": 166,
+            "jsErrors": [],
+            "jsErrorPaths": [],
+            "failedRequests": [],
+            "issues": []
+          }
+        ]
+      }
+    }
+  ]
+}
