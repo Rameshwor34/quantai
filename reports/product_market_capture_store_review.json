@@ -1,0 +1,617 @@
+{
+  "schema": "quantai-market-capture-store-local-review-v1",
+  "scope": "Generated-only local QA. Prior/after comparison is same local code, not competitor or live service. Browser builds from current published terminal branch, no native-device or production claim.",
+  "focused_python_tests_passed": 37,
+  "parity": {
+    "cases": 96,
+    "available": 72,
+    "withheld": 24,
+    "instrument_states": 288,
+    "input_sha256": "7bfe8e3ebe0b99c1bba71c0170f92b7cea481f6b7d25ad1ce057035c4d876e38",
+    "fixture_sha256": "5f94a015b027e9a5aa90fefc284d3432b2f0d1a79d3a28476a86496aca7cd33d"
+  },
+  "receipts": [
+    {
+      "name": "benchmark.json",
+      "sha256": "54dcb8d1cdba7a03663dedb25955c228f334f8adc1a9cf45eae89b2b10ce67e6",
+      "receipt": {
+        "schema": "quantai-bounded-market-capture-benchmark-v1",
+        "scope": "generated 1,600-event local SQLite append/replay; single environment; no live or competitor claims",
+        "python": "3.12.16",
+        "sqlite": "3.55.0",
+        "scenarios": [
+          {
+            "events": 1600,
+            "batches": 1,
+            "append_wall_seconds": 0.02747587799996154,
+            "median_batch_seconds": 0.025608002000012675,
+            "max_batch_seconds": 0.025608002000012675,
+            "median_full_replay_seconds": 0.04466378500001156,
+            "database_bytes": 221184,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          },
+          {
+            "events": 1600,
+            "batches": 8,
+            "append_wall_seconds": 0.22886422800002038,
+            "median_batch_seconds": 0.032667666500003634,
+            "max_batch_seconds": 0.04267199700001356,
+            "median_full_replay_seconds": 0.057513129999961166,
+            "database_bytes": 229376,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          },
+          {
+            "events": 1600,
+            "batches": 32,
+            "append_wall_seconds": 1.5025897200000031,
+            "median_batch_seconds": 0.03956609200000116,
+            "max_batch_seconds": 0.16476183899999342,
+            "median_full_replay_seconds": 0.10467648999997436,
+            "database_bytes": 278528,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          },
+          {
+            "events": 1600,
+            "batches": 128,
+            "append_wall_seconds": 15.603417629999967,
+            "median_batch_seconds": 0.07973927849997153,
+            "max_batch_seconds": 0.4315375920000406,
+            "median_full_replay_seconds": 0.3117403470000113,
+            "database_bytes": 565248,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "benchmark-optimized.json",
+      "sha256": "74acada4f049eccc7f3f6c5ae3a7ba679b648fabc6928da810efee3d4dfd5991",
+      "receipt": {
+        "schema": "quantai-bounded-market-capture-benchmark-v1",
+        "scope": "generated 1,600-event local SQLite append/replay; single environment; no live or competitor claims",
+        "python": "3.12.16",
+        "sqlite": "3.55.0",
+        "scenarios": [
+          {
+            "events": 1600,
+            "batches": 1,
+            "append_wall_seconds": 0.04016615099999399,
+            "median_batch_seconds": 0.03642334600004915,
+            "max_batch_seconds": 0.03642334600004915,
+            "median_full_replay_seconds": 0.033057218999999805,
+            "database_bytes": 221184,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          },
+          {
+            "events": 1600,
+            "batches": 8,
+            "append_wall_seconds": 0.14371959599998263,
+            "median_batch_seconds": 0.015154807500010747,
+            "max_batch_seconds": 0.03963632099998904,
+            "median_full_replay_seconds": 0.036493911999968986,
+            "database_bytes": 229376,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          },
+          {
+            "events": 1600,
+            "batches": 32,
+            "append_wall_seconds": 0.5899423249999813,
+            "median_batch_seconds": 0.01733379399999535,
+            "max_batch_seconds": 0.04835544200000186,
+            "median_full_replay_seconds": 0.04410618700001123,
+            "database_bytes": 278528,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          },
+          {
+            "events": 1600,
+            "batches": 128,
+            "append_wall_seconds": 2.809894180000015,
+            "median_batch_seconds": 0.020608402499988188,
+            "max_batch_seconds": 0.05899035599998115,
+            "median_full_replay_seconds": 0.05353209300000117,
+            "database_bytes": 565248,
+            "canonical_tape_bytes": 207189,
+            "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+            "replay_repeats": 5,
+            "exact_replays": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "paired-performance.json",
+      "sha256": "c8d07f2d818b6f6f4c92fbbdb4f12538c9b9a5dc8f407e13db5ba70273a635ed",
+      "receipt": {
+        "schema": "quantai-capture-paired-performance-v1",
+        "scope": "isolated serial local generated 1600 events /128 batches, four alternated order pairs; not a competitor or live throughput test",
+        "before_sha256": "65fb43af73e6e70ff47bfc6b9cacb9e920e4fa9a06937602a3477190661594e5",
+        "after_sha256": "2409c11125ed6631b18941eb4d955921904f3c6bc614b127727bdda7548f4a45",
+        "pairs": [
+          {
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 13.962072570999908,
+              "median_batch_seconds": 0.09498160050003435,
+              "max_batch_seconds": 0.323091565000027,
+              "median_full_replay_seconds": 0.32768093699996825,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 2.7728389549999974,
+              "median_batch_seconds": 0.020559598500028642,
+              "max_batch_seconds": 0.05771142699995835,
+              "median_full_replay_seconds": 0.05216728999994302,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          },
+          {
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 3.053649598999982,
+              "median_batch_seconds": 0.023443893499973,
+              "max_batch_seconds": 0.04979204699998263,
+              "median_full_replay_seconds": 0.05001781800001481,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 13.829087194000067,
+              "median_batch_seconds": 0.09190874000000804,
+              "max_batch_seconds": 0.4806720240000004,
+              "median_full_replay_seconds": 0.3099818379999988,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          },
+          {
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 13.477335355999912,
+              "median_batch_seconds": 0.09965078499999436,
+              "max_batch_seconds": 0.3174084419999872,
+              "median_full_replay_seconds": 0.2642668120000735,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 2.4328289320000067,
+              "median_batch_seconds": 0.018647655500046767,
+              "max_batch_seconds": 0.07229698000003282,
+              "median_full_replay_seconds": 0.05036634900000081,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          },
+          {
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 2.595953816999895,
+              "median_batch_seconds": 0.01701186799999732,
+              "max_batch_seconds": 0.06025068199994621,
+              "median_full_replay_seconds": 0.049655022000024474,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 13.617710632000012,
+              "median_batch_seconds": 0.08276271399995494,
+              "max_batch_seconds": 0.4989650789999587,
+              "median_full_replay_seconds": 0.29010416899996017,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          }
+        ],
+        "median_append_speed_ratio": 5.140521667019566,
+        "median_replay_speed_ratio": 6.019910783871406
+      }
+    },
+    {
+      "name": "paired-performance-guarded.json",
+      "sha256": "f6fb07563faf0f2f78f47f8fda7472da11b12e76b7f8d64cf51f9d6297f9e49b",
+      "receipt": {
+        "schema": "quantai-capture-paired-performance-v1",
+        "scope": "isolated serial local generated 1600 events /128 batches, four alternated order pairs; not a competitor or live throughput test",
+        "before_sha256": "7e0ded9a315768b58309fdf3200086d61837dac0bec16b399ee83169c972db75",
+        "after_sha256": "55ecb6c35fc0203e12a6cda7dc07ed48ca94e7d985da00c5b2d89685d0495294",
+        "pairs": [
+          {
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 13.975690156000041,
+              "median_batch_seconds": 0.08838457750005091,
+              "max_batch_seconds": 0.34624954999992497,
+              "median_full_replay_seconds": 0.24886041900003875,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 2.483748314999957,
+              "median_batch_seconds": 0.01883291299998291,
+              "max_batch_seconds": 0.06078729499995461,
+              "median_full_replay_seconds": 0.047568446000013864,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          },
+          {
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 2.6454744750000145,
+              "median_batch_seconds": 0.018592114999989917,
+              "max_batch_seconds": 0.08581105199993999,
+              "median_full_replay_seconds": 0.04526570099994842,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 14.934227385999975,
+              "median_batch_seconds": 0.08565823599991518,
+              "max_batch_seconds": 0.36208152799997606,
+              "median_full_replay_seconds": 0.4445953220000547,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          },
+          {
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 14.687132136999935,
+              "median_batch_seconds": 0.09184209950001332,
+              "max_batch_seconds": 0.372438498000065,
+              "median_full_replay_seconds": 0.33503331099996103,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 3.113133314000038,
+              "median_batch_seconds": 0.023310987499996827,
+              "max_batch_seconds": 0.09923509600002944,
+              "median_full_replay_seconds": 0.05305810400000155,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          },
+          {
+            "after": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 2.6204472389999864,
+              "median_batch_seconds": 0.020969585999978335,
+              "max_batch_seconds": 0.057114882000064426,
+              "median_full_replay_seconds": 0.04871220699999412,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            },
+            "before": {
+              "events": 1600,
+              "batches": 128,
+              "append_wall_seconds": 14.835763989000043,
+              "median_batch_seconds": 0.0869596754999975,
+              "max_batch_seconds": 0.4302897510000321,
+              "median_full_replay_seconds": 0.29219593699997404,
+              "database_bytes": 565248,
+              "canonical_tape_bytes": 207189,
+              "canonical_tape_sha256": "62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224",
+              "replay_repeats": 5,
+              "exact_replays": 5
+            }
+          }
+        ],
+        "median_append_speed_ratio": 5.636026236536443,
+        "median_replay_speed_ratio": 6.15643684869469
+      }
+    },
+    {
+      "name": "scoped-browser.json",
+      "sha256": "7c15c6509474faaef8891f87277f8eb4ac452c687f8aa93e8365323c0d24a33e",
+      "receipt": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/quantai/app/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "158.0.8127.0",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 261,
+              "bottom": 297,
+              "viewport": 568,
+              "scrollY": 256,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 517,
+              "bottom": 553,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 182
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 7
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 46
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "root-browser.json",
+      "sha256": "64d18778b203b92f57b31ce458f470cbdf381711c9f9f323e848e2c8561dc1c5",
+      "receipt": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "158.0.8127.0",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 261,
+              "bottom": 297,
+              "viewport": 568,
+              "scrollY": 256,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 517,
+              "bottom": 553,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 182
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 7
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 46
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

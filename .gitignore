@@ -16,6 +16,14 @@ artifacts/
 *.pkl
 *.npz
 
+# Private market-capture databases and explicit local browser exports
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.market-tape.json
+.quantai-capture-*
+
 # Python
 .venv/
 __pycache__/

@@ -1,0 +1,144 @@
+{
+  "declaredMaxAgeSeconds": 25,
+  "events": [
+    {
+      "eventUtc": "2026-01-02T12:00:40Z",
+      "instrument": "DEMO-BTC",
+      "priceTicks": "9104900",
+      "receivedUtc": "2026-01-02T12:00:42Z",
+      "sequence": 5
+    },
+    {
+      "eventUtc": "2026-01-02T12:00:40Z",
+      "instrument": "DEMO-US",
+      "priceTicks": "21120",
+      "receivedUtc": "2026-01-02T12:00:42Z",
+      "sequence": 5
+    },
+    {
+      "eventUtc": "2026-01-02T12:00:40Z",
+      "instrument": "DEMO-NP",
+      "priceTicks": "53300",
+      "receivedUtc": "2026-01-02T12:00:42Z",
+      "sequence": 5
+    },
+    {
+      "eventUtc": "2026-01-02T12:00:40Z",
+      "instrument": "DEMO-IDX",
+      "priceTicks": "603200",
+      "receivedUtc": "2026-01-02T12:00:42Z",
+      "sequence": 5
+    },
+    {
+      "eventUtc": "2026-01-02T12:00:50Z",
+      "instrument": "DEMO-BTC",
+      "priceTicks": "9102000",
+      "receivedUtc": "2026-01-02T12:00:52Z",
+      "sequence": 6
+    },
+    {
+      "eventUtc": "2026-01-02T12:00:50Z",
+      "instrument": "DEMO-US",
+      "priceTicks": "21250",
+      "receivedUtc": "2026-01-02T12:00:52Z",
+      "sequence": 7
+    },
+    {
+      "eventUtc": "2026-01-02T12:00:50Z",
+      "instrument": "DEMO-IDX",
+      "priceTicks": "603250",
+      "receivedUtc": "2026-01-02T12:00:52Z",
+      "sequence": 6
+    },
+    {
+      "eventUtc": "2026-01-02T12:01:00Z",
+      "instrument": "DEMO-BTC",
+      "priceTicks": "9107000",
+      "receivedUtc": "2026-01-02T12:01:02Z",
+      "sequence": 7
+    },
+    {
+      "eventUtc": "2026-01-02T12:01:00Z",
+      "instrument": "DEMO-US",
+      "priceTicks": "21230",
+      "receivedUtc": "2026-01-02T12:01:02Z",
+      "sequence": 8
+    },
+    {
+      "eventUtc": "2026-01-02T12:01:00Z",
+      "instrument": "DEMO-IDX",
+      "priceTicks": "603190",
+      "receivedUtc": "2026-01-02T12:01:02Z",
+      "sequence": 7
+    },
+    {
+      "eventUtc": "2026-01-02T12:01:10Z",
+      "instrument": "DEMO-BTC",
+      "priceTicks": "9109000",
+      "receivedUtc": "2026-01-02T12:01:12Z",
+      "sequence": 8
+    },
+    {
+      "eventUtc": "2026-01-02T12:01:10Z",
+      "instrument": "DEMO-US",
+      "priceTicks": "21290",
+      "receivedUtc": "2026-01-02T12:01:12Z",
+      "sequence": 9
+    },
+    {
+      "eventUtc": "2026-01-02T12:01:10Z",
+      "instrument": "DEMO-IDX",
+      "priceTicks": "603310",
+      "receivedUtc": "2026-01-02T12:01:12Z",
+      "sequence": 8
+    }
+  ],
+  "instruments": [
+    {
+      "decimals": 2,
+      "display": "Bitcoin-style demo",
+      "firstSequence": 1,
+      "id": "DEMO-BTC",
+      "kind": "trade",
+      "market": "crypto",
+      "source": "GENERATED",
+      "unit": "USD",
+      "venue": "FICTIONAL-A"
+    },
+    {
+      "decimals": 2,
+      "display": "US equity demo",
+      "firstSequence": 1,
+      "id": "DEMO-US",
+      "kind": "trade",
+      "market": "us_equity",
+      "source": "GENERATED",
+      "unit": "USD",
+      "venue": "FICTIONAL-B"
+    },
+    {
+      "decimals": 2,
+      "display": "Nepal equity demo",
+      "firstSequence": 1,
+      "id": "DEMO-NP",
+      "kind": "trade",
+      "market": "nepal_equity",
+      "source": "GENERATED",
+      "unit": "NPR",
+      "venue": "FICTIONAL-C"
+    },
+    {
+      "decimals": 2,
+      "display": "S&P-style index demo",
+      "firstSequence": 1,
+      "id": "DEMO-IDX",
+      "kind": "index_value",
+      "market": "index_reference",
+      "source": "GENERATED",
+      "unit": "POINTS",
+      "venue": "FICTIONAL-D"
+    }
+  ],
+  "schema": "quantai.market-tape.v1",
+  "session": "generated-replay"
+}

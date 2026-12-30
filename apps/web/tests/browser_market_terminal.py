@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import re
 import tempfile
@@ -27,8 +28,24 @@ FIXTURE = {
 }
 
 
+def load_fictional_archive_fixture(path):
+    if path is None:
+        return None
+    assert path.stat().st_size <= 4 * 1024 * 1024
+    records = json.loads(path.read_bytes())
+    assert len(records) == 4
+    record = records[0]
+    assert record["original"]["session"] == "generated-replay"
+    candidate = next(c for c in record["cases"] if c["clock"] == "capture_only" and
+                     c["receipt"]["admitted_batches"] == 2 and c["receipt"]["events"] == 30)
+    raw = candidate["raw"].encode("ascii")
+    assert len(raw) <= 384 * 1024 and hashlib.sha256(raw).hexdigest() == candidate["receipt"]["export_sha256"]
+    return raw
+
+
 async def run(args, origin):
     checks = []
+    archived = load_fictional_archive_fixture(args.archive_fixture)
     async with async_playwright() as pw:
         options = {"headless": True, "args": ["--disable-dev-shm-usage"]}
         if args.chromium:
@@ -117,6 +134,20 @@ async def run(args, origin):
                 await review.click()
                 await page.get_by_role("alert").filter(has_text="No result retained.").wait_for()
                 assert await page.get_by_role("button", name=re.compile("Test capture")).count() == 0
+                if archived is not None:
+                    await file_input.set_input_files({"name": "fictional-archive-export.json", "mimeType": "application/json", "buffer": archived})
+                    assert await review.is_disabled()
+                    await page.get_by_role("checkbox", name=re.compile("I am authorized")).check()
+                    await review.click()
+                    await page.get_by_text("Private user-declared capture", exact=True).wait_for()
+                    assert "91000.00 USD" in await btc.inner_text()
+                    for _ in range(7):
+                        await page.get_by_role("button", name="Next receipt", exact=True).click()
+                    assert "91090.00 USD" in await btc.inner_text()
+                    assert "sequence gap" in (await us.inner_text()).lower() and "—" in await us.inner_text()
+                    await page.get_by_role("button", name="Age-out scenario", exact=True).click()
+                    assert "stale" in (await btc.inner_text()).lower() and "91090.00" not in await btc.inner_text()
+                    record["archivedCaptureImport"] = {"sha256": hashlib.sha256(archived).hexdigest(), "passed": True}
                 await page.reload(wait_until="networkidle")
                 await page.get_by_text("No tape loaded.", exact=False).wait_for()
                 assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
@@ -143,6 +174,7 @@ def main():
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--chromium")
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--archive-fixture", type=Path, help="generated-only Python parity witness")
     args = parser.parse_args()
     if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*", args.base):
         parser.error("base must be slash-terminated local path")

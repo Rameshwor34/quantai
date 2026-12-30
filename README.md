@@ -28,7 +28,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 | **Stress Evidence Review** (/stress-review) | Independently review paired aggregate stress and valuation receipts in-browser | - |
 | **Executed fill ledger** (/ledger) | Reconcile customer-owned executions and declared closing balances locally | - |
 | **Guided Rehearsal** (/demo-tour) | Execute bounded synthetic workflow checks with clear limitations and redacted completion status | - |
-| **Market Terminal** (/market-terminal) | Replay synthetic or authorized local trade/index observations by receipt cutoff, filter venue-specific watchlist, inspect historical price and withhold stale or sequence-invalid readouts; no live feed | - |
+| **Market Terminal** (/market-terminal) | Replay synthetic or authorized local trade/index observations by receipt cutoff, filter venue-specific watchlist, inspect historical price and withhold stale or sequence-invalid readouts; no live feed. [Private append-only capture CLI and browser import](reports/product_market_capture_store.md) | - |
 | **Market data intake** (/market-intake) | Validate private OHLCV coverage and information-time assumptions locally | - |
 | **Declared Session Ledger** (/session-ledger) | Validate caller-declared UTC sessions and gap/availability support | - |
 | **Source Coverage Explorer** (/source-coverage) | Review pinned local current CFTC aggregate and recapture boundaries | - |

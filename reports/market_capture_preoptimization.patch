@@ -1,0 +1,32 @@
+--- market_capture_store.py
++++ market_capture_before.py
+@@ -232,6 +232 @@
+-def _require_combined_bounds(tape: dict) -> None:
+-    require(len(tape["events"]) <= MAX_EVENTS and len(canonical(tape)) <= MAX_TAPE_BYTES,
+-            "combined browser-compatible tape exceeds bounds")
+-
+-
+-def _merge(previous: dict | None, current: dict, *, check_bytes: bool = True) -> dict:
++def _merge(previous: dict | None, current: dict) -> dict:
+@@ -248,3 +243,2 @@
+-    require(len(merged["events"]) <= MAX_EVENTS, "combined browser-compatible tape exceeds bounds")
+-    if check_bytes:
+-        _require_combined_bounds(merged)
++    require(len(merged["events"]) <= MAX_EVENTS and len(canonical(merged)) <= MAX_TAPE_BYTES,
++            "combined browser-compatible tape exceeds bounds")
+@@ -279,6 +273 @@
+-        tape = _merge(tape, new, check_bytes=False)
+-    # Every nonempty batch preserves the same header, and events only append. The final
+-    # canonical byte bound implies every earlier prefix's byte bound; avoid serializing
+-    # all intermediate prefixes without relaxing the count or input byte checks.
+-    if tape is not None:
+-        _require_combined_bounds(tape)
++        tape = _merge(tape, new)
+@@ -338 +327 @@
+-            if row["receivedUtc"] > cutoff_utc:
++            if stamp(row["receivedUtc"]) > cutoff:
+@@ -399,2 +388,2 @@
+-            tape = _merge(tape, parse_tape(row[6]), check_bytes=False)
+-        tape["events"] = [r for r in tape["events"] if r["receivedUtc"] <= cutoff_utc]
++            tape = _merge(tape, parse_tape(row[6]))
++        tape["events"] = [r for r in tape["events"] if stamp(r["receivedUtc"]) <= cutoff]

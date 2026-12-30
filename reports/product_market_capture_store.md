@@ -1,0 +1,165 @@
+# Market Terminal phase 2: durable private capture and bounded replay
+
+## What was built
+
+A local SQLite capture archive and CLI are connected to the existing browser terminal
+via its exact `quantai.market-tape.v1` file contract. This is **not a live market
+feed, trading execution service, licensed source, public market-data API, or customer
+account store**. The only exercised inputs are fictional generated observations.
+Rights, event/receipt timestamps, capture timestamps and initial sequence are
+explicit operator declarations, not independent source or legal authentication.
+
+- Append a byte-pinned, nonempty JSON batch to a new local database, one session and
+  fixed set of instruments/units/age settings. Raw bytes are kept byte-for-byte, with
+  digest and linked batch commitment; source fields are not silently modified.
+- Each append requires the exact caller-held archive head, raw SHA-256, rights scope
+  and capture UTC. SQLite transaction and unique constraints refuse conflicting or
+  stale-head writers; an identical previously committed batch is idempotent only
+  with exact matching metadata and the current head. No update, deletion or resequencing.
+- Preserve all eligible observations, including duplicate/conflicting/gapped data.
+  Further events are withheld by the same Python and browser replay rules; no
+  imputed prices or executable quotes, no lost-error masking or silent ordering repair.
+- Receipt-time group is atomic across batches. If the next batch overlaps the last
+  committed receipt second, reject it: appending a late row to an already frozen
+  cutoff would rewrite historical evidence. Backfill must be a separate declared
+  capture, not a correction disguised as an append.
+- Verify raw bytes, chain links, exact schema, rights and capture clocks on reopen.
+  Ordinary SQL update/delete and conflicting INSERT OR REPLACE are blocked by triggers. A privileged/editor with
+  database access can rewrite the entire chain; integrity requires a separately
+  retained expected head. The chain is not a signature or immutable external custody.
+- Default capture-only replay admits only batches whose capture declaration is at or
+  before the cutoff, then filters rows by receipt time. Earlier than the first
+  admitted batch it returns no tape, not a list of future instruments. Explicit
+  retrospective receipt-only mode is available for declared historical analysis
+  but is not authenticated historical market availability.
+- CLI does not print instrument/price/source rows; replay prints a summary plus
+  expected export digest. An explicitly requested browser-compatible file is newly
+  created, never overwritten. The browser still uses receipt-time replay of the
+  imported prefix; it cannot re-enforce the archive's capture clock when a user
+  rewinds the imported tape. Keep the CLI receipt alongside it and use capture-only
+  CLI output for conservative as-of evidence.
+- Limits: one declared session, 32 instruments, 1,600 cumulative events, 128 batches,
+  384 KiB final canonical tape, 4 MiB raw input budget, 8 MiB database/page budget.
+  Exact UTF-8/JSON validation, duplicate/forbidden keys rejected, no nonfinite or
+  lossy tick units. Positive integer price strings remain exact; index value is not
+  a trade. SQLite DELETE journal, FULL sync, read-only replay and an explicit
+  write transaction. Local file permissions, encryption, physical storage loss,
+  multi-tenant access, backup/restore, signatures and actual provider recovery
+  remain distinct release gates. A crash during export can leave a private temporary
+  file; no secure erasure claim.
+
+## Reproduce the exact generated example
+
+From repository root, use an ignored local data directory or a location outside the repository. Choose a **new local filename** and keep the receipt hashes
+separately from that database. The two committed fictional batches are 17 and 13
+events, with SHA-256 values pinned below. No network, trading or customer source
+is required.
+
+```bash
+python scripts/review_market_capture.py init --db data/demo-capture.sqlite
+python scripts/review_market_capture.py append --db data/demo-capture.sqlite \
+  --source scripts/fixtures/market_capture_demo_batch_01.json \
+  --expected-raw-sha256 37aa0af759fd8c1287f3961ec0a1ff414a2d93c1c38ef3fc1109ce9b421d1272 \
+  --expected-head 0000000000000000000000000000000000000000000000000000000000000000 \
+  --rights-scope generated_fictional --captured-at-utc 2026-01-02T12:00:47Z
+python scripts/review_market_capture.py append --db data/demo-capture.sqlite \
+  --source scripts/fixtures/market_capture_demo_batch_02.json \
+  --expected-raw-sha256 11677081e7374434dd7707ae947488710db2aba36460ff20928653bc510f1baa \
+  --expected-head ba73b2493d28e8cb4c7acc4d999a15dbe0b1054397b9a5dcb3abf6dc116f72a2 \
+  --rights-scope generated_fictional --captured-at-utc 2026-01-02T12:01:27Z
+python scripts/review_market_capture.py replay --db data/demo-capture.sqlite \
+  --expected-head 5397d4e59ace894c2b3610669c7ec8238243d7a9201f387d63f24787d3c90279 \
+  --cutoff-utc 2026-01-02T12:01:27Z --export-private-tape data/demo-terminal-import.market-tape.json
+```
+
+The export SHA256 is
+`ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4`.
+Load it at **Market Terminal → Authorized JSON tape → Review local capture**
+after checking the local rights declaration. There are no actual Bitcoin, index,
+US equity or Nepal equity prices here: all four instrument IDs/values are fictional.
+The conservative cutoff at 12:00:46Z withholds all 30 rows; 12:00:47Z admits only
+17 (13 withheld); 12:01:27Z admits all 30 but the US sequence-gap and stale Nepal
+observation are still withheld as current status. The TypeScript browser permits
+rewinding that exported receipt-prefix and explicitly labels it private declared
+capture, not a verified live market price. For a different cutoff or future data,
+replay again with an independent expected head rather than reusing this result.
+
+## Verification
+
+- 37 Python tests passed on SQLite 3.55.0/Python 3.12.16, including append/reopen,
+  idempotence and conflict, invalid digest/metadata, rights/capture/receipt frontier,
+  exact numeric and JSON validation, bounded combined tape, two competing threads
+  with same head (one wins, one refused), normal update/delete and conflicting replacement refused, tampering
+  detected against independent head, dropped trigger/schema/truncated chain rejected,
+  abrupt child exit after SQL INSERT before COMMIT followed by successful recovery,
+  full CLI source→archive→read-only replay→new local file, no overwrite/ghost append.
+  Abrupt exit test is not evidence of power-loss durability under real hardware.
+- Independent TypeScript generated four tapes (baseline, contradictory duplicate,
+  event-time reversal, initial sequence anomaly); Python stored/reopened/split each
+  into two batches and produced 96 cutoff-and-clock cases. TypeScript independently
+  reconstructed admissible source events and re-decoded each exported JSON exact
+  digest; 72 available cases and 24 no-capture cases, 288 reconciled per-instrument
+  states including all accepted rows and count/age/status fields. Python result
+  reproduced byte-for-byte after the bounded-chain optimization. Input SHA256
+  `7bfe8e3ebe0b99c1bba71c0170f92b7cea481f6b7d25ad1ce057035c4d876e38`,
+  receipt SHA256 `5f94a015b027e9a5aa90fefc284d3432b2f0d1a79d3a28476a86496aca7cd33d`.
+- Actual Chromium 158 static root and scoped builds from the prior exact Market
+  Terminal commit imported the actual Python SQLite-derived export at 320, 390 and
+  1440px; all 6/6 full browser journeys passed. The first generated price, final
+  generated historical price, gap withholding and stale age-out were matched. Local
+  import had no external requests, mutating HTTP calls or uncaught errors; no physical
+  device, real feed, actual user, screen-reader, or production claim. Scoped receipt
+  SHA256 `7c15c6509474faaef8891f87277f8eb4ac452c687f8aa93e8365323c0d24a33e`,
+  root `64d18778b203b92f57b31ce458f470cbdf381711c9f9f323e848e2c8561dc1c5`.
+- Existing CI extended to run the independent generated parity and archived-export
+  import on both static builds; actual hosted success remains pending. No frontend
+  source, historical finance artifacts or audit classifications changed.
+
+## Bounded performance experiment and limitations
+
+The maximum local generated tape contains 1,600 rows. Retain exact raw source bytes
+and validate every batch hash, metadata, event sequence and timestamps before/after
+append, but the first implementation unnecessarily serialized each accumulated
+prefix during verification. Since the header is invariant and each batch appends
+at least one event, the final canonical byte bound implies all earlier prefix byte
+bounds. The optimized version retains per-batch input/schema/metadata/clock/hash checks
+and cumulative count, verifies the final byte bound, and compares already-validated
+canonical UTC strings for the replay filter. No verification state or exported
+value changed. The baseline and optimized results and exact reverse patch are in
+the companion performance evidence. This is a local, bounded engineering measurement,
+not a claim of 5x superiority over competitors, market performance or streaming scale.
+
+Final guarded before/after measurement: four serial pairs alternating order, identical
+1,600 generated events partitioned into 128 batches, both versions retain the same
+insert-frontier trigger. All 40 full replay repetitions returned byte-identical
+canonical tape (207,189 bytes, SHA256
+`62da3938602d974bd503792a979069afa86e3dbc295519eeb68f05f4ee787224`).
+
+| Pair | Prior append (s) | Optimized append (s) | Prior median replay (ms) | Optimized median replay (ms) |
+|---|---:|---:|---:|---:|
+| 1 | 13.976 | 2.484 | 248.9 | 47.6 |
+| 2 | 14.934 | 2.645 | 444.6 | 45.3 |
+| 3 | 14.687 | 3.113 | 335.0 | 53.1 |
+| 4 | 14.836 | 2.620 | 292.2 | 48.7 |
+
+Median paired speed ratio **5.636x append wall time** and **6.156x complete replay**
+on this bounded generated workload, not against another product. Retain the earlier
+exploratory 1/8/32/128-batch runs (at one batch the optimized append was slower,
+0.0402s vs 0.0275s) and pre-guard pair results; no sweeping claim about all workloads.
+Actual current host, no simultaneous browser workload during final pairing. The
+reproducibility patch maps final optimized source SHA-256
+`55ecb6c35fc0203e12a6cda7dc07ed48ca94e7d985da00c5b2d89685d0495294` to guarded
+prior source SHA-256 `7e0ded9a315768b58309fdf3200086d61837dac0bec16b399ee83169c972db75`.
+To rerun with a trusted local temporary copy (do not overwrite source):
+
+```bash
+cp src/quantai/data/market_capture_store.py /tmp/market_capture_store.py
+patch -o /tmp/market_capture_before.py /tmp/market_capture_store.py reports/market_capture_preoptimization.patch
+python scripts/benchmark_market_capture_comparison.py --baseline-source /tmp/market_capture_before.py --out /tmp/capture-paired.json
+```
+
+Next substantive work: provider-specific rights clearance, authenticated receipt
+metadata and capture clocks, append/replay beyond one bounded session, separate
+data retention and access policy, snapshots/reconnect recovery for native sequence
+semantics, independent market-data comparisons and measurable long-running service
+reliability. Do not silently convert this bounded QA archive into a public live service.
