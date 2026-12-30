@@ -1,0 +1,257 @@
+{
+  "schema": "quantai-market-terminal-ci-repair-v1",
+  "precedingHostedRun": 52790653144,
+  "precedingHead": "b394a9a3ecc0cae42994f30eb985ffe748e1e200",
+  "localChecks": {
+    "scoped": {
+      "receiptSha256": "81d6055f2550ca010f5f6986c25b007cccb022df82fff3e8df89b4c3f5f36e97",
+      "receipt": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/quantai/app/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "158.0.8127.0",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 261,
+              "bottom": 297,
+              "viewport": 568,
+              "scrollY": 256,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 517,
+              "bottom": 553,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 182
+            },
+            "eventTable": {
+              "clientWidth": 228,
+              "scrollWidth": 394,
+              "scrollLeft": 2
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 7
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "eventTable": {
+              "clientWidth": 298,
+              "scrollWidth": 394,
+              "scrollLeft": 8
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "eventTable": {
+              "clientWidth": 680,
+              "scrollWidth": 680,
+              "scrollLeft": 0
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 46
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "root": {
+      "receiptSha256": "db35b976e28887ae5c96785282576072a109cbe672e2a671654a1b45e6f3bc06",
+      "receipt": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "158.0.8127.0",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 261,
+              "bottom": 297,
+              "viewport": 568,
+              "scrollY": 256,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 517,
+              "bottom": 553,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 182
+            },
+            "eventTable": {
+              "clientWidth": 228,
+              "scrollWidth": 394,
+              "scrollLeft": 5
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 7
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 462.5,
+              "bottom": 498.5,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "eventTable": {
+              "clientWidth": 298,
+              "scrollWidth": 394,
+              "scrollLeft": 6
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 346.5,
+              "bottom": 390.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "eventTable": {
+              "clientWidth": 680,
+              "scrollWidth": 680,
+              "scrollLeft": 0
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 46
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

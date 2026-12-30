@@ -163,3 +163,34 @@ metadata and capture clocks, append/replay beyond one bounded session, separate
 data retention and access policy, snapshots/reconnect recovery for native sequence
 semantics, independent market-data comparisons and measurable long-running service
 reliability. Do not silently convert this bounded QA archive into a public live service.
+
+## Hosted integration finding: run 52790653144 (December 30, 2026)
+
+The preceding Market Terminal commit `b394a9a` failed two independent gates after
+the hosted queue cleared. Secret scanning passed; the web job stopped in
+`offline-worker.cjs` because the exact route catalog contained Market Terminal
+but the service worker's canonical document allowlist omitted it. The Python
+unit selection failed `test_every_table_scrolls_inside_its_own_box_on_a_phone`
+because the new table and its already scrollable wrapper shared one source line,
+not the checked preceding lines. Native jobs were skipped; this run produced no
+hosted Market Terminal browser verification. See
+[the original failed run](https://github.com/Rameshwor34/quantai/actions/runs/52790653144).
+
+The corrective candidate adds the missing canonical route for root and scoped
+recovery, retains the real horizontal scrolling wrapper on a separate line
+rather than weakening the static rule, and adds a browser check opening the
+actual event table, inspecting its computed overflow, checking document width,
+and exercising keyboard scrolling on both narrow viewports. The earlier
+failed run remains part of the evidence; it is not a passed hosted release.
+
+Local corrective verification passed: all five Python web-quality tests plus
+37 capture-store tests; the locked-dependency Node offline worker, extension
+scripts v1–v77 and market tape controls; scoped and root static production builds;
+96 independent generated Python/TypeScript cutoff comparisons (same exact prior
+witness SHA-256); both 323-file public artifact receipts. Browser recheck passed
+all six complete Chromium journeys, including the newly opened table and
+archive export import. Mobile tables overflow their own focusable scroll
+region, not the document, and ArrowRight moved the scroll position. Actual
+geometry and per-build receipt hashes are preserved in
+`reports/product_market_capture_repair_browser_review.json`. These local results
+do not replace the full hosted job, native builds or accessibility certification.

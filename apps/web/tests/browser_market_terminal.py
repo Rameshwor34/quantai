@@ -94,6 +94,19 @@ async def run(args, origin):
                 for _ in range(7):
                     await page.get_by_role("button", name="Next receipt", exact=True).click()
                 assert "91090.00 USD" in await btc.inner_text()
+                await page.get_by_text("Inspect accepted event and receipt clocks", exact=True).click()
+                region = page.get_by_label("Accepted event table", exact=True)
+                await region.locator("table").wait_for(state="visible")
+                sizes = await region.evaluate("(e) => ({clientWidth:e.clientWidth,scrollWidth:e.scrollWidth})")
+                assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), "open event table overflow"
+                assert await region.evaluate("e=>getComputedStyle(e).overflowX") == "auto"
+                if width <= 390:
+                    assert sizes["scrollWidth"] > sizes["clientWidth"], sizes
+                    await region.focus()
+                    await page.keyboard.press("ArrowRight")
+                    await page.wait_for_function("document.activeElement.scrollLeft>0")
+                record["eventTable"] = {**sizes, "scrollLeft": await region.evaluate("e=>e.scrollLeft")}
+                await page.get_by_text("Inspect accepted event and receipt clocks", exact=True).click()
                 us = page.get_by_role("button", name=re.compile("US equity demo"))
                 assert "sequence gap" in (await us.inner_text()).lower() and "—" in await us.inner_text()
                 await us.click()
