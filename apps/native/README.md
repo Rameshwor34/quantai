@@ -197,3 +197,13 @@ hosted revisions; see `reports/product_native_artifact_verifier_reproduction.jso
 Navigation actions, OCR and cleanup remain assertions in the original CI receipts;
 the compiled executable is not part of these ZIPs. This tool does not establish
 store, signing, physical-device or security certification.
+
+### Current official reference data
+
+The Market Terminal includes a user-triggered HTTPS read of four ECB daily FX
+reference series and a pinned, local CSV fallback. Windows content policy admits
+the exact ECB HTTPS origin in addition to local resources, with no new bridge
+permissions or remote application navigation. There is no streaming trade
+feed, account credential, or real transaction. Browser/device connectivity and
+file downloads require separate actual-platform validation; a successful build
+is not proof of those operations. See [source and validation scope](../../reports/product_official_fx_refresh.md).

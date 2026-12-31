@@ -80,8 +80,8 @@ function desktop(){
   // The preview must never depend on a running development web server.
   delete cfg.build.devUrl;
   const window=cfg.app.windows[0];Object.assign(window,{width:1100,height:760,minWidth:390,minHeight:640});
-  // Static research client only. Local resource requests; no remote API or privileged commands.
-  cfg.app.security.csp="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
+  // Static research client. Only opt-in ECB reference HTTPS is admitted in addition to local resources; no privileged commands.
+  cfg.app.security.csp="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://data-api.ecb.europa.eu; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
   cfg.bundle.active=false; // This is an unsigned developer preview, not a distributable release.
   put('src-tauri/tauri.conf.json',cfg);
   const caps=json('src-tauri/capabilities/default.json');caps.permissions=[];caps.description='No native bridge capabilities in the research-only preview';put('src-tauri/capabilities/default.json',caps);

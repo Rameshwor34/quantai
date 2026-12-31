@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {useMemo,useRef,useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
+import OfficialFXReference from "@/components/OfficialFXReference";
 import MarketRecoveryRehearsal from "@/components/MarketRecoveryRehearsal";
 import {generatedTape,parseTape,TAPE_MAX_BYTES,tapeCutoffs,tapeSnapshot,formatTicks,type Tape,type TapeView,type TapeStatus} from "@/lib/marketTape";
 
@@ -43,10 +44,10 @@ export default function MarketTerminal(){
  }
  return <main id="market-terminal-workspace" className="mx-auto max-w-7xl space-y-5 px-4 py-3 sm:px-6 sm:py-6">
   <section className="rounded-xl border border-risk/30 bg-ink-850 p-3 sm:p-6">
-   <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2"><h1 className="text-2xl font-semibold text-mist sm:text-4xl">Market Terminal</h1><Badge tone="amber">Read-only · no live feed</Badge></div>
+   <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2"><h1 className="text-2xl font-semibold text-mist sm:text-4xl">Market Terminal</h1><Badge tone="amber">Read-only · no streaming trade feed</Badge></div>
    <div className="mt-2 flex flex-wrap gap-2 print:hidden sm:mt-4"><Button className="min-h-11" onClick={demo}>Load generated tape</Button><Button className="min-h-11" variant="ghost" onClick={reset}>Clear</Button><Link href="/market-intake/" className="min-h-11 rounded border border-white/15 px-3 py-2 text-sm text-mist">Audit OHLCV files</Link></div>
-   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-risk">Market intelligence / replay</p><p className="mt-1 text-sm text-muted">Inspect recorded market observations and their quality, not live quotes.</p>
-   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">Replay a fictional multi-market tape by information time, inspect sequence gaps and stale values, or import an authorized local capture. Nothing is streamed, traded, uploaded or stored by this tool.</p>
+   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-risk">Market intelligence / replay</p><p className="mt-1 text-sm text-muted">Inspect recorded market observations and separately refresh official daily FX context, not live executable quotes.</p>
+   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">Replay a fictional multi-market tape by information time, inspect sequence gaps and stale values, or import an authorized local capture. Market tapes are not streamed, traded, uploaded or stored by this tool. The separate opt-in ECB reference is retrieved directly from its publisher.</p>
   </section>
   <Panel title="1. Evidence clock" subtitle="Replay cutoff uses receipt time; age uses event time. Declared clocks are not source authentication.">
    {!tape?<p className="text-sm text-muted">No tape loaded. All market observations withheld. Load the fictional example or an authorized local JSON tape below.</p>:<>
@@ -78,6 +79,7 @@ export default function MarketTerminal(){
     <details className="mt-4 rounded border border-white/10 p-3"><summary className="cursor-pointer text-sm font-semibold text-mist">File contract and limits</summary><p className="mt-2 text-sm text-muted">Version quantai.market-tape.v1. One declared capture session, up to 32 instruments and 1,600 ticks. Each instrument declares ID, market class, display, venue, source, kind (trade or index_value), unit, decimals and firstSequence. Each observation declares instrument, sequence, eventUtc, receivedUtc and positive integer priceTicks as a string. This first version cannot resume after an anomaly; new captures require independent provenance review.</p><p className="mt-2 text-sm text-muted">No public-feed rights or market-data licensing is inferred from successful import. Real trading, wallet and brokerage actions are absent. Clearing or leaving removes UI state, not secure erasure.</p></details>
   </Panel>
   <MarketRecoveryRehearsal/>
-  <Panel title="6. Next market integrations" subtitle="Not connected. Before an adapter ships, verify authorized access, rights, timestamps, sequence behavior, market conventions and operational recovery."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Bitcoin market data","S&P 500 index","US listed shares","NEPSE secondary market"].map(x=><article key={x} className="rounded border border-white/10 p-3"><h3 className="text-sm font-semibold text-mist">{x}</h3><p className="mt-2 text-xs text-muted">Provider and publication rights unverified.</p><Badge tone="muted">Not connected</Badge></article>)}</div></Panel>
+  <OfficialFXReference/>
+  <Panel title="6. Next streaming market integrations" subtitle="Not connected. Free access alone does not permit commercial redistribution. Before an adapter ships, verify data entitlement, publication rights, timestamps, sequence behavior and recovery."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Bitcoin market data","S&P 500 index","US listed shares","NEPSE secondary market"].map(x=><article key={x} className="rounded border border-white/10 p-3"><h3 className="text-sm font-semibold text-mist">{x}</h3><p className="mt-2 text-xs text-muted">Provider and publication rights unverified.</p><Badge tone="muted">Not connected</Badge></article>)}</div></Panel>
  </main>;
 }

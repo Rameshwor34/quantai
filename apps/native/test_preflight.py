@@ -24,8 +24,8 @@ class NativePolicyCases(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_local_config({**self.mobile,"packageClassList":["UnapprovedPlugin"]},ios=True)
 
-    def test_desktop_network_and_bridge_denied(self):
-        for csp in ("default-src *",EXPECTED_CSP.replace("connect-src 'self'","connect-src 'self' *"),None):
+    def test_desktop_extra_network_and_bridge_denied(self):
+        for csp in ("default-src *",EXPECTED_CSP.replace("connect-src 'self'","connect-src 'self' *"),EXPECTED_CSP.replace("https://data-api.ecb.europa.eu","https://example.invalid"),EXPECTED_CSP.replace("https://data-api.ecb.europa.eu","http://data-api.ecb.europa.eu"),None):
             config=copy.deepcopy(self.desktop)
             config["app"]["security"]["csp"]=csp
             with self.subTest(csp=csp),self.assertRaises(ValueError):

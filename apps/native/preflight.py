@@ -18,7 +18,7 @@ APP_ID = "org.quantai.research.preview"
 GRADLE_ALL = "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf"
 GRADLE_WRAPPER = "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
-EXPECTED_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+EXPECTED_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://data-api.ecb.europa.eu; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
 
 
 def require(condition: bool, message: str) -> None:
@@ -51,7 +51,7 @@ def check_desktop_config(config: dict, capabilities: dict) -> None:
             and "plugins" not in config and set(config["app"]) == {"windows","security"},
             "desktop preview enables distribution or native bridge permissions")
     require(config["app"]["security"] == {"csp":EXPECTED_CSP},
-            "unexpected remote or eval access in desktop content policy")
+            "unexpected origin or eval access in desktop content policy")
 
 
 def branded_splash(files: list[Path]) -> dict:
