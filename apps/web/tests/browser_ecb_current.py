@@ -21,8 +21,7 @@ from browser_navigation import WEB, Handler
 
 URL="https://data-api.ecb.europa.eu/service/data/EXR/D.USD+GBP+JPY+CHF.EUR.SP00.A?format=csvdata&lastNObservations=5"
 HEADER="KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_ORG,DISS_ORG,DOM_SER_IDS,PUBL_ECB,PUBL_MU,PUBL_PUBLIC,UNIT_INDEX_BASE,COMPILATION,COVERAGE,DECIMALS,NAT_TITLE,SOURCE_AGENCY,SOURCE_PUB,TITLE,TITLE_COMPL,UNIT,UNIT_MULT"
-def fixture():
-    date=datetime.now(timezone.utc).date().isoformat()
+def fixture(date="2026-12-31"):
     rows=[f'EXR.D.{c}.EUR.SP00.A,D,{c},EUR,SP00,A,{date},{v},A,F,,,P1D,,A,,,,,,,99Q1=100,,,4,,4F0,,Generated source test,"Fixture, quoted",{c},0' for c,v in zip(("USD","GBP","JPY","CHF"),("1.1234","0.8123","150.1234","0.9234"))]
     return ("\r\n".join([HEADER,*rows])+"\r\n").encode()
 
@@ -46,7 +45,9 @@ async def go(args,origin):
                 if state["mode"]=="failure":
                     await r.fulfill(status=503,body="Unavailable",headers={"access-control-allow-origin":"*"});return
                 await r.fulfill(status=200,body=source,headers={"access-control-allow-origin":"*","content-type":"text/csv"})
-            if not args.actual:await page.route(URL,route)
+            if not args.actual:
+                await page.clock.set_fixed_time(datetime(2027,1,4,14,59,tzinfo=timezone.utc))
+                await page.route(URL,route)
             await page.goto(origin+args.base+"market-terminal/",wait_until="networkidle")
             assert not requests and not other, "Unrequested network activity"
             button=page.get_by_role("button",name="Refresh official FX reference")
@@ -66,7 +67,9 @@ async def go(args,origin):
             async with page.expect_download() as dl:await page.get_by_role("button",name="Export provenance receipt").click()
             receipt=json.loads((await (await dl.value).path()).read_bytes())
             assert receipt["sha256"]==hashlib.sha256(raw).hexdigest() and receipt["bytes"]==len(raw) and receipt["url"]==URL
-            if not args.actual:assert raw==source and await page.get_by_text("1.1234",exact=True).count()>=1
+            if not args.actual:
+                assert raw==source and await page.get_by_text("1.1234",exact=True).count()>=1
+                assert await page.get_by_text("Next normal release not due",exact=True).count()==4
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             if args.screenshot:await button.scroll_into_view_if_needed();await page.screenshot(path=args.screenshot)
             await page.get_by_role("button",name="Clear FX reference").click()
@@ -85,6 +88,7 @@ async def go(args,origin):
                 assert len(requests)==2 and not await page.get_by_role("button",name="Export original ECB CSV").count()
                 await page.get_by_text("Offline / blocked connection fallback",exact=True).click()
                 local=args.actual_file.read_bytes() if args.actual_file else source
+                if args.actual_file:await page.clock.set_fixed_time(datetime.now(timezone.utc))
                 await page.get_by_label("ECB CSV file",exact=True).set_input_files({"name":"reference.csv","mimeType":"text/csv","buffer":local})
                 pin=page.get_by_label("Independent ECB CSV SHA-256",exact=True)
                 await pin.fill("0"*64)
@@ -103,8 +107,26 @@ async def go(args,origin):
                 assert imported["mode"]=="local_pinned_csv" and imported["sha256"]==hashlib.sha256(local).hexdigest()
                 local_hash=imported["sha256"]
                 assert len(requests)==2, "Local import unexpectedly made a source request"
+                # Same holiday observation after the grace expires: withhold.
+                state["mode"]="ok"
+                await page.clock.set_fixed_time(datetime(2027,1,4,15,30,tzinfo=timezone.utc))
+                await page.reload(wait_until="networkidle")
+                assert len(requests)==2
+                await button.click()
+                await page.get_by_text("ECB response checked locally.",exact=True).wait_for()
+                assert await page.get_by_text("Scheduled update not observed",exact=True).count()==4
+                assert await page.get_by_text("Withheld",exact=True).count()>=4
+                # Real-date-labelled *generated* next publication becomes available.
+                source=fixture("2027-01-04")
+                await page.reload(wait_until="networkidle")
+                assert len(requests)==3
+                await button.click()
+                await page.get_by_text("ECB response checked locally.",exact=True).wait_for()
+                assert await page.get_by_text("Dated reference",exact=True).count()==4
+                assert await page.get_by_text("1.1234",exact=True).count()>=1
+                assert len(requests)==4
             assert not errors and not other,(errors,other)
-            result.append({"viewport":[width,height],"requests":len(requests),"sha256":receipt["sha256"],"bytes":len(raw),"actual_provider":args.actual,"actual_local_file":bool(args.actual_file),"local_import_sha256":local_hash,"passed":True})
+            result.append({"viewport":[width,height],"requests":len(requests),"sha256":receipt["sha256"],"bytes":len(raw),"actual_provider":args.actual,"actual_local_file":bool(args.actual_file),"local_import_sha256":local_hash,"calendar_regression":not args.actual,"passed":True})
             await ctx.close()
         await browser.close()
         return result

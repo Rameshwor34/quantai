@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),ts=require("typescript"),Module=require("node:module");
 const f=path.resolve(__dirname,"../src/lib/ecbCurrent.ts"),m=new Module(f,module);m.filename=f;m.paths=module.paths;
 m._compile(ts.transpileModule(fs.readFileSync(f,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,f);
-const {parseECB,referenceAge,fetchECB,reviewECBFile,MAX_BYTES,ECB_URL}=m.exports;
+const {parseECB,referenceAge,ecbHeadlineState,fetchECB,reviewECBFile,MAX_BYTES,ECB_URL}=m.exports;
 const header="KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_ORG,DISS_ORG,DOM_SER_IDS,PUBL_ECB,PUBL_MU,PUBL_PUBLIC,UNIT_INDEX_BASE,COMPILATION,COVERAGE,DECIMALS,NAT_TITLE,SOURCE_AGENCY,SOURCE_PUB,TITLE,TITLE_COMPL,UNIT,UNIT_MULT";
 const rows=["USD","GBP","JPY","CHF"].flatMap(cc=>["2025-12-28","2025-12-29"].map(date=>`EXR.D.${cc}.EUR.SP00.A,D,${cc},EUR,SP00,A,${date},1.2345,A,F,,,P1D,,A,,,,,,,99Q1=100,,,4,,4F0,,Generated fixture,"Fixture, quoted",${cc},0`));
 const csv=[header,...rows].join("\r\n")+"\r\n", received=new Date("2025-12-31T10:00:00Z");
@@ -9,6 +9,34 @@ const enc=s=>new TextEncoder().encode(s);
 assert.equal(parseECB(enc(csv),received).length,8);
 assert.equal(parseECB(enc(csv),received)[0].rate,"1.2345");
 assert.equal(referenceAge("2025-12-28",received),3);
+const at=(day,now,receipt=now,mode="official_https")=>ecbHeadlineState(mode,receipt,day,new Date(now));
+const calendarCases=[
+ ["2026-12-31","2027-01-04T14:59:59Z","next_release_not_due"],
+ ["2026-12-31","2027-01-04T15:00:00Z","publication_window"],
+ ["2026-12-31","2027-01-04T15:29:59Z","publication_window"],
+ ["2026-12-31","2027-01-04T15:30:00Z","scheduled_update_not_observed"],
+ ["2027-01-04","2027-01-04T15:30:00Z","dated_reference"],
+ ["2026-12-30","2027-01-04T14:59:59Z","scheduled_update_not_observed"],
+ ["2026-12-31","2027-01-01T17:00:00Z","next_release_not_due"],
+ ["2026-12-31","2027-01-03T23:10:00Z","next_release_not_due"],
+ ["2027-01-01","2027-01-04T10:00:00Z","invalid_observation"],
+ ["2027-01-05","2027-01-04T10:00:00Z","invalid_observation"],
+ ["2027-03-25","2027-03-30T13:59:59Z","next_release_not_due"],
+ ["2027-03-25","2027-03-30T14:30:00Z","scheduled_update_not_observed"],
+ ["2027-03-25","2027-03-29T20:00:00Z","next_release_not_due"],
+ ["2027-05-14","2027-05-17T14:30:00Z","scheduled_update_not_observed"], // whit Monday not TARGET closure
+ ["2027-12-23","2027-12-24T15:30:00Z","scheduled_update_not_observed"], // Christmas Eve not TARGET closure
+ ["2028-04-13","2028-04-18T13:59:59Z","next_release_not_due"],
+ ["2028-12-29","2029-01-02T10:00:00Z","calendar_unverified"],
+ ["2025-12-31","2026-01-01T10:00:00Z","calendar_unverified"],
+];
+for(const [d,t,expected] of calendarCases)assert.equal(at(d,t),expected,d+" "+t);
+assert.equal(at("2026-12-31","2027-01-04T14:59:59Z","2027-01-04T14:44:59Z"),"next_release_not_due");
+assert.equal(at("2026-12-31","2027-01-04T14:59:59Z","2027-01-04T14:44:58Z"),"capture_expired");
+assert.equal(at("2026-12-31","2027-01-04T14:59:59Z","2027-01-04T15:00:00Z"),"capture_expired");
+assert.equal(at("2026-12-31","2027-01-04T14:59:59Z","invalid"),"capture_expired");
+assert.equal(at("2026-12-31","2027-01-04T14:59:59Z","2027-01-04T14:59:59Z","local_pinned_csv"),"local_historical");
+console.log("23 deterministic TARGET calendar, cutoff, closure, DST and capture guards passed.");
 for(const invalid of [
  csv.replace("KEY,","WRONG,"),csv.replace(",USD,EUR,",",USD,USD,"),csv.replace("2025-12-28","2026-02-30"),
  csv.replace("2025-12-28","2027-01-01"),csv.replace("1.2345","-1"),csv.replace("1.2345","0"),
