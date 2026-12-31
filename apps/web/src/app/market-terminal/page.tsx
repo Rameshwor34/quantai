@@ -3,6 +3,7 @@ import Link from "next/link";
 import {useMemo,useRef,useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import OfficialFXReference from "@/components/OfficialFXReference";
+import TreasuryCurveLocal from "@/components/TreasuryCurveLocal";
 import MarketRecoveryRehearsal from "@/components/MarketRecoveryRehearsal";
 import {generatedTape,parseTape,TAPE_MAX_BYTES,tapeCutoffs,tapeSnapshot,formatTicks,type Tape,type TapeView,type TapeStatus} from "@/lib/marketTape";
 
@@ -46,8 +47,8 @@ export default function MarketTerminal(){
   <section className="rounded-xl border border-risk/30 bg-ink-850 p-3 sm:p-6">
    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2"><h1 className="text-2xl font-semibold text-mist sm:text-4xl">Market Terminal</h1><Badge tone="amber">Read-only · no streaming trade feed</Badge></div>
    <div className="mt-2 flex flex-wrap gap-2 print:hidden sm:mt-4"><Button className="min-h-11" onClick={demo}>Load generated tape</Button><Button className="min-h-11" variant="ghost" onClick={reset}>Clear</Button><Link href="/market-intake/" className="min-h-11 rounded border border-white/15 px-3 py-2 text-sm text-mist">Audit OHLCV files</Link></div>
-   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-risk">Market intelligence / replay</p><p className="mt-1 text-sm text-muted">Inspect recorded market observations and separately refresh official daily FX context, not live executable quotes.</p>
-   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">Replay a fictional multi-market tape by information time, inspect sequence gaps and stale values, or import an authorized local capture. Market tapes are not streamed, traded, uploaded or stored by this tool. The separate opt-in ECB reference is retrieved directly from its publisher.</p>
+   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-risk">Market intelligence / replay</p><p className="mt-1 text-sm text-muted">Inspect recorded market observations and separately review daily FX and Treasury context, not live executable quotes.</p>
+   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">Replay a fictional multi-market tape by information time, inspect sequence gaps and stale values, or import an authorized local capture. Market tapes are not streamed, traded, uploaded or stored by this tool. The separate opt-in ECB reference is retrieved directly from its publisher; Treasury XML is reviewed privately from a pinned local file.</p>
   </section>
   <Panel title="1. Evidence clock" subtitle="Replay cutoff uses receipt time; age uses event time. Declared clocks are not source authentication.">
    {!tape?<p className="text-sm text-muted">No tape loaded. All market observations withheld. Load the fictional example or an authorized local JSON tape below.</p>:<>
@@ -80,6 +81,7 @@ export default function MarketTerminal(){
   </Panel>
   <MarketRecoveryRehearsal/>
   <OfficialFXReference/>
+  <TreasuryCurveLocal/>
   <Panel title="6. Next streaming market integrations" subtitle="Not connected. Free access alone does not permit commercial redistribution. Before an adapter ships, verify data entitlement, publication rights, timestamps, sequence behavior and recovery."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Bitcoin market data","S&P 500 index","US listed shares","NEPSE secondary market"].map(x=><article key={x} className="rounded border border-white/10 p-3"><h3 className="text-sm font-semibold text-mist">{x}</h3><p className="mt-2 text-xs text-muted">Provider and publication rights unverified.</p><Badge tone="muted">Not connected</Badge></article>)}</div></Panel>
  </main>;
 }

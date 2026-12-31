@@ -268,6 +268,7 @@ jobs:
           python apps/web/tests/browser_guided_entry.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-guided-entry-scoped.json"
           python apps/web/tests/browser_market_terminal.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-market-terminal-scoped.json" --archive-fixture "$RUNNER_TEMP/quantai-capture-python-replay.json"
           python apps/web/tests/browser_ecb_current.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-ecb-current-scoped.json"
+          python apps/web/tests/browser_treasury_curve.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-treasury-curve-scoped.json"
           python apps/web/tests/browser_accessibility.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-accessibility.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -279,6 +280,7 @@ jobs:
             ${{ runner.temp }}/quantai-browser-accessibility.json
             ${{ runner.temp }}/quantai-market-terminal-scoped.json
             ${{ runner.temp }}/quantai-ecb-current-scoped.json
+            ${{ runner.temp }}/quantai-treasury-curve-scoped.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: web-out
@@ -299,6 +301,7 @@ jobs:
           python apps/web/tests/browser_guided_entry.py --base / --receipt "$RUNNER_TEMP/quantai-guided-entry-root.json"
           python apps/web/tests/browser_market_terminal.py --base / --receipt "$RUNNER_TEMP/quantai-market-terminal-root.json" --archive-fixture "$RUNNER_TEMP/quantai-capture-python-replay.json"
           python apps/web/tests/browser_ecb_current.py --base / --receipt "$RUNNER_TEMP/quantai-ecb-current-root.json"
+          python apps/web/tests/browser_treasury_curve.py --base / --receipt "$RUNNER_TEMP/quantai-treasury-curve-root.json"
           python apps/web/tests/browser_accessibility.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-accessibility.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -310,6 +313,7 @@ jobs:
             ${{ runner.temp }}/quantai-browser-root-accessibility.json
             ${{ runner.temp }}/quantai-market-terminal-root.json
             ${{ runner.temp }}/quantai-ecb-current-root.json
+            ${{ runner.temp }}/quantai-treasury-curve-root.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
