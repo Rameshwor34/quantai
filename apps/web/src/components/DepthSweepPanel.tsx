@@ -2,12 +2,16 @@
 import {useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import {money,type TicketInput} from "@/lib/tradeTicket";
+import {simulateDisplayedMatch} from "@/lib/ticketMatch";
 import {MAX_DEPTH_LEVELS,sweepDeclaredDepth,type DepthLevel} from "@/lib/depthSweep";
 
 const inputClass="w-full min-w-0 rounded-md border border-white/20 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money";
 export default function DepthSweepPanel({ticket,nowMs}:{ticket:TicketInput;nowMs:number}){
   const [levels,setLevels]=useState<DepthLevel[]>([{price:ticket.side==="buy"?ticket.ask:ticket.bid,units:""}]);
   const result=sweepDeclaredDepth(ticket,levels,nowMs);
+  const top=simulateDisplayedMatch(ticket,levels[0].units,nowMs);
+  const comparable=result.state!=="blocked"&&top.state!=="blocked";
+  const added=comparable?result.filledUnits-top.filledUnits:null;
   function edit(i:number,key:keyof DepthLevel,value:string){
     setLevels(rows=>rows.map((r,j)=>j===i?{...r,[key]:value}:r));
   }
@@ -26,6 +30,8 @@ export default function DepthSweepPanel({ticket,nowMs}:{ticket:TicketInput;nowMs
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile label="Modeled matched units" value={result.state==="blocked"?"Unavailable":result.filledUnits.toString()}/>
         <StatTile label="Unmatched units" value={result.state==="blocked"?"Unavailable":result.remainingUnits?.toString()??"Unavailable"}/>
+        <StatTile label="Top-price-only modeled units" value={comparable?top.filledUnits.toString():"Unavailable"} hint="Matched intent and first declared level."/>
+        <StatTile label="Additional modeled units" value={added?.toString()??"Unavailable"} hint="Ladder minus top-price-only, not an empirical fill improvement."/>
         <StatTile label="Matched principal" value={money(result.principalCents)}/>
         <StatTile label="Aggregate modeled fee" value={money(result.feeCents)} hint="One fixed charge if matched, percentage rounded up once."/>
         <StatTile label="Price improvement vs limit" value={money(result.improvementCents)} hint="Matched units only, before fees; not a measured saving."/>
@@ -37,7 +43,7 @@ export default function DepthSweepPanel({ticket,nowMs}:{ticket:TicketInput;nowMs
         <thead><tr className="border-b border-white/20"><th scope="col" className="p-2">Price</th><th scope="col" className="p-2">Units</th><th scope="col" className="p-2">Principal</th></tr></thead>
         <tbody>{result.fills.map(f=><tr key={f.priceCents.toString()} className="border-b border-white/10"><td className="p-2">{money(f.priceCents)}</td><td className="p-2">{f.units.toString()}</td><td className="p-2">{money(f.principalCents)}</td></tr>)}</tbody>
       </table></div>}
-      <p className="text-xs text-muted">Only explicitly declared levels are used, with whole lots rounded down at each price. No queue, hidden liquidity, competing demand or cancellation is modeled. Fee assumptions and displayed prices are unverified; no holdings are changed. This ladder is not included in the separate v1 ticket receipt.</p>
+      <p className="text-xs text-muted">Only explicitly declared levels are used, with whole lots rounded down at each price. No queue, hidden liquidity, competing demand or cancellation is modeled. A sell fee may rise at better prices; the full-limit estimate is not a sell-side upper bound. Fee assumptions and displayed prices are unverified; no holdings are changed. This ladder is not included in the separate v1 ticket receipt.</p>
     </div>
   </Panel>;
 }
