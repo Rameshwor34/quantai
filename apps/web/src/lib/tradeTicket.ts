@@ -5,7 +5,7 @@
 export type TicketInput = {
   symbol: string; side: "buy" | "sell"; quantity: string; lot: string;
   limit: string; tick: string; bid: string; ask: string;
-  quotedAt: string; cash: string; availableUnits: string;
+  quotedAt: string; capturedAt: string; cash: string; availableUnits: string;
   feeBps: string; fixedFee: string; maxNotional: string;
   maxAgeSeconds: string; maxDeviationBps: string; halted: boolean;
 };
@@ -13,17 +13,17 @@ export type TicketReview = {
   blockers: string[]; cautions: string[];
   notionalCents: bigint | null; feeCents: bigint | null;
   cashAfterCents: bigint | null; unitsAfter: bigint | null;
-  quoteAgeSeconds: number | null; marketable: boolean | null;
+  quoteAgeSeconds: number | null; captureLagSeconds: number | null; marketable: boolean | null;
 };
 const MAX = 999999999999n;
 export const EMPTY_TICKET: TicketInput = {
   symbol:"",side:"buy",quantity:"",lot:"",limit:"",tick:"",bid:"",ask:"",
-  quotedAt:"",cash:"",availableUnits:"",feeBps:"",fixedFee:"",
+  quotedAt:"",capturedAt:"",cash:"",availableUnits:"",feeBps:"",fixedFee:"",
   maxNotional:"",maxAgeSeconds:"",maxDeviationBps:"",halted:false,
 };
 export const EXAMPLE_TICKET: TicketInput = {
   symbol:"DEMO",side:"buy",quantity:"12",lot:"1",limit:"10.05",tick:"0.01",
-  bid:"10.00",ask:"10.05",quotedAt:"",cash:"500.00",availableUnits:"20",
+  bid:"10.00",ask:"10.05",quotedAt:"",capturedAt:"",cash:"500.00",availableUnits:"20",
   feeBps:"10",fixedFee:"0.25",maxNotional:"200.00",maxAgeSeconds:"60",
   maxDeviationBps:"200",halted:false,
 };
@@ -51,7 +51,7 @@ export function money(value:bigint|null):string {
 export function reviewTicket(t:TicketInput,nowMs:number):TicketReview {
   const blockers:string[]=[],cautions:string[]=[];
   const result:TicketReview={blockers,cautions,notionalCents:null,feeCents:null,cashAfterCents:null,
-    unitsAfter:null,quoteAgeSeconds:null,marketable:null};
+    unitsAfter:null,quoteAgeSeconds:null,captureLagSeconds:null,marketable:null};
   if(!/^[A-Z0-9][A-Z0-9.-]{0,15}$/.test(t.symbol))blockers.push("Use a declared instrument label (1–16 uppercase letters, digits, dots or hyphens).");
   if(t.side!=="buy"&&t.side!=="sell")blockers.push("Select a supported side.");
   if(t.halted!==false)blockers.push("Declared market halt: do not proceed.");
@@ -79,6 +79,14 @@ export function reviewTicket(t:TicketInput,nowMs:number):TicketReview {
   else {
     result.quoteAgeSeconds=(nowMs-stamp)/1000;
     if(age!==null&&result.quoteAgeSeconds>Number(age))blockers.push("Quote is stale under your declared age limit.");
+  }
+  if(t.capturedAt==="")cautions.push("Quote capture time is unknown; event-to-observation delay is not established.");
+  else {
+    const captured=utcMs(t.capturedAt);
+    if(captured===null||!Number.isSafeInteger(nowMs))blockers.push("Capture timestamp must be a real UTC time.");
+    else if(captured>nowMs)blockers.push("Quote capture timestamp is in the future.");
+    else if(stamp!==null&&captured<stamp)blockers.push("Quote capture predates the declared quote event.");
+    else if(stamp!==null)result.captureLagSeconds=(captured-stamp)/1000;
   }
   if(bid!==null&&ask!==null&&bid>0n&&ask>=bid&&limit!==null&&limit>0n&&(t.side==="buy"||t.side==="sell")){
     const reference=t.side==="buy"?ask:bid;

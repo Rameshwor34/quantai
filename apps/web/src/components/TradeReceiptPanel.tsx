@@ -31,7 +31,7 @@ export default function TradeReceiptPanel({input}:{input:ReceiptInput|null}){
       const f=files[0];if(!f.size||f.size>MAX_TICKET_RECEIPT_BYTES)throw Error("Receipt must be nonempty and at most 16 KiB.");
       const bytes=new Uint8Array(await f.arrayBuffer());
       if(bytes.length!==f.size)throw Error("File length changed.");
-      const text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+      const text=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes);
       const verified=await verifyTicketReceipt(text);
       if(generation.current!==job)return;
       const b=verified.body;

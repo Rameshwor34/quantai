@@ -34,7 +34,7 @@ function payload(input:ReceiptInput){
     schema:SCHEMA,input,
     outcome:{blockers:review.blockers,cautions:review.cautions,notionalCents:monetary(review.notionalCents),
       feeCents:monetary(review.feeCents),cashAfterCents:monetary(review.cashAfterCents),
-      unitsAfter:monetary(review.unitsAfter),quoteAgeSeconds:review.quoteAgeSeconds,marketable:review.marketable},
+      unitsAfter:monetary(review.unitsAfter),quoteAgeSeconds:review.quoteAgeSeconds,captureLagSeconds:review.captureLagSeconds,marketable:review.marketable},
     match:{state:match.state,reason:match.reason,filledUnits:match.filledUnits.toString(),
       remainingUnits:monetary(match.remainingUnits),modeledPriceCents:monetary(match.modeledPriceCents),
       modeledPrincipalCents:monetary(match.modeledPrincipalCents)},

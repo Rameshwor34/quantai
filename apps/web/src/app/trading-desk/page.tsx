@@ -18,6 +18,7 @@ const fields: {key:TextKey;label:string;hint:string;numeric?:boolean}[]=[
   {key:"bid",label:"Observed bid (USD)",hint:"Enter a declared reference quote.",numeric:true},
   {key:"ask",label:"Observed ask (USD)",hint:"No automatic market search.",numeric:true},
   {key:"quotedAt",label:"Quote time (UTC)",hint:"YYYY-MM-DDTHH:MM:SSZ. No timestamp is inferred."},
+  {key:"capturedAt",label:"Quote capture time (UTC, optional)",hint:"When you observed the quote, not when the venue generated it."},
   {key:"cash",label:"Settled available cash (USD)",hint:"Exclude reservations, restricted and unsettled cash.",numeric:true},
   {key:"availableUnits",label:"Available units",hint:"Exclude reserved and unsettled units.",numeric:true},
   {key:"feeBps",label:"Variable fee (basis points)",hint:"Modeled on the full limit notional; rounded upward to a cent.",numeric:true},
@@ -43,7 +44,8 @@ export default function TradingDesk(){
   function clear(){setTicket(EMPTY_TICKET);setDepth("");setVenue("");setSourceLabel("");setReceiptEpoch(n=>n+1);setFixture(false);setReviewed(false);setAsOf(null);}
   function example(){
     const now=Date.now();
-    setTicket({...EXAMPLE_TICKET,quotedAt:new Date(now).toISOString().replace(/\.\d{3}Z$/,"Z")});
+    const stamp=new Date(now).toISOString().replace(/\.\d{3}Z$/,"Z");
+    setTicket({...EXAMPLE_TICKET,quotedAt:stamp,capturedAt:stamp});
     setDepth("8");setVenue("DEMO");setSourceLabel("Fictional local snapshot");setReceiptEpoch(n=>n+1);setFixture(true);setReviewed(false);setAsOf(null);
   }
   const review=reviewed&&asOf!==null?reviewTicket(ticket,asOf):null;
@@ -90,6 +92,7 @@ export default function TradingDesk(){
         <StatTile label="Settled cash after model" value={money(review.cashAfterCents)} hint="No credit for unsettled sale proceeds."/>
         <StatTile label="Available units after model" value={review.unitsAfter?.toString()??"Unavailable"} hint="No credit for unsettled purchases."/>
         <StatTile label="Quote age" value={review.quoteAgeSeconds===null?"Unavailable":review.quoteAgeSeconds.toFixed(1)+" s"} hint="Local device clock, not synchronized venue time."/>
+        <StatTile label="Event-to-capture lag" value={review.captureLagSeconds===null?"Unavailable":review.captureLagSeconds.toFixed(1)+" s"} hint="Declared clocks, not measured exchange latency."/>
         <StatTile label="At declared quote" value={review.marketable===null?"Unavailable":review.marketable?"Marketable limit":"Resting limit"} hint="No certainty of fill or queue position."/>
       </div>
       <div className="mt-4" role="status" aria-live="polite">
