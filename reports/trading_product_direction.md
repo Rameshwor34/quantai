@@ -28,7 +28,7 @@ residual, data completeness, and cost. No claim of "better" before evaluation.
    quote and instrument identity, including capture, exchange event and receive
    clocks, session state, venue, revision, delay and declared quote entitlement.
    Add venue-specific price/quantity decimal scales instead of assuming USD cents.
-3. **Paper execution:** persist isolated simulated order intents and append-only
+3. **Paper execution:** an [in-memory immediate-or-cancel rehearsal](trading_paper_rehearsal.md) now stages a frozen local ticket, reserves resources, and models one snapshot or cancellation/expiry. Persist isolated simulated order intents and append-only
    event histories, enforce at-most-once intent identities and atomic reserves,
    model partial fill, cancel/replace races, expiry, fees, queue uncertainty and
    settlement; no simulated outcome used as actual account evidence.
