@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {spotDemoDepth} from "@/lib/tradingDemoPresets";
 import {Badge,Button,StatTile} from "@/components/Ui";
 import {MAX_SPOT_LEVELS,sweepFractionalSpot,type SpotLevel} from "@/lib/fractionalSpotDepth";
 import type {SpotTicket} from "@/lib/fractionalSpotTicket";
@@ -8,12 +9,14 @@ import {formatAtoms,precision} from "@/lib/spotPrecision";
 const cls="mt-1 block w-full min-w-0 rounded border border-white/20 bg-ink-900 p-2 text-sm text-mist";
 export default function FractionalDepthPanel({ticket,nowMs,fictional}:{ticket:SpotTicket;nowMs:number;fictional:boolean}){
  const [levels,setLevels]=useState<SpotLevel[]>([{price:ticket.side==="buy"?ticket.ask:ticket.bid,quantity:""}]);
+ const demo=spotDemoDepth(ticket,fictional);
  const result=sweepFractionalSpot(ticket,levels,nowMs),bp=precision(ticket.basePlaces),pp=precision(ticket.pricePlaces),qp=precision(ticket.quotePlaces);
  const qty=(v:bigint|null)=>formatAtoms(v,bp),cash=(v:bigint|null)=>formatAtoms(v,qp);
  function edit(i:number,k:keyof SpotLevel,value:string){setLevels(rows=>rows.map((r,j)=>j===i?{...r,[k]:value}:r));}
  return <section className="mt-5 space-y-3 rounded border border-white/15 p-3" aria-label="Fractional spot depth comparison">
    <h3 className="font-semibold text-mist">Fractional declared depth and rounding sensitivity</h3>
    <p className="text-xs text-muted">Up to 20 explicit levels from best to worse. The first must equal the declared ask/bid. Blank depth is unknown. No live order book or execution is involved.</p>
+   {demo&&<Button variant="ghost" onClick={()=>setLevels(demo)}>Load fictional A ladder (replaces levels)</Button>}
    {levels.map((l,i)=><div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end" key={i}>
      <label className="text-xs text-muted">Level {i+1} price<input className={cls} value={l.price} maxLength={26} inputMode="decimal" autoComplete="off" onChange={e=>edit(i,"price",e.target.value)}/></label>
      <label className="text-xs text-muted">Level {i+1} visible base<input className={cls} value={l.quantity} maxLength={26} inputMode="decimal" autoComplete="off" onChange={e=>edit(i,"quantity",e.target.value)}/></label>
