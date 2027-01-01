@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantai.data import market_capture_store as store  # noqa: E402
+from quantai.data.market_capture_recovery import backup_generated, restore_generated  # noqa: E402
 from quantai.data.market_observed_bars import INTERVALS, observed_bar_window  # noqa: E402
 
 
@@ -45,9 +46,16 @@ def witness(input_path: Path) -> list[dict]:
                 utc(store.stamp(receipts[-1]) + timedelta(seconds=original["declaredMaxAgeSeconds"] + 1)),
             ]))
             cases = []
+            backup, payload = backup_generated(db, expected_head=head)
+            recovered = Path(directory) / f"recovered-{i}.sqlite"
+            restore_generated(recovered, payload, expected_head=head,
+                              expected_backup_sha256=backup["backup_sha256"])
             for cutoff in times:
                 for clock in store.CLOCKS:
-                    receipt, raw = store.replay(db, expected_head=head, cutoff_utc=cutoff, clock=clock)
+                    before = store.replay(db, expected_head=head, cutoff_utc=cutoff, clock=clock)
+                    receipt, raw = store.replay(recovered, expected_head=head, cutoff_utc=cutoff, clock=clock)
+                    if (receipt, raw) != before:
+                        raise ValueError("restored archive replay differs from original")
                     state = store.replay_state(store.parse_tape(raw), cutoff) if raw is not None else None
                     cases.append({"cutoff": cutoff, "clock": clock, "receipt": receipt,
                                   "raw": raw.decode("ascii") if raw is not None else None,
@@ -56,7 +64,8 @@ def witness(input_path: Path) -> list[dict]:
                                           observed_bar_window(v, cutoff, interval) for v in state]))
                                       for interval in INTERVALS
                                   } if state is not None else None})
-            records.append({"original": original, "split": split, "captures": captures, "cases": cases})
+            records.append({"original": original, "split": split, "captures": captures, "cases": cases,
+                            "recovery": {"backup": backup, "compared_cutoff_clock_cases": len(cases)}})
     return records
 
 

@@ -26,11 +26,29 @@ if(action==="--generate"){
 }else if(action==="--check"){
  const records=JSON.parse(fs.readFileSync(file,"utf8"));
  assert.equal(records.length,4);
- let cases=0,available=0,withheld=0,states=0,barWindows=0,barBins=0;
+ let cases=0,available=0,withheld=0,states=0,barWindows=0,barBins=0,recoveredCases=0;
  for(const record of records){
   const source=parseTape(JSON.stringify(record.original)),split=record.split;
   const batches=[source.events.slice(0,split),source.events.slice(split)];
+  // Independently reconstruct the portable backup, including exact raw bytes and chain metadata.
+  let head="0".repeat(64),rawBytes=0;
+  const backupRows=batches.map((events,i)=>{
+   const raw=Buffer.from(JSON.stringify(canonical({...source,events})),"ascii");
+   const raw_sha256=createHash("sha256").update(raw).digest("hex"),previous_head=head;
+   const chain={schema:"quantai-market-capture-chain-v1",batch_no:i+1,previous_head,raw_sha256,
+    rights_scope:"generated_fictional",captured_at_utc:record.captures[i]};
+   head=hashBars(chain);rawBytes+=raw.length;
+   const {schema,...metadata}=chain;
+   return {...metadata,head_sha256:head,raw_base64:raw.toString("base64")};
+  });
+  const payload=JSON.stringify(canonical({schema:"quantai-market-capture-backup-v1",head_sha256:head,batches:backupRows}));
+  const receipt=record.recovery.backup;
+  assert.equal(receipt.head_sha256,head);assert.equal(receipt.backup_sha256,createHash("sha256").update(payload).digest("hex"));
+  assert.equal(receipt.backup_bytes,Buffer.byteLength(payload));assert.equal(receipt.raw_bytes,rawBytes);assert.equal(receipt.batch_count,2);
+  assert.equal(record.recovery.compared_cutoff_clock_cases,record.cases.length);
+  recoveredCases+=record.recovery.compared_cutoff_clock_cases;
   for(const c of record.cases){
+   assert.equal(c.receipt.head_sha256,head);
    cases++;
    const admitted=batches.filter((_,i)=>c.clock==="retrospective_declared_receipt"||record.captures[i]<=c.cutoff);
    assert.equal(c.receipt.admitted_batches,admitted.length);
@@ -56,5 +74,5 @@ if(action==="--generate"){
   }
  }
  assert(cases>=80);assert(available>0&&withheld>0);
- console.log(JSON.stringify({schema:"quantai-market-capture-parity-v1",tapes:4,cutoff_clock_cases:cases,available,withheld,instrument_states:states,bar_windows:barWindows,bar_bins:barBins,scope:"generated only, Python SQLite export vs independent TS browser parser and replay"}));
+ console.log(JSON.stringify({schema:"quantai-market-capture-parity-v1",tapes:4,cutoff_clock_cases:cases,available,withheld,instrument_states:states,bar_windows:barWindows,bar_bins:barBins,recovered_archives:4,recovered_cutoff_clock_cases:recoveredCases,scope:"generated only, Python restored SQLite export vs independent TS backup commitment, browser parser and replay"}));
 }else throw Error("Use --generate or --check with a fixture path.");

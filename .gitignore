@@ -23,6 +23,8 @@ artifacts/
 *.sqlite-shm
 *.market-tape.json
 *.market-rights.json
+*.market-backup.json
+.quantai-recovery-*
 .quantai-capture-*
 
 # Python

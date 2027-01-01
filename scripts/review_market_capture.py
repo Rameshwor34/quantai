@@ -13,6 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from quantai.data.market_capture_recovery import (  # noqa: E402
+    MAX_BACKUP_BYTES,
+    backup_generated,
+    restore_generated,
+)
 from quantai.data.market_capture_store import (  # noqa: E402
     CLOCKS,
     MAX_TAPE_BYTES,
@@ -83,6 +88,15 @@ def main() -> int:
     rights.add_argument("--rights-record", type=Path, required=True)
     rights.add_argument("--expected-rights-sha256", required=True)
     rights.add_argument("--rights-as-of-utc", required=True)
+    backup = commands.add_parser("backup-generated", help="backup only a declared fictional archive")
+    backup.add_argument("--db", type=Path, required=True)
+    backup.add_argument("--expected-head", required=True)
+    backup.add_argument("--out", type=Path, required=True)
+    restore = commands.add_parser("restore-generated", help="restore a separately pinned fictional backup to a new DB")
+    restore.add_argument("--db", type=Path, required=True)
+    restore.add_argument("--source", type=Path, required=True)
+    restore.add_argument("--expected-head", required=True)
+    restore.add_argument("--expected-backup-sha256", required=True)
     args = parser.parse_args()
     try:
         metadata = {}
@@ -97,7 +111,14 @@ def main() -> int:
                                      as_of_utc=metadata["rights_as_of_utc"])
             print(json.dumps(receipt, sort_keys=True))
             return 2 if receipt["route"] == "blocked" else 0
-        if args.command == "init":
+        if args.command == "backup-generated":
+            receipt, payload = backup_generated(args.db, expected_head=args.expected_head)
+            export_once(args.out, payload)
+        elif args.command == "restore-generated":
+            receipt = restore_generated(args.db, read_capture(args.source, MAX_BACKUP_BYTES),
+                                        expected_head=args.expected_head,
+                                        expected_backup_sha256=args.expected_backup_sha256)
+        elif args.command == "init":
             receipt = initialize(args.db)
         elif args.command == "append":
             receipt = append(args.db, read_capture(args.source), expected_raw_sha256=args.expected_raw_sha256,

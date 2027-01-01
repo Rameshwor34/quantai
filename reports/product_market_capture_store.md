@@ -295,3 +295,7 @@ source staging, so compiled native builds were skipped; source-only previews
 are not installed app, physical-device, signed-store or usable live data
 certification. The [preceding run](https://github.com/Rameshwor34/quantai/actions/runs/52822367453)
 remains a failed full pipeline.
+
+## Later recovery extension
+
+The declared-fictional-only, independently pinned local backup/restore workflow is documented in [market capture disaster recovery](product_market_capture_disaster_recovery.md). It does not close the actual-feed or production durability gates above.
