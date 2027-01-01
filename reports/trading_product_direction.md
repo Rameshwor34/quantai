@@ -27,7 +27,7 @@ residual, data completeness, and cost. No claim of "better" before evaluation.
 2. **Broker-neutral observation:** the [local market and account context review](trading_market_context.md) now checks self-declared session, rights, age and settled balances; independent observation remains open. Support a rights-cleared, manually supplied
    quote and instrument identity, including capture, exchange event and receive
    clocks, session state, venue, revision, delay and declared quote entitlement.
-   Add venue-specific price/quantity decimal scales instead of assuming USD cents.
+   A [separate fractional spot review](trading_fractional_spot.md) now supports explicitly declared base, price and quote settlement scales; actual venue rules remain unverified.
 3. **Paper execution:** an [in-memory immediate-or-cancel rehearsal](trading_paper_rehearsal.md) now stages a frozen local ticket, reserves resources, and models one snapshot or cancellation/expiry. Persist isolated simulated order intents and append-only
    event histories, enforce at-most-once intent identities and atomic reserves,
    model partial fill, cancel/replace races, expiry, fees, queue uncertainty and
