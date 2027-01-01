@@ -54,7 +54,7 @@ export default function TradingDesk(){
     <Panel title="Limit ticket" subtitle="All values are declared by you. Use authorized, non-sensitive inputs; nothing is sent to a broker.">
       <div className="mb-4 flex flex-wrap gap-2"><Button onClick={example}>Load fictional demo</Button><Button variant="ghost" onClick={clear}>Clear ticket</Button></div>
       {fixture&&<p className="mb-3 rounded border border-money/30 bg-money/10 p-2 text-xs text-money">Fictional demo loaded. Even after editing, its source remains illustrative until you clear the ticket.</p>}
-      <form onSubmit={e=>{e.preventDefault();setAsOf(Date.now());setReviewed(true);}}>
+      <div role="group" aria-label="Hypothetical limit ticket inputs">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="min-w-0 text-sm text-mist">Side
             <select className={fieldClass} value={ticket.side} onChange={e=>edit("side",e.target.value==="sell"?"sell":"buy")}><option value="buy">Buy</option><option value="sell">Sell</option></select>
@@ -66,8 +66,8 @@ export default function TradingDesk(){
           </label>)}
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm text-mist"><input type="checkbox" checked={ticket.halted} onChange={e=>edit("halted",e.target.checked)} />Declared market is halted</label>
-        <button type="submit" className="mt-4 rounded-md bg-risk px-4 py-2 text-sm font-semibold text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Review hypothetical ticket</button>
-      </form>
+        <button type="button" onClick={()=>{setAsOf(Date.now());setReviewed(true);}} className="mt-4 rounded-md bg-risk px-4 py-2 text-sm font-semibold text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Review hypothetical ticket</button>
+      </div>
     </Panel>
     {review&&<Panel title="Conditional pre-trade review" right={<Badge tone={review.blockers.length?"red":"teal"}>{review.blockers.length?"Checks blocked":"Local checks passed"}</Badge>} subtitle="Passing checks never verifies account status, exchange rules or trade eligibility. No order exists.">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
