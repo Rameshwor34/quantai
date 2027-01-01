@@ -205,6 +205,31 @@ def command(args, env, timeout=90, input_text=None, binary=False):
     return result.stdout
 
 
+def fresh_accessibility_dump(call):
+    """Never consume an older XML dump after a silent UIAutomator failure."""
+    call("shell", "rm", "-f", DUMP, timeout=10)
+    output = call("shell", "uiautomator", "dump", DUMP, timeout=35)
+    # UIAutomator has returned exit 0 even when its textual output describes an error.
+    # A fresh file alone is necessary, not sufficient: require its completion marker.
+    reported = [line.strip() for line in output.splitlines() if line.strip()]
+    require(len(reported) == 1 and
+            re.fullmatch(r"UI hier(?:chary|archy) dumped to: " + re.escape(DUMP), reported[0]) is not None,
+            "UIAutomator did not confirm a fresh accessibility dump")
+    return call("exec-out", "cat", DUMP, timeout=10)
+
+
+def label_diagnostic(items, labels):
+    """Bounded structural evidence for failed owned marker lookup; no raw node text."""
+    owned = [node for node in items if node.get("package") == APP_ID and bounds(node)]
+    return {"owned_visible_nodes": len(owned),
+            "owned_clickable_nodes": sum(node.get("clickable") == "true" for node in owned),
+            "labels": [{"exact": len(match_nodes(owned, label)),
+                        "containing": len(match_nodes(owned, label, exact=False)),
+                        "exact_clickable": sum(node.get("clickable") == "true"
+                                               for node in match_nodes(owned, label))}
+                       for label in labels[:5]]}
+
+
 def run(apk: Path, out: Path, exercise_local_receipt=False):
     require(platform.system() == "Linux" and os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("CI") == "true",
             "Android runtime smoke only runs on the disposable hosted Linux CI VM")
@@ -221,14 +246,14 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
     def call(*args,timeout=90,binary=False):
         return command([adb,"-s",SERIAL,*args],env,timeout=timeout,binary=binary)
     def dump_raw():
-        call("shell","uiautomator","dump",DUMP,timeout=35)
-        return call("exec-out","cat",DUMP,timeout=10)
+        return fresh_accessibility_dump(call)
     def dump():
         return nodes(dump_raw())
     def find(label,exact=True,scroll=False):
         labels=(label,) if isinstance(label,str) else tuple(label)
         deadline=time.monotonic()+55
         last_error=None
+        last_diagnostic=None
         scrolls=0
         while time.monotonic()<deadline:
             try:
@@ -237,6 +262,7 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
                     matches=match_nodes(items,item,exact)
                     if matches:
                         return matches[0]
+                last_diagnostic=label_diagnostic(items, labels)
                 if scroll and scrolls<4 and items and foreground()!="other":
                     start,end=(.28,.76) if scroll=="up" else (.76,.28)
                     call("shell","input","swipe",str(width//2),str(int(height*start)),str(width//2),str(int(height*end)),"450")
@@ -244,6 +270,8 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
             except (RuntimeError,ET.ParseError,subprocess.TimeoutExpired) as error:
                 last_error=type(error).__name__
             time.sleep(1.2)
+        result["failed_label_lookup"]={"labels":list(labels)[:5], "last_dump_error":last_error,
+                                       "last_valid_tree":last_diagnostic}
         raise RuntimeError(f"visible preview label not found: {label}; last dump error={last_error}")
     def tap(label,exact=True,scroll=False):
         x1,y1,x2,y2=bounds(find(label,exact,scroll))
@@ -267,17 +295,23 @@ def run(apk: Path, out: Path, exercise_local_receipt=False):
             quality=screen_quality(png,width,height)
             digest=hashlib.sha256(png).hexdigest()
             if quality["visible_content_pixels"]:
-                items=dump()
-                labels=(marker,) if isinstance(marker,str) else tuple(marker)
-                fresh=[node for label in labels for node in match_nodes(items,label,exact)]
-                owner=foreground()
-                if fresh and owner!="other":
-                    path=out/f"native-android-{label}.png"
-                    path.write_bytes(png)
-                    result["checks"].append({"screen":label,"marker":marker,"marker_bounds":bounds(fresh[0]),"screenshot_sha256":digest,
-                                             "frame_attempts":attempt,"pixel_gate":quality,"rejected_frames":rejected})
-                    return
-                quality={**quality,"post_capture_marker_present":bool(fresh),"foreground":owner}
+                try:
+                    items=dump()
+                    labels=(marker,) if isinstance(marker,str) else tuple(marker)
+                    fresh=[node for label in labels for node in match_nodes(items,label,exact)]
+                    owner=foreground()
+                    if fresh and owner!="other":
+                        path=out/f"native-android-{label}.png"
+                        path.write_bytes(png)
+                        result["checks"].append({"screen":label,"marker":marker,"marker_bounds":bounds(fresh[0]),"screenshot_sha256":digest,
+                                                 "frame_attempts":attempt,"pixel_gate":quality,"rejected_frames":rejected})
+                        return
+                    quality={**quality,"post_capture_marker_present":bool(fresh),"foreground":owner}
+                except (RuntimeError,ET.ParseError,subprocess.TimeoutExpired) as error:
+                    # Pixels alone never qualify. Retain this frame as rejected and
+                    # obtain an actual fresh owned tree on the next bounded attempt.
+                    quality={**quality,"post_capture_marker_present":False,
+                             "post_capture_dump_error":type(error).__name__}
             rejected.append({"attempt":attempt,"sha256":digest,**quality})
             if attempt==1:
                 (out/f"native-android-{label}-rejected-first.png").write_bytes(png)

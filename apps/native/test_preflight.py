@@ -208,6 +208,46 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
         self.assertEqual(match_nodes(rows,"Browse"),[])
         self.assertEqual(len(match_nodes(rows,"browse",exact=False)),2)
 
+    def test_fresh_dump_requires_removal_and_exact_completion(self):
+        from android_runtime_smoke import DUMP, fresh_accessibility_dump
+        for spelling in ("hierchary", "hierarchy"):
+            calls=[]
+            def call(*args, timeout):
+                calls.append(args)
+                if args[:3] == ("shell","uiautomator","dump"):
+                    return f"UI {spelling} dumped to: {DUMP}\r\n"
+                return "<hierarchy/>" if args[:2] == ("exec-out","cat") else ""
+            self.assertEqual(fresh_accessibility_dump(call),"<hierarchy/>")
+            self.assertEqual(calls,[("shell","rm","-f",DUMP),("shell","uiautomator","dump",DUMP),
+                                    ("exec-out","cat",DUMP)])
+
+    def test_silent_dump_failure_never_reads_old_tree(self):
+        from android_runtime_smoke import DUMP, fresh_accessibility_dump
+        for output in ("", "ERROR: null root node returned", "ERROR: could not get idle state.",
+                       "UI hierchary dumped to: /sdcard/other.xml",
+                       f"ERROR: could not get idle state.\nUI hierarchy dumped to: {DUMP}"):
+            calls=[]
+            def call(*args, timeout):
+                calls.append(args)
+                return output if args[:3] == ("shell","uiautomator","dump") else ""
+            with self.assertRaisesRegex(RuntimeError,"confirm a fresh"):
+                fresh_accessibility_dump(call)
+            self.assertEqual(calls,[("shell","rm","-f",DUMP),("shell","uiautomator","dump",DUMP)])
+
+    def test_failure_diagnostic_never_leaks_raw_node_text(self):
+        from android_runtime_smoke import label_diagnostic
+        attrs={"package":"org.quantai.research.preview","bounds":"[0,0][90,90]"}
+        rows=[{**attrs,"text":"Start guided rehearsal","clickable":"true"},
+              {**attrs,"content-desc":"Start guided rehearsal hidden sample data"},
+              {**attrs,"text":"Other private text","clickable":"true"},
+              {**attrs,"text":"Start guided rehearsal","bounds":"[0,0][0,0]"},
+              {**attrs,"package":"other.app","text":"Start guided rehearsal","clickable":"true"}]
+        result=label_diagnostic(rows,("Start guided rehearsal",))
+        self.assertEqual(result,{"owned_visible_nodes":3,"owned_clickable_nodes":2,
+                                 "labels":[{"exact":1,"containing":2,"exact_clickable":1}]})
+        self.assertNotIn("hidden sample data",str(result))
+        self.assertNotIn("Other private text",str(result))
+
     def test_invalid_or_zero_area_nodes_cannot_be_tapped(self):
         from android_runtime_smoke import bounds
         for value in ("[3,3][3,5]","[-1,2][2,3]","[5,5][4,4]","invalid",""):

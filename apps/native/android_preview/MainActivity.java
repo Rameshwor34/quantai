@@ -7,6 +7,8 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebHistoryItem;
 import android.webkit.WebView;
@@ -174,6 +176,19 @@ public class MainActivity extends BridgeActivity {
             }
             startupCover = null;
             previewWebView.setImportantForAccessibility(previousAccessibility);
+            // The cover removed the whole WebView subtree from accessibility.
+            // Announce the actual structural change when it becomes available;
+            // do not move focus, change links or inject any user-visible text.
+            previewWebView.post(() -> {
+                AccessibilityManager manager = getSystemService(AccessibilityManager.class);
+                if (!isFinishing() && !isDestroyed() && startupCover == null
+                        && manager != null && manager.isEnabled() && previewWebView.isShown()) {
+                    AccessibilityEvent event = AccessibilityEvent.obtain(
+                            AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
+                    event.setContentChangeTypes(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE);
+                    previewWebView.sendAccessibilityEventUnchecked(event);
+                }
+            });
         }
     }
 
