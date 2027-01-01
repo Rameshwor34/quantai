@@ -60,7 +60,15 @@ export default function TradingDesk(){
       <h1 className="text-3xl font-semibold text-mist sm:text-4xl">Trading Desk</h1>
       <p className="max-w-3xl text-sm leading-relaxed text-muted">Check a hypothetical USD cash-equity limit ticket before a separate broker review. This prototype performs local order arithmetic; it never connects to a broker, requests credentials, or places an order.</p>
       <div className="flex flex-wrap gap-2"><Badge tone="amber">Live execution unavailable</Badge><Badge tone="teal">Local hypothetical review</Badge><Badge tone="muted">Whole units / USD</Badge></div>
+      <nav aria-label="Trading Desk sections" className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-risk">
+        <a className="underline underline-offset-4" href="#usd-ticket">USD ticket</a>
+        {review&&<a className="underline underline-offset-4" href="#usd-depth">USD depth and paper rehearsal</a>}
+        <a className="underline underline-offset-4" href="#review-receipts">Review receipts</a>
+        <a className="underline underline-offset-4" href="#fractional-spot">Fractional spot and venue comparison</a>
+        <a className="underline underline-offset-4" href="#execution-boundary">Execution boundary</a>
+      </nav>
     </header>
+    <div id="usd-ticket" className="scroll-mt-24">
     <Panel title="Limit ticket" subtitle="All values are declared by you. Use authorized, non-sensitive inputs; nothing is sent to a broker.">
       <div className="mb-4 flex flex-wrap gap-2"><Button onClick={example}>Load fictional demo</Button><Button variant="ghost" onClick={clear}>Clear ticket</Button></div>
       {fixture&&<p className="mb-3 rounded border border-money/30 bg-money/10 p-2 text-xs text-money">Fictional demo loaded. Even after editing, its source remains illustrative until you clear the ticket.</p>}
@@ -89,6 +97,7 @@ export default function TradingDesk(){
         <button type="button" onClick={()=>{setAsOf(Date.now());setReviewed(true);}} className="mt-4 rounded-md bg-risk px-4 py-2 text-sm font-semibold text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Review hypothetical ticket</button>
       </div>
     </Panel>
+    </div>
     {review&&<Panel title="Conditional pre-trade review" right={<Badge tone={review.blockers.length?"red":"teal"}>{review.blockers.length?"Checks blocked":"Local checks passed"}</Badge>} subtitle="Passing checks never verifies account status, exchange rules or trade eligibility. No order exists.">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile label="Limit notional" value={money(review.notionalCents)}/>
@@ -121,11 +130,12 @@ export default function TradingDesk(){
         <p className="text-xs text-muted">Single snapshot only: no queue priority, competing orders, quote cancellation, time priority, hidden liquidity, fill latency, other price levels, or market impact. Does not update holdings or cash. Separate from the ticket's full-limit fee estimate.</p>
       </div>}
     </Panel>}
-    {review&&asOf!==null&&<DepthSweepPanel ticket={ticket} nowMs={asOf} source={{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}/>}
-    <TradeReceiptPanel key={receiptEpoch} input={reviewed&&asOf!==null?{ticket,depth,reviewedAtMs:asOf,source:{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}:null}/>
+    {review&&asOf!==null&&<div id="usd-depth" className="scroll-mt-24"><DepthSweepPanel ticket={ticket} nowMs={asOf} source={{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}/></div>}
+    <div id="review-receipts" className="scroll-mt-24"><TradeReceiptPanel key={receiptEpoch} input={reviewed&&asOf!==null?{ticket,depth,reviewedAtMs:asOf,source:{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}:null}/></div>
     {review&&asOf!==null&&<TradingQualificationPanel ticket={ticket} venue={venue} fictional={fixture} nowMs={asOf}/>}
     <DepthReceiptVerifier key={receiptEpoch}/>
-    <FractionalSpotPanel/>
+    <div id="fractional-spot" className="scroll-mt-24"><FractionalSpotPanel/></div>
+    <div id="execution-boundary" className="scroll-mt-24">
     <Panel title="Execution boundary" subtitle="Separate order preparation, simulated execution and actual execution.">
       <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">
         <li>Local review: check the stipulated limit, costs and cash or unit constraints.</li>
@@ -134,5 +144,6 @@ export default function TradingDesk(){
       </ol>
       <p className="mt-4 text-xs text-muted">No recommendations, automatic signals, broker endpoints, account keys, network requests, order transmission or automatic ticket retention are provided. Explicit local receipt downloads are your responsibility.</p>
     </Panel>
+    </div>
   </main>;
 }
