@@ -32,7 +32,7 @@ async function bodyFor(ticketReceipt:string,rawLevels:unknown){
   const result=sweepDeclaredDepth(ticket,levels,reviewedAtMs);
   const top=simulateDisplayedMatch(ticket,depth,reviewedAtMs);
   const comparable=result.state!=="blocked"&&top.state!=="blocked";
-  return {schema:SCHEMA,ticketReceipt,levels,outcome:{
+  const body={schema:SCHEMA,ticketReceipt,levels,outcome:{
     state:result.state,reason:result.reason,filledUnits:result.filledUnits.toString(),
     remainingUnits:decimal(result.remainingUnits),principalCents:decimal(result.principalCents),
     feeCents:decimal(result.feeCents),settledCashAfterCents:decimal(result.settledCashAfterCents),
@@ -41,12 +41,13 @@ async function bodyFor(ticketReceipt:string,rawLevels:unknown){
     topOnlyUnits:comparable?top.filledUnits.toString():null,
     additionalUnits:comparable?(result.filledUnits-top.filledUnits).toString():null,
   },scope:SCOPE};
+  return {body,review:verified.body.input};
 }
 export async function makeDepthReceipt(input:DepthReceiptInput):Promise<string>{
   const levels=checkedLevels(input.levels);
   // Snapshot inputs before the first asynchronous operation; the nested depth is the actual ladder top.
   const ticketReceipt=await makeTicketReceipt({...input.review,depth:levels[0].units});
-  const body=await bodyFor(ticketReceipt,levels);
+  const {body}=await bodyFor(ticketReceipt,levels);
   const text=JSON.stringify({body,sha256:await digest(JSON.stringify(body))});
   if(new TextEncoder().encode(text).length>MAX_DEPTH_RECEIPT_BYTES)throw Error("Ladder receipt exceeds size limit.");
   return text;
@@ -57,8 +58,8 @@ export async function verifyDepthReceipt(text:string){
   if(!exact(parsed,["body","sha256"])||typeof parsed.sha256!=="string"||!/^[a-f0-9]{64}$/.test(parsed.sha256)||
     !exact(parsed.body,["schema","ticketReceipt","levels","outcome","scope"])||parsed.body.schema!==SCHEMA||
     typeof parsed.body.ticketReceipt!=="string")throw Error("Unsupported ladder receipt envelope.");
-  const body=await bodyFor(parsed.body.ticketReceipt,parsed.body.levels);
+  const {body,review}=await bodyFor(parsed.body.ticketReceipt,parsed.body.levels);
   const sha256=await digest(JSON.stringify(body));
   if(sha256!==parsed.sha256||JSON.stringify({body,sha256})!==text)throw Error("Ladder receipt content or derived replay differs.");
-  return {body,sha256};
+  return {body,sha256,review};
 }

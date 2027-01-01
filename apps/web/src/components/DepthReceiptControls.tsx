@@ -47,8 +47,8 @@ export function DepthReceiptVerifier(){
       if(bytes.length!==f.size)throw Error("File length changed.");
       const checked=await verifyDepthReceipt(new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes));
       if(job!==generation.current)return;
-      const {body,sha256}=checked;
-      setNotice("Canonical bytes and historical comparison match. Levels: "+body.levels.length+"; state: "+body.outcome.state+
+      const {body,sha256,review}=checked;
+      setNotice("Canonical bytes and historical comparison match. Review: "+new Date(review.reviewedAtMs).toISOString()+"; source: "+(review.source.kind==="fictional_demo"?"fictional demo":"user-declared")+"; levels: "+body.levels.length+"; state: "+body.outcome.state+
         "; additional modeled units: "+(body.outcome.additionalUnits??"Unavailable")+"; SHA-256: "+sha256+".");
     }catch(e){if(job===generation.current)setError(e instanceof Error?e.message:"Depth receipt verification failed.");}
     finally{if(job===generation.current){setBusy(false);if(file.current)file.current.value="";}}
