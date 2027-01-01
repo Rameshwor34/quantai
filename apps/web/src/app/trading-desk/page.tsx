@@ -1,0 +1,112 @@
+"use client";
+
+import {useEffect,useState} from "react";
+import Link from "next/link";
+import {Badge,Button,Panel,StatTile} from "@/components/Ui";
+import {EMPTY_TICKET,EXAMPLE_TICKET,money,reviewTicket,type TicketInput} from "@/lib/tradeTicket";
+
+import {simulateDisplayedMatch} from "@/lib/ticketMatch";
+
+type TextKey=Exclude<keyof TicketInput,"side"|"halted">;
+const fields: {key:TextKey;label:string;hint:string;numeric?:boolean}[]=[
+  {key:"symbol",label:"Instrument label",hint:"User-declared identifier, not a verified security master."},
+  {key:"quantity",label:"Quantity (units)",hint:"Whole units only.",numeric:true},
+  {key:"lot",label:"Lot size (units)",hint:"Declare the venue's whole-unit increment.",numeric:true},
+  {key:"limit",label:"Limit price (USD)",hint:"Up to two decimal places.",numeric:true},
+  {key:"tick",label:"Price tick (USD)",hint:"At least $0.01 in this prototype.",numeric:true},
+  {key:"bid",label:"Observed bid (USD)",hint:"Enter a declared reference quote.",numeric:true},
+  {key:"ask",label:"Observed ask (USD)",hint:"No automatic market search.",numeric:true},
+  {key:"quotedAt",label:"Quote time (UTC)",hint:"YYYY-MM-DDTHH:MM:SSZ. No timestamp is inferred."},
+  {key:"cash",label:"Settled available cash (USD)",hint:"Exclude reservations, restricted and unsettled cash.",numeric:true},
+  {key:"availableUnits",label:"Available units",hint:"Exclude reserved and unsettled units.",numeric:true},
+  {key:"feeBps",label:"Variable fee (basis points)",hint:"Modeled on the full limit notional; rounded upward to a cent.",numeric:true},
+  {key:"fixedFee",label:"Fixed fee (USD)",hint:"Explicit assumption; zero is allowed.",numeric:true},
+  {key:"maxNotional",label:"Maximum ticket notional (USD)",hint:"Your own limit, not a recommendation.",numeric:true},
+  {key:"maxAgeSeconds",label:"Maximum quote age (seconds)",hint:"Choose 1–3600; evaluated against device time.",numeric:true},
+  {key:"maxDeviationBps",label:"Maximum adverse limit deviation (bps)",hint:"Against ask for buy and bid for sell, 0–10,000.",numeric:true},
+];
+const fieldClass="mt-1 w-full min-w-0 rounded-md border border-white/20 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money";
+export default function TradingDesk(){
+  const [ticket,setTicket]=useState<TicketInput>(EMPTY_TICKET);
+  const [asOf,setAsOf]=useState<number|null>(null);
+  const [fixture,setFixture]=useState(false);
+  const [depth,setDepth]=useState("");
+  const [reviewed,setReviewed]=useState(false);
+  useEffect(()=>{if(!reviewed)return;const id=window.setInterval(()=>setAsOf(Date.now()),1000);return()=>window.clearInterval(id);},[reviewed]);
+  function edit<K extends keyof TicketInput>(key:K,value:TicketInput[K]){
+    setTicket(t=>({...t,[key]:value}));setReviewed(false);setAsOf(null);
+  }
+  function clear(){setTicket(EMPTY_TICKET);setDepth("");setFixture(false);setReviewed(false);setAsOf(null);}
+  function example(){
+    const now=Date.now();
+    setTicket({...EXAMPLE_TICKET,quotedAt:new Date(now).toISOString().replace(/\.\d{3}Z$/,"Z")});
+    setDepth("8");setFixture(true);setReviewed(false);setAsOf(null);
+  }
+  const review=reviewed&&asOf!==null?reviewTicket(ticket,asOf):null;
+  const match=reviewed&&asOf!==null?simulateDisplayedMatch(ticket,depth,asOf):null;
+  return <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+    <header className="space-y-3">
+      <p className="text-xs font-medium uppercase tracking-[0.15em] text-risk">QuantAI / trading research</p>
+      <h1 className="text-3xl font-semibold text-mist sm:text-4xl">Trading Desk</h1>
+      <p className="max-w-3xl text-sm leading-relaxed text-muted">Check a hypothetical USD cash-equity limit ticket before a separate broker review. This prototype performs local order arithmetic; it never connects to a broker, requests credentials, or places an order.</p>
+      <div className="flex flex-wrap gap-2"><Badge tone="amber">Live execution unavailable</Badge><Badge tone="teal">Local hypothetical review</Badge><Badge tone="muted">Whole units / USD</Badge></div>
+    </header>
+    <Panel title="Limit ticket" subtitle="All values are declared by you. Use authorized, non-sensitive inputs; nothing is sent to a broker.">
+      <div className="mb-4 flex flex-wrap gap-2"><Button onClick={example}>Load fictional demo</Button><Button variant="ghost" onClick={clear}>Clear ticket</Button></div>
+      {fixture&&<p className="mb-3 rounded border border-money/30 bg-money/10 p-2 text-xs text-money">Fictional demo loaded. Even after editing, its source remains illustrative until you clear the ticket.</p>}
+      <div role="group" aria-label="Hypothetical limit ticket inputs">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="min-w-0 text-sm text-mist">Side
+            <select className={fieldClass} value={ticket.side} onChange={e=>edit("side",e.target.value==="sell"?"sell":"buy")}><option value="buy">Buy</option><option value="sell">Sell</option></select>
+            <span className="mt-1 block text-xs text-muted">Cash-funded purchases or available-unit sales only.</span>
+          </label>
+          {fields.map(f=><label key={f.key} className="min-w-0 text-sm text-mist">{f.label}
+            <input className={fieldClass} value={ticket[f.key]} onChange={e=>edit(f.key,e.target.value)} inputMode={f.numeric?"decimal":"text"} maxLength={32} autoComplete="off" spellCheck={false}/>
+            <span className="mt-1 block text-xs text-muted">{f.hint}</span>
+          </label>)}
+        </div>
+        <label className="mt-4 flex items-center gap-2 text-sm text-mist"><input type="checkbox" checked={ticket.halted} onChange={e=>edit("halted",e.target.checked)} />Declared market is halted</label>
+        <button type="button" onClick={()=>{setAsOf(Date.now());setReviewed(true);}} className="mt-4 rounded-md bg-risk px-4 py-2 text-sm font-semibold text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Review hypothetical ticket</button>
+      </div>
+    </Panel>
+    {review&&<Panel title="Conditional pre-trade review" right={<Badge tone={review.blockers.length?"red":"teal"}>{review.blockers.length?"Checks blocked":"Local checks passed"}</Badge>} subtitle="Passing checks never verifies account status, exchange rules or trade eligibility. No order exists.">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StatTile label="Limit notional" value={money(review.notionalCents)}/>
+        <StatTile label="Modeled fee" value={money(review.feeCents)}/>
+        <StatTile label="Settled cash after model" value={money(review.cashAfterCents)} hint="No credit for unsettled sale proceeds."/>
+        <StatTile label="Available units after model" value={review.unitsAfter?.toString()??"Unavailable"} hint="No credit for unsettled purchases."/>
+        <StatTile label="Quote age" value={review.quoteAgeSeconds===null?"Unavailable":review.quoteAgeSeconds.toFixed(1)+" s"} hint="Local device clock, not synchronized venue time."/>
+        <StatTile label="At declared quote" value={review.marketable===null?"Unavailable":review.marketable?"Marketable limit":"Resting limit"} hint="No certainty of fill or queue position."/>
+      </div>
+      <div className="mt-4" role="status" aria-live="polite">
+        {review.blockers.length>0?<><h3 className="font-semibold text-red-300">Blocking issues ({review.blockers.length})</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{review.blockers.map(b=><li key={b}>{b}</li>)}</ul></>:<p className="text-sm text-risk">No blocker under the declared local rules. This is not authorization or a broker acceptance.</p>}
+      </div>
+      <h3 className="mt-4 font-semibold text-mist">Unresolved context</h3>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{review.cautions.map(c=><li key={c}>{c}</li>)}</ul>
+    </Panel>}
+    {review&&asOf!==null&&<Panel title="Immediate paper-match scenario" subtitle="Separate what-if calculation at one declared price; not a simulated order, a live order, or a prediction.">
+      <label className="block max-w-sm text-sm text-mist">Opposing displayed depth (whole units)
+        <input className={fieldClass} value={depth} onChange={e=>setDepth(e.target.value)} inputMode="numeric" maxLength={12} autoComplete="off"/>
+        <span className="mt-1 block text-xs text-muted">Explicitly enter the quantity visible at the declared ask (buy) or bid (sell). Unknown depth is not zero.</span>
+      </label>
+      {match&&<div className="mt-4 space-y-3">
+        <p className="text-sm text-mist"><Badge tone={match.state==="blocked"?"red":"amber"}>{match.state.replace("_"," ")}</Badge> {match.reason}</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatTile label="Modeled match units" value={match.state==="blocked"?"Unavailable":match.filledUnits.toString()}/>
+          <StatTile label="Unmatched units" value={match.state==="blocked"?"Unavailable":match.remainingUnits?.toString()??"Unavailable"}/>
+          <StatTile label="Modeled match price" value={money(match.modeledPriceCents)}/>
+          <StatTile label="Modeled principal" value={money(match.modeledPrincipalCents)} hint="Before fees; not realized proceeds."/>
+        </div>
+        <p className="text-xs text-muted">Single snapshot only: no queue priority, competing orders, quote cancellation, time priority, hidden liquidity, fill latency, other price levels, or market impact. Does not update holdings or cash. Separate from the ticket's full-limit fee estimate.</p>
+      </div>}
+    </Panel>}
+    <Panel title="Execution boundary" subtitle="Separate order preparation, simulated execution and actual execution.">
+      <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">
+        <li>Local review: check the stipulated limit, costs and cash or unit constraints.</li>
+        <li>Paper execution: <Link className="text-risk underline" href="/paper/">Paper Lab</Link> shows a separate pinned synthetic order lifecycle, not fills of this ticket.</li>
+        <li>Live execution: unavailable here. A future integration requires authorized market and broker data, verified identity, permissions, risk controls, reconciliation and jurisdiction-specific eligibility. The user must review and personally submit any real order.</li>
+      </ol>
+      <p className="mt-4 text-xs text-muted">No recommendations, automatic signals, broker endpoints, account keys, network requests, order transmission or retained ticket history are provided.</p>
+    </Panel>
+  </main>;
+}
