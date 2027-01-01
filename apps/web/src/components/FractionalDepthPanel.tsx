@@ -3,9 +3,10 @@ import {useState} from "react";
 import {Badge,Button,StatTile} from "@/components/Ui";
 import {MAX_SPOT_LEVELS,sweepFractionalSpot,type SpotLevel} from "@/lib/fractionalSpotDepth";
 import type {SpotTicket} from "@/lib/fractionalSpotTicket";
+import VenueComparisonPanel from "@/components/VenueComparisonPanel";
 import {formatAtoms,precision} from "@/lib/spotPrecision";
 const cls="mt-1 block w-full min-w-0 rounded border border-white/20 bg-ink-900 p-2 text-sm text-mist";
-export default function FractionalDepthPanel({ticket,nowMs}:{ticket:SpotTicket;nowMs:number}){
+export default function FractionalDepthPanel({ticket,nowMs,fictional}:{ticket:SpotTicket;nowMs:number;fictional:boolean}){
  const [levels,setLevels]=useState<SpotLevel[]>([{price:ticket.side==="buy"?ticket.ask:ticket.bid,quantity:""}]);
  const result=sweepFractionalSpot(ticket,levels,nowMs),bp=precision(ticket.basePlaces),pp=precision(ticket.pricePlaces),qp=precision(ticket.quotePlaces);
  const qty=(v:bigint|null)=>formatAtoms(v,bp),cash=(v:bigint|null)=>formatAtoms(v,qp);
@@ -40,5 +41,6 @@ export default function FractionalDepthPanel({ticket,nowMs}:{ticket:SpotTicket;n
      <tbody>{result.fills.map(f=><tr key={f.priceAtoms.toString()} className="border-t border-white/10"><td className="p-2">{formatAtoms(f.priceAtoms,pp)}</td><td className="p-2">{qty(f.baseAtoms)}</td><td className="p-2">{cash(f.grossFloor)}</td><td className="p-2">{cash(f.grossCeiling)}</td></tr>)}</tbody>
    </table></div>}
    <p className="text-xs text-muted">Exact gross is summed before aggregate settlement rounding. Alternative rounds at each modeled allocation, not at actual executions. No hidden liquidity, competing orders, market impact, transfer or actual settlement. No balances change.</p>
+   <VenueComparisonPanel ticket={ticket} levels={levels} nowMs={nowMs} fictional={fictional}/>
  </section>;
 }
