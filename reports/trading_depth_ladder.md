@@ -28,6 +28,21 @@ under the two stipulated depth models, not observed execution quality.
 No real book, amendments, queue position, price-time priority, hidden
 liquidity, latency, competing interest, settlement or actual fills are
 established. The ladder is outside the existing v1 receipt; it has no
-durable lifecycle and does not change holdings. The next research gate is
-a separate versioned ladder evidence receipt and an independently observed
-authorized execution comparison, without rewriting v1 receipt semantics.
+durable lifecycle and does not change holdings. A separate versioned depth receipt preserves the nested ticket review, actual ladder top, ordered levels, allocation and matched-intent comparison. The next research gate is an independently observed authorized execution comparison.
+
+
+## Separate depth evidence receipt
+
+The maximum 32 KiB UTF-8 depth document contains a canonical v1 ticket
+receipt as a string, its own price ladder, exact integer-cent allocation
+and top-level comparator, and an independent SHA-256 digest. The nested
+receipt uses the actual first ladder level, not the separate single-price
+panel input. Both versions are recomputed at the original recorded device
+time; the ordinary ticket receipt format and interpretation remain unchanged.
+Rewriting content and digest does not establish identity or market truth.
+
+Verification is available without a ticket open, does not load the
+historical ticket, and never places an order. Source classification remains
+fictional or self-declared; account and quote information in a downloaded
+file should be treated as private. No automatic retention, telemetry,
+external posting or broker communication is involved.
