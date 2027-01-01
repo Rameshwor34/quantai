@@ -38,7 +38,7 @@ export default function LocalPaperRehearsal({ticket,levels,fixture,nowMs}:{ticke
   const terminal=session!==null&&session.state!=="staged";
   return <section className="mt-5 space-y-3 rounded border border-money/30 bg-ink-900/50 p-3" aria-label="Local immediate-or-cancel paper rehearsal">
     <h3 className="font-semibold text-mist">Paper rehearsal: immediate-or-cancel</h3>
-    <p className="text-xs text-muted">Explicitly stage one frozen ticket and one declared ladder. Match once or cancel. The remainder closes; no order is submitted or rests on a book. Edits to the ticket, clearing, or leaving this page discard the in-memory rehearsal. This is separate from the pinned Paper Lab.</p>
+    <p className="text-xs text-muted">Explicitly stage one frozen ticket and one declared ladder. Match once or cancel. The remainder closes; no order is submitted or rests on a book. Edits to the ticket, clearing, or leaving this page discard the in-memory rehearsal. Editing the visible ladder does not change a staged frozen ladder. This is separate from the pinned Paper Lab.</p>
     <label className="block max-w-xs text-xs text-muted">Rehearsal expiry (whole seconds, 1–300)
       <input disabled={session!==null} className="mt-1 block w-full rounded border border-white/20 bg-ink-900 p-2 text-mist" value={ttl} inputMode="numeric" maxLength={3} onChange={e=>setTtl(e.target.value)}/>
     </label>
@@ -58,6 +58,10 @@ export default function LocalPaperRehearsal({ticket,levels,fixture,nowMs}:{ticke
         <StatTile label="Initial modeled unit reserve" value={session.initialUnitReserve.toString()}/>
         <StatTile label="Units still reserved" value={session.unitReserve.toString()}/>
         <StatTile label="Matched units" value={session.result?.filledUnits.toString()??"Unavailable"}/>
+        <StatTile label="Modeled matched principal" value={money(session.result?.principalCents??null)}/>
+        <StatTile label="Modeled charged fee" value={money(session.result?.feeCents??null)}/>
+        <StatTile label="Post-match settled cash" value={money(session.result?.settledCashAfterCents??null)} hint="No credit for unsettled sale proceeds."/>
+        <StatTile label="Post-match available units" value={session.result?.availableUnitsAfter?.toString()??"Unavailable"} hint="No credit for unsettled purchases."/>
         <StatTile label="Released reserve cash" value={money(session.releasedCash)}/>
         <StatTile label="Released reserve units" value={session.releasedUnits?.toString()??"Unavailable"}/>
         <StatTile label="Closed unmatched units" value={terminal?(session.result?.remainingUnits?.toString()??session.ticket.quantity):"Unavailable"}/>
