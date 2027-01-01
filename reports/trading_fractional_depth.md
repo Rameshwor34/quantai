@@ -29,7 +29,7 @@ book could have different fee denomination, rounding, minimum partial
 execution, maker/taker pricing, cancellation, queue and hidden liquidity.
 No live source, transmission, settlement, or portfolio mutation exists.
 
-The user-declared fractional ticket model remains separate from the USD
+The [matched two-venue comparison](trading_venue_comparison.md) extends this model to independently declared scenarios without routing. The user-declared fractional ticket model remains separate from the USD
 whole-unit paper rehearsal and prior receipts. Future comparison with
 authorized actual fills must independently establish instrument metadata,
 entitlements, source clocks and account identities.
