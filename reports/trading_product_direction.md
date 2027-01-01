@@ -24,7 +24,7 @@ residual, data completeness, and cost. No claim of "better" before evaluation.
    grid, modeled fee, cash and available inventory, cap and adverse deviation.
    It is a static, local, user-asserted hypothetical USD whole-unit review.
    A [declared price-ladder comparison](trading_depth_ladder.md) contrasts hypothetical single-price and multi-level allocation without inferring unobserved liquidity. Paper Lab remains separate. [Local decision evidence](trading_decision_receipt.md) binds review inputs, clocks and arithmetic to a portable digest without authenticating the source. No broker or order exists. Do not call this live.
-2. **Broker-neutral observation:** support a rights-cleared, manually supplied
+2. **Broker-neutral observation:** the [local market and account context review](trading_market_context.md) now checks self-declared session, rights, age and settled balances; independent observation remains open. Support a rights-cleared, manually supplied
    quote and instrument identity, including capture, exchange event and receive
    clocks, session state, venue, revision, delay and declared quote entitlement.
    Add venue-specific price/quantity decimal scales instead of assuming USD cents.
