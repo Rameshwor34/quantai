@@ -19,6 +19,7 @@ The **Real evidence** page shows the studies on real public data (aggregates onl
 |---|---|---|
 | **Backtest Lab** (`/`) | Pick universe, model, splitter, costs and seed; see equity curve, drawdown and the **Alpha Survival Ladder** (2×2×2 factorial, Shapley attribution, verdict gate) | `POST /runs`, `GET /runs/{id}` |
 | **Validate strategy** (/validate) | Import paired daily returns locally, compare descriptive metrics, cost sensitivity and export aggregate receipt without upload | - |
+| **Trading Desk** (/trading-desk) | Review a hypothetical local limit ticket with whole-unit, cash, quote, fee and cap checks; no broker connection or order execution | - |
 | **Paper Lab** (/paper) | Inspect the pinned offline synthetic paper order lifecycle, cash, reservations and halt outcomes | - |
 | **Forecast validation** (/forecast) | Private cutoff-aware paired AI forecast scoring, calibration and issue-cluster uncertainty | - |
 | **Private portfolio** (/portfolio) | Locally import declared long-only holdings, exact multicurrency valuation and concentration | - |
