@@ -1,12 +1,14 @@
 "use client";
 import {useState} from "react";
+import {DepthReceiptDownload} from "@/components/DepthReceiptControls";
+import type {ReceiptInput} from "@/lib/tradeReviewReceipt";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import {money,type TicketInput} from "@/lib/tradeTicket";
 import {simulateDisplayedMatch} from "@/lib/ticketMatch";
 import {MAX_DEPTH_LEVELS,sweepDeclaredDepth,type DepthLevel} from "@/lib/depthSweep";
 
 const inputClass="w-full min-w-0 rounded-md border border-white/20 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money";
-export default function DepthSweepPanel({ticket,nowMs}:{ticket:TicketInput;nowMs:number}){
+export default function DepthSweepPanel({ticket,nowMs,source}:{ticket:TicketInput;nowMs:number;source:ReceiptInput["source"]}){
   const [levels,setLevels]=useState<DepthLevel[]>([{price:ticket.side==="buy"?ticket.ask:ticket.bid,units:""}]);
   const result=sweepDeclaredDepth(ticket,levels,nowMs);
   const top=simulateDisplayedMatch(ticket,levels[0].units,nowMs);
@@ -45,5 +47,6 @@ export default function DepthSweepPanel({ticket,nowMs}:{ticket:TicketInput;nowMs
       </table></div>}
       <p className="text-xs text-muted">Only explicitly declared levels are used, with whole lots rounded down at each price. No queue, hidden liquidity, competing demand or cancellation is modeled. A sell fee may rise at better prices; the full-limit estimate is not a sell-side upper bound. Fee assumptions and displayed prices are unverified; no holdings are changed. This ladder is not included in the separate v1 ticket receipt.</p>
     </div>
+    <DepthReceiptDownload input={{review:{ticket,depth:levels[0].units,reviewedAtMs:nowMs,source},levels}}/>
   </Panel>;
 }
