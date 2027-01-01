@@ -64,6 +64,6 @@ export default function FractionalSpotPanel(){
      {result.blockers.length>0&&<ul className="list-disc pl-5 text-sm text-muted">{result.blockers.map(x=><li key={x}>{x}</li>)}</ul>}
      <p className="text-xs text-muted">All amounts stay in the named base or quote denomination. Exact limit notional is compared before rounding; fee is rounded up separately. Neither buy nor sell limit calculations model actual settlement, depth, per-fill fees, margin, tax, token transfer, exchange-specific fee currency or liquidity. This panel is not included in the USD ticket receipts and does not change balances.</p>
    </div>}
-   {result&&now!==null&&<FractionalDepthPanel ticket={ticket} nowMs={now}/>}
+   {result&&now!==null&&<FractionalDepthPanel ticket={ticket} nowMs={now} fictional={fixture}/>}
  </Panel>;
 }
