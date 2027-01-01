@@ -4,6 +4,7 @@ import {useMemo,useRef,useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import OfficialFXReference from "@/components/OfficialFXReference";
 import TreasuryCurveLocal from "@/components/TreasuryCurveLocal";
+import MarketObservedBars from "@/components/MarketObservedBars";
 import MarketRecoveryRehearsal from "@/components/MarketRecoveryRehearsal";
 import {generatedTape,parseTape,TAPE_MAX_BYTES,tapeCutoffs,tapeSnapshot,formatTicks,type Tape,type TapeView,type TapeStatus} from "@/lib/marketTape";
 
@@ -68,6 +69,7 @@ export default function MarketTerminal(){
     {selected?<><div className="flex flex-wrap items-start justify-between gap-2"><h2 className="break-words text-xl font-semibold text-mist">{selected.instrument.display}</h2><Badge tone={tone(selected.status)}>{statusLabel[selected.status]}</Badge></div>
     <div className="mt-3 grid grid-cols-2 gap-2"><StatTile label="Accepted" value={selected.accepted.length}/><StatTile label="Exact duplicates" value={selected.duplicates}/><StatTile label="Withheld" value={selected.withheld}/><StatTile label="Age in replay" value={selected.ageSeconds===null?"—":selected.ageSeconds+"s"}/></div>
     <div className="mt-3"><Trace view={selected}/></div>
+    <MarketObservedBars key={selected.instrument.id} view={selected} cutoffUtc={cuts[cutoff]}/>
     <p className="mt-3 text-sm text-muted">{selected.status==="sequence_gap"?"At least "+selected.missingMinimum+" sequence position(s) were missing at the first gap; further events remain withheld until a separately declared capture.":selected.status==="stale"?"The accepted prefix remains historical, but its last value is withheld from the watchlist.":selected.status==="conflicting_duplicate"||selected.status==="out_of_order"?"Conflicting or out-of-order evidence quarantines remaining events.":"No quote, volume, executable price, liquidity, order book or return is inferred."}</p>
     <details className="mt-3 rounded border border-white/10 p-3"><summary className="cursor-pointer text-sm font-semibold text-mist">Inspect accepted event and receipt clocks</summary><div className="mt-2 overflow-x-auto" tabIndex={0} aria-label="Accepted event table">
      <table className="w-full text-left text-xs text-muted"><caption className="mb-2 text-left">Last 20 accepted observed events; all are historical at replay cutoff.</caption><thead><tr><th scope="col" className="p-2">Seq.</th><th scope="col" className="p-2">Event UTC</th><th scope="col" className="p-2">Receipt UTC</th><th scope="col" className="p-2">Price ({selected.instrument.unit})</th></tr></thead><tbody>{selected.accepted.slice(-20).map(x=><tr key={x.sequence} className="border-t border-white/10"><td className="p-2">{x.sequence}</td><td className="whitespace-nowrap p-2">{x.eventUtc}</td><td className="whitespace-nowrap p-2">{x.receivedUtc}</td><td className="p-2 num">{formatTicks(x.priceTicks,selected.instrument.decimals)}</td></tr>)}</tbody></table></div></details></>:<p className="text-sm text-muted">No instrument observation available.</p>}

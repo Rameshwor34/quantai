@@ -49,3 +49,22 @@ const early=structuredClone(t);early.instruments[0].firstSequence=2;assert.equal
 assert.equal(tapeSnapshot(t,c[2])[1].status,"within_declared_age"); // future gap must not contaminate prior views
 assert.deepEqual(tapeSnapshot(t,c[0]),tapeSnapshot(t,c[0]));
 console.log("Market tape: four-stream replay, exact clocks, accounting invariants, stale/gap/duplicate/conflict/order gates and 22 invalid-input controls passed.");
+
+const {observedBars}=load("marketObservedBars");
+const snapshot=tapeSnapshot(t,c[7])[0];
+let w=observedBars(snapshot,c[7],30);
+assert.equal(w.bars.length,24);
+assert.equal(w.bars.reduce((s,b)=>s+b.count,0)+w.olderAccepted,8);
+assert.deepEqual(w.bars.slice(-3).map(b=>[b.count,b.open,b.high,b.low,b.close]),[
+ [3,"9100000","9101400","9098800","9098800"],[3,"9103000","9104900","9102000","9102000"],[2,"9107000","9109000","9107000","9109000"]]);
+assert.equal(w.bars[0].open,null);
+assert.equal(w.bars[23].cutoffInside,true);
+assert.equal(w.bars[22].cutoffInside,false);
+const delayed=tapeSnapshot(t,"2026-01-02T12:00:30Z")[0];
+assert.equal(observedBars(delayed,"2026-01-02T12:00:30Z",30).bars[23].count,0);
+assert.throws(()=>observedBars(snapshot,c[0],30),/evidence clock/);
+assert.throws(()=>observedBars(snapshot,c[7],10),/interval/);
+assert.equal(observedBars(snapshot,"2026-01-03T00:00:00Z",30).olderAccepted,8);
+assert.equal(observedBars({...snapshot,accepted:[]},"0001-01-01T00:00:00Z",30).bars.length,24);
+assert.equal(observedBars({...snapshot,accepted:[]},"9999-12-31T23:59:59Z",30).bars.length,24);
+console.log("Observed bars: exact first/high/low/last, no gap fill, late receipt, duplicate and bounded clock controls passed.");

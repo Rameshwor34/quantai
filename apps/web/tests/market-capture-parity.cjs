@@ -13,6 +13,9 @@ function load(name){
  return m.exports;
 }
 const {parseTape,generatedTape,tapeSnapshot}=load("marketTape");
+const {BAR_INTERVALS,observedBars}=load("marketObservedBars");
+const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==="object"?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
+const hashBars=value=>createHash("sha256").update(JSON.stringify(canonical(value)),"utf8").digest("hex");
 const [action,file]=process.argv.slice(2);
 if(action==="--generate"){
  const baseline=generatedTape(),conflict=structuredClone(baseline),reverse=structuredClone(baseline),outOfOrder=structuredClone(baseline);
@@ -23,7 +26,7 @@ if(action==="--generate"){
 }else if(action==="--check"){
  const records=JSON.parse(fs.readFileSync(file,"utf8"));
  assert.equal(records.length,4);
- let cases=0,available=0,withheld=0,states=0;
+ let cases=0,available=0,withheld=0,states=0,barWindows=0,barBins=0;
  for(const record of records){
   const source=parseTape(JSON.stringify(record.original)),split=record.split;
   const batches=[source.events.slice(0,split),source.events.slice(split)];
@@ -32,14 +35,20 @@ if(action==="--generate"){
    const admitted=batches.filter((_,i)=>c.clock==="retrospective_declared_receipt"||record.captures[i]<=c.cutoff);
    assert.equal(c.receipt.admitted_batches,admitted.length);
    if(!admitted.length){
-    assert.equal(c.raw,null);assert.equal(c.state,null);assert.equal(c.receipt.status,"no_admitted_capture");withheld++;continue;
+    assert.equal(c.raw,null);assert.equal(c.state,null);assert.equal(c.observed_bar_digests,null);assert.equal(c.receipt.status,"no_admitted_capture");withheld++;continue;
    }
    assert.equal(c.receipt.status,"local_replay_available");
    assert.equal(createHash("sha256").update(c.raw,"utf8").digest("hex"),c.receipt.export_sha256);
    const actual=parseTape(c.raw),expectedRows=admitted.flat().filter(r=>r.receivedUtc<=c.cutoff);
    assert.deepEqual(actual,{...source,events:expectedRows});
    assert.equal(c.receipt.rows_withheld,source.events.length-expectedRows.length);
-   assert.deepEqual(tapeSnapshot(actual,c.cutoff),c.state);
+   const browser=tapeSnapshot(actual,c.cutoff);
+   assert.deepEqual(browser,c.state);
+   for(const interval of BAR_INTERVALS){
+    const bars=browser.map(v=>observedBars(v,c.cutoff,interval));
+    assert.equal(hashBars(bars),c.observed_bar_digests[String(interval)]);
+    barWindows+=bars.length;barBins+=bars.reduce((n,w)=>n+w.bars.length,0);
+   }
    const counts={};
    for(const s of c.state){counts[s.status]=(counts[s.status]||0)+1;states++;}
    assert.deepEqual(counts,c.receipt.state_counts);
@@ -47,5 +56,5 @@ if(action==="--generate"){
   }
  }
  assert(cases>=80);assert(available>0&&withheld>0);
- console.log(JSON.stringify({schema:"quantai-market-capture-parity-v1",tapes:4,cutoff_clock_cases:cases,available,withheld,instrument_states:states,scope:"generated only, Python SQLite export vs independent TS browser parser and replay"}));
+ console.log(JSON.stringify({schema:"quantai-market-capture-parity-v1",tapes:4,cutoff_clock_cases:cases,available,withheld,instrument_states:states,bar_windows:barWindows,bar_bins:barBins,scope:"generated only, Python SQLite export vs independent TS browser parser and replay"}));
 }else throw Error("Use --generate or --check with a fixture path.");

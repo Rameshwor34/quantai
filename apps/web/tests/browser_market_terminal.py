@@ -107,6 +107,29 @@ async def run(args, origin):
                 for _ in range(7):
                     await page.get_by_role("button", name="Next receipt", exact=True).click()
                 assert "91090.00 USD" in await btc.inner_text()
+                bars = page.get_by_role("region", name="Observed interval chart", exact=True)
+                assert await bars.get_by_role("status").inner_text() == "8 accepted observations in window · 3 observed intervals · 21 unobserved intervals."
+                await bars.get_by_text("Inspect exact observed intervals", exact=True).click()
+                table = bars.get_by_label("Observed interval table", exact=True)
+                entries = table.locator("tbody tr")
+                assert await entries.count() == 24
+                actual = [await entries.nth(i).locator("td").all_inner_texts() for i in (21,22,23)]
+                expected = [
+                    ["2026-01-02 12:00:30 UTC","3","91000.00","91014.00","90988.00","90988.00","Elapsed; unknown coverage"],
+                    ["2026-01-02 12:01:00 UTC","3","91030.00","91049.00","91020.00","91020.00","Elapsed; unknown coverage"],
+                    ["2026-01-02 12:01:30 UTC","2","91070.00","91090.00","91070.00","91090.00","Cutoff inside"],
+                ]
+                assert actual == expected, actual
+                assert (await entries.nth(0).locator("td").all_inner_texts())[1:6] == ["0","—","—","—","—"]
+                assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), "interval table overflow"
+                await bars.get_by_label("Observed bar interval", exact=True).select_option("15")
+                assert "5 observed intervals" in await bars.get_by_role("status").inner_text()
+                await bars.get_by_label("Observed bar interval", exact=True).select_option("60")
+                assert "2 observed intervals" in await bars.get_by_role("status").inner_text()
+                await bars.get_by_label("Observed bar interval", exact=True).select_option("30")
+                await bars.get_by_text("Inspect exact observed intervals", exact=True).click()
+                record["observedBars"] = {"verified_exact_rows": 3, "intervals_checked": [15,30,60],
+                                          "empty_bin": True, "generated_only": True}
                 await page.get_by_text("Inspect accepted event and receipt clocks", exact=True).click()
                 region = page.get_by_label("Accepted event table", exact=True)
                 await region.locator("table").wait_for(state="visible")
@@ -124,7 +147,13 @@ async def run(args, origin):
                 assert "sequence gap" in (await us.inner_text()).lower() and "—" in await us.inner_text()
                 await us.click()
                 await page.get_by_text("At least 1 sequence position(s)", exact=False).wait_for()
+                assert "5 accepted observations in window" in await bars.get_by_role("status").inner_text()
+                assert await bars.get_by_text("Data anomaly:", exact=False).count() == 1
+                await page.get_by_role("button", name=re.compile("S&P-style index demo")).click()
+                assert await bars.get_by_role("heading", name="Observed index intervals", exact=True).count() == 1
+                await btc.click()
                 await page.get_by_role("button", name="Age-out scenario", exact=True).click()
+                assert await bars.get_by_text("Stale observations:", exact=False).count() == 1
                 assert "stale" in (await btc.inner_text()).lower() and "91090.00" not in await btc.inner_text()
                 await page.get_by_role("button", name="First receipt", exact=True).click()
                 assert "91000.00 USD" in await btc.inner_text()

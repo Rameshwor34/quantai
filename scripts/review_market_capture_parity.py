@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantai.data import market_capture_store as store  # noqa: E402
+from quantai.data.market_observed_bars import INTERVALS, observed_bar_window  # noqa: E402
 
 
 def utc(value):
@@ -47,9 +48,14 @@ def witness(input_path: Path) -> list[dict]:
             for cutoff in times:
                 for clock in store.CLOCKS:
                     receipt, raw = store.replay(db, expected_head=head, cutoff_utc=cutoff, clock=clock)
+                    state = store.replay_state(store.parse_tape(raw), cutoff) if raw is not None else None
                     cases.append({"cutoff": cutoff, "clock": clock, "receipt": receipt,
                                   "raw": raw.decode("ascii") if raw is not None else None,
-                                  "state": store.replay_state(store.parse_tape(raw), cutoff) if raw is not None else None})
+                                  "state": state, "observed_bar_digests": {
+                                      str(interval): store.digest(store.canonical([
+                                          observed_bar_window(v, cutoff, interval) for v in state]))
+                                      for interval in INTERVALS
+                                  } if state is not None else None})
             records.append({"original": original, "split": split, "captures": captures, "cases": cases})
     return records
 
