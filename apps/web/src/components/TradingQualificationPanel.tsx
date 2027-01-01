@@ -7,7 +7,7 @@ import {EMPTY_ACCOUNT,reviewAccountObservation,type AccountObservation} from "@/
 const cls="mt-1 block w-full min-w-0 rounded border border-white/20 bg-ink-900 p-2 text-sm text-mist";
 const contextFields=[["symbol","Instrument label"],["venue","Venue label"],["observedAt","Context observation UTC"],["maxAgeSeconds","Max observation age (seconds)"]] as const;
 const accountFields=[["symbol","Position instrument label"],["observedAt","Account observation UTC"],["maxAgeSeconds","Max account age (seconds)"],["settledCash","Settled cash total (USD)"],["reservedCash","Reserved settled cash (USD)"],["restrictedCash","Restricted settled cash (USD)"],["unsettledCash","Unsettled incoming cash (USD, excluded)"],["settledUnits","Settled units total"],["reservedUnits","Reserved settled units"],["restrictedUnits","Restricted settled units"],["unsettledUnits","Unsettled incoming units (excluded)"]] as const;
-const label=(x:string)=>x.replaceAll("_"," ");
+const label=(x:string)=>x.replace(/_/g," ");
 export default function TradingQualificationPanel({ticket,venue,fictional,nowMs}:{ticket:TicketInput;venue:string;fictional:boolean;nowMs:number}){
   const [context,setContext]=useState<MarketContext>(EMPTY_CONTEXT);
   const [account,setAccount]=useState<AccountObservation>(EMPTY_ACCOUNT);
