@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {spotDemoVenueB} from "@/lib/tradingDemoPresets";
 import {Badge,Button,StatTile} from "@/components/Ui";
 import {compareVenueScenarios} from "@/lib/fractionalVenueComparison";
 import type {SpotTicket} from "@/lib/fractionalSpotTicket";
@@ -15,6 +16,7 @@ export default function VenueComparisonPanel({ticket,levels,nowMs,fictional}:{ti
  const [aRights,setARights]=useState(false),[bRights,setBRights]=useState(false),[maxSkew,setSkew]=useState("");
  const [bFields,setBFields]=useState<VenueFields>(EMPTY),[bHalted,setBHalted]=useState(false);
  const [bLevels,setBLevels]=useState<SpotLevel[]>([{price:"",quantity:""}]);
+ const demo=spotDemoVenueB(ticket,levels,fictional);
  const bTicket:SpotTicket={...ticket,...bFields,halted:bHalted};
  const result=compareVenueScenarios({label:aLabel,ticket,levels,reviewRightsDeclared:aRights},{label:bLabel,ticket:bTicket,levels:bLevels,reviewRightsDeclared:bRights},nowMs,maxSkew,identity,fictional);
  const quote=(v:bigint|null)=>formatAtoms(v,precision(ticket.quotePlaces)),base=(v:bigint|null)=>formatAtoms(v,precision(ticket.basePlaces));
@@ -22,6 +24,7 @@ export default function VenueComparisonPanel({ticket,levels,nowMs,fictional}:{ti
  return <section className="mt-5 space-y-3 rounded border border-white/15 p-3" aria-label="Declared two-venue comparison">
    <h3 className="font-semibold text-mist">Matched two-venue comparison</h3>
    <p className="text-xs text-muted">Venue A uses your existing fractional ticket and ladder. Venue B must independently declare price, depth, balances and fee inputs for the same intent. Do not assume assets with identical labels are fungible; no routing or venue recommendation.</p>
+   {demo&&<Button variant="ghost" onClick={()=>{setA(demo.labelA);setB(demo.labelB);setSkew(demo.maxSkew);setIdentity(true);setARights(false);setBRights(false);setBFields(demo.fields);setBHalted(false);setBLevels(demo.levels);}}>Load fictional B scenario (replaces comparison inputs)</Button>}
    <div className="grid gap-3 sm:grid-cols-3">
      <label className="text-xs text-muted">Venue A label<input className={cls} maxLength={32} autoComplete="off" value={aLabel} onChange={e=>setA(e.target.value)}/></label>
      <label className="text-xs text-muted">Venue B label<input className={cls} maxLength={32} autoComplete="off" value={bLabel} onChange={e=>setB(e.target.value)}/></label>

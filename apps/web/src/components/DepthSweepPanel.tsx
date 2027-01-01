@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {usdDemoDepth} from "@/lib/tradingDemoPresets";
 import {DepthReceiptDownload} from "@/components/DepthReceiptControls";
 import LocalPaperRehearsal from "@/components/LocalPaperRehearsal";
 import type {ReceiptInput} from "@/lib/tradeReviewReceipt";
@@ -11,6 +12,7 @@ import {MAX_DEPTH_LEVELS,sweepDeclaredDepth,type DepthLevel} from "@/lib/depthSw
 const inputClass="w-full min-w-0 rounded-md border border-white/20 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money";
 export default function DepthSweepPanel({ticket,nowMs,source}:{ticket:TicketInput;nowMs:number;source:ReceiptInput["source"]}){
   const [levels,setLevels]=useState<DepthLevel[]>([{price:ticket.side==="buy"?ticket.ask:ticket.bid,units:""}]);
+  const demo=usdDemoDepth(ticket,source.kind==="fictional_demo");
   const result=sweepDeclaredDepth(ticket,levels,nowMs);
   const top=simulateDisplayedMatch(ticket,levels[0].units,nowMs);
   const comparable=result.state!=="blocked"&&top.state!=="blocked";
@@ -20,6 +22,7 @@ export default function DepthSweepPanel({ticket,nowMs,source}:{ticket:TicketInpu
   }
   return <Panel title="Declared depth ladder" subtitle="Independent, local what-if comparison across visible prices. No live market book or order is connected.">
     <p className="mb-3 text-sm text-muted">Enter up to 20 opposing levels from best to worse. The first price must match your {ticket.side==="buy"?"ask":"bid"}; depth is unknown until you enter it. Prices outside the limit cannot match.</p>
+    {demo&&<Button variant="ghost" className="mb-3" onClick={()=>setLevels(demo)}>Load fictional USD ladder (replaces levels)</Button>}
     <div role="group" aria-label="Declared opposing depth levels" className="space-y-2">
       {levels.map((level,i)=><div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
         <label className="text-xs text-muted">Level {i+1} price (USD)<input className={inputClass} inputMode="decimal" maxLength={13} autoComplete="off" value={level.price} onChange={e=>edit(i,"price",e.target.value)}/></label>
