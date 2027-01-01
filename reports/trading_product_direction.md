@@ -23,7 +23,7 @@ residual, data completeness, and cost. No claim of "better" before evaluation.
 1. **Local Trading Desk:** explicit limit ticket, bid/ask timestamp, lot/tick
    grid, modeled fee, cash and available inventory, cap and adverse deviation.
    It is a static, local, user-asserted hypothetical USD whole-unit review.
-   Paper Lab remains separate. [Local decision evidence](trading_decision_receipt.md) binds review inputs, clocks and arithmetic to a portable digest without authenticating the source. No broker or order exists. Do not call this live.
+   A [declared price-ladder comparison](trading_depth_ladder.md) contrasts hypothetical single-price and multi-level allocation without inferring unobserved liquidity. Paper Lab remains separate. [Local decision evidence](trading_decision_receipt.md) binds review inputs, clocks and arithmetic to a portable digest without authenticating the source. No broker or order exists. Do not call this live.
 2. **Broker-neutral observation:** support a rights-cleared, manually supplied
    quote and instrument identity, including capture, exchange event and receive
    clocks, session state, venue, revision, delay and declared quote entitlement.
