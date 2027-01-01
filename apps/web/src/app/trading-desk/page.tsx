@@ -10,6 +10,7 @@ import TradeReceiptPanel from "@/components/TradeReceiptPanel";
 import DepthSweepPanel from "@/components/DepthSweepPanel";
 import {DepthReceiptVerifier} from "@/components/DepthReceiptControls";
 import TradingQualificationPanel from "@/components/TradingQualificationPanel";
+import FractionalSpotPanel from "@/components/FractionalSpotPanel";
 
 type TextKey=Exclude<keyof TicketInput,"side"|"halted">;
 const fields: {key:TextKey;label:string;hint:string;numeric?:boolean}[]=[
@@ -124,6 +125,7 @@ export default function TradingDesk(){
     <TradeReceiptPanel key={receiptEpoch} input={reviewed&&asOf!==null?{ticket,depth,reviewedAtMs:asOf,source:{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}:null}/>
     {review&&asOf!==null&&<TradingQualificationPanel ticket={ticket} venue={venue} fictional={fixture} nowMs={asOf}/>}
     <DepthReceiptVerifier key={receiptEpoch}/>
+    <FractionalSpotPanel/>
     <Panel title="Execution boundary" subtitle="Separate order preparation, simulated execution and actual execution.">
       <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">
         <li>Local review: check the stipulated limit, costs and cash or unit constraints.</li>
