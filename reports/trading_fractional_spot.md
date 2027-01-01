@@ -30,6 +30,6 @@ This example is generated and does not refer to any actual asset or quote.
 Before integration with a market, independently verify instrument/venue
 metadata, price and quantity scale, min/max rules, fee denomination and
 rounding, observation clocks, rights, account custody and settlement.
-No fractional matching, derivatives, market-data feed, portfolio
+A [separate fractional displayed-depth scenario](trading_fractional_depth.md) models declared prices and rounding sensitivity. No derivatives, market-data feed, portfolio
 conversion or broker execution is implied. The prior USD whole-unit
 receipt and paper rehearsal remain unchanged.

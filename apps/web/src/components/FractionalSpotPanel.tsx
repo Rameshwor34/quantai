@@ -3,6 +3,7 @@ import {useEffect,useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import {DEMO_SPOT,EMPTY_SPOT,reviewSpot,type SpotTicket} from "@/lib/fractionalSpotTicket";
 import {formatAtoms} from "@/lib/spotPrecision";
+import FractionalDepthPanel from "@/components/FractionalDepthPanel";
 type TextKey=Exclude<keyof SpotTicket,"side"|"halted">;
 const fields:{key:TextKey;label:string;hint:string}[]=[
  {key:"base",label:"Base asset label",hint:"Declared instrument, not a verified token or security."},
@@ -61,7 +62,8 @@ export default function FractionalSpotPanel(){
        <StatTile label="Declared observation age" value={result.ageSeconds===null?"Unavailable":result.ageSeconds.toFixed(1)+" s"}/>
      </div>
      {result.blockers.length>0&&<ul className="list-disc pl-5 text-sm text-muted">{result.blockers.map(x=><li key={x}>{x}</li>)}</ul>}
-     <p className="text-xs text-muted">All amounts stay in the named base or quote denomination. Exact limit notional is compared before rounding; fee is rounded up separately. Neither buy nor sell calculations model actual settlement, depth, per-fill fees, margin, tax, token transfer, exchange-specific fee currency or liquidity. This panel is not included in the USD ticket receipts and does not change balances.</p>
+     <p className="text-xs text-muted">All amounts stay in the named base or quote denomination. Exact limit notional is compared before rounding; fee is rounded up separately. Neither buy nor sell limit calculations model actual settlement, depth, per-fill fees, margin, tax, token transfer, exchange-specific fee currency or liquidity. This panel is not included in the USD ticket receipts and does not change balances.</p>
    </div>}
+   {result&&now!==null&&<FractionalDepthPanel ticket={ticket} nowMs={now}/>}
  </Panel>;
 }
