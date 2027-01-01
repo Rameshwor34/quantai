@@ -5,6 +5,8 @@ import Link from "next/link";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import {EMPTY_TICKET,EXAMPLE_TICKET,money,reviewTicket,type TicketInput} from "@/lib/tradeTicket";
 
+import {simulateDisplayedMatch} from "@/lib/ticketMatch";
+
 type TextKey=Exclude<keyof TicketInput,"side"|"halted">;
 const fields: {key:TextKey;label:string;hint:string;numeric?:boolean}[]=[
   {key:"symbol",label:"Instrument label",hint:"User-declared identifier, not a verified security master."},
@@ -28,18 +30,20 @@ export default function TradingDesk(){
   const [ticket,setTicket]=useState<TicketInput>(EMPTY_TICKET);
   const [asOf,setAsOf]=useState<number|null>(null);
   const [fixture,setFixture]=useState(false);
+  const [depth,setDepth]=useState("");
   const [reviewed,setReviewed]=useState(false);
   useEffect(()=>{if(!reviewed)return;const id=window.setInterval(()=>setAsOf(Date.now()),1000);return()=>window.clearInterval(id);},[reviewed]);
   function edit<K extends keyof TicketInput>(key:K,value:TicketInput[K]){
     setTicket(t=>({...t,[key]:value}));setReviewed(false);setAsOf(null);
   }
-  function clear(){setTicket(EMPTY_TICKET);setFixture(false);setReviewed(false);setAsOf(null);}
+  function clear(){setTicket(EMPTY_TICKET);setDepth("");setFixture(false);setReviewed(false);setAsOf(null);}
   function example(){
     const now=Date.now();
     setTicket({...EXAMPLE_TICKET,quotedAt:new Date(now).toISOString().replace(/\.\d{3}Z$/,"Z")});
-    setFixture(true);setReviewed(false);setAsOf(null);
+    setDepth("8");setFixture(true);setReviewed(false);setAsOf(null);
   }
   const review=reviewed&&asOf!==null?reviewTicket(ticket,asOf):null;
+  const match=reviewed&&asOf!==null?simulateDisplayedMatch(ticket,depth,asOf):null;
   return <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
     <header className="space-y-3">
       <p className="text-xs font-medium uppercase tracking-[0.15em] text-risk">QuantAI / trading research</p>
@@ -79,6 +83,22 @@ export default function TradingDesk(){
       </div>
       <h3 className="mt-4 font-semibold text-mist">Unresolved context</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{review.cautions.map(c=><li key={c}>{c}</li>)}</ul>
+    </Panel>}
+    {review&&asOf!==null&&<Panel title="Immediate paper-match scenario" subtitle="Separate what-if calculation at one declared price; not a simulated order, a live order, or a prediction.">
+      <label className="block max-w-sm text-sm text-mist">Opposing displayed depth (whole units)
+        <input className={fieldClass} value={depth} onChange={e=>setDepth(e.target.value)} inputMode="numeric" maxLength={12} autoComplete="off"/>
+        <span className="mt-1 block text-xs text-muted">Explicitly enter the quantity visible at the declared ask (buy) or bid (sell). Unknown depth is not zero.</span>
+      </label>
+      {match&&<div className="mt-4 space-y-3">
+        <p className="text-sm text-mist"><Badge tone={match.state==="blocked"?"red":"amber"}>{match.state.replace("_"," ")}</Badge> {match.reason}</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatTile label="Modeled match units" value={match.state==="blocked"?"Unavailable":match.filledUnits.toString()}/>
+          <StatTile label="Unmatched units" value={match.state==="blocked"?"Unavailable":match.remainingUnits?.toString()??"Unavailable"}/>
+          <StatTile label="Modeled match price" value={money(match.modeledPriceCents)}/>
+          <StatTile label="Modeled principal" value={money(match.modeledPrincipalCents)} hint="Before fees; not realized proceeds."/>
+        </div>
+        <p className="text-xs text-muted">Single snapshot only: no queue priority, competing orders, quote cancellation, time priority, hidden liquidity, fill latency, other price levels, or market impact. Does not update holdings or cash. Separate from the ticket's full-limit fee estimate.</p>
+      </div>}
     </Panel>}
     <Panel title="Execution boundary" subtitle="Separate order preparation, simulated execution and actual execution.">
       <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">
