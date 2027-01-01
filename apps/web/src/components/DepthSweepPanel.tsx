@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
 import {DepthReceiptDownload} from "@/components/DepthReceiptControls";
+import LocalPaperRehearsal from "@/components/LocalPaperRehearsal";
 import type {ReceiptInput} from "@/lib/tradeReviewReceipt";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import {money,type TicketInput} from "@/lib/tradeTicket";
@@ -47,6 +48,7 @@ export default function DepthSweepPanel({ticket,nowMs,source}:{ticket:TicketInpu
       </table></div>}
       <p className="text-xs text-muted">Only explicitly declared levels are used, with whole lots rounded down at each price. No queue, hidden liquidity, competing demand or cancellation is modeled. A sell fee may rise at better prices; the full-limit estimate is not a sell-side upper bound. Fee assumptions and displayed prices are unverified; no holdings are changed. This ladder is not included in the separate v1 ticket receipt.</p>
     </div>
+    <LocalPaperRehearsal ticket={ticket} levels={levels} fixture={source.kind==="fictional_demo"} nowMs={nowMs}/>
     <DepthReceiptDownload input={{review:{ticket,depth:levels[0].units,reviewedAtMs:nowMs,source},levels}}/>
   </Panel>;
 }
