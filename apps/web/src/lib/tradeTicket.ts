@@ -94,7 +94,7 @@ export function reviewTicket(t:TicketInput,nowMs:number):TicketReview {
     if(notional>MAX)blockers.push("Quantity times limit exceeds the supported arithmetic bound.");
     else {
       result.notionalCents=notional;
-      if(cap!==null&&notional>cap)blockers.push("Limit-price notional exceeds your declared cap.");
+      if(cap!==null&&notional>cap)blockers.push("Limit-price notional exceeds your declared cap (not a broker-executed value).");
       if(bps!==null&&bps<=10000n&&fixed!==null){
         const fee=(notional*bps+9999n)/10000n+fixed; // round modeled percentage fee upward
         if(fee>MAX)blockers.push("Modeled fee exceeds the supported bound.");
@@ -115,7 +115,7 @@ export function reviewTicket(t:TicketInput,nowMs:number):TicketReview {
       }
     }
     if(available!==null){
-      if(t.side==="buy")result.unitsAfter=available+qty;
+      if(t.side==="buy"){result.unitsAfter=available; cautions.push("Purchased units remain unsettled; no credit to available units is modeled.");}
       else if(t.side==="sell"){
         result.unitsAfter=available-qty;
         if(result.unitsAfter<0n)blockers.push("Sell quantity exceeds declared available units; short selling is unsupported.");

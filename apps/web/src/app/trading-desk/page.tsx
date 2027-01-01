@@ -70,7 +70,7 @@ export default function TradingDesk(){
         <StatTile label="Limit notional" value={money(review.notionalCents)}/>
         <StatTile label="Modeled fee" value={money(review.feeCents)}/>
         <StatTile label="Settled cash after model" value={money(review.cashAfterCents)} hint="No credit for unsettled sale proceeds."/>
-        <StatTile label="Available units after model" value={review.unitsAfter?.toString()??"Unavailable"} hint="Hypothetical calculation only."/>
+        <StatTile label="Available units after model" value={review.unitsAfter?.toString()??"Unavailable"} hint="No credit for unsettled purchases."/>
         <StatTile label="Quote age" value={review.quoteAgeSeconds===null?"Unavailable":review.quoteAgeSeconds.toFixed(1)+" s"} hint="Local device clock, not synchronized venue time."/>
         <StatTile label="At declared quote" value={review.marketable===null?"Unavailable":review.marketable?"Marketable limit":"Resting limit"} hint="No certainty of fill or queue position."/>
       </div>
