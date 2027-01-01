@@ -7,6 +7,7 @@ import {EMPTY_TICKET,EXAMPLE_TICKET,money,reviewTicket,type TicketInput} from "@
 
 import {simulateDisplayedMatch} from "@/lib/ticketMatch";
 import TradeReceiptPanel from "@/components/TradeReceiptPanel";
+import DepthSweepPanel from "@/components/DepthSweepPanel";
 
 type TextKey=Exclude<keyof TicketInput,"side"|"halted">;
 const fields: {key:TextKey;label:string;hint:string;numeric?:boolean}[]=[
@@ -117,6 +118,7 @@ export default function TradingDesk(){
         <p className="text-xs text-muted">Single snapshot only: no queue priority, competing orders, quote cancellation, time priority, hidden liquidity, fill latency, other price levels, or market impact. Does not update holdings or cash. Separate from the ticket's full-limit fee estimate.</p>
       </div>}
     </Panel>}
+    {review&&asOf!==null&&<DepthSweepPanel ticket={ticket} nowMs={asOf}/>}
     <TradeReceiptPanel key={receiptEpoch} input={reviewed&&asOf!==null?{ticket,depth,reviewedAtMs:asOf,source:{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}:null}/>
     <Panel title="Execution boundary" subtitle="Separate order preparation, simulated execution and actual execution.">
       <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">
