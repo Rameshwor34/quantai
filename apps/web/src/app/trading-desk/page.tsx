@@ -6,6 +6,7 @@ import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import {EMPTY_TICKET,EXAMPLE_TICKET,money,reviewTicket,type TicketInput} from "@/lib/tradeTicket";
 
 import {simulateDisplayedMatch} from "@/lib/ticketMatch";
+import TradeReceiptPanel from "@/components/TradeReceiptPanel";
 
 type TextKey=Exclude<keyof TicketInput,"side"|"halted">;
 const fields: {key:TextKey;label:string;hint:string;numeric?:boolean}[]=[
@@ -32,15 +33,18 @@ export default function TradingDesk(){
   const [fixture,setFixture]=useState(false);
   const [depth,setDepth]=useState("");
   const [reviewed,setReviewed]=useState(false);
+  const [venue,setVenue]=useState("");
+  const [sourceLabel,setSourceLabel]=useState("");
+  const [receiptEpoch,setReceiptEpoch]=useState(0);
   useEffect(()=>{if(!reviewed)return;const id=window.setInterval(()=>setAsOf(Date.now()),1000);return()=>window.clearInterval(id);},[reviewed]);
   function edit<K extends keyof TicketInput>(key:K,value:TicketInput[K]){
     setTicket(t=>({...t,[key]:value}));setReviewed(false);setAsOf(null);
   }
-  function clear(){setTicket(EMPTY_TICKET);setDepth("");setFixture(false);setReviewed(false);setAsOf(null);}
+  function clear(){setTicket(EMPTY_TICKET);setDepth("");setVenue("");setSourceLabel("");setReceiptEpoch(n=>n+1);setFixture(false);setReviewed(false);setAsOf(null);}
   function example(){
     const now=Date.now();
     setTicket({...EXAMPLE_TICKET,quotedAt:new Date(now).toISOString().replace(/\.\d{3}Z$/,"Z")});
-    setDepth("8");setFixture(true);setReviewed(false);setAsOf(null);
+    setDepth("8");setVenue("DEMO");setSourceLabel("Fictional local snapshot");setReceiptEpoch(n=>n+1);setFixture(true);setReviewed(false);setAsOf(null);
   }
   const review=reviewed&&asOf!==null?reviewTicket(ticket,asOf):null;
   const match=reviewed&&asOf!==null?simulateDisplayedMatch(ticket,depth,asOf):null;
@@ -64,6 +68,16 @@ export default function TradingDesk(){
             <input className={fieldClass} value={ticket[f.key]} onChange={e=>edit(f.key,e.target.value)} inputMode={f.numeric?"decimal":"text"} maxLength={32} autoComplete="off" spellCheck={false}/>
             <span className="mt-1 block text-xs text-muted">{f.hint}</span>
           </label>)}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="min-w-0 text-sm text-mist">Declared venue label (optional)
+            <input className={fieldClass} value={venue} maxLength={32} autoComplete="off" spellCheck={false} onChange={e=>{setVenue(e.target.value);setReviewed(false);setAsOf(null);}}/>
+            <span className="block mt-1 text-xs text-muted">For provenance only, not verified exchange membership. No personal account IDs.</span>
+          </label>
+          <label className="min-w-0 text-sm text-mist">Declared quote source (optional)
+            <input className={fieldClass} value={sourceLabel} maxLength={64} autoComplete="off" spellCheck={false} onChange={e=>{setSourceLabel(e.target.value);setReviewed(false);setAsOf(null);}}/>
+            <span className="block mt-1 text-xs text-muted">An authorized source label, not a URL, token or credential.</span>
+          </label>
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm text-mist"><input type="checkbox" checked={ticket.halted} onChange={e=>edit("halted",e.target.checked)} />Declared market is halted</label>
         <button type="button" onClick={()=>{setAsOf(Date.now());setReviewed(true);}} className="mt-4 rounded-md bg-risk px-4 py-2 text-sm font-semibold text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Review hypothetical ticket</button>
@@ -100,13 +114,14 @@ export default function TradingDesk(){
         <p className="text-xs text-muted">Single snapshot only: no queue priority, competing orders, quote cancellation, time priority, hidden liquidity, fill latency, other price levels, or market impact. Does not update holdings or cash. Separate from the ticket's full-limit fee estimate.</p>
       </div>}
     </Panel>}
+    <TradeReceiptPanel key={receiptEpoch} input={reviewed&&asOf!==null?{ticket,depth,reviewedAtMs:asOf,source:{kind:fixture?"fictional_demo":"user_declared",venue,sourceLabel}}:null}/>
     <Panel title="Execution boundary" subtitle="Separate order preparation, simulated execution and actual execution.">
       <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">
         <li>Local review: check the stipulated limit, costs and cash or unit constraints.</li>
         <li>Paper execution: <Link className="text-risk underline" href="/paper/">Paper Lab</Link> shows a separate pinned synthetic order lifecycle, not fills of this ticket.</li>
         <li>Live execution: unavailable here. A future integration requires authorized market and broker data, verified identity, permissions, risk controls, reconciliation and jurisdiction-specific eligibility. The user must review and personally submit any real order.</li>
       </ol>
-      <p className="mt-4 text-xs text-muted">No recommendations, automatic signals, broker endpoints, account keys, network requests, order transmission or retained ticket history are provided.</p>
+      <p className="mt-4 text-xs text-muted">No recommendations, automatic signals, broker endpoints, account keys, network requests, order transmission or automatic ticket retention are provided. Explicit local receipt downloads are your responsibility.</p>
     </Panel>
   </main>;
 }

@@ -1,5 +1,5 @@
 "use client";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {Badge,Button,Panel} from "@/components/Ui";
 import {MAX_TICKET_RECEIPT_BYTES,makeTicketReceipt,verifyTicketReceipt,type ReceiptInput} from "@/lib/tradeReviewReceipt";
 
@@ -9,6 +9,7 @@ export default function TradeReceiptPanel({input}:{input:ReceiptInput|null}){
   const [busy,setBusy]=useState(false);
   const generation=useRef(0);
   const file=useRef<HTMLInputElement>(null);
+  useEffect(()=>()=>{generation.current++;},[]);
   async function download(){
     if(!input)return;
     const selected=input,job=++generation.current;
