@@ -212,7 +212,7 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
         from android_runtime_smoke import DUMP, fresh_accessibility_dump
         for spelling in ("hierchary", "hierarchy"):
             calls=[]
-            def call(*args, timeout):
+            def call(*args, timeout, calls=calls, spelling=spelling):
                 calls.append(args)
                 if args[:3] == ("shell","uiautomator","dump"):
                     return f"UI {spelling} dumped to: {DUMP}\r\n"
@@ -227,7 +227,7 @@ class AndroidRuntimeAccessibilityCases(unittest.TestCase):
                        "UI hierchary dumped to: /sdcard/other.xml",
                        f"ERROR: could not get idle state.\nUI hierarchy dumped to: {DUMP}"):
             calls=[]
-            def call(*args, timeout):
+            def call(*args, timeout, calls=calls, output=output):
                 calls.append(args)
                 return output if args[:3] == ("shell","uiautomator","dump") else ""
             with self.assertRaisesRegex(RuntimeError,"confirm a fresh"):

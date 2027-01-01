@@ -49,3 +49,16 @@ path/mixed completion response without stale file access, and structural diagnos
 privacy. The exact failing Android emulator is only available on hosted CI;
 local KVM is unavailable. A fresh hosted run must pass the original real native
 navigation and screenshot gates before declaring a complete four-platform build.
+
+## First repair run
+[Run 53125444748](https://github.com/Rameshwor34/quantai/actions/runs/53125444748)
+on `2291e3dd2c588fcc95812adec8ab4de052fad369` passed the Android runtime
+journey. The independently pinned Android artifact 18396207970
+(SHA-256 `471cf6ac190e71e6984ee242199fbbffb99ce18d6f6acddb2cc752f3bfa2a98a`)
+reconciled all 11 native navigation frames with the receipt. This is successful
+generated emulator evidence, not proof of the original failure's exact cause or
+a deployed/physical-device release. The Python job separately failed Ruff B023
+on four late-binding loop variable references in the new test mocks; no financial
+tests executed in that run. Bind each mock's loop-local parameters explicitly,
+rerun repository Ruff at the pinned version and all 36 preflight tests, then
+repeat full CI without altering the substantive Android fix or weakening any gate.
