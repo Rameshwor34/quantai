@@ -56,7 +56,7 @@ US equity only. No crypto transaction integration is enabled.
    button yourself. This can only go to the paper host. No actual security
    order can be placed. No model emits a recommendation or submits automatically.
    A lost acknowledgement leaves a durable uncertain attempt. Reconcile
-   by client ID; an absent response is never permission to retry.
+   by client ID; an absent response is never permission to retry. A separately confirmed paper cancellation records its own durable fence. An acknowledgement does not prove cancellation or erase a prior partial fill.
 6. Stop the local server with Ctrl+C. The private SQLite journal persists
    in the ignored `artifacts/connected-paper.sqlite3` file. Do not publish it.
 
@@ -84,7 +84,7 @@ US equity only. No crypto transaction integration is enabled.
   journal with your OS account and independently retain its digest if needed.
 - Targeted mock checks cover decimal/timestamp intake, stale rejection,
   journal restart, cap/idempotency, ambiguous acknowledgment reconciliation,
-  fill-activity comparisons, loopback sign-in and origin rejection, exact
+  fill-activity comparisons, cancellation acknowledgement and partial-fill preservation, loopback sign-in and origin rejection, exact
   explicit paper confirmation and duplicate-dispatch refusal. No real broker
   responses, authorization or actual market quotes were tested.
 
@@ -95,7 +95,7 @@ US equity only. No crypto transaction integration is enabled.
 - Full data coverage and express commercial rights; use no paid resources
   unless separately approved. Do not advertise the free IEX feed as a complete
   live market or publish provider data from personal accounts.
-- Full order lifecycle (replace/cancel handling, settlement, corporate actions,
+- Full order lifecycle (replace and cancel-race handling beyond a single fenced attempt, settlement, corporate actions,
   reservations verified against a broker, clock synchronization, loss recovery,
   independently pinned journal checkpoints and account/statement reconciliation).
 - Secure production hosting, authenticated tenant separation, scoped secrets,
