@@ -19,8 +19,8 @@ function saveReceipt(text:string){
 }
 function Metric({label,value,caption}:{label:string;value:string;caption?:string}){
   return <div className="min-w-0 rounded-lg border border-white/10 bg-ink-900/70 p-3">
-    <p className="text-xs text-muted">{label}</p><p className="num mt-1 break-words text-xl font-semibold text-mist">{value}</p>
-    {caption&&<p className="mt-1 text-xs text-muted">{caption}</p>}
+    <dt className="text-xs text-muted">{label}</dt><dd className="mt-1"><span className="num block break-words text-xl font-semibold text-mist">{value}</span>
+    {caption&&<span className="mt-1 block text-xs text-muted">{caption}</span>}</dd>
   </div>;
 }
 function LedgerChart({rows,selected}:{rows:Snapshot[];selected:number}){
@@ -134,7 +134,7 @@ export default function PaperLabPage(){
             aria-valuetext={"Event "+current.event_ordinal+" of "+rows.length} className="mt-4 w-full"/>
           <div className="mt-3 flex flex-wrap gap-2"><Button variant="ghost" disabled={selected===0} onClick={()=>setSelected(i=>i-1)}>Previous</Button><Button variant="ghost" disabled={selected===rows.length-1} onClick={()=>setSelected(i=>i+1)}>Next</Button></div>
         </div>
-        <div aria-live="polite" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 print:hidden">
+        <dl aria-live="polite" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 print:hidden">
           <Metric label="Event cash" value={usd(current.cash_cents)}/>
           <Metric label="Reserved" value={usd(current.reserved_cash_cents)}/>
           <Metric label="Unreserved cash" value={usd(current.cash_cents-current.reserved_cash_cents)}/>
@@ -143,7 +143,7 @@ export default function PaperLabPage(){
           <Metric label="Cumulative fees" value={usd(current.fees_cents)}/>
           <Metric label="Open orders" value={String(current.open_orders)}/>
           <Metric label="Halt" value={current.halted?"Active":"Not active"}/>
-        </div>
+        </dl>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable exact aggregate timeline">
           <table className="data" aria-label="Exact aggregate event snapshot table">
             <thead><tr><th>Event</th><th className="num">Cash</th><th className="num">Reserve</th><th className="num">Bid NAV</th><th className="num">Lots filled</th><th className="num">Fees</th><th className="num">Open</th><th>Halt</th></tr></thead>
@@ -155,10 +155,10 @@ export default function PaperLabPage(){
         </div>
       </Panel>
       <Panel title="Order and safety reconciliation" subtitle="Aggregate states and quantities; not an order ledger or an execution quality assessment.">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {Object.entries(s.states).map(([name,count])=><Metric key={name} label={name+" orders"} value={String(count)}/>)}
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        </dl>
+        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <Metric label="Requested lots" value={String(s.requested_lots)}/>
           <Metric label="Rejected lots" value={String(s.rejected_lots)}/>
           <Metric label="Closed unfilled lots" value={String(s.closed_unfilled_lots)}/>
@@ -168,7 +168,7 @@ export default function PaperLabPage(){
           <Metric label="Risk-blocked buy attempts" value={String(s.risk_blocked_buy_attempts)}/>
           <Metric label="Rejected cancellations" value={String(s.cancel_rejections)}/>
           <Metric label="Held instruments" value={String(s.held_instrument_count)}/>
-        </div>
+        </dl>
         <dl className="mt-4 space-y-2 text-sm text-muted">
           <div><dt>Cash equation</dt><dd className="num break-words text-mist">{usd(s.initial_cash_cents)} − {usd(s.principal_buy_cents)} + {usd(s.principal_sell_cents)} − {usd(s.fees_cents)} = {usd(s.ending_cash_cents)}</dd></div>
           <div><dt>Lot partition</dt><dd className="num text-mist">{s.requested_lots} requested = {s.filled_lots} filled + {s.rejected_lots} rejected + {s.closed_unfilled_lots} closed unfilled + {s.open_unfilled_lots} open unfilled</dd></div>

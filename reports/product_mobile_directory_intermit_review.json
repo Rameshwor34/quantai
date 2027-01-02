@@ -1,0 +1,241 @@
+{
+  "schema": "quantai-product-mobile-directory-intermittent-review-v1",
+  "scope": "Hosted exact static build and test-only focus readiness; this does not establish an application root cause or a blank-screen failure.",
+  "commit": "b9a8624e761796c0c844db3cab5dafdcbe42fcee",
+  "runId": 52278988982,
+  "firstAttempt": {
+    "artifactId": 18043956593,
+    "zipSha256": "6aa1edb1e326b8f325e69ce79e4d8e492ab1f47d6a804bf5cb5ad3279d0ed9e4",
+    "files": {
+      "quantai-browser-navigation.json": {
+        "sha256": "4186f9f74fcffa88b7c11403e4371fa48205e4dab6f187c442083ab8c4ff242f",
+        "records": 178,
+        "failed": 1,
+        "failures": [
+          {
+            "mode": "touch-keyboard-directory-focus",
+            "width": 390,
+            "issues": [
+              "directory-focus-exception: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#tool-search\") to be visible\n    64 \u00d7 locator resolved to hidden <input value=\"\" type=\"search\" maxlength=\"120\" id=\"tool-search\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"directory-key-hint\" placeholder=\"e.g. forecast, ledger, buyer\" class=\"mt-1 block w-full min-w-0 rounded-md border border-white/15 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money\"/>\n"
+            ]
+          }
+        ],
+        "incompleteNodeCounts": {}
+      }
+    }
+  },
+  "sameCommitRetryScoped": {
+    "artifactId": 18044291599,
+    "zipSha256": "2ee9e4775da699df1ccffcd05871700345cefa2491d03098a50b2d80484871bc",
+    "files": {
+      "quantai-browser-navigation.json": {
+        "sha256": "4d4aa3b7e3618c2f5b7150e69d8588748bfaa38f3c5543be1a5999d103a2eddf",
+        "records": 178,
+        "failed": 0,
+        "failures": [],
+        "incompleteNodeCounts": {}
+      },
+      "quantai-browser-workflows.json": {
+        "sha256": "701f35183196bf8af293002d1e6d5623aa18f8c1d6848ff453586a78bd6667b6",
+        "records": 10,
+        "failed": 0,
+        "failures": [],
+        "incompleteNodeCounts": {}
+      },
+      "quantai-browser-accessibility.json": {
+        "sha256": "da5d1fe160810fa051d5da29de448bd182ba58dd2f029827fb6ecb0279d0efdf",
+        "records": 18,
+        "failed": 0,
+        "failures": [],
+        "incompleteNodeCounts": {
+          "color-contrast": 590
+        }
+      }
+    }
+  },
+  "sameCommitRetryRoot": {
+    "artifactId": 18043808705,
+    "zipSha256": "067113c6bfab4dc1cc7c3d6be85401744b63379ea5c04fb9f432b41b787bfc29",
+    "files": {
+      "quantai-browser-root-workflows.json": {
+        "sha256": "d40d47aabf1b4207c13183a59590466e5ce65aec681f4447ca8a2e4ee0b3b2af",
+        "records": 10,
+        "failed": 0,
+        "failures": [],
+        "incompleteNodeCounts": {}
+      },
+      "quantai-browser-root-accessibility.json": {
+        "sha256": "9af341f86e45c1a5efc55942959edbda03f2b6d5d0900ec612d9f06995914e6e",
+        "records": 18,
+        "failed": 0,
+        "failures": [],
+        "incompleteNodeCounts": {
+          "color-contrast": 590
+        }
+      },
+      "quantai-browser-root-navigation.json": {
+        "sha256": "4232f63209bce432828699f4623ab8217841006d1afa473c04609c33ca802958",
+        "records": 178,
+        "failed": 0,
+        "failures": [],
+        "incompleteNodeCounts": {}
+      }
+    }
+  },
+  "previousLocalObservation": {
+    "originalSequencePassed": 36,
+    "originalSequenceTotal": 36,
+    "eventTracedRuns": 20,
+    "qualification": "Prior local session actually observed these passes; its raw trace files were lost when the cloud workspace was replaced at the next wake. The recovered hosted files above were verified anew; no missing local receipt is represented as retained evidence."
+  },
+  "candidate": "Check hidden directory, aria-expanded=false and exact trigger focus before keyboard Space; collect bounded event trace only in failure report. No app change for this intermittent timeout.",
+  "reconstructedCandidateTest": {
+    "raw_receipt_sha256": "51e1368655e957ccf793f75e41fc100f4675a785389b1406690a2bf16c655a8b",
+    "exact_bf_scoped_artifact_id": 18040981246,
+    "runtime_source_identical_to_b9": true,
+    "receipt": {
+      "schema": 1,
+      "base": "/quantai/app/",
+      "chromium": "158.0.8127.0",
+      "records": [
+        {
+          "mode": "home-action-and-reload",
+          "route": "/demo-tour/",
+          "width": 390,
+          "transitionSamples": [
+            {
+              "text": 21036,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            },
+            {
+              "text": 239,
+              "state": "loading"
+            }
+          ],
+          "delayedRequests": [],
+          "issues": []
+        },
+        {
+          "mode": "home-action-and-reload",
+          "route": "/project-launcher/",
+          "width": 390,
+          "transitionSamples": [
+            {
+              "text": 519,
+              "state": "loading"
+            },
+            {
+              "text": 1577,
+              "state": "content"
+            },
+            {
+              "text": 1577,
+              "state": "content"
+            }
+          ],
+          "delayedRequests": [],
+          "issues": []
+        },
+        {
+          "mode": "home-action-and-reload",
+          "route": "/source-preflight/",
+          "width": 390,
+          "transitionSamples": [
+            {
+              "text": 21942,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            }
+          ],
+          "delayedRequests": [
+            "/quantai/app/source-preflight/index.txt"
+          ],
+          "issues": []
+        },
+        {
+          "mode": "home-action-and-reload",
+          "route": "/demo-tour/",
+          "width": 1440,
+          "transitionSamples": [
+            {
+              "text": 3355,
+              "state": "content"
+            },
+            {
+              "text": 3355,
+              "state": "content"
+            },
+            {
+              "text": 18712,
+              "state": "content"
+            }
+          ],
+          "delayedRequests": [],
+          "issues": []
+        },
+        {
+          "mode": "home-action-and-reload",
+          "route": "/project-launcher/",
+          "width": 1440,
+          "transitionSamples": [
+            {
+              "text": 21036,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            }
+          ],
+          "delayedRequests": [],
+          "issues": []
+        },
+        {
+          "mode": "home-action-and-reload",
+          "route": "/source-preflight/",
+          "width": 1440,
+          "transitionSamples": [
+            {
+              "text": 21942,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            },
+            {
+              "text": 21942,
+              "state": "content"
+            }
+          ],
+          "delayedRequests": [
+            "/quantai/app/source-preflight/index.txt"
+          ],
+          "issues": []
+        },
+        {
+          "mode": "touch-keyboard-directory-focus",
+          "width": 390,
+          "keyboard_ready": true,
+          "keyboard_opened": true,
+          "issues": []
+        }
+      ]
+    }
+  }
+}

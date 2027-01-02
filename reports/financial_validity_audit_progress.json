@@ -24,38 +24,40 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "Strict single-period fixed opening-NAV value-weighted missing-outcome bounds tested, complement count-based cohort bounds; actual authorized missing recovery outcomes and opening position evidence remain.",
-      "milestone": "B8"
+      "remaining": "Strict single-period fixed opening-NAV value-weighted missing-outcome bounds tested, complement count-based cohort bounds; actual authorized missing recovery outcomes and opening position evidence remain. | B62 Actual issuer aggregate elective-merger evidence for PARA but no opening holdings or account-specific settlement; B8 missing outcome bounds remain. See reports/financial_paramount_election_review.md.",
+      "milestone": "B8 + B62"
     },
     {
       "id": "Q002",
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "Generated untradeable exit with unknown recovery and separately observed final distribution/settlement verified; real authorized delisting action, tradability, recovery and initial holdings remain unresolved.",
-      "milestone": "B10"
+      "remaining": "Generated untradeable exit with unknown recovery and separately observed final distribution/settlement verified; real authorized delisting action, tradability, recovery and initial holdings remain unresolved. | B62 Actual Aug 2025 Paramount predecessor cancellation, class-specific stock/cash election and oversubscribed B cash proration documented; no last-price sale, actual account receipts or returns. See reports/financial_paramount_election_review.md.",
+      "milestone": "B10 + B62"
     },
     {
       "id": "Q003",
       "priority": "P0",
       "audit_class": "D",
-      "state": "blocked_external_evidence",
-      "remaining": "Independent corporate action records or quarantine each affected event; B5 actual local candidate recheck does not establish event identity, terms, settlement or corrected total returns."
+      "state": "partial_evidence_gate",
+      "remaining": "Independent corporate action records or quarantine each affected event; B5 actual local candidate recheck does not establish event identity, terms, settlement or corrected total returns. | B63 Named DHR 2016-07-05 conflict now has independently corroborated exact-date FTV spin-off documentary identity and postevent reference basket; actual vendor intervals and pre-event quote not admitted, strict quarantine remains for all 11 outcomes. See reports/financial_documented_spinoff_allocation_review.md.",
+      "milestone": "B5 + B63"
     },
     {
       "id": "Q004",
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "Excluded opening-weight conditional return sensitivity available; actual independent PARA issuer identity/price and position weights remain unresolved.",
-      "milestone": "B8"
+      "remaining": "Excluded opening-weight conditional return sensitivity available; actual independent PARA issuer identity/price and position weights remain unresolved. | B62 Actual public issuer and exchange documentary old PARA/PARAA vs successor PSKY identity, plus one independently issuer-disclosed Aug 6 2025 old Class B close ($11.04) repeated Oct/Nov filings; 36 hypothetical weight cells. No independent licensed historical feed, corrupt series repair or actual opening position weights. See reports/financial_paramount_election_review.md.",
+      "milestone": "B8 + B62"
     },
     {
       "id": "Q005",
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "B6 private check of common candidate-history vintages still shows disagreement; two versions of one archive not independent truth. Authorized dated membership evidence required."
+      "remaining": "B6 private check of common candidate-history vintages still shows disagreement; two versions of one archive not independent truth. Authorized dated membership evidence required. | B67 one provider-announced and later documented ABNB September 2023 addition and independent issuer class identity, not full dated constituents or licensed roster; external blocker unchanged. See reports/financial_benchmark_index_rule_vintage_review.md.",
+      "milestone": "B67"
     },
     {
       "id": "Q006",
@@ -85,24 +87,24 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Separate dated declared issuer/security/venue/identifier and source/observation clocks with actual native ticker-archive support profile; independent historical identifiers, first-publication mapping and cross-market calibration remain.",
-      "milestone": "DOT-F1"
+      "remaining": "Separate dated declared issuer/security/venue/identifier and source/observation clocks with actual native ticker-archive support profile; independent historical identifiers, first-publication mapping and cross-market calibration remain. | B93 seven actual specific EDGAR filing labels distinguish two registrants and same SEC fund series/contract before/after META→METV; separate Meta Class A FB→META later, MVRS plan not confirmed; Jan31 change after 2021-12-31 period but 28 days before METV-labeled filing, two annual filing-vs-acceptance date differences. Documentary preflight preserves date labels, exact symbols, identities, plans, ambiguous/same-day/later facts; no historical reception, licensed universal identifiers or complete actual security intervals. 27 tests. See reports/financial_filing_ticker_label_review_b93.md.",
+      "milestone": "DOT-F1 + B93"
     },
     {
       "id": "Q010",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated distinct share classes, halt/stale quote gate, ADR ratio/home/fee, announced versus effective membership and exact lot/cash-residual sizing verified in separate research lane; actual data and full campaign integration remain.",
-      "milestone": "DOT-F1"
+      "remaining": "Generated distinct share classes, halt/stale quote gate, ADR ratio/home/fee, announced versus effective membership and exact lot/cash-residual sizing verified in separate research lane; actual data and full campaign integration remain. | B94 actual Berkshire 2024/2025 official SEC class balance disclosures, six vintage-year rows spanning 2022–25, 18 overlapping snapshot and 12 movement cells agree; 73,726 A→110,589,000 B conversions preserve economic equivalence, separate modeled combined-class vote-equivalent change −62,667.1. Actual 2010 split and prior/new 30/1500 conversion ratio and 200/10000 vote basis, no reverse capability. Treasury movements isolated; 2024/25 exact 1,438,223.426 A-equivalents match rounded disclosure while voting equivalents fall 26,967.95. 22 tests. No actual holder-level entitlement, data license, execution or full integration. See reports/financial_share_class_rollforward_b94.md.",
+      "milestone": "DOT-F1 + B94"
     },
     {
       "id": "Q011",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B10",
-      "remaining": "Generated mixed merger/tender exchanged units, exact ratio, fractional/cash entitlement and separate settlement tested; actual issuer/security action, terms and settlement remain."
+      "milestone": "B10 + B62 + B63 + B64 + B75 + B83",
+      "remaining": "Generated mixed merger/tender exchanged units, exact ratio, fractional/cash entitlement and separate settlement tested; actual issuer/security action, terms and settlement remain. | B62 Class A/B mixed consideration, approximate actual issuer B aggregate proration and exact total cash reconciled; holder-level whole/fractional allocation and settlement withheld. See reports/financial_paramount_election_review.md. | B63 Actual DHR/FTV and GE/GEHC/GEV retained-parent spin-off ratios, dated labels, separate whole/fraction rights and issuer relative-value example, no actual account settlement. See reports/financial_documented_spinoff_allocation_review.md. | B64 Actual GE/WAB distribution ratio 0.005371, independent child reference and stated new basis $78.06, separate corporate cash and shareholder child entitlement, account fractions/cash unresolved. See reports/financial_documented_stock_distribution_basis.md. | B75 actual Realty Income/Orion 2021 issuer 1:10 distribution and contemporaneous Nov2 record/Nov12 separation/Nov15 regular trade, later 2023 narrative record-date discrepancy retained; no actual fractional cash or account. See reports/financial_realty_income_distribution_media_review.md. | B83 Actual Toyota declared FY2022 two dividend legs 120 pre-split/28 post-split ordinary yen, normalized52 post/260 pre. Conditional continuously held ADS gross520 JPY, no actual holder net or conversion. See reports/financial_toyota_adr_ratio_review.md."
     },
     {
       "id": "Q012",
@@ -117,16 +119,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B11",
-      "remaining": "Explicit generated cash distribution type, ex/record/payable clocks and separately stated basis reduction reconciliation tested; actual rights-cleared issuer/action and tax/lot basis source conditions unresolved."
+      "milestone": "B11 + B63 + B64 + B75 + B83",
+      "remaining": "Explicit generated cash distribution type, ex/record/payable clocks and separately stated basis reduction reconciliation tested; actual rights-cleared issuer/action and tax/lot basis source conditions unresolved. | B63 Actual issuer basis example distinguishes noncash child entitlement, indicative economic reference, parent/child stated basis and separately evidenced cash-in-lieu; no actual tax calculation. See reports/financial_documented_spinoff_allocation_review.md. | B64 Actual issuer declared WAB stock-dividend/new-basis case with old GE basis unchanged, unlike relative-value spin-off allocation. 2018 expected tax-free terms modified Jan 2019; explicit classification required, no inferred tax rates or actual account data. See reports/financial_documented_stock_distribution_basis.md. | B75 actual O issuer 2021-25 tax classification vs paid cash, 2021 noncash Orion tax measure $2.0597123/share; preserve source displayed classification differences, no actual tax-basis determination. See reports/financial_realty_income_distribution_media_review.md. | B83 Actual Toyota ordinary 5-for-1 effective Oct1 2021 and sponsored ADS ratio2→10 ordinary with ADS CUSIP/count unchanged as explicitly documented; no holder custody, account settlement or raw return. See reports/financial_toyota_adr_ratio_review.md."
     },
     {
       "id": "Q014",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B13",
-      "remaining": "Explicit as-declared listing effective/observed timestamps, 252-return contiguous support, membership-intersected tabular features and abstention tested; actual independently sourced security listing/identity/access remains."
+      "milestone": "B13 + B53 + B66 + B73 + B79 + B84 + B88 + B92",
+      "remaining": "Explicit as-declared listing effective/observed timestamps, 252-return contiguous support, membership-intersected tabular features and abstention tested; actual independently sourced security listing/identity/access remains. | B53 previously environment-blocked unchanged LSTM members-only OOF leakage case passes with exact locked CPU torch in local runtime; generated test only, no actual listing/identity or historical access claim. | B66 complete mandatory 26-case leakage suite including existing LSTM membership case passed again using restored exact CPU torch; still generated data, not actual listing evidence. See reports/financial_review_secret_scan_and_regression_b66.md. | B73 after isolated runtime recovery, all 40 changed review modules plus all 26 mandatory leakage cases 869/869 passed, no skips/failures. Original three cvxpy-absent collection errors retained and resolved via pinned runtime. No full exact lock parity or hosted latest test claim. See reports/financial_review_integrated_regression_b73.md. | B79 expanded exact 1069/1069 integrated cases in one actual run, including all 26 mandatory leakage cases, 45 changed modules, no failure/skip; full Ruff and 49-commit Gitleaks clean, 323 public artifacts unchanged; local runtime not fully lock-equivalent or customer/deployment verification. See reports/financial_review_integrated_regression_b79.md. | B84 1216/1216 unique actual integrated cases in 49 changed modules plus all 26 leakage cases, full Ruff and 54-commit Gitleaks clean, 323 public artifacts unchanged; no full lock-equivalence, market truth, actual customer or deployment claim. See reports/financial_review_integrated_regression_b84.md. | B88 1323/1323 unique actual integrated cases in 52 changed modules plus all 26 mandatory leakage cases, full Ruff and 58-commit Gitleaks clean, 323 public artifacts unchanged; no market truth, customer, full lock parity or deployment claim. See reports/financial_review_integrated_regression_b88.md. | B92 1434/1434 unique actual integrated cases in 55 changed modules plus all 26 mandatory leakage cases, full Ruff and 62-commit Gitleaks clean, 323 public byte receipts independently verified; no market truth, customer, full lock parity or deployment claim. See reports/financial_review_integrated_regression_b92.md."
     },
     {
       "id": "Q015",
@@ -253,64 +255,64 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
-      "milestone": "DOT-F12"
+      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven. | B83 Actual Toyota sponsored depositary ratio notice Sept3 2021 and Oct1 effective 2→10 alongside local split, no extra ADS split, source-conditioned yen gross arithmetic and reference clocks; real synchronized market quotes/rights remain. See reports/financial_toyota_adr_ratio_review.md.",
+      "milestone": "DOT-F12 + B83"
     },
     {
       "id": "Q031",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
-      "milestone": "DOT-F12"
+      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven. | B83 Actual Toyota domestic payment date Nov25 2021 has H.10 ND, May27 2022 reference127.14; no next/previous-day substitution or depositary FX/fees/net settlement inferred. See reports/financial_toyota_adr_ratio_review.md.",
+      "milestone": "DOT-F12 + B83"
     },
     {
       "id": "Q032",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established.",
-      "milestone": "DOT-F12"
+      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established. | B82 Actual sponsor USO Dec24 2026 displayed NAV from net assets/shares and declared midpoint premium −0.48% reconcile; last trade basis differs, 4pm label vs 1pm scheduled early close unresolved, no actual synchronized market return. See reports/financial_uso_documentary_basis_review.md.",
+      "milestone": "DOT-F12 + B82"
     },
     {
       "id": "Q033",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established.",
-      "milestone": "DOT-F12"
+      "remaining": "Conditional generated NAV versus traded-price basis attribution, explicit cash distribution/withholding/fee basis and restricted cash accrual conventions; actual fund/market/issuer/tax evidence not established. | B82 Actual CFTC 2021 order describing 2020 USO creation suspension Apr21 with redemption/secondary trading continuing, distinct original FCM limit Apr22/23 and registration authorization Jun12 vs creation offer Jun20; actual liquidity/creations/fills not established. See reports/financial_uso_documentary_basis_review.md.",
+      "milestone": "DOT-F12 + B82"
     },
     {
       "id": "Q034",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated prior-known dated equity/mortgage REIT roster, exact same-currency fixed raw-unit paid ordinary/special/capital distribution return and complete distinct income-inclusive benchmark with missing-mass withholding; prior-block conditional rate association with later matched baselines and separately stipulated annual debt repricing expense. Real dated REIT membership, legal designations, lifecycle, raw marks/distributions, benchmark source rights, actual rates and debt terms remain external. See reports/financial_reit_rate_sensitivity.md.",
-      "milestone": "B28"
+      "remaining": "Generated prior-known dated equity/mortgage REIT roster, exact same-currency fixed raw-unit paid ordinary/special/capital distribution return and complete distinct income-inclusive benchmark with missing-mass withholding; prior-block conditional rate association with later matched baselines and separately stipulated annual debt repricing expense. Real dated REIT membership, legal designations, lifecycle, raw marks/distributions, benchmark source rights, actual rates and debt terms remain external. See reports/financial_reit_rate_sensitivity.md. | B75 actual issuer annual O REIT paid common distributions and tax primary buckets 2021-25, 19 displayed republication matches, 2021 4.8927123 tax vs 2.833 cash; year-end payable next January separate. No actual holder marks/return or REIT roster. See reports/financial_realty_income_distribution_media_review.md. | B76 Actual Realty Income 2022–25 hedge-effective principal, distinct estimated fair value and scoped +100bp expense disclosures; facility-only 2022 versus all-variable 2023–25. +8.932m conditional annual sensitivity difference 2024→25, no realized expense, equity return, full terms or REIT member evidence. See reports/financial_realty_income_debt_snapshot_review.md.",
+      "milestone": "B28 + B75 + B76"
     },
     {
       "id": "Q035",
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain.",
-      "milestone": "DOT-F16"
+      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain. | B60 Actual historic TIPS contractual adjustment using nine retrospectively captured CPI-U NSA months. Distinct from real purchasing-power return; no actual account data. See reports/financial_treasury_tips_auction_review.md.",
+      "milestone": "DOT-F16 + B60"
     },
     {
       "id": "Q036",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated fixed-version country/sector classification state replay gates effective and publication clocks, distinguishes migration and withdrawal, preserves full opening-value unknown weights. Actual licensed historical taxonomy, security identity and source-clock evidence remain. Evidence: reports/financial_dated_classification_guide.md.",
-      "milestone": "DOT-dated-classification"
+      "remaining": "Generated fixed-version country/sector classification state replay gates effective and publication clocks, distinguishes migration and withdrawal, preserves full opening-value unknown weights. Actual licensed historical taxonomy, security identity and source-clock evidence remain. Evidence: reports/financial_dated_classification_guide.md. | B90 actual official Census retrospective BFS 2022-to-2017 native weight bridge (168 edges,17/20 groups, row sums 99.9998–100.0002%, reverse 2.3532–305.1540%), actual BLS adoption calendar distinctions and independent exact-integer reconciliation; not security weights or a global industry taxonomy. Separate generated two-version same-mark country/sector code-label comparison with full denominator, explicit prior-known version and mapping gates, missing/withdrawn not backfilled; no issuer migration attribution. 28 tests. See reports/financial_naics_version_bridge_b90.md.",
+      "milestone": "DOT-dated-classification + B90"
     },
     {
       "id": "Q037",
       "priority": "P2",
       "audit_class": "V",
-      "state": "blocked_external_evidence",
-      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "state": "partial_evidence_gate",
+      "remaining": "`src/quantai/portfolio/benchmark_constituent_replay.py` supplies dated target snapshots but not actual index rule vintages. Obtain dated methodology documents with rule-change effective dates, implement structural-break attribution and avoid comparing index variants as unchanged. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 actual H.10 February 2019 definition change and June 2019 rebase archive comparison: 8 fixed documents, 25 matched version movement diagnostics; explicitly refuses raw cross-identity splice and keeps base bridge conditional. Prior weights, actual equity methodology and causal constituent return attribution remain external. See reports/financial_h10_methodology_vintage_review.md. | B50 official Jan2019 Board Table2 old/new displayed weights (different trade years), 26+26 members and 25 common, explicit entry/exit. Exact unit-sum rounding polytope and seven fixed log shock sensitivities with 28 independent LP extrema, common/entry/exit contributions reconcile. No actual FX or daily full weights, historical equity methodology or causal attribution. See reports/financial_h10_weight_rounding_sensitivity.md. | B67 actual S&P Composite 1500 family ordinary multi-class candidacy restriction effective July31 2017 and reversal April17 2023; tracking exclusion and incumbent/special paths distinct, date-only labels. Fixed fictional cohort paired eligibility-mass change +35 to +60 percentage points; no actual return attribution. See reports/financial_benchmark_index_rule_vintage_review.md.",
+      "milestone": "DOT-review-data + B49 + B50 + B67"
     },
     {
       "id": "Q038",
@@ -325,63 +327,64 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed parquet and `src/quantai/btcx/structural_drift.py` bounded graph audit do not establish global tick scalability. Implementation pending: one-region month-partitioned price/quote inventory, lazy predicate/column scans, measured peak RSS/storage and rebuild on 16 GB laptop. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed parquet and `src/quantai/btcx/structural_drift.py` bounded graph audit do not establish global tick scalability. Implementation pending: one-region month-partitioned price/quote inventory, lazy predicate/column scans, measured peak RSS/storage and rebuild on 16 GB laptop. Review: reports/financial_data_evidence_review_q001_q120.md. | B52 exact one-region month partition Parquet archive and bounded predicate/projection batches; two generated 2,000-instrument cloud runs, 570,000 current rows, 4,096 max scan batch, max fresh-worker 115,196KiB. Actual global tick scalability and 16GB laptop measurement remain unresolved. See reports/financial_monthly_partition_archive.md.",
+      "milestone": "DOT-review-data + B52"
     },
     {
       "id": "Q040",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven.",
-      "milestone": "DOT-F12"
+      "remaining": "Separate modeled ADR reference ratio and synchronized clocks, stipulated transactional bid/ask versus indicative FX, explicit sessions and common one-period fund/cash benchmark. Actual home exchange schedules, quotes, fund/index membership and real return not proven. | B83 Actual Toyota ADS share-basis conversion and documented split/ratio, explicit hypothetical price continuity with actual H10 reference FX; nominal Tokyo/NY clock gap and missing payment-day reference, no executable arbitrage or realized return. See reports/financial_toyota_adr_ratio_review.md.",
+      "milestone": "DOT-F12 + B83"
     },
     {
       "id": "Q041",
       "priority": "P0",
       "audit_class": "D",
       "state": "blocked_external_evidence",
-      "remaining": "Actual series-level rights and ALFRED vintage capture required; no duplicate download."
+      "remaining": "Actual series-level rights and ALFRED vintage capture required; no duplicate download. | B86 Actual Board Dec1 vs corrected Dec8 2026 G5 document labels and 5 H10 weekly HTML tables; 23 currencies differ, corrected26/26 match daily means, not ALFRED vintage/right clearance or original wrong DDP bytes. See reports/financial_g5_december_2026_correction_review.md.",
+      "milestone": "B86"
     },
     {
       "id": "Q042",
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "B9",
-      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain."
+      "milestone": "B9 + B57 + B58 + B59 + B60 + B61",
+      "remaining": "Explicit regular coupon cash-flow pricing and fixed model return attribution verified; actual executable bond prices/cash flows and separately evidenced return series remain. | B57 actual 11 public Treasury bill auction issue prices and single maturity cashflows reconciled against official PDFs, contractual cash yield distinct from quoted rates; no realized holding/secondary-market return. See reports/financial_treasury_bill_auction_review.md. | B58 Six actual coupon-bearing Treasury auction invoices reconcile clean and accrued price, with contractual principal/coupon flows, but no realized secondary-market/holding returns. See reports/financial_treasury_coupon_auction_review.md. | B59 Eleven actual delayed-original or reopening coupon auction invoices corroborated; cashflow model not actual investor return. See reports/financial_treasury_delayed_issue_review.md. | B60 Eight actual TIPS real and adjusted clean/accrued invoice calculations, not secondary prices or realized returns. See reports/financial_treasury_tips_auction_review.md. | B61 Actual eight TIPS auction high yields compared with original-tenor nominal/real CMT par context; no auction-tail, trade or realized return. See reports/financial_treasury_auction_curve_context.md."
     },
     {
       "id": "Q043",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B9",
-      "remaining": "Dated complete regular par-grid bootstrap, log-linear DF interpolation and continuous zero rates verified; native short-grid support rechecked privately; sparse longer tenor and actual market curve evidence remain."
+      "milestone": "B9 + B57",
+      "remaining": "Dated complete regular par-grid bootstrap, log-linear DF interpolation and continuous zero rates verified; native short-grid support rechecked privately; sparse longer tenor and actual market curve evidence remain. | B57 actual dated zero-coupon issue price/redemption ratios; distinct auction dates within same issue cohort expressly not synchronized market curve; no interpolation or par/zero equivalence. See reports/financial_treasury_bill_auction_review.md."
     },
     {
       "id": "Q044",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B4,B9 + DOT-F2",
-      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain."
+      "milestone": "B4,B9 + DOT-F2 + B57 + B58 + B59 + B60 + B81",
+      "remaining": "B4 stipulated ACT/360 and ACT/365F free cash; B9 ACT/ACT regular coupon accrual and ACT/365F model curve time; other instrument day counts, stubs and settlement conventions remain. | Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B57 actual 11 Treasury bill prices and coupon-equivalent yields match rule with ACT/360 discount, four 366-day annualization cases and three long-branch cases including 183 days; leap-day issue anniversary explicitly excluded. See reports/financial_treasury_bill_auction_review.md. | B58 Actual regular ACT/ACT periods of 182 days and 29/60-day reopenings; prescribed per-1000 accrued precision affects one six-decimal clean display; stubs remain excluded. See reports/financial_treasury_coupon_auction_review.md. | B59 181/184-day normal periods, original issue 2/3/13 days after accrual anchor, all eleven wrong-anchor invoice omissions quantified. See reports/financial_treasury_delayed_issue_review.md. | B60 Actual three-calendar-month CPI reference interpolation and fixed regulatory precisions; coupon reset distinct from fixed inflation base. See reports/financial_treasury_tips_auction_review.md. | B81 actual FRN ACT/360 index conversion, settlement business-day lockout and nine-decimal daily accrual; actual full cash account or other day-count terms remain external. See reports/financial_treasury_frn_auction_review.md."
     },
     {
       "id": "Q045",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B9",
-      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain."
+      "milestone": "B9 + B58 + B59 + B60 + B81",
+      "remaining": "Explicit regular annual/semiannual cash flows, accrued and clean/dirty model price reconciled; actual instrument schedules, ex-coupon and settlement remain. | B58 Six actual original/reopening auction invoices across note and bond cohorts, full regular 20/60 coupon schedules and 12 official price/accrual matches; ex-coupon, business-day and actual transaction settlement evidence remain. See reports/financial_treasury_coupon_auction_review.md. | B59 Five delayed-original and six reopened invoices, 121 PDF field comparisons and 22 exact price/accrual checks; dated date and actual original issue labels separately validated; still no stub or actual account settlement. See reports/financial_treasury_delayed_issue_review.md. | B60 Eight regular-period TIPS invoices, including one reopening during second coupon period; 56 exact reconstructed fields, 112 independent PDF facts. Moving CPI base or premature floor causes invoice errors; stubs and actual account settlement remain. See reports/financial_treasury_tips_auction_review.md. | B81 three actual Treasury FRN projected original/reopening clean auction prices and two accrued amounts match source display, fixed spread versus discount margin; no actual secondary trade or cash settlement. See reports/financial_treasury_frn_auction_review.md."
     },
     {
       "id": "Q046",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B9",
-      "remaining": "Explicit effective annual reinvestment sensitivity grid for conditional coupon cash; actual account/market reinvestment evidence unavailable."
+      "milestone": "B9 + B58 + B59",
+      "remaining": "Explicit effective annual reinvestment sensitivity grid for conditional coupon cash; actual account/market reinvestment evidence unavailable. | B58 Six actual auction invoices serve as initial cash outlays for stipulated 0/2/4/6% nominal annual semiannual coupon reinvestment sensitivity; 24 forward-account recurrence checks; no observed account reinvestment or actual holding return. See reports/financial_treasury_coupon_auction_review.md. | B59 44 additional conditional recurrence checks across eleven actual reference auction invoices; no observed reinvestment. See reports/financial_treasury_delayed_issue_review.md."
     },
     {
       "id": "Q047",
@@ -404,88 +407,88 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/research/credit_swap_economics.py` stipulated credit/dual-curve economics; government curves in `reports/treasury_macro_pilot.md`. Obtain licensed dated aggregate OAS series with composition/methodology, align publication availability and distinguish market spreads from bond fills or default forecasts. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/research/credit_swap_economics.py` stipulated credit/dual-curve economics; government curves in `reports/treasury_macro_pilot.md`. Obtain licensed dated aggregate OAS series with composition/methodology, align publication availability and distinguish market spreads from bond fills or default forecasts. Review: reports/financial_data_evidence_review_q001_q120.md. | B65 Actual publicly supplied Treasury HQM/TNC fitted aggregate nominal spot comparisons: 48 months, 6 tenors, 288 matched cells, 864 independent Decimal checks, aggregation difference up to 50bp; 800 IRS monthly-average publication checks. Not OAS, no underlying commercial data rights or fills; licensed OAS and historical receipt remain open. See reports/financial_hqm_credit_context_review.md.",
+      "milestone": "DOT-review-data + B65"
     },
     {
       "id": "Q050",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain.",
-      "milestone": "DOT-F2"
+      "remaining": "Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B65 Actual government-published aggregate spread context added separately; no inference of issuer default, recovery, or realized cashflow from spread. See reports/financial_hqm_credit_context_review.md.",
+      "milestone": "DOT-F2 + B65"
     },
     {
       "id": "Q051",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated dated rating scale, watch, downgrade and withdrawal states admit only prior-available events; eligibility threshold and withheld weight explicit. Actual rating provider history rights, vintage data, transaction and mandate-transition cost scenario remain. Evidence: reports/financial_dated_classification_guide.md.",
-      "milestone": "DOT-dated-classification"
+      "remaining": "Generated dated rating scale, watch, downgrade and withdrawal states admit only prior-available events; eligibility threshold and withheld weight explicit. Actual rating provider history rights, vintage data, transaction and mandate-transition cost scenario remain. Evidence: reports/financial_dated_classification_guide.md. | B89 six isolated documented US sovereign outlook/watch/downgrade event labels, independently corroborated 2011 and 2023 downgrades, distinct 2011 bank regulatory treatment; no actual feed rights/vintage/security mapping. Generated same-mark transition using existing prior-available rating classifier, explicit per-security disposition capacity and cost, conservative unknown exposure and residual, exact unsettled proceeds/fees, no actual trades. See reports/financial_credit_migration_transition_b89.md.",
+      "milestone": "DOT-dated-classification + B89"
     },
     {
       "id": "Q052",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "B4 + DOT-F2",
-      "remaining": "Stipulated free-cash interest separated from matched risk-free benchmark and native overnight quote references; entity-specific funding/discount curves remain. | Modeled discount and projection curves distinct; actual entity-specific financing conditions and time-varying rates not established."
+      "milestone": "B4 + DOT-F2 + B57 + B77 + B78 + B81",
+      "remaining": "Stipulated free-cash interest separated from matched risk-free benchmark and native overnight quote references; entity-specific funding/discount curves remain. | Modeled discount and projection curves distinct; actual entity-specific financing conditions and time-varying rates not established. | B57 actual instrument-specific bill cashflows and separate stipulated 80%-invoice secured/unsecured ACT/360 funding sensitivity, no native funding rates or synchronized discount curve. See reports/financial_treasury_bill_auction_review.md. | B77 Actual private 2024 consultation indicative SOFR vs official latest-capture earlier rates, 1116 common dates (982 same, 102 lower, 32 higher), mean absolute difference 47/372 bp; DVP original threshold versus new 20% exact trim after relevant affiliate exclusions, not actual funding agreements or real tape. See reports/financial_sofr_methodology_vintage_review.md. | B78 Actual official SOFR 138 fixing labels and 12 SOFRAI labels over documented 2023/24 closures; 36/36 rolling 30/90/180-day ACT/360 rounded averages and 11/11 adjacent index rounding bounds reconcile; no entity funding or executed cost. See reports/financial_sofr_compounding_review.md. | B81 Actual U.S. Treasury FRN auction high discount-derived ACT/360 index distinct from coupon-equivalent bill yield and SOFR; 12 actual bill auctions, 3 original/reopening FRN projected prices, not actual investor funding/return. See reports/financial_treasury_frn_auction_review.md."
     },
     {
       "id": "Q053",
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/bis_policy_rate.py` pinned native source, metadata and no as-issued claim; `reports/bis_policy_rate_pilot.md` actual latest-capture diagnostic. Classify intervention instruments/floor/corridor regime vintage and compare only justified economic definitions; separately validate historical publication clock. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/bis_policy_rate.py` pinned native source, metadata and no as-issued claim; `reports/bis_policy_rate_pilot.md` actual latest-capture diagnostic. Classify intervention instruments/floor/corridor regime vintage and compare only justified economic definitions; separately validate historical publication clock. Review: reports/financial_data_evidence_review_q001_q120.md. | B55 six public official Fed/ECB settings with distinct instruments, announcement/effective dates and conservative regime gate; September 2024 ECB published −25bp DFR, −60bp MRO and −35bp gap change explain −75bp cross-instrument level arithmetic only. Optional exact local BIS selected-label/metadata witness gate, generated tests only for native path; actual native rerun when laptop available, remaining national definitions, source clocks and integration open. See reports/financial_policy_regime_review.md.",
+      "milestone": "DOT-review-data + B55"
     },
     {
       "id": "Q054",
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/research/cross_session_alignment.py` four-source endpoint falsification; `src/quantai/data/macro_fx_alignment.py` hypothetical lags vs actual capture. Capture true observation endpoints, venue sessions and historical publication windows; re-evaluate common support and preserve direction conflicts, not impute same-day synchrony. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/research/cross_session_alignment.py` four-source endpoint falsification; `src/quantai/data/macro_fx_alignment.py` hypothetical lags vs actual capture. Capture true observation endpoints, venue sessions and historical publication windows; re-evaluate common support and preserve direction conflicts, not impute same-day synchrony. Review: reports/financial_data_evidence_review_q001_q120.md. | B56 official methodology and 30 actual H10 bilateral euro archive labels in six 2024 documents: nominal H10/Treasury 210min difference, alternative ECB time conventions, two DST pairs differ 60min in nominal interval duration, two TARGET closure labels and explicit NY Fed March29 SOFR/OBFR exception. Historical actual receipts absent, zero confirmed clock support; exact caller-attested endpoint/cutoff gate and generated tests, original 35 conflicts preserved. See reports/financial_reference_endpoint_clock_review.md. | B61 Eight actual TIPS announcements specify 13:00 ET competitive close, indicative CMT nominal clock 15:30, typical publish 18:00; same-day labels are after bid cutoff by method, not actual receipt; no FX/rates rerun. See reports/financial_treasury_auction_curve_context.md. | B82 Actual USO Dec24 2026 midpoint label 4pm vs NYSE core scheduled 1pm early close, +180min nominal gap; same-label observation/actual receipt unverified. See reports/financial_uso_documentary_basis_review.md. | B83 Actual JPX Tokyo close change 15:00→15:30 JST Nov5 2024; 2021 Sep30/Oct1 nominal Tokyo close→NY noon600min and NY close840min; Nov5 2024 630/870min. Not actual synchronized price/receipt. See reports/financial_toyota_adr_ratio_review.md.",
+      "milestone": "DOT-review-data + B56 + B61 + B82 + B83"
     },
     {
       "id": "Q055",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cpi_commodity_delay.py` actual CPI/commodity delayed proxy; `src/quantai/research/cpi_regime_negative_control.py` negative-control context, not consensus. Implement frozen prior-only simple CPI expectation and vintage actuals, or licensed contemporaneous consensus; independently score surprise with publication times, separate revised CPI. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cpi_commodity_delay.py` actual CPI/commodity delayed proxy; `src/quantai/research/cpi_regime_negative_control.py` negative-control context, not consensus. Implement frozen prior-only simple CPI expectation and vintage actuals, or licensed contemporaneous consensus; independently score surprise with publication times, separate revised CPI. Review: reports/financial_data_evidence_review_q001_q120.md. | B44 24 fixed 2024–2025 native reference months with 11 newly verified official BLS PDF/HTML documents and explicit Oct25 absent/Nov25 two-month-only; release-only prior-day document-clock proxy persistence vs preceding three contiguous monthly archive values, 18 matched errors per arm; 2025 MAE ranking differs from 2024 and MSE, preserve full results. Actual licensed consensus, first availability and prospective macro/economic validation remain. See reports/financial_bls_2025_release_gap_surprise.md. | B45 genuine as-yet-future December 2026 BLS headline proxy freeze using actual Sep/Oct/Nov official public facts, committed exact persistence -10bp and prior-three +30bp before scheduled Jan 13 2027 08:30 ET; target null, separate post-release observation protocol and exact scoring, no consensus, single observation, or market claim. See reports/financial_cpi_dec2026_prospective_freeze.md.",
+      "milestone": "DOT-followup + B44 + B45"
     },
     {
       "id": "Q056",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`reports/financial_sec_annual_asset_turnover_guide.md` same accession annual tagged numerator/denominator and conservative acceptance/capture gate; no actual SEC retrieval. Authorized issuer accession-level annual and quarterly earnings, as-observed submission/acceptance clock, restatements and amendments; no inference from fiscal reporting date. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`reports/financial_sec_annual_asset_turnover_guide.md` same accession annual tagged numerator/denominator and conservative acceptance/capture gate; no actual SEC retrieval. Authorized issuer accession-level annual and quarterly earnings, as-observed submission/acceptance clock, restatements and amendments; no inference from fiscal reporting date. Review: reports/financial_data_evidence_review_q001_q120.md. | B80 Actual Macy’s issuer original and later revised comparative earnings displays for four exact FY2023 fiscal periods, net income FY105→45 million and Q3 EPS stays0.15; archive explicitly says old earnings releases/forms not amended. No actual authorized tagged SEC accession or as-issued receipt; existing SEC gate unchanged. See reports/financial_macys_earnings_vintage_review.md. | B95 actual SEC official accession-rendered original and later annual/quarterly income and distinct Dec11 2024 8-K EX99.2 corrected displays, seven fiscal period triples and actual native acceptance labels; 13/14-week Q4 label disagreement and -0.46/-0.47 EPS withheld, 53-week annual/52-week exhibit coverage despite zero numeric residual. 34 comparisons (32 admitted display,2 withheld), 63 tests; no raw context-level tagged facts, historical receipt or rights. See reports/financial_sec_statement_revision_preflight_b95.md.",
+      "milestone": "DOT-review-data + B80 + B95"
     },
     {
       "id": "Q057",
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain.",
-      "milestone": "DOT-F16"
+      "remaining": "Generated vintage-aware CPI indexation, principal floor and coupon convention, reinvestment and separate real deflation; modeled matched nominal/real zero-rate compensation not inflation expectation; actual authorized CPI vintage/contract and risk-premium evidence remain. | B60 Eight actual TIPS real-yield/real/adjusted price and ratio witnesses using retrospective CPI-U; no matched nominal/real zero curves, past receipt clocks, forward expectation or premia decomposition. See reports/financial_treasury_tips_auction_review.md. | B61 Actual eight same-label nominal/real par CMT spreads differ from prior exact native labels, seven mixed TIPS-auction substitutions change spread, four reopen tenor labels differ. Par versus zero and liquidity/risk compensation still distinct; no inflation-expectation or trade. See reports/financial_treasury_auction_curve_context.md.",
+      "milestone": "DOT-F16 + B60 + B61"
     },
     {
       "id": "Q058",
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain.",
-      "milestone": "DOT-F2"
+      "remaining": "Modeled fixed-income/credit/swap cashflows, explicit day count including 30E/360, stipulated hazard/recovery PV and separate discount/projection curves; actual issuer/curve/fixing terms and data rights remain. | B78 Actual backward-looking compounded overnight reference vs published averages/index, exact partial first interval and holiday calendar, no actual floating contract terms, discount curve, future forward fixing or settlement. See reports/financial_sofr_compounding_review.md. | B81 Actual 91282CLT6 FRN 2024 Oct31 original and Nov29/Dec27 reopenings: two positive accrued per100 and three official clean prices match exactly; zero floor, daily nine-decimal and lockout, fixed spread vs discount margin; projected constant index not observed future funding/discount curve. See reports/financial_treasury_frn_auction_review.md.",
+      "milestone": "DOT-F2 + B78 + B81"
     },
     {
       "id": "Q059",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/macro_fx_alignment.py` explicit actual capture vs release-lag proxies, `src/quantai/data/bls_macro_source.py` native macro data. Implementation pending: per-event known scheduled release, actual publication and correction timestamps with immutable historical versions; source clock cannot be guessed from monthly label. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/macro_fx_alignment.py` explicit actual capture vs release-lag proxies, `src/quantai/data/bls_macro_source.py` native macro data. Implementation pending: per-event known scheduled release, actual publication and correction timestamps with immutable historical versions; source clock cannot be guessed from monthly label. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 eight official H.10 archive date/label records include a February 4 documented delay and later corrections; path, displayed release, footer and correction day kept distinct, all actual UTC receipt/revision unknown. See reports/financial_h10_methodology_vintage_review.md. | B61 Eight actual date-specific offering announcements and result documents independently verify source schedule/auction facts, not as-issued receipt timestamps. See reports/financial_treasury_auction_curve_context.md.",
+      "milestone": "DOT-followup + B49 + B61"
     },
     {
       "id": "Q060",
@@ -500,112 +503,112 @@
       "priority": "P1",
       "audit_class": "S",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated dated contract metadata, exact signed tick/cash and explicit roll and basis accounting; no historical venue contract data or realized roll result.",
-      "milestone": "DOT-F2"
+      "remaining": "Generated dated contract metadata, exact signed tick/cash and explicit roll and basis accounting; no historical venue contract data or realized roll result. | B68 Actual CFTC May2020 NYMEX WTI settlement, EIA front/next alias and venue contract multiplier/tick documentary evidence; no actual position or fills. See reports/financial_wti_signed_settlement_review.md. | B71 CFTC actual Apr16 2020 18 ET active-month transition to June (Apr17 trade label) distinct from EIA nearest-contract May until expiry. No live marks or fills. See reports/financial_crude_option_disposition_rule_review.md. | B82 Actual CFTC order as of Apr20 2020 USO June WTI effective benchmark and no May positions; current isolated CLG7 row quantity×1000×price reconciles notional but not carrying NAV or actual P&L. See reports/financial_uso_documentary_basis_review.md.",
+      "milestone": "DOT-F2 + B68 + B71 + B82"
     },
     {
       "id": "Q062",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated dated contract metadata, exact signed tick/cash and explicit roll and basis accounting; no historical venue contract data or realized roll result.",
-      "milestone": "DOT-F2"
+      "remaining": "Generated dated contract metadata, exact signed tick/cash and explicit roll and basis accounting; no historical venue contract data or realized roll result. | B68 Actual May-to-June April21/22 EIA alias break: erroneous cross-contract change 3.77 vs same June 2.21 USD/bbl, not actual roll P&L. See reports/financial_wti_signed_settlement_review.md. | B71 CFTC active-month clock and EIA nearest alias are distinct; no actual roll execution. See reports/financial_crude_option_disposition_rule_review.md.",
+      "milestone": "DOT-F2 + B68 + B71"
     },
     {
       "id": "Q063",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Models explicit expiry and withholds unsupported delivery; physical delivery/counterparty and venue data remain.",
-      "milestone": "DOT-F2"
+      "remaining": "Models explicit expiry and withholds unsupported delivery; physical delivery/counterparty and venue data remain. | B68 Actual CFTC April21 final trade for May2020 physically delivered WTI; April20 negative mark not final settlement. No actual delivery/clearing. See reports/financial_wti_signed_settlement_review.md.",
+      "milestone": "DOT-F2 + B68"
     },
     {
       "id": "Q064",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated dated contract metadata, exact signed tick/cash and explicit roll and basis accounting; no historical venue contract data or realized roll result.",
-      "milestone": "DOT-F2"
+      "remaining": "Generated dated contract metadata, exact signed tick/cash and explicit roll and basis accounting; no historical venue contract data or realized roll result. | B68 Actual CFTC stated May-June spread and independent EIA next-quote match in three date labels; stipulated variation not actual cash/roll. See reports/financial_wti_signed_settlement_review.md.",
+      "milestone": "DOT-F2 + B68"
     },
     {
       "id": "Q065",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated dated margin and locked/unknown-market conditions with no unsupported cross-margin netting; actual clearinghouse tiers/rules and executions remain.",
-      "milestone": "DOT-F2"
+      "remaining": "Generated dated margin and locked/unknown-market conditions with no unsupported cross-margin netting; actual clearinghouse tiers/rules and executions remain. | B69 actual 2021 CFTC settled order documents Apr20 2020 ICE WTI long house initial $8462.50, erroneous positive notional cap distinct from clearinghouse. Generated exact pre-trade opening funding bug reproduced and corrected, no actual account or order. See reports/financial_futures_pretrade_margin_incident_review.md. | B72 observed hosted CI whole mixed floating report hash differed; replaced one new overbroad cross-runtime assertion with exact full integer futures ledger hash and independently checked rational return. Same-runtime B69 receipt unchanged; 194 focused tests pass, hosted new revision pending. See reports/financial_futures_hosted_receipt_portability_b72.md. | B82 Actual CFTC 2021 USO order distinguishes restriction on new-creation-funded futures from existing position rebalance/roll and separate creation-registration mechanism; no historical execution or fully quantified margin/clearing tier. See reports/financial_uso_documentary_basis_review.md.",
+      "milestone": "DOT-F2 + B69 + B72 + B82"
     },
     {
       "id": "Q066",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated dated margin and locked/unknown-market conditions with no unsupported cross-margin netting; actual clearinghouse tiers/rules and executions remain.",
-      "milestone": "DOT-F2"
+      "remaining": "Generated dated margin and locked/unknown-market conditions with no unsupported cross-margin netting; actual clearinghouse tiers/rules and executions remain. | B69 independent pre-trade already-marked collateral less fees and post-batch requirement; favorable incoming mark gain cannot pre-fund added exposure, old fixture unchanged. Actual curing collateral schedule remains absent. See reports/financial_futures_pretrade_margin_incident_review.md. | B72 observed hosted CI whole mixed floating report hash differed; replaced one new overbroad cross-runtime assertion with exact full integer futures ledger hash and independently checked rational return. Same-runtime B69 receipt unchanged; 194 focused tests pass, hosted new revision pending. See reports/financial_futures_hosted_receipt_portability_b72.md.",
+      "milestone": "DOT-F2 + B69 + B72"
     },
     {
       "id": "Q067",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated dated margin and locked/unknown-market conditions with no unsupported cross-margin netting; actual clearinghouse tiers/rules and executions remain.",
-      "milestone": "DOT-F2"
+      "remaining": "Generated dated margin and locked/unknown-market conditions with no unsupported cross-margin netting; actual clearinghouse tiers/rules and executions remain. | B69 actual CFTC negative-price handling and prior dated CME warnings; generated signed marks under unknown/locked/halted market cannot add exposure. No actual queue or fills. See reports/financial_futures_pretrade_margin_incident_review.md.",
+      "milestone": "DOT-F2 + B69"
     },
     {
       "id": "Q068",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion.",
-      "milestone": "DOT-F2"
+      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion. | B70 actual CME Apr22 2020 end-cycle Bachelier switch and Aug31 reversion documented for LC/LO; separate signed European normal model, ten independent payoff integrations, no actual clearing premium. See reports/financial_normal_forward_option_regime_review.md. | B71 documented LC/LO exercise style and settlement kind separated from conditional valuation; no actual premium or exercise evidence. See reports/financial_crude_option_disposition_rule_review.md.",
+      "milestone": "DOT-F2 + B70 + B71"
     },
     {
       "id": "Q069",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Conditional finite-grid normalized European call bid/ask no-arbitrage feasibility, quote age and matched-moneyness IV/total variance; actual authorized continuous surface, execution liquidity, realized volatility and calendar calibration remain.",
-      "milestone": "DOT-F3"
+      "remaining": "Conditional finite-grid normalized European call bid/ask no-arbitrage feasibility, quote age and matched-moneyness IV/total variance; actual authorized continuous surface, execution liquidity, realized volatility and calendar calibration remain. | B70 signed-strike native-price single-expiry bid/ask feasibility and bounded absolute normal IV, no positive-F normalization; complete matched calendar and real quote evidence remain. See reports/financial_normal_forward_option_regime_review.md. | P-cross-host synthetic option-chain exact fixture input and local installed/source equal, hosted installed/source equal, but exact native result digests differ across matching recorded dependencies. Local independently repeated pinned NumPy/SciPy achieved identical earlier local digest and zero recorded residual; hosted numerical result details/materiality still unverified. See reports/installed_finance_wheel_hosted_review.json and reports/option_chain_local_reproducibility_witness.json. | Actual hosted synthetic detail independently acquired; only ten IV/variance values differ at most 3.33e-16, all fitted prices/objective/constraints equal. Independent 80-digit CDF, native quote/price and grid residual verified both environments at <5.45e-17 repricing and <4.45e-15 scaled field error. Exact byte difference preserved; no general cross-market calibration claim. See reports/option_chain_cross_runtime_comparison.json.",
+      "milestone": "DOT-F3 + B70 + P-cross-host + P-option-reconcile"
     },
     {
       "id": "Q070",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion.",
-      "milestone": "DOT-F2"
+      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion. | B70 forward delta/gamma/absolute normal-vol vega independently finite-differenced; distinct from lognormal/spot Greeks, no actual portfolio exposures. See reports/financial_normal_forward_option_regime_review.md.",
+      "milestone": "DOT-F2 + B70"
     },
     {
       "id": "Q071",
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion.",
-      "milestone": "DOT-F2"
+      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion. | B70 signed F/K and zero-forward option pricing, deterministic zero-vol boundary; no venue-clearing equivalence or market risk claims. See reports/financial_normal_forward_option_regime_review.md.",
+      "milestone": "DOT-F2 + B70"
     },
     {
       "id": "Q072",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Conditional finite-grid normalized European call bid/ask no-arbitrage feasibility, quote age and matched-moneyness IV/total variance; actual authorized continuous surface, execution liquidity, realized volatility and calendar calibration remain.",
-      "milestone": "DOT-F3"
+      "remaining": "Conditional finite-grid normalized European call bid/ask no-arbitrage feasibility, quote age and matched-moneyness IV/total variance; actual authorized continuous surface, execution liquidity, realized volatility and calendar calibration remain. | B70 actual dated normal-model regime switch/reversion and bounded normal implied vol, withhold intrinsic/unidentified/unsupported bracket; no actual calibrated continuous surface. See reports/financial_normal_forward_option_regime_review.md. | P-cross-host synthetic option-chain exact fixture input and local installed/source equal, hosted installed/source equal, but exact native result digests differ across matching recorded dependencies. Local independently repeated pinned NumPy/SciPy achieved identical earlier local digest and zero recorded residual; hosted numerical result details/materiality still unverified. See reports/installed_finance_wheel_hosted_review.json and reports/option_chain_local_reproducibility_witness.json. | Actual hosted synthetic detail independently acquired; only ten IV/variance values differ at most 3.33e-16, all fitted prices/objective/constraints equal. Independent 80-digit CDF, native quote/price and grid residual verified both environments at <5.45e-17 repricing and <4.45e-15 scaled field error. Exact byte difference preserved; no general cross-market calibration claim. See reports/option_chain_cross_runtime_comparison.json.",
+      "milestone": "DOT-F3 + B70 + P-cross-host + P-option-reconcile"
     },
     {
       "id": "Q073",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`reports/paper_option_expiry_guide.md`, `src/quantai/paper_option_expiry/replay.py` generated expiry/settlement, not full market assignment process. Actual contract style, exercise/assignment notice and settlement rules with dated events, early assignment, corporate actions and no unsubstantiated netting. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`reports/paper_option_expiry_guide.md`, `src/quantai/paper_option_expiry/replay.py` generated expiry/settlement, not full market assignment process. Actual contract style, exercise/assignment notice and settlement rules with dated events, early assignment, corporate actions and no unsubstantiated netting. Review: reports/financial_data_evidence_review_q001_q120.md. | B70 public CME LC specifically European financial option in both dated switch and reversal lists, no actual strike, exercise or assignment evidence. See reports/financial_normal_forward_option_regime_review.md. | B71 dated NYMEX June18 2021 filing effective July12, rulebook chapters 310 LO American option into named futures versus 550 LC European cash, both third prior business-day expiry. Exact fictional signed cash/futures disposition with explicit required calendar and claim; actual option listing/exercise/assignment/clearing absent. See reports/financial_crude_option_disposition_rule_review.md.",
+      "milestone": "DOT-review-data + B70 + B71"
     },
     {
       "id": "Q074",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`reports/paper_cash_funding_review_guide.md`, `reports/paper_borrow_evidence_guide.md` separated fictional financing lanes. Integrate dated accruals, margin/deleveraging, borrow and recall into portfolio-level net NAV and reconcile independent broker evidence; no real leveraged accounting established. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`reports/paper_cash_funding_review_guide.md`, `reports/paper_borrow_evidence_guide.md` separated fictional financing lanes. Integrate dated accruals, margin/deleveraging, borrow and recall into portfolio-level net NAV and reconcile independent broker evidence; no real leveraged accounting established. Review: reports/financial_data_evidence_review_q001_q120.md. | B69 real regulatory broker incident as context and fixed fictional pre-trade gate; actual broker cash/loans/settlements still absent. See reports/financial_futures_pretrade_margin_incident_review.md.",
+      "milestone": "DOT-review-data + B69"
     },
     {
       "id": "Q075",
@@ -628,16 +631,16 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Conditional finite-grid normalized European call bid/ask no-arbitrage feasibility, quote age and matched-moneyness IV/total variance; actual authorized continuous surface, execution liquidity, realized volatility and calendar calibration remain.",
-      "milestone": "DOT-F3"
+      "remaining": "Conditional finite-grid normalized European call bid/ask no-arbitrage feasibility, quote age and matched-moneyness IV/total variance; actual authorized continuous surface, execution liquidity, realized volatility and calendar calibration remain. | B70 signed one-expiry native call slope/convexity LP and independent residual, stale/intrinsic/infeasible withheld; no actual or calendar surface. See reports/financial_normal_forward_option_regime_review.md. | P-cross-host synthetic option-chain exact fixture input and local installed/source equal, hosted installed/source equal, but exact native result digests differ across matching recorded dependencies. Local independently repeated pinned NumPy/SciPy achieved identical earlier local digest and zero recorded residual; hosted numerical result details/materiality still unverified. See reports/installed_finance_wheel_hosted_review.json and reports/option_chain_local_reproducibility_witness.json. | Actual hosted synthetic detail independently acquired; only ten IV/variance values differ at most 3.33e-16, all fitted prices/objective/constraints equal. Independent 80-digit CDF, native quote/price and grid residual verified both environments at <5.45e-17 repricing and <4.45e-15 scaled field error. Exact byte difference preserved; no general cross-market calibration claim. See reports/option_chain_cross_runtime_comparison.json.",
+      "milestone": "DOT-F3 + B70 + P-cross-host + P-option-reconcile"
     },
     {
       "id": "Q078",
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion.",
-      "milestone": "DOT-F2"
+      "remaining": "Modeled European/American option valuation, Greeks grouped by underlying and nonlinear stress repricing verified on stipulated inputs; no real market chain, calibration, venue-specific exercise or model promotion. | B70 distinct signed-input European forward arithmetic and degenerate model guard; historical actual option inputs and exposures unverified. See reports/financial_normal_forward_option_regime_review.md.",
+      "milestone": "DOT-F2 + B70"
     },
     {
       "id": "Q079",
@@ -652,8 +655,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`reports/paper_collateral_haircut_guide.md`, `src/quantai/paper_collateral_haircut/replay.py` generated collateral haircut scenarios. Actual account agreement eligible currency/instrument, FX marks, concentration and segregation rules, independent margin reconciliation and no unstated collateral fungibility. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`reports/paper_collateral_haircut_guide.md`, `src/quantai/paper_collateral_haircut/replay.py` generated collateral haircut scenarios. Actual account agreement eligible currency/instrument, FX marks, concentration and segregation rules, independent margin reconciliation and no unstated collateral fungibility. Review: reports/financial_data_evidence_review_q001_q120.md. | B74 actual dated 2025 CFR 17 §23.156 standardized uncleared-swap collateral haircuts, distinct counterparty IM/VM cash eligibility and attested noncash termination-currency exception, exact additive rates; fictional values/eligibility only, actual account agreement/FX/custody/concentration remains. See reports/financial_uncleared_swap_collateral_schedule_review.md.",
+      "milestone": "DOT-review-data + B74"
     },
     {
       "id": "Q081",
@@ -817,32 +820,32 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3",
-      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved."
+      "milestone": "A3 + B47 + B50 + B62 + B63 + B64 + B65 + B66 + B67 + B68 + B69 + B70 + B71 + B74 + B75 + B76 + B77 + B78 + B80 + B81 + B82 + B83 + B86 + B87 + B95",
+      "remaining": "Declared methodology, comparison and error receipts; independent source correctness unresolved. | B47 actual BLS consecutive archived same-provider one-month headline/prior statement crosswalk PDF/HTML: 21 comparable, 20 matching rounded values, one Dec2023 revised displayed +30 to +20bp in Feb2024 document; three gap/horizon cases withheld. Valid pinned values may differ by vintage, not proven error or independent provider truth; actual independent comparisons still needed. | B50 official Board Table2 PDF/HTML displayed old/new weights crosschecked, one prose-vs-table rounding difference retained (India); exact conditional rounding bounds on hypothetical sensitivities, not measured provider error nor independent truth. See reports/financial_h10_weight_rounding_sensitivity.md. | B62 Actual issuer parallel filing arithmetic and later rounded counts corroborate cash; preserve published approximate fraction vs count residual and retrospective price-vintage distinction, no market vendor price feed. See reports/financial_paramount_election_review.md. | B63 Three actual issuer Form 8937 six displayed allocation values each match exact model and Decimal oracle; DHR explicitly rounds child reference before basis calculation; no independent full market feed verification. See reports/financial_documented_spinoff_allocation_review.md. | B64 Cross-issuer GE and Wabtec historical child reference price corroborates $78.06 and final ratio; exact decimal quantity and basis checks without market feed reconstruction. See reports/financial_documented_stock_distribution_basis.md. | B65 Actual four IRS statutory HQM monthly tables: 800 exact separately published tenor comparisons plus 864 independent arithmetic checks; common methodology, no independently observed market or TNC quote. See reports/financial_hqm_credit_context_review.md. | B66 independent refetch of four official public Treasury API byte commitments (33 actual source rows) matched all four SHA-256 values exactly; source data truth and historical receipt not inferred. See reports/financial_review_secret_scan_and_regression_b66.md. | B67 actual dated rule announcements plus independent issuer-hosted 2023 ABNB Q2 class identity corroborate bounded admission narrative; no independent daily membership/weight feed. See reports/financial_benchmark_index_rule_vintage_review.md. | B68 Six exact CFTC/EIA government publication price concordances and six dated alias checks, underlying NYMEX not independent venue feed. See reports/financial_wti_signed_settlement_review.md. | B69 official dated CFTC order/release, CME notices and ICE current spec distinguish instrument identities, actual reported amount vs fictional account; not independent market data. See reports/financial_futures_pretrade_margin_incident_review.md. | B70 actual CME clearing notices 20-152/160/171/320, LC/LO code facts from official PDFs; independent empirical pricing inputs remain unavailable. See reports/financial_normal_forward_option_regime_review.md. | B71 public dated NYMEX filing and separately published rulebook chapters crosschecked, actual CFTC active-versus-nearest documented semantics; not market data verification. See reports/financial_crude_option_disposition_rule_review.md. | B74 dated public 2025 annual CFR §23.156 and 2016 final rule explanatory source crosschecked for standardized currency haircut/exception; not actual account eligibility or market marks. See reports/financial_uncleared_swap_collateral_schedule_review.md. | B75 actual same-date 2021 annual source ordinary/ROC ±1e-7, 1250 +2e-7 differences; source row label 756109105 vs common 104 and nominal child VWAP vs special tax measure −0.0030077 retained, no authoritative selection. See reports/financial_realty_income_distribution_media_review.md. | B76 Actual issuer PDF and EDGAR republications crosschecked 17 displayed debt amounts, four rounded narrative sensitivities reconcile on stated scope, fixed-to-variable versus variable-to-fixed swaps distinguished; not independent market data. See reports/financial_realty_income_debt_snapshot_review.md. | B77 Actual independent native parsers checked 2233 admitted date/rate pairs from exact private XLSX and JSON. 107 OOXML display serialization residuals max 4e-16 percentage points; strict workbook-only display gate, official parser unchanged. 134 indicated differences across methodologies/vintages, not feed error or independent truth. See reports/financial_sofr_methodology_vintage_review.md. | B78 Actual 36/36 same-administrator rolling averages plus 11/11 adjacent index rounding intervals, 36 independent Decimal calculations; all-calendar daily compounding incorrect on 36/36; not independent venue/transaction truth. See reports/financial_sofr_compounding_review.md. | B80 Actual same-issuer later display vintage checks, 36 Decimal comparisons, 16 additive fiscal bridges within explicit independent million-rounding bound. FY2023 original annual net105 versus YTD+Q4 display104 retained; no independently observed source truth. See reports/financial_macys_earnings_vintage_review.md. | B81 Actual three FRN auction PDF/API displayed comparisons, three determining bill PDF counterparts, 18 distinct Decimal and 3 manual interval checks; same official source not independent observed market transaction. See reports/financial_treasury_frn_auction_review.md. | B82 Actual sponsor displayed total net assets/shares, midpoint minus NAV and explicit futures notional reconcile, last-trade alternative differs; source not independent market truth. See reports/financial_uso_documentary_basis_review.md. | B83 Actual Toyota/BNY issuer ratio and mixed-basis FY2022 reports corroborate annual52/260 JPY ordinary and conditional520 per ADS, actual gross FX reference missing one leg; not independent transaction proof. See reports/financial_toyota_adr_ratio_review.md. | B86 Actual Board Dec8 2026 provider correction, 23/23 currency November displays changed, indices0/3 unchanged in current captures despite notice scope, 26/26 corrected vs 3/26 old displays match the displayed daily mean; 858 independent native cell checks, original as-issued/DDP wrong files absent. See reports/financial_g5_december_2026_correction_review.md. | B87 Verified prior core source admission v1 allowed quarantine-only status with all admitted receipts unchanged; now fails closed, v2 exact caller-declared source receipt/row exclusion lists applied across operands before metrics. Real source truth and original erroneous receipt identification remain external. See reports/financial_source_quarantine_contract_v2.md. | B95 actual SEC EX99.2 Q4 labels 13 weeks vs later explicit 14, Q4 diluted -0.46 vs -0.47 withheld; zero quarter-sum residual does not prove 53-week coverage. Source display-only comparator preserves conflicts and no original rewrite. See reports/financial_sec_statement_revision_preflight_b95.md."
     },
     {
       "id": "Q102",
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3",
-      "remaining": "Pinned source graph and distinct rights declarations; no legal clearance."
+      "milestone": "A3 + B85 + B87",
+      "remaining": "Pinned source graph and distinct rights declarations; no legal clearance. | B85 Actual 13-family supplemental documentary rights ledger pinned separately from existing frozen product policy; explicit source/terms/lineage, unknown/previously blocked fail closed; private USCF displayed-point input requires exact hash and replay retained, no actual permissions inferred. See reports/financial_documentary_source_routing_review.md. | B87 v2 source contract explicit quarantine exclusion review receipt and global denylist, v1 none-declared unchanged by canonical receipt comparison. Caller attestation is not source bytes, actual rights or complete independent validation. See reports/financial_source_quarantine_contract_v2.md."
     },
     {
       "id": "Q103",
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3",
-      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified."
+      "milestone": "A3 + B44 + B46 + B47 + B49 + B62 + B63 + B64 + B65 + B67 + B68 + B69 + B70 + B71 + B74 + B75 + B76 + B77 + B78 + B80 + B81 + B82 + B83 + B86 + B93 + B95",
+      "remaining": "Event/publication/ingest/revision checks; actual clocks not independently verified. | B44 actual 11 additional BLS PDF/HTML matching release IDs, ET embargo clocks converted to UTC, distinct dated archive review and target horizon; 24 intact labels incl absent October and nonmonthly November. Not original receipt/publication authentication; provider ingest/revision and as-issued strategy evidence still external. | B46 10 actual preceding-release schedule announcements verified in BLS archived PDF/HTML, 9 aligned and September 2025 actual document embargo 9 days later than planned; two missing previous schedules retained, explicit original publication/ingest/revision UTC null, document-only boundary refuses premature schedule-based availability. See reports/financial_bls_2025_document_clock_review.md. | B47 actual 21 adjacent BLS same-unit prior statement comparisons with earlier/later document clock, one observed -10bp displayed vintage difference (Dec2023), no retroactive substitution at pre-document boundary. Not authenticated revision instant or original receipt. | B49 actual H.10 archive key January 6 displays January 30 release and correction; February 11 footer March 21 vs notice correction March 25; all original UTC clocks remain null. See reports/financial_h10_methodology_vintage_review.md. | B62 Old last trade vs closure/suspension and preclose election deadlines distinct; issuer reference price disclosed later in Oct/Nov; exact historical receipt unknown. See reports/financial_paramount_election_review.md. | B63 DHR record June15, effective July2, regular trade July5, later signed July6 basis memo; GE distinct record/regular labels and preclose conditional WI markets; no historical receipt clock asserted. See reports/financial_documented_spinoff_allocation_review.md. | B64 Actual initial proposed 2018 terms vs revised January 2019 and completed February 2019 issuer evidence; record/holding/closing labels distinct, actual publication receipt not established. See reports/financial_documented_stock_distribution_basis.md. | B65 Four IRS bulletin dates distinguished from observation months; no authenticated historical publication or receipt UTC or vintage completeness. See reports/financial_hqm_credit_context_review.md. | B67 July2017/April2023 same-date methodology effective labels lack intraday clock; Sept1 2023 addition notice, Sept15 subsequent commentary change label vs Sept18 scheduled preopen effective date retained separately, no receipt/actual trade clock. See reports/financial_benchmark_index_rule_vintage_review.md. | B68 CFTC/EIA documentary settlement label and bounded expiry/alias mapping; 2:30 closing convention not historical receipt, no synchronized spot clock. See reports/financial_wti_signed_settlement_review.md. | B69 April8/15 2020 official notices, Apr20 incident, reported Apr21 coding change for Apr22 trade date and Sep28 2021 order separated; no authenticated historical receipt. See reports/financial_futures_pretrade_margin_incident_review.md. | B70 Apr21 switch notice Apr22 end margin cycle distinct from Apr20 negative May settlement and Apr21 expiry; Aug13 reversal notice Aug31 trade date, no exact strategy receipt. See reports/financial_normal_forward_option_regime_review.md. | B71 June18 2021 filing/July12 trade effective, CFTC retrospective Apr16 18ET -> 22UTC active transition at Apr17 trade date; no actual announcement receipt or option expiry listing. See reports/financial_crude_option_disposition_rule_review.md. | B74 explicit April1 2025 annual CFR snapshot and earlier explanatory rule retained, no current-law or authenticated historical account/source receipt assertion. See reports/financial_uncleared_swap_collateral_schedule_review.md. | B75 dated issuer final subsequent-year tax publications and conflicting 2021 record labels, Dec31 payable paid next January; same-day/order historical receipts unknown. See reports/financial_realty_income_distribution_media_review.md. | B76 Actual four annual EDGAR acceptance-display versus filing dates; for 2025 acceptance Feb24, filing label Feb25 2026. No actual receipt or publication timing inferred. See reports/financial_realty_income_debt_snapshot_review.md. | B77 Actual SOFR July18 consultation, Oct23 final statement, Nov22 2024 transaction label vs Nov25 publication label. Captured indicative sheet ends June28 despite planned July1–Nov21 update, no fabricated or restated rates, actual historical receipt null. See reports/financial_sofr_methodology_vintage_review.md. | B78 Actual 2024 March29 closure vs unsecured publication, July3 early vs July4 full closure, 138 expected effective dates and 12 index value dates from bounded current capture; no authenticated as-issued receipt. See reports/financial_sofr_compounding_review.md. | B80 Actual issuer preliminary Nov25 2024 versus final Dec11 revision notice, earlier Nov16 2023/Feb27 2024 releases and observed later Mar6 2025 annual comparison. A planned filing day or retrospective comparison is not authenticated original receipt or amendment. See reports/financial_macys_earnings_vintage_review.md. | B81 Actual FRN source determination Oct21/Nov18/Dec16 vs settlement Oct31/Nov29/Dec27, two-business-day lockout and next calendar day reset; original term/dates preserved across reopenings; historical receipt unknown. See reports/financial_treasury_frn_auction_review.md. | B82 Actual retrospective CFTC order Nov8 2021 gate separate from 2020 original oral/written notices, May21 pre-effective amendment, Jun12 registration and Jun20 offering announcement. No historical as-known receipt inferred; current display label vs scheduled close separate. See reports/financial_uso_documentary_basis_review.md. | B83 Actual Sep3 BNY notice, Sep30 local record, Oct1 ratio effective and anticipated book reopen, Nov4/May11 domestic declarations vs Nov25/May27 effective payments, separate H10 later weekly archives. No authenticated holder receipt or actual book reopening. See reports/financial_toyota_adr_ratio_review.md. | B86 Actual G5 Dec1 old-labeled archive vs Dec8 corrected current label and notice naming Nov30/Dec7 H10 DDP files distinct from weekly HTML; original wrong DDP values and precise publication/revision/receipt clocks unknown. See reports/financial_g5_december_2026_correction_review.md. | B93 actual EDGAR metadata demonstrates reported period, filing date and native acceptance timestamp may differ; two Meta annual filing labels one calendar day after acceptance-date labels, fund post-period rename example. Current documentary recording only, no actual historical receipt or availability certification. See reports/financial_filing_ticker_label_review_b93.md. | B95 actual SEC dated accession/renderer labels, Dec11 8-K acceptance and next-day quarterly filing; original Q3 acceptance day Nov27 vs official filed Nov28, no actual historical receipt. Dates and concepts held separate. See reports/financial_sec_statement_revision_preflight_b95.md."
     },
     {
       "id": "Q104",
       "priority": "P1",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cross_session_alignment.py` exposes `carry_audit` and separate prior available labels, previous actual 118 false-fresh carry discrepancy preserved. Integrate explicit native age/stale flags into all decision features, withhold stale behavior by per-source policy and independently replay source outages. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/research/cross_session_alignment.py` exposes `carry_audit` and separate prior available labels, previous actual 118 false-fresh carry discrepancy preserved. Integrate explicit native age/stale flags into all decision features, withhold stale behavior by per-source policy and independently replay source outages. Review: reports/financial_data_evidence_review_q001_q120.md. | B44 actual 2025 absent October and two-month November BLS headlines retained as native gaps, no one-month ffill; prior-only documented proxy cutoff and explicit prior document age, December monthly target withheld from both contiguous forecast comparisons; external source-native first-availability coverage remains. | B46 actual 12-month native schedule/document clock review shows September planned clock would be nine days premature against documented embargo, October/November missing planned schedule and monthly target gaps retained, no inferred fresh publication/ingest.",
+      "milestone": "DOT-followup + B44 + B46"
     },
     {
       "id": "Q105",
@@ -857,7 +860,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/backtest/depth_cost_audit.py` scoped hypothetical depth/cost; `src/quantai/research/crypto_venue_liquidity.py` stipulated quote/balance clocks. Rights-cleared ordered exchange quote/event sequence with native clock error, receipt times, sequence gaps and simultaneous support; bind fills only to executable synchronized state. Review: reports/financial_data_evidence_review_q001_q120.md.",
+      "remaining": "`src/quantai/backtest/depth_cost_audit.py` scoped hypothetical depth/cost; `src/quantai/research/crypto_venue_liquidity.py` stipulated quote/balance clocks. Rights-cleared ordered exchange quote/event sequence with native clock error, receipt times, sequence gaps and simultaneous support; bind fills only to executable synchronized state. Review: reports/financial_data_evidence_review_q001_q120.md. | P-market-terminal: bounded local trade/index observation tape declared source/venue/sequence and separate event/receipt UTC; no look-ahead, exact retransmission deduplication, stale, gap and conflicting/out-of-order suffix withheld. Generated only and authorized local user-declared import; no actual exchange feed, snapshot recovery, authentication, executable quote or fill. See reports/product_market_terminal_replay.md. | P-market-capture-store: bounded SQLite append-only raw-byte and linked SHA-256 receipts, independently expected head, separate declared capture/receipt cutoff, frozen receipt group boundaries, generated Python/TypeScript parity and actual browser import. No rights-cleared actual provider, authenticated clock, executable quotes/depth, fill or native sequence recovery. See reports/product_market_capture_store.md. | P-market-rights: explicit pinned rights record bound to exact tape header, source/venue, observation interval and separate authority clock; durable archive only for declared indefinite nonrevocable local rights; finite/revocable/memory-only inputs withheld. Generated parity unchanged, no provider entitlement, live executable quote or actual access. See reports/product_market_source_rights.md. | P-market-recovery: generated-only independently pinned latest-observation snapshot, bounded pre-anchor buffer, per-instrument epoch and gap isolation, recovery floor, separate receipt cutoff and stale withholding. The 65 enumerated buffered sequence permutations, eleven generated replay cutoffs and CLI positive/negative evidence do not establish missing history, actual provider protocol, executable state or rights. See reports/product_market_snapshot_recovery.md. | P-market-recovery-viewer: exact precomputed generated report visible at 11 selectable receipt cutoffs, 132 state checks on two actual browser bases; no actual source connection or recovery protocol proof. See reports/product_market_recovery_ui_review.json. | P-official-FX-refresh: actual ECB daily reference observations, keyless opt-in fixed HTTPS retrieval, exact-byte export and local hash, explicit source attribution and separate receipt/effective dates. Not exchange events, executable prices, fills, streaming BTC/equity/index/NEPSE or historical first-availability evidence. See reports/product_official_fx_refresh.md.",
       "milestone": "DOT-review-data"
     },
     {
@@ -865,8 +868,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/private_market_ohlcv.py` validates declared bar support, `src/quantai/backtest/financial_execution.py` hypothetical execution not intrabar path. Implementation pending: distinguish ambiguous same-bar high/low stop versus limit ordering with interval P&L/fill bounds or licensed event sequence; no guessed optimistic ordering. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "Existing private OHLCV admission and cash-funded execution are separate from new B91 fictional intrabar outcome envelope: prior-stipulated positive-price long position, opening-trigger precedence, noncontinuous stop print interval, fixed conservative target, no-trigger close mark, exact conditional fee, both orders retained; optional complete-declared event sequence must reconcile OHLC and clocks, no true fill/source claim. Exhaustive 15,625 sequences/105 unique OHLC groups independent outcome bounds. Actual approved event/quote evidence, liquidity/fill calibration and separately predeclared costed study integration remain. See reports/financial_intrabar_outcome_bounds_b91.md.",
+      "milestone": "DOT-review-data + B91"
     },
     {
       "id": "Q108",
@@ -881,16 +884,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/provider_attestation.py` hash pinned envelopes and `src/quantai/research/ci_source_policy_drift.py` source-policy identity, not observed outage history. Implementation pending: per-source outage/schema change/version event log, publish missingness and explicit semantic migration; verify real incident recovery without silently substituting history. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/provider_attestation.py` hash pinned envelopes and `src/quantai/research/ci_source_policy_drift.py` source-policy identity, not observed outage history. Implementation pending: per-source outage/schema change/version event log, publish missingness and explicit semantic migration; verify real incident recovery without silently substituting history. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 five official H.10/G.5 documentary operational events across HTML and DDP, separate dated source-version/rebase/correction and missing support; no measured uptime or independently observed restoration, broader event coverage remains. See reports/financial_h10_methodology_vintage_review.md. | B68 Actual EIA futures archive explicitly unavailable after April5 2024 despite ongoing archive publication label; no substitute or incident recovery claimed. See reports/financial_wti_signed_settlement_review.md.",
+      "milestone": "DOT-review-data + B49 + B68"
     },
     {
       "id": "Q110",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Separate dated declared issuer/security/venue/identifier and source/observation clocks with actual native ticker-archive support profile; independent historical identifiers, first-publication mapping and cross-market calibration remain.",
-      "milestone": "DOT-F1"
+      "remaining": "Separate dated declared issuer/security/venue/identifier and source/observation clocks with actual native ticker-archive support profile; independent historical identifiers, first-publication mapping and cross-market calibration remain. | B75 actual O common/Spirit common/O preferred CUSIP distinctions and 2021 special source label discrepancy; no independent full security master proof. See reports/financial_realty_income_distribution_media_review.md.",
+      "milestone": "DOT-F1 + B75"
     },
     {
       "id": "Q111",
@@ -913,64 +916,64 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Separate dated declared issuer/security/venue/identifier and source/observation clocks with actual native ticker-archive support profile; independent historical identifiers, first-publication mapping and cross-market calibration remain.",
-      "milestone": "DOT-F1"
+      "remaining": "Separate dated declared issuer/security/venue/identifier and source/observation clocks with actual native ticker-archive support profile; independent historical identifiers, first-publication mapping and cross-market calibration remain. | B75 actual contemporaneous O/ONL parent/child trade-state identity labels, one conflicting source security label retained, not a complete historical identifier mapping. See reports/financial_realty_income_distribution_media_review.md.",
+      "milestone": "DOT-F1 + B75"
     },
     {
       "id": "Q114",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/equity_causal_dataset.py` causal feature/label separation with local fixtures; `cross_session_alignment.py` carry falsification. Make campaign-wide imputation a frozen, explicit past-only rule; fit any imputer on development data, show missing feature flags and historical as-observed boundaries. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-followup"
+      "remaining": "12 actual public-domain archived BLS headline releases compared with current retrospective vintage; release context retained; actual observation/market consensus and broad joined historical data remain unverified. Evidence: reports/financial_bls_archived_release_revision.md. Prior review: `src/quantai/data/equity_causal_dataset.py` causal feature/label separation with local fixtures; `cross_session_alignment.py` carry falsification. Make campaign-wide imputation a frozen, explicit past-only rule; fit any imputer on development data, show missing feature flags and historical as-observed boundaries. Review: reports/financial_data_evidence_review_q001_q120.md. | B44 actual 24 native archive month labels and document-clock-gated contiguous prior persistence/3-mean proxy, no later revised data/backfill/interpolation or two-month substitution, October/November gaps and December forecast abstention verified; authentic prospective data/custody still external. | B46 documentary proxy explicitly distinguishes a scheduled clock from actual later document embargo and withholds premature source readiness; no inferred historical receipt or fabricated missing value.",
+      "milestone": "DOT-followup + B44 + B46"
     },
     {
       "id": "Q115",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/research/funding_basis_scale.py` explicit funding bps scale; `src/quantai/backtest/currency_returns.py` return conversion. Implementation pending: shared typed native/transformed units and scale registry across every market family, conversion and overflow/refusal evidence, not just individual adapters. Review: reports/financial_data_evidence_review_q001_q120.md. | B54 versioned exact rational economic-unit registry with 12 typed kinds, explicit native/canonical/transformed scale and context, rejects incompatible horizon/basis/currency/FX orientation and inexact integral target. Actual pinned BLS retrospective CPI unit view preserves 22 one-month + one distinct two-month + one unavailable label; legacy output migration and independent financial source meaning remain. See reports/financial_economic_unit_registry.md. | B57 actual official bill annual discount and coupon-equivalent rate receipts independently normalized to annual bp under distinct instrument/issue/quote identities. No common quote basis or full adapter migration. See reports/financial_treasury_bill_auction_review.md. | B68 Three additive distinct signed crude futures, spot-display and oriented calendar-spread quote kinds; old B54 typed CPI output byte-identical. See reports/financial_wti_signed_settlement_review.md. | B70 separate explicit absolute normal volatility USD/barrel/sqrt(year) from fractional lognormal sigma; no cross-kind conversion, prior positive model unchanged. See reports/financial_normal_forward_option_regime_review.md. | B74 public schedule exact additive asset/currency basis points, conditional fractional-minor-unit preservation, no assumed venue rounding or FX conversion. See reports/financial_uncleared_swap_collateral_schedule_review.md. | B78 Actual rolling reference annualized percent distinct from unitless compound factor and 8-decimal published index, half-tick ratio bounds preserve quantization, not generic funding quote or adapter migration. See reports/financial_sofr_compounding_review.md. | B81 Actual bill discount percent vs transformed ACT/360 index and fixed spread/reopening discount margin separated, actual 90-day 13-week bill, nine-decimal daily and six-decimal price roundings; no general adapter migration. See reports/financial_treasury_frn_auction_review.md. | B86 Actual G5 changed bilateral native FX display vs conditional USD conversion effect: max native correction referential102.7472bp vs max fixed foreign amount conversion101.7023bp; starred direct/inverse and index unit separated; not realized return or full registry migration. See reports/financial_g5_december_2026_correction_review.md.",
+      "milestone": "DOT-review-data + B54 + B57 + B68 + B70 + B74 + B78 + B81 + B86"
     },
     {
       "id": "Q116",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed snapshots, `src/quantai/data/manifest.py` SHA-256 admission. Implementation pending: incremental partition/source-version manifest with dedupe, retention and recovery; measure disk bytes, peak RSS and deterministic rebuild before deletion of anything. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/attested_equity_panel.py` content-addressed snapshots, `src/quantai/data/manifest.py` SHA-256 admission. Implementation pending: incremental partition/source-version manifest with dedupe, retention and recovery; measure disk bytes, peak RSS and deterministic rebuild before deletion of anything. Review: reports/financial_data_evidence_review_q001_q120.md. | B52 exact original Parquet content objects with immutable parent snapshots, explicit changed months, physical byte/count caps including orphans, no deletion. 12+13 full captures vs 14 retained unique objects; 44.24% generated comparator object-byte saving, independently rebuilt exact pins and offline recovery. Actual data growth, permissions and operation still unresolved. See reports/financial_monthly_partition_archive.md.",
+      "milestone": "DOT-review-data + B52"
     },
     {
       "id": "Q117",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/provider_attestation.py` bounded envelope and `src/quantai/research/validation_change_control.py` revision handoff; no per-provider semantic migration catalogue. Implementation pending: source-specific schema/semantic version register and reproducible transformations with explicit break conditions and historical parser replay. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/provider_attestation.py` bounded envelope and `src/quantai/research/validation_change_control.py` revision handoff; no per-provider semantic migration catalogue. Implementation pending: source-specific schema/semantic version register and reproducible transformations with explicit break conditions and historical parser replay. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 explicit same mnemonic semantic switch, separate legacy/modern identity and two modern bases, documented exact conversion factor; refuse incompatible raw splice. Actual legacy/modern private source archive replays; full per-provider schema catalogue and historical authenticated input still external. See reports/financial_h10_methodology_vintage_review.md. | B68 Actual bounded EIA front/next contract alias mapping at April2020 expiry, rejects mixed contract identity; no general provider migration catalogue. See reports/financial_wti_signed_settlement_review.md. | B71 actual CFTC active month differs from EIA chronological first-nearby label; bounded documented distinction not general provider migration. See reports/financial_crude_option_disposition_rule_review.md.",
+      "milestone": "DOT-review-data + B49 + B68 + B71"
     },
     {
       "id": "Q118",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/research/futures_economics.py` explicitly signed ticks, `src/quantai/data/bis_policy_rate.py` native rates; equity parser has different positive-price domain. Validate signed futures/rates with asset-specific cash-P&L convention, prohibit log/simple return on zero crossing when undefined, and integrate asset type before admission. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/research/futures_economics.py` explicitly signed ticks, `src/quantai/data/bis_policy_rate.py` native rates; equity parser has different positive-price domain. Validate signed futures/rates with asset-specific cash-P&L convention, prohibit log/simple return on zero crossing when undefined, and integrate asset type before admission. Review: reports/financial_data_evidence_review_q001_q120.md. | B68 Actual CFTC/EIA negative WTI settlement facts; exact signed hypothetical variation -55900/+47640 USD long one, no equity-style zero-crossing relative/log return; positive equity rules preserved. See reports/financial_wti_signed_settlement_review.md. | B69 official negative message and notional-cap incident, core absolute gross initial margin independent of quote sign; no fabricated negative capacity. See reports/financial_futures_pretrade_margin_incident_review.md. | B70 actual negative energy option-model readiness and effective switch; signed forward/strike/zero underlying supported mathematically, lognormal positive-price old model still rejects signed inputs. See reports/financial_normal_forward_option_regime_review.md. | B71 LC signed expiry cash intrinsic and LO signed named futures entry conditional arithmetic; no positive-spot equity-domain relaxation or manufactured variation cash. See reports/financial_crude_option_disposition_rule_review.md.",
+      "milestone": "DOT-review-data + B68 + B69 + B70 + B71"
     },
     {
       "id": "Q119",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/equity_membership_vintage.py`, `equity_restatement_footprint.py`, `crypto_volume_rank_robustness.py` source disagreements and support; `reports/source_coverage_web_guide.md` scoped display. Produce source-specific coverage, gap frequency, revision rates, measurement denominators and independent divergence; validate outages/schema drift and avoid conflating agreement with truth. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/equity_membership_vintage.py`, `equity_restatement_footprint.py`, `crypto_volume_rank_robustness.py` source disagreements and support; `reports/source_coverage_web_guide.md` scoped display. Produce source-specific coverage, gap frequency, revision rates, measurement denominators and independent divergence; validate outages/schema drift and avoid conflating agreement with truth. Review: reports/financial_data_evidence_review_q001_q120.md. | B49 eight fixed H.10 archives, 40 native labels, 29 common numeric labels, 25 matched-method change pairs and explicit gap/absence/revision partitions; same-provider documentary variant sensitivity, not independent provider truth, confidence or complete history. See reports/financial_h10_methodology_vintage_review.md.",
+      "milestone": "DOT-review-data + B49"
     },
     {
       "id": "Q120",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "`src/quantai/data/private_market_ohlcv.py` bounded user-owned local input, `reports/source_rights_review_guide.md`, `reports/stdlib_source_portability.md` local alternatives. Authorized independently restorable source export with exact hashes, source contract and access expiry plus fallback semantics; reproduce after simulated endpoint loss without new unauthorized access. Review: reports/financial_data_evidence_review_q001_q120.md.",
-      "milestone": "DOT-review-data"
+      "remaining": "`src/quantai/data/private_market_ohlcv.py` bounded user-owned local input, `reports/source_rights_review_guide.md`, `reports/stdlib_source_portability.md` local alternatives. Authorized independently restorable source export with exact hashes, source contract and access expiry plus fallback semantics; reproduce after simulated endpoint loss without new unauthorized access. Review: reports/financial_data_evidence_review_q001_q120.md. | B52 explicit client-owned local source/version/units, opaque rights reference, local-use expiry/export-permitted gate; verified exact-byte history export to new local archive and restored queries after original generated source path disconnected. No network, automatic source substitution, actual client data/rights or operational continuity established. See reports/financial_monthly_partition_archive.md.",
+      "milestone": "DOT-review-data + B52"
     },
     {
       "id": "Q121",
@@ -1000,8 +1003,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Choose benchmark per intended product: buy/hold total-return equity benchmark, spot crypto buy/hold with same quote/venue, FX carry only with matched tradable forward/roll data and financing, duration-matched rate comparator only with total return/roll. Freeze comparable clocks/costs and include cash/no action. No comparison of executable P&L to indicative reference series. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "Choose benchmark per intended product: buy/hold total-return equity benchmark, spot crypto buy/hold with same quote/venue, FX carry only with matched tradable forward/roll data and financing, duration-matched rate comparator only with total return/roll. Freeze comparable clocks/costs and include cash/no action. No comparison of executable P&L to indicative reference series. Review: reports/financial_remaining_research_product_gaps.md. | B43 exact pre-evaluation comparator definitions and required evidence for equity total return, duration-matched bond, matched-tenor FX carry, collateralized rolled commodity futures, market-neutral factor portfolio and separate FX/yield/commodity/crypto reference forecasting; fixed cash/no-action vs prior-fit-mean comparator, matching type/measure/currency/horizon/calendar/economic basis/mandate/cost declarations and missing evidence fail closed. No actual benchmark series, verified prior freeze, real economics, rights or performance; see reports/financial_asset_class_benchmark_plan_review.md.",
+      "milestone": "DOT-review-research + B43"
     },
     {
       "id": "Q125",
@@ -1016,8 +1019,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "remaining": "Generated same-report accession tagged annual revenue divided by average endpoint Assets; cutoff amendment, incomplete and capture withholding verified; actual authorized SEC source and strategy integration remain.",
-      "milestone": "DOT-F5"
+      "remaining": "Generated same-report accession tagged annual revenue divided by average endpoint Assets; cutoff amendment, incomplete and capture withholding verified; actual authorized SEC source and strategy integration remain. | B80 Actual 13/39/14/53-week earnings display distinction and $9m out-of-period expense catchup of ~$13m adjustment; no EPS summing, formal amendment inferred, tagged asset turnover, or actual historical feature. See reports/financial_macys_earnings_vintage_review.md.",
+      "milestone": "DOT-F5 + B80"
     },
     {
       "id": "Q127",
@@ -1056,8 +1059,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Register fixed era/calendar splits, pre-era train/calibration and separate outcomes. Report all windows including support/warmup and net return uncertainty; no best-era selection or causal claim. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "Register fixed era/calendar splits, pre-era train/calibration and separate outcomes. Report all windows including support/warmup and net return uncertainty; no best-era selection or causal claim. Review: reports/financial_remaining_research_product_gaps.md. | B39 fixed five retrospective calendar eras on existing pinned actual Treasury/H10 reference captures, exact four-consecutive-weekday support and separated earlier feature/later target dates, frozen-scale rational ridge expanding prior and previous era only against zero/prior means; 1979 candidate issues, 1694 complete, 4 supported held eras and 60 independent score checks; actual private outcomes retained, no old holdout. Future independently registered regime definitions, as-issued times, prospective outcomes, source rights, economic utility and uncertainty remain. See reports/financial_reference_era_stability_review.md.",
+      "milestone": "DOT-review-research + B39"
     },
     {
       "id": "Q132",
@@ -1087,33 +1090,33 @@
       "id": "Q135",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Start one separately approved 10-K/8-K accession feature using acceptance + conservative availability, source/issuer match, section coverage and declared text-use rights. Freeze small vocabulary/negation or lightweight model; compare incremental economic utility and lag placebo on development only. No article scraping or LLM-driven return claim. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "Private local caller-declared rights/approval intake, independently pinned SEC accession metadata/issuer/form/primary-document URI and source bytes, deterministic projected text and supplied section boundaries, fixed English lexical/negation feature with strict conservative capture/acceptance availability and age/ambiguity withholding. Generated-only eight prior fit/five later matched numeric/current-text/lagged placebo/prior-mean ridge comparison preserves negative text MSE; actual economic utility not evaluated. Real separately approved filing accession, source rights/provenance/complete section, actual publication clocks, preregistered prospective market outcomes and costs remain. SEC access blocker respected. See reports/financial_filing_text_admission.md.",
+      "milestone": "B34"
     },
     {
       "id": "Q136",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "On a frozen admitted model, issue-time feature store and versioned scaler/model, report local sensitivity and global grouped conditional permutation with dependence-aware uncertainty and repeatability, economic hypothesis and off-manifold flags. Association is not causality. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "On a frozen admitted model, issue-time feature store and versioned scaler/model, report local sensitivity and global grouped conditional permutation with dependence-aware uncertainty and repeatability, economic hypothesis and off-manifold flags. Association is not causality. Review: reports/financial_remaining_research_product_gaps.md. | B40 exact local centered/group contribution of frozen B39 negative actual reference models, prior-only grouped conditional analogue replacement/off-manifold gates and shared held support, donor spread and leave-quarter uncertainty sensitivity. 1244 held issues, 1136 common supported, 108 withheld (92 in 2022-24); independently reconciled 4976 support decisions, 256 numeric checks and 8 local examples. Actual outcomes stay private; genuine historical as-issued data, prospective validity, causal interpretation, calibrated uncertainty, rights and independent economic review remain. See reports/financial_reference_model_interpretation_review.md.",
+      "milestone": "DOT-review-research + B40"
     },
     {
       "id": "Q137",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "After safe CPU/runtime gate, cap input/sample/grid; compare one ridge and one candidate model with measured wall time, peak RSS and GPU VRAM if actually used, same data and fixed seeds. Report incremental development metric per resource and failed runs; no paid cloud. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "After safe CPU/runtime gate, cap input/sample/grid; compare one ridge and one candidate model with measured wall time, peak RSS and GPU VRAM if actually used, same data and fixed seeds. Report incremental development metric per resource and failed runs; no paid cloud. Review: reports/financial_remaining_research_product_gaps.md. | B41 fixed single-thread ridge vs shallow forest with matched prior-only held cohorts, 3 fresh workers per arm per run, measured fit/predict wall and CPU, whole-process high water and separate Python allocation trace. Two actual cloud CPU size-matched generated profiles (12 workers) identical stable scores, forest improves only one generated slice at higher compute cost. Actual pinned B39 local mode requires original exact receipt, laptop offline, no actual laptop/RTX or source outcome measured; real prospective economic value still absent. See reports/financial_reference_compute_tradeoff_review.md.",
+      "milestone": "DOT-review-research + B41"
     },
     {
       "id": "Q138",
       "priority": "P2",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Only after baseline and rights gates, review one small model's exact license, data overlap and weight provenance; pin weights/tokenizer and cost, freeze zero-shot task and compare simple benchmark on permitted prospective holdout. Skip if no credible hypothesis or resource headroom. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "One proposed lightweight Chronos-Bolt tiny candidate exact publisher revision, Apache-2.0 metadata/weight pointer SHA and displayed architecture review; local opt-in bytes-only preflight and pinned caller config/runtime inventory, no execution or approval/rights/overlap certification. Fixed prior-context quantile scoring and matched simple baselines exercised only with explicitly generated mock predictions; no actual pretrained comparison or economic efficacy. Actual approved model artifact/runtime, training-overlap/source rights, genuinely prospective as-issued data and real inference/evaluation remain external. See reports/financial_pretrained_candidate_boundary.md.",
+      "milestone": "B35"
     },
     {
       "id": "Q139",
@@ -1251,16 +1254,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Documented prospective finance study design, fixed estimand/candidate/clock, equivalence planning, inference, all-cell reporting and primary-literature grid; actual rights-cleared cohort, independent freeze/custody, dependence calibration, untouched evaluation and novelty remain.",
-      "milestone": "DOT-F9"
+      "remaining": "Documented prospective finance study design, fixed estimand/candidate/clock, equivalence planning, inference, all-cell reporting and primary-literature grid; actual rights-cleared cohort, independent freeze/custody, dependence calibration, untouched evaluation and novelty remain. | B45 exact prospective CPI plan and target-null public artifact, input facts/clock/horizon/predictions fixed before scheduled future December-2026 release; separate target observation pin, no revised substitution and both fixed proxy scores, external Git-hosted commit identity as prior anchor but no independent timestamp/custody certification or outcome yet.",
+      "milestone": "DOT-F9 + B45"
     },
     {
       "id": "Q157",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "C1 + DOT-F9",
-      "remaining": "Explicit known-variance AR(1) prospective precision/power grid and sample-size cap tested; realistic trial-specific margin, dependence and development estimate remain. | Documented prospective finance study design, fixed estimand/candidate/clock, equivalence planning, inference, all-cell reporting and primary-literature grid; actual rights-cleared cohort, independent freeze/custody, dependence calibration, untouched evaluation and novelty remain."
+      "milestone": "C1 + DOT-F9 + B48",
+      "remaining": "Explicit known-variance AR(1) prospective precision/power grid and sample-size cap tested; realistic trial-specific margin, dependence and development estimate remain. | Documented prospective finance study design, fixed estimand/candidate/clock, equivalence planning, inference, all-cell reporting and primary-literature grid; actual rights-cleared cohort, independent freeze/custody, dependence calibration, untouched evaluation and novelty remain. | B48 actual 18 matched contiguous BLS CPI archive proxy development errors anchor exact mean 5/27bp, sample SD 13.258bp and descriptive lag-1; all 24 finite stationary known-variance AR(1) precision scenarios with 5/10bp illustrative targets and 360-month cap, one exceeds cap. At historical SD and 5bp, assumed phi 0/0.5/0.75 requires 28/80/186 complete months. Not calibrated covariance, economic margin, realized CI, sufficient prospective sample or modified B45 freeze. See reports/financial_bls_proxy_precision.md."
     },
     {
       "id": "Q158",
@@ -1310,8 +1313,8 @@
       "priority": "P0",
       "audit_class": "C",
       "state": "partial_evidence_gate",
-      "milestone": "A1",
-      "remaining": "Independent point-in-time benchmark and rights must be verified on real data."
+      "milestone": "A1 + B67",
+      "remaining": "Independent point-in-time benchmark and rights must be verified on real data. | B67 rule-only structural break review cannot infer actual benchmark weights or full methodology comparability; no actual investable returns, permission or daily member records. See reports/financial_benchmark_index_rule_vintage_review.md."
     },
     {
       "id": "Q165",
@@ -1428,8 +1431,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "validate/bootstrap.py and A2/Horizon diagnostics: uncertainty machinery not complete confidence intervals for all financial report metrics under dependence. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "validate/bootstrap.py and A2/Horizon diagnostics: uncertainty machinery not complete confidence intervals for all financial report metrics under dependence. Review: reports/financial_remaining_risk_review.md. | B38 fixed explicit matched-date reported-net cohort (168–4096), paired non-circular moving blocks of 1/5/21/63, pointwise percentile scenario intervals for arithmetic mean, SD, zero-rf Sharpe, compound return, drawdown, signed one-session empirical VaR/ES and active mean/tracking error/information ratio; all lengths, thin tail/long-block and undefined draws withheld. Generated negative active point and dependence-widened range retained; not inferential confidence, prospective coverage or every metric. See reports/financial_paired_metric_interval_review.md.",
+      "milestone": "DOT-review-risk + B38"
     },
     {
       "id": "Q181",
@@ -1580,8 +1583,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "scoped_implementation_verified",
-      "milestone": "B22 + DOT-followup",
-      "remaining": "Fictional exact stated adjusted-basis lot inventory pinned to B19 fixed candidate vectors, dated basis/holding and stipulated gain rates/no or within-bucket loss offset, exact realized model gain, rounded hypothetical free-cash debit, post-tax constraints and finite candidate comparison; bounded complete lot split search (or withheld), no global allocation optimization, actual law, account data, basis, rates, legitimate tax rules or after-tax performance evidence. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): Bounded hypothetical tax-lot charge comparison retains separate stated assumptions; jurisdiction, actual tax, holdings and account evidence remain. Evidence: reports/financial_remaining_risk_review.md. Prior review: Bounded lot sensitivity herein for positive-gain-only fictional rates; actual tax basis, fee ladder, jurisdiction, netting, holding periods and multi-period allocation remain. Review: reports/financial_remaining_risk_review.md."
+      "milestone": "B22 + DOT-followup + B63 + B64 + B75",
+      "remaining": "Fictional exact stated adjusted-basis lot inventory pinned to B19 fixed candidate vectors, dated basis/holding and stipulated gain rates/no or within-bucket loss offset, exact realized model gain, rounded hypothetical free-cash debit, post-tax constraints and finite candidate comparison; bounded complete lot split search (or withheld), no global allocation optimization, actual law, account data, basis, rates, legitimate tax rules or after-tax performance evidence. | Independently reviewed earlier/complementary scope (retained; later reviewed model-scope additions above do not remove actual evidence gates): Bounded hypothetical tax-lot charge comparison retains separate stated assumptions; jurisdiction, actual tax, holdings and account evidence remain. Evidence: reports/financial_remaining_risk_review.md. Prior review: Bounded lot sensitivity herein for positive-gain-only fictional rates; actual tax basis, fee ladder, jurisdiction, netting, holding periods and multi-period allocation remain. Review: reports/financial_remaining_risk_review.md. | B63 Three issuer illustrative stated-basis examples match 18 reported facts; sequential fictional GE lot preserves exact basis with independently rounded one-cent display difference, no real account or tax liability. See reports/financial_documented_spinoff_allocation_review.md. | B64 Actual documentary classification example (not actual tax liability): separate new child basis vs retained old parent basis; 5 hypothetical lots and exact fractional entitlement, wrong basis-conservation error quantified. See reports/financial_documented_stock_distribution_basis.md. | B75 actual issuer ordinary/capital/nondividend tax buckets and overlapping subset labels distinct from economics; no actual account basis/liability or tax law calculation. See reports/financial_realty_income_distribution_media_review.md."
     },
     {
       "id": "Q200",
@@ -1620,7 +1623,7 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Actual local generated horizon audit: beyond-support stress, tail hit/support counts, descriptive clustering, joint score and historical versus EWMA on matched cohorts; prospective calibration, dependent uncertainty, GARCH and actual data remain.",
+      "remaining": "Actual local generated horizon audit: beyond-support stress, tail hit/support counts, descriptive clustering, joint score and historical versus EWMA on matched cohorts; prospective calibration, dependent uncertainty and actual data remain. B30 adds matched generated GARCH/history/EWMA joint FZ0 and realized ES residual with complete-cohort nonpositive ES withholding; real prospective evidence unchanged.",
       "milestone": "DOT-F6"
     },
     {
@@ -1628,16 +1631,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Actual local generated horizon audit: beyond-support stress, tail hit/support counts, descriptive clustering, joint score and historical versus EWMA on matched cohorts; prospective calibration, dependent uncertainty, GARCH and actual data remain.",
-      "milestone": "DOT-F6"
+      "remaining": "Fixed strictly prior variance-targeted stationary GARCH finite grid (all trials), separate warmup/fit and frozen later one-observation causal recursion, matched native historical/EWMA Gaussian tail and second-moment forecasts, QLIKE/pinball/FZ0/ES residual/hit clustering plus paired metrics on two known generated panels. Both grid selections boundary; GARCH equity pinball worse than EWMA and majority row losses higher despite lower average QLIKE/FZ0. Actual rights-cleared as-issued data, prospective freeze, dependence-calibrated uncertainty and regime/tail stability remain. See reports/financial_garch_conditional_review.md and existing DOT-F6 horizon audit.",
+      "milestone": "B30"
     },
     {
       "id": "Q206",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated marked holdings with signed factor and issuer/sector/currency attribution, coupled factor polytope and conditional reverse-stress LP, dated ADV horizon proxy; actual holdings, correlations/market liquidity/calibration remain.",
-      "milestone": "DOT-F7"
+      "remaining": "Generated marked holdings with signed factor and issuer/sector/currency attribution, coupled factor polytope and conditional reverse-stress LP, dated ADV horizon proxy; actual holdings, correlations/market liquidity/calibration remain. | B37: separate strict capture-only pinned 21 complete declared sessions of native whole-share volume, mean/min and stressed fixed fractions, same-instrument gross shared pool instead of double-counted parallel capacity; zero/missing/stale/basis and calendar mismatch withheld with exact generated witness. Real authorized compatible share volumes/positions, verified calendar/rights, actual executable capacity, cross-instrument sharing and calibration remain. See reports/financial_shared_volume_horizon_review.md.",
+      "milestone": "DOT-F7 + B37"
     },
     {
       "id": "Q207",
@@ -1668,8 +1671,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated marked holdings with signed factor and issuer/sector/currency attribution, coupled factor polytope and conditional reverse-stress LP, dated ADV horizon proxy; actual holdings, correlations/market liquidity/calibration remain.",
-      "milestone": "DOT-F7"
+      "remaining": "Generated signed holdings/factor polytope and conditional reverse stress plus B32 actual already pinned Treasury nominal 2Y/10Y retrospective quote archive: four fixed 2008/2020/2022/2023 windows, all 166 observed same-date labels and 12 fictional exposure mappings supported; exact joint same-date path and equivalent level/slope attribution with missing/domain gating. Real current exposure, as-issued vintages, broader credit/FX/equity factors, nonlinear valuation, cashflows/actual liquidity and independent calibration remain. No realized portfolio return. See reports/financial_historical_curve_scenario_review.md. B33 extends actual source scenario with H.10 broad dollar reference, same-date three-factor support and explicit incomplete 2022 joint path withholding; actual held portfolio remains external.",
+      "milestone": "DOT-F7 + B32"
     },
     {
       "id": "Q211",
@@ -1700,16 +1703,16 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred. | B26 independently values fixed hypothetical selected target under post-selection instantaneous B21 collateral/mark shocks, exposes breached gross/net/collateral and cash-only gap without reoptimization or call/transfer; actual funding and temporal terms still external.",
-      "milestone": "DOT-F11 + B21 + B26"
+      "remaining": "Generated dated opening/settled/reserved/collateral and contingent payable/receivable timing/shortfall, haircut and liability PV/duration sensitivity; actual funding, clearing, availability, interest and account evidence remain. | B21 adds fixed terminal mark shocks, eligible collateral deficit and hypothetical cash-only minimum at the stipulated eligibility fraction with free-cash and free-floor gaps; no actual calls, transfer, funding or timing inferred. | B26 independently values fixed hypothetical selected target under post-selection instantaneous B21 collateral/mark shocks, exposes breached gross/net/collateral and cash-only gap without reoptimization or call/transfer; actual funding and temporal terms still external. B31 supplements with isolated fictional closeout and delayed recovery cash requirements, including due-outflow-before-receipt stress; no actual collateral terms or account funding. | B69 initial collateral cannot be financed by hypothetical incoming execution-to-settlement gain; before/after funding gate, prior modeled fixture byte-identical; actual account funds and clocks external. See reports/financial_futures_pretrade_margin_incident_review.md. | B74 exact conditional single-pool recognized value, known-ineligible zero vs unknown/partial withheld, additive haircuts and hypothetical shortfall; no real calls/funding or custody. See reports/financial_uncleared_swap_collateral_schedule_review.md.",
+      "milestone": "DOT-F11 + B21 + B26 + B69 + B74"
     },
     {
       "id": "Q215",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "financial_validity_crypto_venue_liquidity.md models trapped custody and claim resolution; actual counterparty/default netting/recovery and legally verified claims not modeled. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "Separate generated isolated legal-entity default across all linked venues, exact custody/derivative receivable/payable and prior stipulated within-pool derivative netting vs gross, separate recovery fractions and dated conditional settlement, unknown nominal loss bounds and whole-mode netting withholding, fixed cumulative funding requirements and pre-/post-same-clock-receipt gaps without cross-pool/custody netting or fabricated recovery. Real legally supported claims, default/recovery evidence, contagion/wrong-way risk and actual cash remain external. See reports/financial_counterparty_recovery_review.md and prior generated venue-liquidity review.",
+      "milestone": "B31"
     },
     {
       "id": "Q216",
@@ -1724,8 +1727,8 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "signed factor polytope and B17 regime scenarios; no calibrated joint crisis distribution or actual factor correlations. Review: reports/financial_remaining_risk_review.md.",
-      "milestone": "DOT-review-risk"
+      "remaining": "Existing signed factor polytope/B17 plus B32 and B33 actual pinned retrospective Treasury 2Y/10Y and H.10 broad dollar reference exact date joint shocks, fixed three-factor fictional exposure with alternate non-additive level/slope bridge; 12 endpoints supported, nine joint path extrema (2022 incomplete label withheld). Prior four disjoint date blocks, 1742 complete 1-day and 389 complete 3-day paired changes with explicit missing pair/no bridging, exact rational sample covariance PSD and separately rounded standardized correlation. Still no calibrated joint crisis or real portfolio distribution, as-issued synchronized clocks, actual exposures/broader equity/FX/credit factors and independent prospective tail evidence. See reports/financial_historical_joint_factor_review.md.",
+      "milestone": "DOT-review-risk + B32 + B33"
     },
     {
       "id": "Q218",
@@ -2233,17 +2236,17 @@
       "id": "Q282",
       "priority": "P1",
       "audit_class": "C",
-      "state": "reviewed_implementation_pending",
-      "remaining": "First define product need and trust boundary; if hosting justified, per-tenant identity/authorization, tenant-bound job/store IDs, quotas, immutable access log and delete policy; reject cross-tenant read/write/export attempts. Keep current product local until a separate release decision. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "B36 local-first future identity/tenant boundary, action-specific scopes, authoritative job/archive binding, quota examples, minimal audit/retention/deletion threat review and synthetic denial matrix verified; no actual authentication, tenant store/worker, concurrency or release/security review.",
+      "milestone": "B36"
     },
     {
       "id": "Q283",
       "priority": "P1",
       "audit_class": "C",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Explicit exact origin and method/header policy in separate private configuration, no wildcard credential path, fail closed on absent tenant scope, preflight/CSRF review. Public demo compatibility preserved or clearly versioned; no hosting now. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "B36 separate future exact HTTPS origin/port, allowed method/header and no ambient credentials design; synthetic preflight and cross-tenant/malformed-origin refusal verified. Public anonymous wildcard unchanged; real adapter, CORS responses, CSRF/XSS testing and independent threat review remain.",
+      "milestone": "B36"
     },
     {
       "id": "Q284",
@@ -2266,8 +2269,8 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D1 + DOT-F17",
-      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved."
+      "milestone": "D1 + DOT-F17 + P-workflow + P-installed-wheel + P-hosted-install + P-cross-runtime-numeric-reconcile + P-android-navigation-pass",
+      "remaining": "One local import-to-admission-to-readable report path tested with a fictional multi-currency example; actual buyer task and navigation usability not independently observed. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-workflow actual browser generated/manual file → local project receipt/checksum → Evidence Desk aggregate handoff, 16/16 synthetic full journeys root and scoped at 390/1440 widths, two targeted print and two visual checks; actual independent buyer task/navigation and real market/rights evidence remain. See reports/product_workflow_handoff.md. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json. | Hosted installed wheel gate independently passed all six same-runtime source-parity/pin tests with 589 exact source modules. Cross-host 5/6 result digests identical; option-chain difference unquantified. See reports/installed_finance_wheel_hosted_review.json. | Subsequent cross-host option-chain detailed reconciliation independently verified identical fitted prices/objective/constraints and ten derived IV/variance differences <=3.33e-16; prior digest difference retained. See reports/option_chain_cross_runtime_comparison.json. | Android generated native project workflow passed twice; separate native document-picker test candidate fixed synthetic redacted receipt only. No independent customer visit, authorized private real data or production deployment."
     },
     {
       "id": "Q287",
@@ -2290,15 +2293,15 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved.",
-      "milestone": "DOT-F17"
+      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json. | Hosted installed wheel gate independently passed all six same-runtime source-parity/pin tests with 589 exact source modules. Cross-host 5/6 result digests identical; option-chain difference unquantified. See reports/installed_finance_wheel_hosted_review.json.",
+      "milestone": "DOT-F17 + P-installed-wheel + P-hosted-install"
     },
     {
       "id": "Q290",
       "priority": "P1",
       "audit_class": "V",
       "state": "blocked_external_evidence",
-      "remaining": "Scoped local-first threat model (untrusted files, paths, archive expansion, sensitive output, software supply chain), prioritized OWASP controls and independent review of actual supported distribution. No public assurance label from tests or scan counts. Review: reports/financial_remaining_research_product_gaps.md.",
+      "remaining": "Scoped local-first threat model (untrusted files, paths, archive expansion, sensitive output, software supply chain), prioritized OWASP controls and independent review of actual supported distribution. No public assurance label from tests or scan counts. Review: reports/financial_remaining_research_product_gaps.md. | Actual prior 9947 hosted compiled APK aapt dump listed Internet plus exact AndroidX self-receiver permission (job161730885290); source manifest check alone did not establish compiled protection level. New fail-closed compiled debug metadata gate uses official APK Analyzer XML for exact package/positive permission set, signature receiver declaration, SDK, backup/cleartext/exports, actual iOS simulator Info.plist policy and x64 Windows PE ASLR/NX header flags; 8 synthetic unit methods plus retained 33 source/6 iOS harness/3 contrast methods, pinned Ruff. New actual hosted gate pending, no independent security, runtime privacy, signed release or commercial assurance. See reports/native_compiled_package_policy_review.json. | Subsequent actual 3fb90a1 group-source Android APK job161747480458 aapt permissions dump corroborates the same exact two permission names; actual compiled protectionLevel, merged component policy, iOS Info.plist and Windows mitigation flags await new mandatory gate CI. No external-security clearance or runtime network-privacy claim. | Actual new Windows debug build 40207 job161762875979 passed compiled PE gate: x86-64 PE32+ DLL characteristics 0x8160, ASLR dynamic-base/NX/high entropy flags set, Guard CF flag not set (recorded, not an actual attack-resistance claim). Exact ZIP, seven runtime frame metrics and emitted policy-claim consistency independently verified; no reparse of omitted executable. Added 3 integration fixture methods proving failed metadata gate never writes a receipt and changed binary hash is refused. Android/iOS actual metadata receipts pending at checkpoint. | Actual Android debug APK 40207 job161762876000 compiled merged manifest gate passed via official APK Analyzer: exact Internet and app-local signature-protected permission, min26/target37, backup and cleartext disabled, single launcher and AndroidX profile receiver guarded by DUMP exported, both providers explicitly private, no feature declarations. Artifact receipt pins binary and decoded manifest+decoder launcher; local verifier independently checked emitted policy claim consistency and all11 Android runtime PNG gates/receipt stages; Windows same stage e60f10afcb9e23cfa10ac863773486d548614f9a82c3f82d5efe1bac2e3e35c0. This is actual compiled debug metadata evidence, not runtime network privacy or signed release/security review. iOS remaining at this checkpoint. | Exact published 40207 hosted CI 52304310587 all required jobs succeeded (deploy skipped). Actual iOS simulator compiled Info.plist SHA6041d835c2076c2de761bb64c1afdf6c4f6a4305d0ec55d70693cf5e4aec1baa, identifier org.quantai.research.preview, iPhoneSimulator min iOS16.0, no usage description keys, transport exceptions, background modes, URL types, file sharing or open-in-place. All three compiled package gate claim receipts consistent with the new independent bounded ZIP reviewer; binary metadata not independently reparsed as actual compiled binaries omitted. Actual iPhone 18 Pro iOS27.2 runtime home/OCR and named XCUITest 1/1 passed, 526 frontend files before/after, both cleanups. No signed entitlements, physical-device prompts, runtime networking, exploit-resistance or independent security clearance. See reports/native_compiled_package_policy_review.json.",
       "milestone": "DOT-review-research"
     },
     {
@@ -2306,24 +2309,24 @@
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2",
-      "remaining": "Local input/output and customer retention/encryption/access/deletion review requirements documented; actual customer privacy lifecycle and security approval remain."
+      "milestone": "D2 + B42 + P-workflow",
+      "remaining": "Local input/output and customer retention/encryption/access/deletion review requirements documented; actual customer privacy lifecycle and security approval remain. | B42 actual deterministic generated SDK archive identity plus pinned local privacy lifecycle declaration: 30-day copy deadlines, 7-day storage/consent bounds, owner-declared protected storage and separate evidence pins, known/unknown/deletion copy states, active/unknown legal hold and consent exact archive/classification/recipient/purpose/expiry/protected transport, explicit private-native opt-in; redacted CLI and private no-overwrite receipt. Export-review candidate never authorizes sharing; manual deletion review never deletes. Actual OS encryption/access, authentic consent, other copy/backup inventory/deletion/restore, rights and customer assurance remain external. See reports/financial_local_archive_lifecycle_review.md. | P-workflow actual offline synthetic journeys with zero HTTP requests during local calculations and no observed local/session storage changes; file receipt SHA stays out of redacted manifest/printed view, deliberate clipboard fallback/download, reset cleared workspace. Actual OS clipboard/download retention, encryption/access, secure erasure, authentic customer lifecycle and security review not established. See reports/product_workflow_handoff.md. | P-market-capture-store: private local DB and explicit no-overwrite export, verified read-only replay, ordinary update/delete blocked and pinned raw/chain verification. Local tamper detection requires separate retained head; actual access, encryption, backup, deletion, legal consent, rights and secure erasure remain unverified. See reports/product_market_capture_store.md. | P-market-rights: 45 fictional admission tests, retention-aware raw storage refusal, exact rights-bound head, legacy unbound replay withheld without deletion, separate local export declaration. No actual license/consent, authenticated revocation, revocable cache, encryption, backup/copy management or secure erasure. See reports/product_market_source_rights.md."
     },
     {
       "id": "Q292",
       "priority": "P1",
       "audit_class": "V",
-      "state": "reviewed_implementation_pending",
-      "remaining": "Keep keys out of local pilot. If separately approved provider integration, define read-only minimum scopes, OS credential store or managed secrets, owner/rotation/revocation, no plaintext logs/backups, explicit exposure/incident procedures. No account access now. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "state": "partial_evidence_gate",
+      "remaining": "B36 future controlled read-only reference metadata, tenant/owner/provider/scope, protected-store class, UTC rotation/expiry/revocation and exposure response design; synthetic refusal verified. No credentials, integration, actual provider permissions, custody or independent review. | B66 observed GitHub generic-api-key false positives for four verified public response digests; path+exact digest rule-specific allowances only, all default rules retained, 12 hostile controls caught, four expected noncredential cases excluded. Actual credential integration remains unverified. See reports/financial_review_secret_scan_and_regression_b66.md.",
+      "milestone": "B36 + B66"
     },
     {
       "id": "Q293",
       "priority": "P1",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2",
-      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA."
+      "milestone": "D2 + B51 + B53 + B60 + B66 + B72 + B73 + B79 + B84 + B88 + B89 + B92 + P-workflow",
+      "remaining": "Offline finance CLI failure recovery and exact receipt/runtime guidance documented; no actual support evaluation or deployed service SLA. | B51 actual isolated source CLI import failures in six review operators reproduced and repaired with explicit checkout src; all 20 added CLI standalone help probes tested. 369 passing selected integration cases after first four fixes, two further import-only fixes tested separately; one mandatory LSTM case unresolved in cloud due absent torch, no CI policy change or support SLA. See reports/financial_review_integration_b51.md. | B53 exact existing locked CPU torch and missing companion wheels installed only in isolated cloud venv, previously blocked unchanged LSTM membership leakage case now passed; 411/411 local integration tests pass (385 changed-module + all 26 mandatory leakage, no deselection); no hosted CI or SLA claim. See reports/financial_review_runtime_verification_b53.md. | B60 Reproduced and corrected existing DOT-F16 standalone source import failure; isolated CLI help and prior fixture output current-runtime identical; prior historical stdout differs, numerical wealth check maintained. See reports/financial_treasury_tips_auction_review.md. | B66 restored private cloud exact CPU torch; 649 local integration tests across all 35 changed modules including new config regression and all 26 mandatory leakage cases passed; four scoped verified public digest scanner exceptions tested with exact existing scanner version and 12 negative controls. hosted new-revision CI still needs verification. See reports/financial_review_secret_scan_and_regression_b66.md. | B72 observed hosted CI whole mixed floating report hash differed; replaced one new overbroad cross-runtime assertion with exact full integer futures ledger hash and independently checked rational return. Same-runtime B69 receipt unchanged; 194 focused tests pass, hosted new revision pending. See reports/financial_futures_hosted_receipt_portability_b72.md. | B73 after isolated runtime recovery, all 40 changed review modules plus all 26 mandatory leakage cases 869/869 passed, no skips/failures. Original three cvxpy-absent collection errors retained and resolved via pinned runtime. No full exact lock parity or hosted latest test claim. See reports/financial_review_integrated_regression_b73.md. | B79 expanded exact 1069/1069 integrated cases in one actual run, including all 26 mandatory leakage cases, 45 changed modules, no failure/skip; full Ruff and 49-commit Gitleaks clean, 323 public artifacts unchanged; local runtime not fully lock-equivalent or customer/deployment verification. See reports/financial_review_integrated_regression_b79.md. | B84 1216/1216 unique actual integrated cases in 49 changed modules plus all 26 leakage cases, full Ruff and 54-commit Gitleaks clean, 323 public artifacts unchanged; no full lock-equivalence, market truth, actual customer or deployment claim. See reports/financial_review_integrated_regression_b84.md. | B88 1323/1323 unique actual integrated cases in 52 changed modules plus all 26 mandatory leakage cases, full Ruff and 58-commit Gitleaks clean, 323 public artifacts unchanged; no market truth, customer, full lock parity or deployment claim. See reports/financial_review_integrated_regression_b88.md. | B89 two related source-only classification and mandate replay CLI imports failed without package/PYTHONPATH and were fixed; prior supported JSON bytes reproduced with isolated entrypoints, no support SLA. See reports/financial_credit_migration_transition_b89.md. | B92 1434/1434 unique actual integrated cases in 55 changed modules plus all 26 mandatory leakage cases, full Ruff and 62-commit Gitleaks clean, 323 public byte receipts independently verified; no market truth, customer, full lock parity or deployment claim. See reports/financial_review_integrated_regression_b92.md. | P-workflow actual browser duplicate/wrong receipt pin rejection retained prior valid desk rows, explicit checksum-copy fallback, offline browser guided reset and separate deterministic exports in both builds. Initial test-locator ambiguity preserved and corrected. No deployed service SLA or independent support evaluation. See reports/product_workflow_handoff.md."
     },
     {
       "id": "Q294",
@@ -2362,24 +2365,24 @@
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Target one onboarding + result interpretation task with Windows Narrator/NVDA, accessible chart alternatives, focus order and live error/status; consented analyst feedback where possible. Record actual observations and limitations, not WCAG certification. Review: reports/financial_remaining_research_product_gaps.md.",
-      "milestone": "DOT-review-research"
+      "remaining": "Target one onboarding + result interpretation task with Windows Narrator/NVDA, accessible chart alternatives, focus order and live error/status; consented analyst feedback where possible. Record actual observations and limitations, not WCAG certification. Review: reports/financial_remaining_research_product_gaps.md. | P-workflow actual keyboard Space start, visible focus/status and labeled file/receipt controls, generated navigation and result review at 390/1440 in both static builds, print privacy and visual inspection; no Narrator/NVDA, native device or consented assistive-tech evaluation and no WCAG claim. See reports/product_workflow_handoff.md. | P-native-safe-area actual iPhone 18 Pro simulator home screenshot rendered but revealed status-bar overlap of the sticky navigation. Candidate uses viewport-fit cover, safe-area spacing and measured directory bounds; exact root production build compiled and typechecked. Actual repaired native simulator navigation, Android/Windows interactive proof, physical devices, assistive technology and independent usability remain pending. See reports/native_debug_build_gate.md. | P-hosted-safe-area independently retrieved Chromium 151 receipts: 268/268 navigation/recovery checks across root and Pages, including all four cutout geometry/directory/footer cases, delayed transition samples, and 16/16 synthetic workflow checks. 323 committed data artifacts unchanged. Native UIA, real devices, screen-reader and independent usability evidence remain open; no compliance claim. See reports/native_safe_area_validation.json. | P-native-runtime partial real Android emulator rehearsal and generated result screens, initial white frame and failed native Back reproduced twice; Windows native UIA actual home/rehearsal/generated-result screenshots, project route/cleanup timeout. Android branded startup cover, content pixel gate and same-local-origin native Back repair candidate require hosted repeat verification. No native full pass, physical-device or screen-reader claim. See reports/native_hosted_debug_evidence.json. | Actual f111 iPhone 18 Pro iOS 27.2 debug launch/home OCR and independently inspected 1206x2622 screenshot passed; iOS Duo independently inspected left-pane home but former top-band check and cleanup failed. Android exact source generator passed; SDK visibility fix and complete journey pending. Windows native three-screen partial and CDP cleanup proof preserved, corrected provider self-test pending actual route retest. No full platform or physical device acceptance. | Actual corrected Android APK compiled, startup screen rendered, guided first step and native Back recovered home, Project Launcher and generated result actually rendered and independently inspected. Last automated capture was a thin-text sampling false negative; exact frames pass the finer unchanged-threshold gate on replay; full rerun pending. iOS independent XCUITest route candidate is locally syntax/project/attachment tested, real hosted route run pending. | e9d and 4e actual Android emulator full six-screen synthetic navigation passed twice, all first frames, native Back and cleanup complete, exact artifacts/12 PNGs verified. Separate real system document chooser path with fixed generated redacted receipt and typed pin added; actual native file-picker run pending. | Web-only exact-scope network-failed navigation recovery candidate, evidence-free 503 with focusable retry and home actions; no Cache Storage or native registration. Local executable worker/security/publication checks pass; real dual-base Chromium offline document/retry gate pending. | Actual Android system picker selected the exact fixed synthetic redacted receipt, confirmed in-app filename/status; pin EditText label alias/geometry candidate fixes actual accessibility mismatch, native review still pending. Windows atomic writer and first three screens verified, disclosure lacks InvokePattern; bounded reviewed expansion/toggle test and direct home/project route independently added; complete Windows gate pending. | Actual hosted dual-base worker scenario: 270/270 navigation and 16/16 synthetic workflow checks; direct offline document 503, recovery retry 200, unknown online 404, empty Cache Storage. Exact ZIP/JSON hashes in reports/hosted_web_offline_recovery_review.json. Actual offline client-side link click and physical/assistive-tech tests not yet established. | Actual iOS 27.2 XCUITest on iPhone Duo compiled and logged three in-test attachment additions and an actual home-link tap, then outer watchdog expired and XCResult did not finalize. No independently verified route test screenshots; owned device cleanup complete. Candidate extends bounded test budget, preserves all checks and requests owned graceful interrupt on timeout. Full rerun pending. | Actual extended pre-fix Chromium root matrix 176/177; all 41 320px direct routes passed, but genuine offline client link reproducibly navigated to internal index.txt. Exact known router-document worker redirect independently passed all three actual root Chromium recovery cases (normal click, direct offline document, internal payload canonicalization), no global link-handler interception; scoped/hosted expanded gates required. Android real file chooser+edit field succeeded but review remained disabled-looking; explicit count/format feedback and enabled-action gate candidate. Windows exact-worker-byte check failed precompile; old autocrlf conversion independently reproduced and exact LF policy corrected. See reports/product_click_native_input_regression.json; native/assistive/physical evidence gates remain. | d698 hosted exact dual-base web full 356/356 navigation, 20/20 generated workflows (all 41 narrow routes at each base), actual offline client click canonical route and retry, internal payload canonicalization and pin controls. Local concurrent 134/139 repeat timeouts preserved; exact independent hosted run passed. Android actual full receipt journey passed twice (9c/d698): real system picker, fixed synthetic receipt, exact 16/32/48/64 UI lengths in latest, enabled review, matched receipt result/clear, 22 frame hashes and pixel metrics independently verified. No physical-device, screen-reader or production claim. Windows/iOS full native gates pending. See reports/product_click_native_input_regression.json and reports/native_hosted_debug_evidence.json. | P-accessibility exact d698 root rendered baseline, pinned axe-core 4.14.1, 18 representative states across eight routes at 390/1440, 19 detected node occurrences in two rule types: visible/accessibility name mismatch and unfocusable scrolling table. Actual corrected root static export 18/18 states, zero detected tagged A/AA violations, actual comparison-table keyboard ArrowRight scrollLeft 32 at client/scroll widths 324/418. Gradient color-contrast 606 incomplete observations require manual review; no WCAG or actual Narrator/NVDA claim. Dev-only pinned automated gate added for both hosted bases. See reports/product_accessibility_regression.json. | d698 actual Windows compiled and real native UIA all seven navigation/directory checkpoints passed, including real provider Expand; seven PNG hashes and color metrics independently verified. Native preview process exited; outer UIA 13-minute timeout at optional read-owned-trace checkpoint before recorded profile deletion, so actual whole job failed (checkpoint passed flag premature). Separate CDP diagnostic local page load observed, no reachable debug target, distinct profile cleanup complete. Candidate removes optional log read from mandatory path, bounds exact owned direct-child profile deletion with separate child watchdog, defers passed flag until all actual UIA/cleanup predicates, keeps CDP as independent failure-only diagnostic. Actual hosted cleanup rerun required; no physical-device/store release claim. See reports/native_hosted_debug_evidence.json. | Exact BF and 58212 hosted dual-base reruns each 356/356 navigation, 20/20 workflows, 36/36 representative accessibility states, zero automated violations and 590 incomplete gradient nodes per base. BF and 58212 Android each repeated full 11-point real picker/local receipt workflow, exact pin lengths and cleanup; 22 additional frame identities/pixel metrics independently verified. Actual latest 58212 Windows 21/21 helper cases and all seven real UIA screens, directory Expand, app exit, profile deletion by first bounded child attempt, final checkpoint complete; all PNG/pixel metrics independently verified. BF previous old cleanup failure preserved, latest failure-only CDP skipped on UIA success. Five paired local synthetic timing runs 99/100 checks passed, 49 matching successful semantic task pairs, one BF desktop guided timeout retained; ten separate targeted diagnostic retests passed. Not a competitor speedup, customer trial, physical device or screen-reader certification. Actual full iOS route remains queued. | Exact b9 hosted attempt2 run 52278988982: web 356/356 navigation, 20/20 generated workflows, 36/36 representative axe states; first attempt one touch-to-keyboard directory focus timeout retained, same-commit rerun passed and test-only readiness/diagnostics 7/7 local targeted checks. Windows 7 actual UIA frames, 21 helper checks, directory Expand, cleanup 0.525s; Android 11 actual emulator checkpoints, system file picker, exact 16/32/48/64 pin entry, review/clear and cleanup. iOS actual named XCUITest passed 1/1 on iPhone Duo iOS simulator 27.2 with six nonblank navigation/result screenshots, plus separate home OCR/clearance; before/after test app 526 exact frontend files, both simulator cleanups complete. Independently verified all 24 navigation PNG hashes and pixel gates, iOS home hash and same stage SHA across the three builds. No physical hardware, actual user files, screen-reader, signed distribution or commercial clearance. See reports/product_b9_native_rerun_review.json and reports/product_mobile_directory_intermit_review.json. | Full-catalog automated accessibility: exact BF scoped baseline 77/84, 8 scrolling and 2 definition-list node occurrences; first candidate 81/84 (fully loaded method 13 scrolling/4 inline link occurrences across two viewports plus a concurrent buyer-readiness timeout). Explicit full-data readiness exposed 10 more method regions and 2 inline links; final scoped candidate 84/84 across all 41 routes at 390/1440 plus directory states, zero detected tagged automated violations, 19 actual positive keyboard ArrowRight region scrolls; 3770 gradient contrast and 10 ARIA incomplete node observations remain for manual review. Public 323 artifact bytes unchanged. No WCAG conformance, screen reader, physical hardware or store claim. See reports/product_full_catalog_accessibility_review.json. | Root-package candidate independently passed the same full 84 states and 19 actual keyboard scrolls, root 178/178 navigation and 10/10 generated workflow checks; together scoped/root 168/168 automated accessibility and 38/38 keyboard scroll checks, each base retained exact public demo snapshot. Manual gradient/ARIA and actual screen-reader/physical device gates remain. The report-only 6eec repeat iOS job was cancelled while queued with zero steps, not an observed runtime failure; prior b9 actual iOS success stands. | Scoped local candidate navigation 176/178 initially: desktop directory locator timed out before Singapore Survey click and subsequent TIC Holdings click waited on hidden directory; no JS/local request error or destination render failure observed. Both routes direct-loaded HTTP 200 with nonblank headings at 320/390/1440. Scoped workflow 10/10 (both bases 20/20). Three exact same-export five-route ordered real-click retests all 30/30 including both destinations, no runtime change; test-only reset following failed click prevents stale drawer carryover without suppressing original failure. Full scoped regression rerun pending at this checkpoint. | Subsequent same-export scoped full regression with test-only failure isolation passed 178/178; both affected desktop route clicks loaded actual destination headings. Final successful local base checks total356/356 navigation,20/20 generated workflows,168/168 tagged automated accessibility,38/38 genuine keyboard scrolls, plus 30/30 isolated directory retests. Initial 176/178 scope attempt remains recorded; no observed blank destination and no claimed elimination of all transient timeouts. Fresh hosted native verification required for the UI revision. | Latest hosted UI revision 9947 web job 161726412276: exact scoped/root receipts independently verified all 356 navigation,20 workflows,60 representative tagged axe states and38 keyboard scroll checks. Follow-up chart naming: actual Chromium baseline ten instances had no named group despite accessible alternative text. Added valid named group roles to three chart wrappers (corrected graph intervals, joint tail probability, paired range), retaining text and finance data. Both newly built base paths passed30/30 representative states,10/10 actual named groups with text markers and19/19 real keyboard scrolls each; zero aria-prohibited-attr incomplete observations in these scans. Manual gradient/color contrast and actual screen-reader/physical-device evidence remain. See reports/product_chart_group_accessibility_review.json. | Published UI revision 9947 fresh hosted CI run 52294656594 completed success: actual Windows UIA 7 frames/21 helpers, Android 11 native checkpoints with real picker and exact partial pin lengths, iOS 27.2 iPhone 18 Pro actual XCUITest 1/1 with six generated navigation/result frames plus separate home OCR. All24 navigation PNG hashes and pixel gates independently reproduced; same exact stage SHA0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53 across builds. Chart-group follow-up local actual scope/root representative60/60,20 named-accessible groups and38 keyboard scrolls; bounded exploratory painted-text samples 87/87 across header, main content and table scopes on scoped group export, selected minimum 5.7304618849408575; 17/17 CLI smoke ratios exactly reproduced, three calculation/filter unit tests. Excluded zero-coverage diagnostic and unsampled route/table states explicitly; no full manual contrast, actual screen reader, physical-device, commercial release or financial-validity claim. See reports/product_9947_native_validation.json, reports/product_chart_group_accessibility_review.json, reports/product_bounded_contrast_review.json. | Published group/contrast revision 3fb90a1 fresh hosted CI run52299656523 completed success, exact web receipts 356 navigation/20 workflows/60 representative a11y, 38 real keyboard scrolls and 20 named chart group snapshots, zero detected rules and zero ARIA incomplete observations (gradient incomplete retained); actual Windows 7, Android11 and iPhone Duo 27.2 XCUITest6 navigation PNGs independently hashed and pixel gates recomputed, iOS home OCR and cleanups, same stage840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b. Independent root-package painted contrast sampling matched all87 scoped sample targets and exact min/max ratios, total174 bounded sample instances only. See reports/product_3fb90a1_native_validation.json and reports/product_bounded_contrast_review.json. No full contrast, screen-reader, physical hardware, release or commercial certification. | New reusable offline native receipt verifier accepts only independently pinned bounded ZIPs, validates exact route sequences, stage consistency and receipt assertions, independently checks PNG hashes/size/gates, rejects invalid paths/duplicates/nonfinite JSON/blank controls; actual nine historical artifacts across b9,9947,3fb reproduced all72 prior native navigation-frame metrics and three separate iOS home hashes exactly, four unit methods. This revalidation of historical receipts does not rerun UI actions, OCR, cleanup or compiled metadata and is not release/security assurance. See reports/product_native_artifact_verifier_reproduction.json. | Exact 40207 hosted run52304310587 complete success: 356 dual-base navigation,20 workflows,60 representative automated accessibility states,38 real keyboard scrolls,20 named groups; gradient incompletes remain. Windows7, Android11, iPhone 18 Pro iOS27.2 six real navigation/result frames and separate iOS home; actual named XCUITest1/1, 526 exact frontend files before/after and cleanup, all24 navigation PNG hashes and pixel metrics plus separate home hash independently reproduced by pinned ZIP reviewer; same stage e60f10afcb9e23cfa10ac863773486d548614f9a82c3f82d5efe1bac2e3e35c0 and full reviewer receipt SHAe2ce03065804a7c1402d333fc27bb8bbdb82316dbb1121d074d27d4a0d6d543e. Compiled package policy claims consistent for all three debug builds; no physical hardware, screen reader, signed distribution, full WCAG or commercial clearance. See reports/native_compiled_package_policy_review.json. | Added same-run post-native CI aggregate gate (not yet hosted) binding exact API artifact names/IDs/digests, run/repository/head and pagination; rejects absent/mismatched compiled metadata receipts, wrong ZIP sizes/digests and cross-platform stage mismatch. Actual prior 40207 run GitHub listing and raw ZIPs independently reprocessed offline with identical 24 frame metrics, separate home hash and all three compiled receipt claims; exact PR merge checkout60145ec17704be8d3e8aaac07af38297612c8493 corroborated in all native logs. Five new unit methods; no change to audit state. See reports/product_hosted_native_cross_check.json. | Exact 3ecf hosted repeat run52313617841 web/lint/secret/Android/Windows passed, iOS iPhone Duo27.2 ACTUAL XCUITest failed missingVisibleElement(\"Run next step\") (exit65); compiled and home passed; partial two actual accepted navigation frames and separate home PNG independently verified, cleanup complete, failed ZIP18060350791 SHA b43d0c6b1aebf3adeb7e52c5c2e9c69e4e0125255776de891a218ff222db70f7. Actual prior root export independent Chromium layout reproduction: primary top802 at 382x678 and920.5 at 320x568, both below viewport. Moved main actions/progress before evidence-mode explanatory cards, preserving scope and logic; actual freshly built root/scoped both 4/4 (8 total) direct home-to-guided primary click without auto-scroll and first synthetic result, same measured geometry (382 top442;320 top480.5). Both full guided workflows at 390/1440 4/4, all10 steps and 3 negative controls, exact same redacted receipt ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44 as prior hosted baseline. Both exports preserve all323 historical public artifacts, production builds passed; 7 iOS harness tests (separate failing lookup diagnostic never pass), 5+5 artifact reviewer and 11 package-policy methods passed. New no-scroll iOS primary assertion and same-run aggregate job require actual hosted verification. Chromium layout is not native root-cause proof or device/financial/commercial certification. See reports/product_guided_ios_action_visibility.json. | P-market-terminal: responsive watchlist, receipt-time replay and local capture workflow plus shared narrow-screen privacy notice layout correction. See reports/product_market_terminal_replay.md; actual provider rights, usability, screen readers, physical devices and signed release remain open. | P-market-terminal hosted CI 52827134253: both web scopes 364 navigation, 20 workflows, 60 representative automated accessibility states, 38 keyboard regions, 6 Market Terminal journeys, 44px target and expanded 214px notice, exact archive import; Windows, Android and iOS debug builds passed, 24 frames plus iOS home same-run independent review byte-identical. Physical devices, manual accessibility, release signing, store/billing and real market data remain open. See reports/product_market_terminal_hosted_ci_52827134253.json.",
+      "milestone": "DOT-review-research + P-workflow + P-native-safe-area + P-hosted-safe-area + P-native-runtime + P-native-hosted-home + P-native-result-proof + P-android-navigation-pass + P-web-connection-recovery + P-native-picker-partial"
     },
     {
       "id": "Q299",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "milestone": "D2 + DOT-F17",
-      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved."
+      "milestone": "D2 + DOT-F17 + P-installed-wheel + P-hosted-install + P-cross-runtime-numeric-reconcile",
+      "remaining": "Local finance v1 input/output and receipt compatibility policy documented, legacy minimal input and additive optional output tested; cross-service version/deprecation enforcement remains. | Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json. | Hosted installed wheel gate independently passed all six same-runtime source-parity/pin tests with 589 exact source modules. Cross-host 5/6 result digests identical; option-chain difference unquantified. See reports/installed_finance_wheel_hosted_review.json. | Subsequent cross-host option-chain detailed reconciliation independently verified identical fitted prices/objective/constraints and ten derived IV/variance differences <=3.33e-16; prior digest difference retained. See reports/option_chain_cross_runtime_comparison.json."
     },
     {
       "id": "Q300",
       "priority": "P2",
       "audit_class": "V",
       "state": "partial_evidence_gate",
-      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved.",
-      "milestone": "DOT-F17"
+      "remaining": "Private installed-package CLI dispatches six distinct native finance models on pinned local input, preserves withheld fields, no automatic export; actual wheel installation, customer integration, privacy/rights and operational support remain unresolved. | P-installed-wheel actual disposable Linux Python 3.12.16 environment wheel install, all 589 source and installed module bytes exact, six synthetic finance console results source-equal and six incorrect pins rejected; eight exact CPU dependency subset versions recorded. Full dependency/platform install, customer integration, rights and operational review remain pending. See reports/installed_finance_wheel_review.json. | Hosted installed wheel gate independently passed all six same-runtime source-parity/pin tests with 589 exact source modules. Cross-host 5/6 result digests identical; option-chain difference unquantified. See reports/installed_finance_wheel_hosted_review.json. | Subsequent cross-host option-chain detailed reconciliation independently verified identical fitted prices/objective/constraints and ten derived IV/variance differences <=3.33e-16; prior digest difference retained. See reports/option_chain_cross_runtime_comparison.json.",
+      "milestone": "DOT-F17 + P-installed-wheel + P-hosted-install + P-cross-runtime-numeric-reconcile"
     },
     {
       "id": "Q301",
@@ -2407,8 +2410,8 @@
       "priority": "P0",
       "audit_class": "D",
       "state": "partial_evidence_gate",
-      "milestone": "A3 + DOT-F9",
-      "remaining": "Per-source rights declaration; permission and external review still required. | Primary provider terms decision matrix distinguishes research, commercial, upstream and derived-output conditions; no actual legal clearance or license grant."
+      "milestone": "A3 + DOT-F9 + B85",
+      "remaining": "Per-source rights declaration; permission and external review still required. | Primary provider terms decision matrix distinguishes research, commercial, upstream and derived-output conditions; no actual legal clearance or license grant. | B85 Actual official provider terms checked for USCF, Toyota, Macy’s, BNY identifier claims, JPX, NYSE, Fed, Treasury, CFTC and NY Fed. Current public USCF market-like point fixture moved to private pin; all commercial/raw/derived/model/identifier routes withheld pending review; no legal or source license grant. See reports/financial_documentary_source_routing_review.md."
     },
     {
       "id": "Q305",

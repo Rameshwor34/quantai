@@ -1,0 +1,81 @@
+{
+  "scope": "fictional_versioned_classification",
+  "versions": [
+    {
+      "version": "FICT-old",
+      "effective": 0,
+      "available": 1
+    },
+    {
+      "version": "FICT-new",
+      "effective": 20,
+      "available": 19
+    }
+  ],
+  "before_issue": 10,
+  "after_issue": 30,
+  "holdings": [
+    {
+      "asset": "x",
+      "opening_value_minor": 50
+    },
+    {
+      "asset": "y",
+      "opening_value_minor": 30
+    },
+    {
+      "asset": "z",
+      "opening_value_minor": 20
+    }
+  ],
+  "classifications": [
+    {
+      "asset": "x",
+      "version": "FICT-old",
+      "effective": 0,
+      "available": 1,
+      "country": "A",
+      "sector": "S1"
+    },
+    {
+      "asset": "y",
+      "version": "FICT-old",
+      "effective": 0,
+      "available": 1,
+      "country": "A",
+      "sector": "S2"
+    },
+    {
+      "asset": "z",
+      "version": "FICT-old",
+      "effective": 0,
+      "available": 1,
+      "country": "B",
+      "sector": "S2"
+    },
+    {
+      "asset": "x",
+      "version": "FICT-new",
+      "effective": 20,
+      "available": 21,
+      "country": "A",
+      "sector": "S2"
+    },
+    {
+      "asset": "y",
+      "version": "FICT-new",
+      "effective": 20,
+      "available": 30,
+      "country": "A",
+      "sector": "S1"
+    },
+    {
+      "asset": "z",
+      "version": "FICT-new",
+      "effective": 20,
+      "available": 21,
+      "country": "C",
+      "sector": "S2"
+    }
+  ]
+}

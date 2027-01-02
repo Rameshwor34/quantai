@@ -1,0 +1,109 @@
+{
+  "status": {
+    "code": 200
+  },
+  "errors": {
+    "validation": null
+  },
+  "params": {
+    "date": null,
+    "from": "2026-12-29",
+    "to": "2026-12-31",
+    "post_type": null,
+    "per_page": "31",
+    "page": "1",
+    "slug": null,
+    "q": null
+  },
+  "data": {
+    "payload": [
+      {
+        "date": "2026-12-29",
+        "published_on": "2026-12-29 00:01:02",
+        "modified_on": "2026-12-29 00:00:00",
+        "rates": [
+          {
+            "currency": {
+              "iso3": "USD",
+              "name": "Generated USD",
+              "unit": 1
+            },
+            "buy": "48.11",
+            "sell": "48.15"
+          },
+          {
+            "currency": {
+              "iso3": "INR",
+              "name": "Generated INR",
+              "unit": 100
+            },
+            "buy": "120.01",
+            "sell": "120.18"
+          },
+          {
+            "currency": {
+              "iso3": "JPY",
+              "name": "Generated JPY",
+              "unit": 10
+            },
+            "buy": "7.23",
+            "sell": "7.28"
+          },
+          {
+            "currency": {
+              "iso3": "KRW",
+              "name": "Generated KRW",
+              "unit": 100
+            },
+            "buy": "6.01",
+            "sell": "6.02"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "published_on": "2026-12-31 00:01:02",
+        "modified_on": "2026-12-31 00:00:00",
+        "rates": [
+          {
+            "currency": {
+              "iso3": "INR",
+              "name": "Generated INR",
+              "unit": 100
+            },
+            "buy": "120.09",
+            "sell": "120.20"
+          },
+          {
+            "currency": {
+              "iso3": "JPY",
+              "name": "Generated JPY",
+              "unit": 10
+            },
+            "buy": "7.24",
+            "sell": "7.29"
+          },
+          {
+            "currency": {
+              "iso3": "USD",
+              "name": "Generated USD",
+              "unit": 1
+            },
+            "buy": "49.11",
+            "sell": "49.19"
+          }
+        ]
+      }
+    ]
+  },
+  "pagination": {
+    "page": 1,
+    "pages": 1,
+    "per_page": 31,
+    "total": 2,
+    "links": {
+      "prev": null,
+      "next": null
+    }
+  }
+}

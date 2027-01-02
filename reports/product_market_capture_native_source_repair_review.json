@@ -1,0 +1,456 @@
+{
+  "schema": "quantai-market-terminal-hosted-web-native-source-repair-v1",
+  "precedingRun": 52822367453,
+  "precedingHead": "ad8eccb2cd26509b144288b574141bff394454f3",
+  "hostedWeb": {
+    "scoped": {
+      "zipId": 18269608472,
+      "zipSha256": "bc84e9480b1e9e25a3e38b9ba6d065b33dc8bf0ee64052fb279736bfe255934a",
+      "navigation": 182,
+      "workflow": 10,
+      "representativeAccessibility": 30,
+      "keyboardRegions": 19,
+      "marketTerminal": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/quantai/app/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "151.0.7922.34",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 123,
+              "bottom": 167,
+              "viewport": 568,
+              "scrollY": 304,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 427,
+              "bottom": 471,
+              "height": 44,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 198
+            },
+            "expandedNoticeEntryGeometry": {
+              "top": 443,
+              "bottom": 487,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true
+            },
+            "eventTable": {
+              "clientWidth": 228,
+              "scrollWidth": 430,
+              "scrollLeft": 2
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 377,
+              "bottom": 421,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 377,
+              "bottom": 421,
+              "height": 44,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "eventTable": {
+              "clientWidth": 298,
+              "scrollWidth": 430,
+              "scrollLeft": 2
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 9
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 285.5,
+              "bottom": 329.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 285.5,
+              "bottom": 329.5,
+              "height": 44,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "eventTable": {
+              "clientWidth": 680,
+              "scrollWidth": 680,
+              "scrollLeft": 0
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 43
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "root": {
+      "zipId": 18270088801,
+      "zipSha256": "95c4c7a57f849b112e970a355200755d7877363132d1a8e34cb4ed141619906f",
+      "navigation": 182,
+      "workflow": 10,
+      "representativeAccessibility": 30,
+      "keyboardRegions": 19,
+      "marketTerminal": {
+        "schema": "quantai-market-terminal-browser-v1",
+        "base": "/",
+        "scope": "Local generated/fictional data only; no live feed, provider, transaction or device claim.",
+        "chromium": "151.0.7922.34",
+        "checks": [
+          {
+            "width": 320,
+            "height": 568,
+            "passed": true,
+            "entryGeometry": {
+              "top": 123,
+              "bottom": 167,
+              "viewport": 568,
+              "scrollY": 304,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 427,
+              "bottom": 471,
+              "height": 44,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 198
+            },
+            "expandedNoticeEntryGeometry": {
+              "top": 443,
+              "bottom": 487,
+              "viewport": 568,
+              "scrollY": 0,
+              "hit": true
+            },
+            "eventTable": {
+              "clientWidth": 228,
+              "scrollWidth": 430,
+              "scrollLeft": 2
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 8
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "passed": true,
+            "entryGeometry": {
+              "top": 377,
+              "bottom": 421,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 377,
+              "bottom": 421,
+              "height": 44,
+              "viewport": 844,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 166
+            },
+            "eventTable": {
+              "clientWidth": 298,
+              "scrollWidth": 430,
+              "scrollLeft": 2
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 9
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "passed": true,
+            "entryGeometry": {
+              "top": 285.5,
+              "bottom": 329.5,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true
+            },
+            "directEntryGeometry": {
+              "top": 285.5,
+              "bottom": 329.5,
+              "height": 44,
+              "viewport": 960,
+              "scrollY": 0,
+              "hit": true,
+              "workspaceHeight": 82
+            },
+            "eventTable": {
+              "clientWidth": 680,
+              "scrollWidth": 680,
+              "scrollLeft": 0
+            },
+            "loadedAccessibility": {
+              "violations": [],
+              "incomplete": [
+                {
+                  "id": "color-contrast",
+                  "count": 43
+                }
+              ]
+            },
+            "archivedCaptureImport": {
+              "sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rootExportZipSha256": "230119149a685d9d5585b542d35e6703cf92051105f3366b9d97a19a045fd539",
+  "sourcePreviewReceiptSha256": "97fa0cb3dd01a86c9cf131e71566a73336db0ce77895721b633ee777ecee745a",
+  "localSourcePreview": {
+    "schema": "quantai-native-source-preflight-v1",
+    "scope": "Generated source-only preview; not compiled, signed, installed, or device-tested; no store or payment activation.",
+    "stage": {
+      "sha256": "19fab251aae24478097d6bc656b13ca98745bc9226277ba25f33f43c58e1b7d9",
+      "file_count": 529,
+      "bytes": 16487612
+    },
+    "tool_versions": {
+      "@capacitor/core": "9.2.1",
+      "@capacitor/cli": "9.2.1",
+      "@capacitor/android": "9.2.1",
+      "@capacitor/ios": "9.2.1",
+      "@tauri-apps/cli": "2.13.1"
+    },
+    "android": {
+      "platform": "android",
+      "source_files": 529,
+      "source_bytes": 16487612,
+      "stage_sha256": "19fab251aae24478097d6bc656b13ca98745bc9226277ba25f33f43c58e1b7d9",
+      "exact_payload": true,
+      "extra": [
+        "cordova.js",
+        "cordova_plugins.js"
+      ],
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "backup": false,
+      "cleartext": false,
+      "google_services": false,
+      "host_source_sha256": {
+        "MainActivity.java": "37a558a461bf8018f1d35920c7016acc33809dae87b3060b941b51927e810d47",
+        "LocalHistoryPolicy.java": "f8b513dfd9042ba8dcb1af4fa04ed87dc4b3024088fe7333653ce6241b94ec7d"
+      },
+      "background_color": "#05090c",
+      "min_sdk": 26,
+      "compile_sdk": 37,
+      "target_sdk": 37,
+      "gradle": "9.8.2",
+      "gradle_wrapper_sha256": "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98",
+      "gradle_distribution_sha256": "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf",
+      "splash": {
+        "count": 11,
+        "assets": [
+          {
+            "file": "android/app/src/main/res/drawable/splash.png",
+            "width": 480,
+            "height": 320,
+            "sha256": "4f0449ac59d7e41c1942d2d9545a66d44b38da46377c285697aad3c5447f986d"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-land-hdpi/splash.png",
+            "width": 800,
+            "height": 480,
+            "sha256": "fd3f4d9af28502191eba28dcdd4becd2041fccdae5d14eb3cfbb3ae5e56b2c07"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-land-mdpi/splash.png",
+            "width": 480,
+            "height": 320,
+            "sha256": "4f0449ac59d7e41c1942d2d9545a66d44b38da46377c285697aad3c5447f986d"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-land-xhdpi/splash.png",
+            "width": 1280,
+            "height": 720,
+            "sha256": "f5abb81273405236d4cff267ef7484472258801f97a0e4f607a11bf86a803425"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-land-xxhdpi/splash.png",
+            "width": 1600,
+            "height": 960,
+            "sha256": "3eb6de88d8e620c3241717ffb2b51851a0a8ebd1610da572e0eae5b00f4d0459"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-land-xxxhdpi/splash.png",
+            "width": 1920,
+            "height": 1280,
+            "sha256": "db176a7e6949b3b316839c6de6611e363194423fac53eb78c92eae33681fb4d6"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-port-hdpi/splash.png",
+            "width": 480,
+            "height": 800,
+            "sha256": "30ee2354d31083f10df7c4e78142f50e5bb6eaa2edf7f1639e2f4deac0a18c92"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-port-mdpi/splash.png",
+            "width": 320,
+            "height": 480,
+            "sha256": "44a54c57bab388a26785f7497821394a9524b84464d1c5820d171dc500739157"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-port-xhdpi/splash.png",
+            "width": 720,
+            "height": 1280,
+            "sha256": "b71f2be89528fbbc5ed3dcaa0254cb6c5f52220918f0cbf41e6bc61cfa7e0ff7"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-port-xxhdpi/splash.png",
+            "width": 960,
+            "height": 1600,
+            "sha256": "581f8247ef3e3a2a47fadde1a7565e6128f49648dff08c494911fbfe52f87dff"
+          },
+          {
+            "file": "android/app/src/main/res/drawable-port-xxxhdpi/splash.png",
+            "width": 1280,
+            "height": 1920,
+            "sha256": "84c8bc093cb131616daffd1dc22597b81fad2e785bc259d43d1bf15d7b3056ba"
+          }
+        ]
+      }
+    },
+    "ios": {
+      "platform": "ios",
+      "source_files": 529,
+      "source_bytes": 16487612,
+      "stage_sha256": "19fab251aae24478097d6bc656b13ca98745bc9226277ba25f33f43c58e1b7d9",
+      "exact_payload": true,
+      "extra": [
+        "cordova.js",
+        "cordova_plugins.js"
+      ],
+      "usage_description_permissions": 0,
+      "splash": {
+        "count": 3,
+        "assets": [
+          {
+            "file": "ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-1.png",
+            "width": 2732,
+            "height": 2732,
+            "sha256": "5dcd7d1bfd9d40d8136eec18039e6dbbc0484f0c793d2e9be34179889e8d4670"
+          },
+          {
+            "file": "ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-2.png",
+            "width": 2732,
+            "height": 2732,
+            "sha256": "5dcd7d1bfd9d40d8136eec18039e6dbbc0484f0c793d2e9be34179889e8d4670"
+          },
+          {
+            "file": "ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732.png",
+            "width": 2732,
+            "height": 2732,
+            "sha256": "5dcd7d1bfd9d40d8136eec18039e6dbbc0484f0c793d2e9be34179889e8d4670"
+          }
+        ]
+      }
+    },
+    "desktop": {
+      "official_config_schema_validated": true,
+      "root_frontend": "../web",
+      "bridge_permissions": [],
+      "bundle_active": false,
+      "tauri_rust_crate_version": "2.13.1",
+      "rust_target_version": "1.92",
+      "cargo_lock_sha256": "2f6a2113249447bf9cca17a809ea1ce96283acc6a105c2cb15b5c635619da437",
+      "compiled": false
+    },
+    "unverified": [
+      "Android SDK build and WebView routing",
+      "iOS Xcode build, WKWebView and signing",
+      "desktop native WebView build and locked dependency audit",
+      "native device file picker, local data, offline/refresh, accessibility and security tests",
+      "commercial rights, privacy/store review, billing and subscriptions"
+    ]
+  }
+}

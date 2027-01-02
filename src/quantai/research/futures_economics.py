@@ -150,8 +150,15 @@ def futures_report(payload):
         adds_exposure = any(
             (next_pos[k] * positions[k] < 0 or abs(next_pos[k]) > abs(positions[k])) for k in trades
         )
+        # Pre-trade collateral is the already-marked opening model ledger,
+        # less all stipulated fees. An incoming leg's favorable execution-to-
+        # settlement difference is not pre-posted capital. Require both
+        # pre-trade and post-batch sufficiency, preserving the existing
+        # post-batch reason when both fail. Never cap margin at notional.
         if trades and adds_exposure and proposed_equity < proposed_initial:
             reason.append("insufficient modeled initial margin for adding exposure")
+        elif trades and adds_exposure and equity_before_trades - fees < proposed_initial:
+            reason.append("insufficient pre-trade modeled initial margin for adding exposure")
         if trades and not adds_exposure and proposed_equity < 0:
             reason.append("modeled reduction would exhaust collateral")
         if reason:

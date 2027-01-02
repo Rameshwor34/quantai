@@ -101,8 +101,17 @@ def utc_now() -> str:
 
 def allowed_endpoint(method: str, url: str, params, payload) -> bool:
     """Independently fence transport to the free market feed and paper endpoints."""
-    u=urlsplit(url)
-    if u.scheme!="https" or u.username or u.password or u.port is not None or u.query or u.fragment:
+    if type(url) is not str or type(method) is not str or not url.isascii() or not url.isprintable():
+        return False
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError:
+        return False
+    # Reject normalization (leading spaces, empty query/fragment delimiters,
+    # or control characters) rather than relying on transport URL rewriting.
+    if (u.scheme != "https" or u.username or u.password or port is not None
+            or url != f"https://{u.netloc}{u.path}" or u.query or u.fragment):
         return False
     if u.netloc=="data.alpaca.markets":
         m=re.fullmatch(r"/v2/stocks/([A-Z][A-Z0-9.]{0,15})/quotes/latest",u.path)
@@ -121,7 +130,11 @@ def allowed_endpoint(method: str, url: str, params, payload) -> bool:
     if method=="POST" and u.path=="/v2/orders" and params is None and type(payload) is dict:
         if set(payload)!={"client_order_id","symbol","qty","side","type","time_in_force","limit_price","extended_hours"}:
             return False
-        if (payload["side"],payload["type"],payload["time_in_force"],payload["extended_hours"])!=("buy","limit","day",False):
+        if ((payload["side"], payload["type"], payload["time_in_force"]) != ("buy", "limit", "day")
+                or payload["extended_hours"] is not False
+                or type(payload["qty"]) is not str or not re.fullmatch(r"[1-9][0-9]{0,2}", payload["qty"])
+                or type(payload["limit_price"]) is not str
+                or not re.fullmatch(r"(?:0|[1-9][0-9]{0,11})\.[0-9]{2}", payload["limit_price"])):
             return False
         try:
             token(payload["client_order_id"])

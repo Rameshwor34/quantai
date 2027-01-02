@@ -1,0 +1,22 @@
+{
+  "scope": "fictional_long_intrabar_outcome",
+  "decision_at": 9,
+  "bar_start": 10,
+  "bar_end": 20,
+  "bar_available_at": 21,
+  "evaluation_at": 22,
+  "bar": {
+    "open_minor": 100,
+    "high_minor": 112,
+    "low_minor": 88,
+    "close_minor": 104
+  },
+  "position": {
+    "basis_minor_per_unit": 100,
+    "quantity": 10,
+    "stop_minor": 95,
+    "target_minor": 110,
+    "exit_fee_minor_per_unit": 1
+  },
+  "event_tape": null
+}

@@ -1,0 +1,640 @@
+{
+  "schema": "quantai-safe-area-geometry-review-v1",
+  "scope": "Real Chromium layout of static root export with deliberately injected synthetic safe-area values. It does not measure OS cutouts or prove repaired native simulator UI.",
+  "initial_root_production_build": "Compiled and type-checked, 46/46 static pages generated; 323 public data artifacts byte-identical.",
+  "prior_attempts": [
+    {
+      "sha256": "568435d6257eac88ec926f1b691486758e5954248d0d691b543c22231ed8cc03",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "records": [
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 390,
+            "height": 844,
+            "insets": {
+              "top": 62,
+              "right": 0,
+              "bottom": 34,
+              "left": 0
+            },
+            "issues": [
+              "safe-area-exception: Page.wait_for_function: Timeout 30000ms exceeded."
+            ]
+          },
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 844,
+            "height": 390,
+            "insets": {
+              "top": 0,
+              "right": 44,
+              "bottom": 21,
+              "left": 44
+            },
+            "header_controls": [
+              {
+                "x": 665.640625,
+                "y": 9,
+                "width": 110.359375,
+                "height": 38
+              },
+              {
+                "x": 68,
+                "y": 14,
+                "width": 166,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 44,
+              "y": 85.5,
+              "width": 756,
+              "height": 282.5
+            },
+            "footer": {
+              "x": 44,
+              "y": 3994.4375,
+              "width": 756,
+              "height": 76.75
+            },
+            "issues": [
+              "footer-under-bottom-inset"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "ae06f2432d212f2a17e6172454d9690b90164644172e0a6af1bd1dd51b5d1a3f",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "records": [
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 390,
+            "height": 844,
+            "insets": {
+              "top": 62,
+              "right": 0,
+              "bottom": 34,
+              "left": 0
+            },
+            "header_measurement": {
+              "measured": 86.5,
+              "actual": 148.5
+            },
+            "header_controls": [
+              {
+                "x": 263.640625,
+                "y": 71,
+                "width": 110.359375,
+                "height": 38
+              },
+              {
+                "x": 16,
+                "y": 76,
+                "width": 166,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 0,
+              "y": 147.5,
+              "width": 390,
+              "height": 723.5
+            },
+            "footer_scroll": {
+              "y": 8107,
+              "max": 8107
+            },
+            "footer": {
+              "x": 0,
+              "y": 671.0625,
+              "width": 390,
+              "height": 139.125
+            },
+            "issues": [
+              "header-measurement-not-reconciled",
+              "directory-outside-safe-viewport"
+            ]
+          },
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 844,
+            "height": 390,
+            "insets": {
+              "top": 0,
+              "right": 44,
+              "bottom": 21,
+              "left": 44
+            },
+            "header_measurement": {
+              "measured": 86.5,
+              "actual": 86.5
+            },
+            "header_controls": [
+              {
+                "x": 665.640625,
+                "y": 9,
+                "width": 110.359375,
+                "height": 38
+              },
+              {
+                "x": 68,
+                "y": 14,
+                "width": 166,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 44,
+              "y": 85.5,
+              "width": 756,
+              "height": 282.5
+            },
+            "footer_scroll": {
+              "y": 6462,
+              "max": 6462
+            },
+            "footer": {
+              "x": 44,
+              "y": 292.4375,
+              "width": 756,
+              "height": 76.75
+            },
+            "issues": []
+          }
+        ]
+      }
+    }
+  ],
+  "direct_browser_observation": {
+    "width": 390,
+    "synthetic_inset_top": 62,
+    "header_height": 148.5,
+    "browse_tools_y": 71,
+    "scope": "Independent one-page browser diagnostic; not a route matrix."
+  },
+  "correction": "Store measured content/border height only; add live safe top directly in CSS, so updated inset does not rely on ResizeObserver. Observe both header and inner content. Rerun exact corrected static export.",
+  "intermediate_aborted_attempt": "Numeric polling retry recorded portrait measurement timeout and was stopped during the second viewport; no completed receipt. The direct polling diagnostic retained the subsequent actual stale measurement and overflowing directory.",
+  "hosted_candidate_a45e1d4": {
+    "revision": "a45e1d4af640b648d15e4ce719fb79f2d4641d0b",
+    "run_id": 52237817347,
+    "job_id": 161540127096,
+    "artifact_id": 18027545858,
+    "zip_sha256": "fd69168fcb8f99a7f8ec9b1bafc61ee31f2b7fffea419e3ef585deef6a656c0c",
+    "navigation_receipt_sha256": "eb23c8097b6189287a87766f2aa3dfbb3611788c26b0f2d070c4b5c6dbd9e7e1",
+    "base": "/quantai/app/",
+    "chromium": "151.0.7922.34",
+    "total_checks": 134,
+    "passed_checks": 132,
+    "safe_area_checks": [
+      {
+        "mode": "synthetic-safe-area-geometry",
+        "width": 390,
+        "height": 844,
+        "insets": {
+          "top": 62,
+          "right": 0,
+          "bottom": 34,
+          "left": 0
+        },
+        "header_measurement": {
+          "measured": 169,
+          "actual": 169
+        },
+        "header_controls": [
+          {
+            "x": 258.765625,
+            "y": 71,
+            "width": 115.234375,
+            "height": 38
+          },
+          {
+            "x": 16,
+            "y": 76,
+            "width": 172.953125,
+            "height": 28
+          }
+        ],
+        "directory": {
+          "x": 0,
+          "y": 168,
+          "width": 390,
+          "height": 641
+        },
+        "footer_scroll": {
+          "y": 8309,
+          "max": 8309
+        },
+        "footer": {
+          "x": 0,
+          "y": 671.0625,
+          "width": 390,
+          "height": 139.125
+        },
+        "issues": []
+      },
+      {
+        "mode": "synthetic-safe-area-geometry",
+        "width": 844,
+        "height": 390,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "header_measurement": {
+          "measured": 86.5,
+          "actual": 86.5
+        },
+        "header_controls": [
+          {
+            "x": 660.765625,
+            "y": 9,
+            "width": 115.234375,
+            "height": 38
+          },
+          {
+            "x": 68,
+            "y": 14,
+            "width": 172.953125,
+            "height": 28
+          }
+        ],
+        "directory": {
+          "x": 44,
+          "y": 85.5,
+          "width": 756,
+          "height": 282.5
+        },
+        "footer_scroll": {
+          "y": 6478,
+          "max": 6478
+        },
+        "footer": {
+          "x": 44,
+          "y": 292.4375,
+          "width": 756,
+          "height": 76.75
+        },
+        "issues": []
+      }
+    ],
+    "failed_checks": [
+      {
+        "mode": "home-action-and-reload",
+        "route": "/source-preflight/",
+        "width": 390,
+        "transitionSamples": [],
+        "delayedRequests": [],
+        "issues": [
+          "landing-exception: Page.evaluate: 'Request' object has no attribute 'append'"
+        ]
+      },
+      {
+        "mode": "home-action-and-reload",
+        "route": "/source-preflight/",
+        "width": 1440,
+        "transitionSamples": [],
+        "delayedRequests": [],
+        "issues": [
+          "landing-exception: Page.evaluate: 'Request' object has no attribute 'append'"
+        ]
+      }
+    ],
+    "scope": "Hosted Pages export, both injected geometries passed and activated Project Launcher. Two unrelated delayed source-preflight landing harness failures caused overall web-build failure and native matrix skip. No native render/release confirmation.",
+    "repair": "Playwright 1.62 callback mapper passes Route and Request when two positional parameters are present, including a default. A closure factory with one positional parameter and isolated recording list replaces the incorrect callback. Pinned mapper regression passed locally; actual corrected browser run pending."
+  },
+  "hosted_corrected_browser_71efd46": {
+    "revision": "71efd46a4224b3eaa0d999bfce138a96d1b93b13",
+    "run_id": 52243150608,
+    "job_id": 161557042376,
+    "scope": "Independent official hosted Chromium on both static exports; actual menu and local synthetic workflows, injected cutouts only. Four delayed source-preflight checks received real index.txt requests; no blank transition sample. Native runtime separate.",
+    "browser_receipts": [
+      {
+        "artifact_id": 18029152185,
+        "zip_sha256": "d6864a4f229f057f55ad6af712f7b4f576c67726253b2e380518dfe97159b460",
+        "base": "/quantai/app/",
+        "navigation_receipt_sha256": "028b7bff64f6fa9c6d952975299ba21d990d03c7a1361df12d4c562387aa074c",
+        "workflow_receipt_sha256": "6e041032cb4fd17e38b54ac27c9dbe7008f4458364b38844c2bcdc9f787f9e6f",
+        "navigation_checks": 134,
+        "workflow_checks": 8,
+        "chromium": "151.0.7922.34",
+        "safe_area_checks": [
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 390,
+            "height": 844,
+            "insets": {
+              "top": 62,
+              "right": 0,
+              "bottom": 34,
+              "left": 0
+            },
+            "header_measurement": {
+              "measured": 169,
+              "actual": 169
+            },
+            "header_controls": [
+              {
+                "x": 258.765625,
+                "y": 71,
+                "width": 115.234375,
+                "height": 38
+              },
+              {
+                "x": 16,
+                "y": 76,
+                "width": 172.953125,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 0,
+              "y": 168,
+              "width": 390,
+              "height": 641
+            },
+            "footer_scroll": {
+              "y": 8309,
+              "max": 8309
+            },
+            "footer": {
+              "x": 0,
+              "y": 671.0625,
+              "width": 390,
+              "height": 139.125
+            },
+            "issues": []
+          },
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 844,
+            "height": 390,
+            "insets": {
+              "top": 0,
+              "right": 44,
+              "bottom": 21,
+              "left": 44
+            },
+            "header_measurement": {
+              "measured": 86.5,
+              "actual": 86.5
+            },
+            "header_controls": [
+              {
+                "x": 660.765625,
+                "y": 9,
+                "width": 115.234375,
+                "height": 38
+              },
+              {
+                "x": 68,
+                "y": 14,
+                "width": 172.953125,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 44,
+              "y": 85.5,
+              "width": 756,
+              "height": 282.5
+            },
+            "footer_scroll": {
+              "y": 6478,
+              "max": 6478
+            },
+            "footer": {
+              "x": 44,
+              "y": 292.4375,
+              "width": 756,
+              "height": 76.75
+            },
+            "issues": []
+          }
+        ],
+        "delayed_source_preflight_checks": [
+          {
+            "mode": "home-action-and-reload",
+            "route": "/source-preflight/",
+            "width": 390,
+            "transitionSamples": [
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              }
+            ],
+            "delayedRequests": [
+              "/quantai/app/source-preflight/index.txt"
+            ],
+            "issues": []
+          },
+          {
+            "mode": "home-action-and-reload",
+            "route": "/source-preflight/",
+            "width": 1440,
+            "transitionSamples": [
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              }
+            ],
+            "delayedRequests": [
+              "/quantai/app/source-preflight/index.txt"
+            ],
+            "issues": []
+          }
+        ]
+      },
+      {
+        "artifact_id": 18027469486,
+        "zip_sha256": "d3063e1690f6ac968da4dff63b821da6cc2941a7c043ea084d5c8df8e349e18d",
+        "base": "/",
+        "navigation_receipt_sha256": "1c8d7da949416fc38e1a4dc839e0a1716d251ebef0d86ce70ef88864cd8d8d3c",
+        "workflow_receipt_sha256": "c2bf74f5e337f4efba70e20d66eb030d2ecd09aaa858e4b08ab32c5bd043ce73",
+        "navigation_checks": 134,
+        "workflow_checks": 8,
+        "chromium": "151.0.7922.34",
+        "safe_area_checks": [
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 390,
+            "height": 844,
+            "insets": {
+              "top": 62,
+              "right": 0,
+              "bottom": 34,
+              "left": 0
+            },
+            "header_measurement": {
+              "measured": 169,
+              "actual": 169
+            },
+            "header_controls": [
+              {
+                "x": 258.765625,
+                "y": 71,
+                "width": 115.234375,
+                "height": 38
+              },
+              {
+                "x": 16,
+                "y": 76,
+                "width": 172.953125,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 0,
+              "y": 168,
+              "width": 390,
+              "height": 641
+            },
+            "footer_scroll": {
+              "y": 8309,
+              "max": 8309
+            },
+            "footer": {
+              "x": 0,
+              "y": 671.0625,
+              "width": 390,
+              "height": 139.125
+            },
+            "issues": []
+          },
+          {
+            "mode": "synthetic-safe-area-geometry",
+            "width": 844,
+            "height": 390,
+            "insets": {
+              "top": 0,
+              "right": 44,
+              "bottom": 21,
+              "left": 44
+            },
+            "header_measurement": {
+              "measured": 86.5,
+              "actual": 86.5
+            },
+            "header_controls": [
+              {
+                "x": 660.765625,
+                "y": 9,
+                "width": 115.234375,
+                "height": 38
+              },
+              {
+                "x": 68,
+                "y": 14,
+                "width": 172.953125,
+                "height": 28
+              }
+            ],
+            "directory": {
+              "x": 44,
+              "y": 85.5,
+              "width": 756,
+              "height": 282.5
+            },
+            "footer_scroll": {
+              "y": 6478,
+              "max": 6478
+            },
+            "footer": {
+              "x": 44,
+              "y": 292.4375,
+              "width": 756,
+              "height": 76.75
+            },
+            "issues": []
+          }
+        ],
+        "delayed_source_preflight_checks": [
+          {
+            "mode": "home-action-and-reload",
+            "route": "/source-preflight/",
+            "width": 390,
+            "transitionSamples": [
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              }
+            ],
+            "delayedRequests": [
+              "/source-preflight/index.txt"
+            ],
+            "issues": []
+          },
+          {
+            "mode": "home-action-and-reload",
+            "route": "/source-preflight/",
+            "width": 1440,
+            "transitionSamples": [
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              },
+              {
+                "text": 21942,
+                "state": "content"
+              }
+            ],
+            "delayedRequests": [
+              "/source-preflight/index.txt"
+            ],
+            "issues": []
+          }
+        ]
+      }
+    ],
+    "source_preview": {
+      "artifact_id": 18029590748,
+      "zip_sha256": "b51f7bffc95f4ab17375ba8d1e6d86a6e47be781a7abf821208b3e18ad7653a7",
+      "receipt_sha256": "b43838937661a430084ec4389e07a7c52d985e15c5f04285829f10d401b51931",
+      "stage": {
+        "sha256": "4f56cf824ad18d4db9b240381b9e42ce433f6a21096e9c494e602e62fd1c4ef5",
+        "file_count": 525,
+        "bytes": 16329778
+      },
+      "mobile_exact_payload": true,
+      "scope": "Generated source-only preview; not compiled, signed, installed, or device-tested; no store or payment activation."
+    },
+    "public_data_snapshot_sha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418"
+  }
+}

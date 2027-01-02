@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from quantai.multicurrency.model import sha, strict_json
-from quantai.research.inflation_linked_economics import linker_report
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from quantai.multicurrency.model import sha, strict_json  # noqa: E402
+from quantai.research.inflation_linked_economics import linker_report  # noqa: E402
 
 
 def main(argv=None):

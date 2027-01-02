@@ -1,0 +1,152 @@
+{
+  "backend": {
+    "numpy": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      }
+    },
+    "scipy": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.31.dev"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.31.dev"
+      }
+    }
+  },
+  "fixture_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+  "native_report_sha256": "859a299c1d35ca58301f5c9d82c4562088ded031541d594f80780aa604d8a8dc",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "synthetic_report": {
+    "constraint_residual": {
+      "bid_ask_and_bounds": 0.0,
+      "matrix": 0.0,
+      "same_moneyness_calendar": 0.0,
+      "strike_convexity": 0.0,
+      "strike_slope": 0.0
+    },
+    "constraints_count": 27,
+    "currency": "USD",
+    "fitted_points": [
+      {
+        "annual_implied_volatility": 0.2696956196047393,
+        "expiry": "2027-07-01",
+        "forward_moneyness": 0.8,
+        "implied_total_variance": 0.0360689496694552,
+        "model_call_native": 21.0,
+        "modeled_strike": 80.0,
+        "native_ask": 21.5,
+        "native_bid": 20.5,
+        "normalized_ask": 0.215,
+        "normalized_bid": 0.205,
+        "normalized_feasible_call": 0.21,
+        "normalized_midpoint": 0.21,
+        "normalized_midpoint_adjustment": 0.0,
+        "quote_age_seconds": 10.0,
+        "stipulated_discounted_forward": 100.0
+      },
+      {
+        "annual_implied_volatility": 0.32104335295048114,
+        "expiry": "2027-07-01",
+        "forward_moneyness": 1.0,
+        "implied_total_variance": 0.051110846684212015,
+        "model_call_native": 9.0,
+        "modeled_strike": 100.0,
+        "native_ask": 11.0,
+        "native_bid": 9.0,
+        "normalized_ask": 0.11,
+        "normalized_bid": 0.09,
+        "normalized_feasible_call": 0.09,
+        "normalized_midpoint": 0.1,
+        "normalized_midpoint_adjustment": -0.010000000000000009,
+        "quote_age_seconds": 10.0,
+        "stipulated_discounted_forward": 100.0
+      },
+      {
+        "annual_implied_volatility": 0.2766438728868085,
+        "expiry": "2027-07-01",
+        "forward_moneyness": 1.2,
+        "implied_total_variance": 0.03795140182315641,
+        "model_call_native": 2.0,
+        "modeled_strike": 120.0,
+        "native_ask": 2.5,
+        "native_bid": 1.5,
+        "normalized_ask": 0.025,
+        "normalized_bid": 0.015,
+        "normalized_feasible_call": 0.02,
+        "normalized_midpoint": 0.02,
+        "normalized_midpoint_adjustment": 0.0,
+        "quote_age_seconds": 10.0,
+        "stipulated_discounted_forward": 100.0
+      },
+      {
+        "annual_implied_volatility": 0.27963794032376266,
+        "expiry": "2028-01-01",
+        "forward_moneyness": 0.8,
+        "implied_total_variance": 0.07819737766851624,
+        "model_call_native": 23.0,
+        "modeled_strike": 80.0,
+        "native_ask": 24.0,
+        "native_bid": 22.0,
+        "normalized_ask": 0.24,
+        "normalized_bid": 0.22,
+        "normalized_feasible_call": 0.22999999999999998,
+        "normalized_midpoint": 0.22999999999999998,
+        "normalized_midpoint_adjustment": 0.0,
+        "quote_age_seconds": 10.0,
+        "stipulated_discounted_forward": 100.0
+      },
+      {
+        "annual_implied_volatility": 0.22607708128913023,
+        "expiry": "2028-01-01",
+        "forward_moneyness": 1.0,
+        "implied_total_variance": 0.051110846684212,
+        "model_call_native": 9.0,
+        "modeled_strike": 100.0,
+        "native_ask": 10.0,
+        "native_bid": 8.0,
+        "normalized_ask": 0.1,
+        "normalized_bid": 0.08,
+        "normalized_feasible_call": 0.09,
+        "normalized_midpoint": 0.09,
+        "normalized_midpoint_adjustment": 0.0,
+        "quote_age_seconds": 10.0,
+        "stipulated_discounted_forward": 100.0
+      },
+      {
+        "annual_implied_volatility": 0.25877210641122983,
+        "expiry": "2028-01-01",
+        "forward_moneyness": 1.2,
+        "implied_total_variance": 0.06696300305650485,
+        "model_call_native": 4.0,
+        "modeled_strike": 120.0,
+        "native_ask": 5.0,
+        "native_bid": 3.0,
+        "normalized_ask": 0.05,
+        "normalized_bid": 0.03,
+        "normalized_feasible_call": 0.04,
+        "normalized_midpoint": 0.04,
+        "normalized_midpoint_adjustment": 0.0,
+        "quote_age_seconds": 10.0,
+        "stipulated_discounted_forward": 100.0
+      }
+    ],
+    "grid_size": 6,
+    "nonuniqueness_notice": "L1 midpoint distance can have multiple optima; no unique fit or extrapolation claimed",
+    "schema": "quantai-option-chain-report-v1",
+    "scope": "stipulated finite-grid European call model; deterministic carry; no continuous fitted or executable surface",
+    "status": "conditional_finite_grid_feasible",
+    "sum_absolute_normalized_midpoint_adjustments": 0.010000000000000009,
+    "underlying": "MODEL-CHAIN",
+    "valuation_at": "2027-01-01T12:00:10Z",
+    "withheld_quotes": []
+  }
+}

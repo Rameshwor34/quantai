@@ -1,0 +1,97 @@
+{
+  "schema": "quantai-fixed-option-cross-runtime-v1",
+  "fixture_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+  "local_native_report_sha256": "859a299c1d35ca58301f5c9d82c4562088ded031541d594f80780aa604d8a8dc",
+  "hosted_native_report_sha256": "4fad2f51dcba708f2e02b7abb5223640e77769fa06a5082aa9af4363c39314de",
+  "exact_native_bytes_match": false,
+  "differences": [
+    {
+      "field": "fitted_points.0.annual_implied_volatility",
+      "local": 0.2696956196047393,
+      "hosted": 0.269695619604739,
+      "absolute_difference": 3.3306690738754696e-16
+    },
+    {
+      "field": "fitted_points.0.implied_total_variance",
+      "local": 0.0360689496694552,
+      "hosted": 0.03606894966945511,
+      "absolute_difference": 9.020562075079397e-17
+    },
+    {
+      "field": "fitted_points.1.annual_implied_volatility",
+      "local": 0.32104335295048114,
+      "hosted": 0.32104335295048103,
+      "absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "field": "fitted_points.1.implied_total_variance",
+      "local": 0.051110846684212015,
+      "hosted": 0.05111084668421198,
+      "absolute_difference": 3.469446951953614e-17
+    },
+    {
+      "field": "fitted_points.2.annual_implied_volatility",
+      "local": 0.2766438728868085,
+      "hosted": 0.2766438728868086,
+      "absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "field": "fitted_points.2.implied_total_variance",
+      "local": 0.03795140182315641,
+      "hosted": 0.03795140182315644,
+      "absolute_difference": 3.469446951953614e-17
+    },
+    {
+      "field": "fitted_points.4.annual_implied_volatility",
+      "local": 0.22607708128913023,
+      "hosted": 0.22607708128913018,
+      "absolute_difference": 5.551115123125783e-17
+    },
+    {
+      "field": "fitted_points.4.implied_total_variance",
+      "local": 0.051110846684212,
+      "hosted": 0.05111084668421197,
+      "absolute_difference": 2.7755575615628914e-17
+    },
+    {
+      "field": "fitted_points.5.annual_implied_volatility",
+      "local": 0.25877210641122983,
+      "hosted": 0.2587721064112297,
+      "absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "field": "fitted_points.5.implied_total_variance",
+      "local": 0.06696300305650485,
+      "hosted": 0.0669630030565048,
+      "absolute_difference": 5.551115123125783e-17
+    }
+  ],
+  "max_absolute_difference": 3.3306690738754696e-16,
+  "diagnostic_iv_variance_delta_limit": 1e-12,
+  "independent_price_residual_limit": 1e-10,
+  "local_economics": {
+    "point_count": 6,
+    "decimal_digits": 80,
+    "mpmath_version": "1.3.0",
+    "max_grid_constraint_residual": 3.3306690738754695e-18,
+    "max_iv_price_reproduction_error": 3.4122537175340196e-17,
+    "max_total_variance_reproduction_error": 4.814329454743122e-18,
+    "max_source_and_scaled_price_field_error": 4.440892098500626e-15,
+    "sum_absolute_midpoint_adjustments": 0.010000000000000033,
+    "objective_reproduction_error": 2.456368441983159e-17
+  },
+  "hosted_economics": {
+    "point_count": 6,
+    "decimal_digits": 80,
+    "mpmath_version": "1.3.0",
+    "max_grid_constraint_residual": 3.3306690738754695e-18,
+    "max_iv_price_reproduction_error": 5.440515267611077e-17,
+    "max_total_variance_reproduction_error": 4.2203779090546924e-18,
+    "max_source_and_scaled_price_field_error": 4.440892098500626e-15,
+    "sum_absolute_midpoint_adjustments": 0.010000000000000033,
+    "objective_reproduction_error": 2.456368441983159e-17
+  },
+  "scope": "Fixed stipulated six-point synthetic fixture only. No prices or constraint decisions differed; only listed numerical IV/variance diagnostics may vary within declared limits. This is not market validation, cross-host byte identity, a general economic materiality threshold, or a claim that the floating-point implementation cause was identified.",
+  "local_receipt_sha256": "d0b1d2cd4ff942e26f83688afdf18ebf20cb3daa4205724ac6c12b488ea74b69",
+  "hosted_receipt_sha256": "c73170ab48478dac2de116507ddc8fea7ead14f13545a3e46de9f1f32105be49"
+}

@@ -442,7 +442,7 @@ export default function RiskStudioPage() {
               </div>
 
               <Panel title="Fitted method comparison" subtitle="Same full fit sample, same bounds and α. Highlighted row = current method.">
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" role="region" aria-label="Fitted portfolio-risk method comparison" tabIndex={0}>
                   <table className="data">
                     <thead>
                       <tr>

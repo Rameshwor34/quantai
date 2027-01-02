@@ -1,0 +1,191 @@
+{
+  "cohorts": {
+    "2024-01-25": {
+      "bytes": 2633,
+      "pdfs": {
+        "R_20240122_1.pdf": {
+          "bytes": 57111,
+          "extracted": {
+            "auction_date": "2024-01-22",
+            "cusip": "912797JT5",
+            "high_discnt_rate": "5.020",
+            "high_investment_rate": "5.237",
+            "issue_date": "2024-01-25",
+            "maturity_date": "2024-07-25",
+            "price_per100": "97.462111",
+            "term_days": 182
+          },
+          "sha256": "d60e707ebff1d77024f59330068989fc71cf2141fc55d7bdf96e0a7d00517319"
+        },
+        "R_20240122_2.pdf": {
+          "bytes": 57127,
+          "extracted": {
+            "auction_date": "2024-01-22",
+            "cusip": "912797HG5",
+            "high_discnt_rate": "5.225",
+            "high_investment_rate": "5.383",
+            "issue_date": "2024-01-25",
+            "maturity_date": "2024-04-25",
+            "price_per100": "98.679236",
+            "term_days": 91
+          },
+          "sha256": "7b597ad10a04452667c226e6b30897dcea7f4b341356bbdca1d68e3d074bb539"
+        },
+        "R_20240123_1.pdf": {
+          "bytes": 57083,
+          "extracted": {
+            "auction_date": "2024-01-23",
+            "cusip": "912797GQ4",
+            "high_discnt_rate": "5.280",
+            "high_investment_rate": "5.401",
+            "issue_date": "2024-01-25",
+            "maturity_date": "2024-03-07",
+            "price_per100": "99.384000",
+            "term_days": 42
+          },
+          "sha256": "cee385be6a144fde464a07b9c0c8f9702b61df8e7ffc35aca328dfca21cba57d"
+        },
+        "R_20240123_2.pdf": {
+          "bytes": 57098,
+          "extracted": {
+            "auction_date": "2024-01-23",
+            "cusip": "912797JR9",
+            "high_discnt_rate": "4.570",
+            "high_investment_rate": "4.814",
+            "issue_date": "2024-01-25",
+            "maturity_date": "2025-01-23",
+            "price_per100": "95.379222",
+            "term_days": 364
+          },
+          "sha256": "2f2ba3537674d095c065f5492d29091bc1c6d35137c96b991a7eb83275de1e3a"
+        }
+      },
+      "retrieved_utc": "2026-12-27T20:47:53.529512+00:00",
+      "rows": 4,
+      "sha256": "7a762dc578fcee3bc258a68421cbb9ac3ce8d38e0a0541594f10cb79931ae601",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=issue_date%3Aeq%3A2024-01-25%2Csecurity_type%3Aeq%3ABill&fields=record_date%2Ccusip%2Csecurity_type%2Csecurity_term%2Cauction_date%2Cissue_date%2Cmaturity_date%2Cprice_per100%2Chigh_discnt_rate%2Chigh_investment_rate%2Creopening%2Cpdf_filenm_comp_results&sort=maturity_date%2Ccusip&page%5Bsize%5D=20"
+    },
+    "2025-05-15": {
+      "bytes": 2635,
+      "pdfs": {
+        "R_20250512_1.pdf": {
+          "bytes": 57111,
+          "extracted": {
+            "auction_date": "2025-05-12",
+            "cusip": "912797QQ3",
+            "high_discnt_rate": "4.105",
+            "high_investment_rate": "4.250",
+            "issue_date": "2025-05-15",
+            "maturity_date": "2025-11-13",
+            "price_per100": "97.924694",
+            "term_days": 182
+          },
+          "sha256": "54780197aa6a7656b478b6fffc646e3ddc12ac343e5b52e4a0a7cd32ab11b9ef"
+        },
+        "R_20250512_2.pdf": {
+          "bytes": 57101,
+          "extracted": {
+            "auction_date": "2025-05-12",
+            "cusip": "912797PN1",
+            "high_discnt_rate": "4.300",
+            "high_investment_rate": "4.408",
+            "issue_date": "2025-05-15",
+            "maturity_date": "2025-08-14",
+            "price_per100": "98.913056",
+            "term_days": 91
+          },
+          "sha256": "6118be61512b0499d1a3653b77ee049b3880217a2de102730852df45a8410182"
+        },
+        "R_20250513_1.pdf": {
+          "bytes": 57105,
+          "extracted": {
+            "auction_date": "2025-05-13",
+            "cusip": "912797QN0",
+            "high_discnt_rate": "3.930",
+            "high_investment_rate": "4.107",
+            "issue_date": "2025-05-15",
+            "maturity_date": "2026-05-14",
+            "price_per100": "96.026333",
+            "term_days": 364
+          },
+          "sha256": "8b424e3fd05dd05e6472e467125c50705dbec523a140138defe062d5da48fdb0"
+        },
+        "R_20250513_2.pdf": {
+          "bytes": 57094,
+          "extracted": {
+            "auction_date": "2025-05-13",
+            "cusip": "912797NW3",
+            "high_discnt_rate": "4.245",
+            "high_investment_rate": "4.325",
+            "issue_date": "2025-05-15",
+            "maturity_date": "2025-06-26",
+            "price_per100": "99.504750",
+            "term_days": 42
+          },
+          "sha256": "3fbf91d7760ee7570719c9926ebcd605335c3c11a0a7b5432482fcd3cd28f6cc"
+        }
+      },
+      "retrieved_utc": "2026-12-27T20:47:54.953418+00:00",
+      "rows": 4,
+      "sha256": "facb1ce280d1a8d021eb5fbb8247f0dbd15157ebe2ef20c1eb0eb24e51c6aeee",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=issue_date%3Aeq%3A2025-05-15%2Csecurity_type%3Aeq%3ABill&fields=record_date%2Ccusip%2Csecurity_type%2Csecurity_term%2Cauction_date%2Cissue_date%2Cmaturity_date%2Cprice_per100%2Chigh_discnt_rate%2Chigh_investment_rate%2Creopening%2Cpdf_filenm_comp_results&sort=maturity_date%2Ccusip&page%5Bsize%5D=20"
+    },
+    "2025-07-03": {
+      "bytes": 2301,
+      "pdfs": {
+        "R_20250630_1.pdf": {
+          "bytes": 56990,
+          "extracted": {
+            "auction_date": "2025-06-30",
+            "cusip": "912797RA7",
+            "high_discnt_rate": "4.110",
+            "high_investment_rate": "4.256",
+            "issue_date": "2025-07-03",
+            "maturity_date": "2026-01-02",
+            "price_per100": "97.910750",
+            "term_days": 183
+          },
+          "sha256": "c9dab54bbe63f4a3392ab704f23b69dd46466e4ca40cc3e0c03d5d9cfa0b3673"
+        },
+        "R_20250630_2.pdf": {
+          "bytes": 57000,
+          "extracted": {
+            "auction_date": "2025-06-30",
+            "cusip": "912797MS3",
+            "high_discnt_rate": "4.235",
+            "high_investment_rate": "4.340",
+            "issue_date": "2025-07-03",
+            "maturity_date": "2025-10-02",
+            "price_per100": "98.929486",
+            "term_days": 91
+          },
+          "sha256": "049193fe2874e48686fa6c0d8f6f955adfbf54d2f26e3b782dd9ab2f0d84e5b2"
+        },
+        "R_20250701_1.pdf": {
+          "bytes": 56985,
+          "extracted": {
+            "auction_date": "2025-07-01",
+            "cusip": "912797PN1",
+            "high_discnt_rate": "4.340",
+            "high_investment_rate": "4.423",
+            "issue_date": "2025-07-03",
+            "maturity_date": "2025-08-14",
+            "price_per100": "99.493667",
+            "term_days": 42
+          },
+          "sha256": "16d93185edb64255cc56a52dfc50b2da4cae99d94e4a9887fa86bedb85dd4197"
+        }
+      },
+      "retrieved_utc": "2026-12-27T20:47:56.567932+00:00",
+      "rows": 3,
+      "sha256": "7d30c8bcc32bc868030866cede1e74e8542b5e665d1eec3e765e84a4db9d20be",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=issue_date%3Aeq%3A2025-07-03%2Csecurity_type%3Aeq%3ABill&fields=record_date%2Ccusip%2Csecurity_type%2Csecurity_term%2Cauction_date%2Cissue_date%2Cmaturity_date%2Cprice_per100%2Chigh_discnt_rate%2Chigh_investment_rate%2Creopening%2Cpdf_filenm_comp_results&sort=maturity_date%2Ccusip&page%5Bsize%5D=20"
+    }
+  },
+  "dataset": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+  "license": "https://fiscaldata.treasury.gov/about-us/",
+  "pdf_retrieval_date_utc": "2026-12-27",
+  "pdf_root": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/",
+  "schema": 1,
+  "source": "U.S. Treasury Bureau of the Fiscal Service, Treasury Securities Auctions Data"
+}

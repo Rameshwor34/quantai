@@ -1,0 +1,3160 @@
+{
+  "schema": "quantai-local-workflow-matched-timing-v2",
+  "protocol": {
+    "protocol": "Matched local synthetic product workflow timing v1",
+    "purpose": "Estimate current incremental UI correction performance impact, not competitor performance or production latency.",
+    "versions": {
+      "d698": {
+        "commit": "d698da1cdc9377bbb2bf89b43bb32edd6192577f",
+        "artifact_id": 18038653579,
+        "artifact_sha256": "7d790c02744edaf2c3f43eaaff3c81f2893db5bf882015632daa6bf9fdacfbfb"
+      },
+      "bf": {
+        "commit": "bf3485ff33e906f4cf440f3e79d417ac5a38f27e",
+        "artifact_id": 18040213547,
+        "artifact_sha256": "e04a301e10952b54aa4d365d4c9c48903492223a3f0d3837c46cc505aa7c62a3"
+      }
+    },
+    "execution": {
+      "browser": "Chromium 158.0.8127.0",
+      "browser_sha256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+      "workflow_script_sha256": "470e068da1d897bd167231a2f9b768d38532c03bb97298b0cb0a6c2144d99a06",
+      "python": "3.12.16",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "cpu_count_reported": 9,
+      "server": "loopback HTTP static export, fresh browser and contexts per run; no live data",
+      "planned_pairs": 5,
+      "pair_order": [
+        "A B",
+        "B A",
+        "A B",
+        "B A",
+        "A B"
+      ],
+      "start_utc": "2026-12-28T10:15:14Z"
+    },
+    "outcomes": {
+      "primary": "All five predefined synthetic workflow checks at each width must pass their exact assertions; observed execution elapsed_ms only interpreted if both members of pair pass.",
+      "descriptive": "Per task-width matched pair medians, observed min/max, paired BF/d698 elapsed ratio. Sum of ten elapsed timings for complete pairs only, not wall-clock user task duration.",
+      "failure_policy": "Report every failure and missing pair; never drop failures to claim speed improvement. No tuning or repeated retry in the five-pair sequence.",
+      "limits": "Fresh browser and loopback host, same cloud computer but noisy shared CPU; no external competitor benchmark, actual customer workflow, hardware or production P&L claim."
+    }
+  },
+  "before_label": "d698",
+  "after_label": "bf",
+  "planned_pairs": 5,
+  "receipts": [
+    {
+      "pair": 1,
+      "revision": "d698",
+      "receipt_sha256": "9d8d59efd5e99e0914f834192f2ac59b228c6eb7041816319dd2bf25b1d69ed1",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 6213,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 6123,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 14235,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 16114,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 5151,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 6455,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 8122,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 9531,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 22561,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 7371,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "revision": "bf",
+      "receipt_sha256": "02886a3f26319738242e060e413f536f6ddc0ecfd61cd227d0abbb503655d528",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 7288,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 10518,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 10535,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 9405,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 4920,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 32513,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7431,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 5392,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 8097,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 9799,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "revision": "d698",
+      "receipt_sha256": "f0dfb71b4437a8ab3d18043ceca832dbeeb6447cc9dbc3bcbe1606b2bcda6263",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 10804,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 12870,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 16561,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 7134,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 7250,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 14050,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 13013,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 3655,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 8728,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 5321,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "revision": "bf",
+      "receipt_sha256": "9525017c182508567327563354c765813375bf7de5b9c6cda0d104e4125370f1",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 9754,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 9669,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 15078,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 2724,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 3429,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 4810,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7109,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 5963,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 4129,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 4229,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "revision": "d698",
+      "receipt_sha256": "86f49b2e764d719e110f30bda0c9b99a4780e1750b3f008ac07ce3866d1e8e03",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 4365,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 15409,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 13588,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 6736,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 7439,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 5159,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 5157,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 4897,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 6294,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 11583,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "revision": "bf",
+      "receipt_sha256": "c8bff5e76535607b9fea0bacd1bfa83a44bf5e3d83c8e771655be95d66f99b6d",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 4256,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 18146,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 17705,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 9546,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 9781,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 7607,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 4036,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 2255,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 2789,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 1833,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "revision": "d698",
+      "receipt_sha256": "f46a89d97ad32415cd13de8c1ecc2de18f0adab2d0c123a53541319da1787558",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 2899,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 2676,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 2378,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 2306,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 2823,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 6091,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 16977,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 15159,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 14505,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 13150,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "revision": "bf",
+      "receipt_sha256": "9a79b9e6d2e5d08d6ffdf6192c5c48ffab1eda0618850c5cc5435ab840dadc5d",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 2412,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 3393,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 3947,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 2686,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 2615,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 10850,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7139,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 4775,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 3467,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 3194,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 5,
+      "revision": "d698",
+      "receipt_sha256": "7b9ef97949145b98a594fc1effdc8981537fa42136720668d741281b1a7427e1",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 61648,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7465,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 20107,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 13388,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 9784,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 26913,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 26990,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 13836,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 14580,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 15221,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "pair": 5,
+      "revision": "bf",
+      "receipt_sha256": "a3043332c38ce9252481c64dca8703ad600d0378a6e4e0b4b63ad1cde67aed38",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 8202,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 6255,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 7619,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 7784,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 9666,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": false,
+            "error": "Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"10 of 10 steps executed\") to be visible\n",
+            "elapsed_ms": 25657
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 5061,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 5376,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 25151,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "preflight-pin-progress-and-review",
+            "passed": true,
+            "elapsed_ms": 13032,
+            "observed_pin_lengths": [
+              0,
+              16,
+              32,
+              48,
+              64
+            ],
+            "invalid_format_disabled": true,
+            "exact_local_pin_match": true,
+            "reset": true,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    }
+  ],
+  "failures_and_mismatches": [
+    {
+      "pair": 5,
+      "revision": "bf",
+      "width": 1440,
+      "step": "guided-rehearsal-offline-and-reset",
+      "issue": "Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"10 of 10 steps executed\") to be visible\n"
+    }
+  ],
+  "complete_pairs": 4,
+  "workflow_checks_executed": 100,
+  "workflow_checks_passed": 99,
+  "matched_successful_task_pairs": 49,
+  "successful_non_timing_semantic_mismatches": 0,
+  "pair_totals": [
+    {
+      "pair": 1,
+      "before_sum_ms": 101876,
+      "after_sum_ms": 105898,
+      "after_over_before_ratio": 1.039479
+    },
+    {
+      "pair": 2,
+      "before_sum_ms": 99386,
+      "after_sum_ms": 66894,
+      "after_over_before_ratio": 0.673073
+    },
+    {
+      "pair": 3,
+      "before_sum_ms": 80627,
+      "after_sum_ms": 77954,
+      "after_over_before_ratio": 0.966847
+    },
+    {
+      "pair": 4,
+      "before_sum_ms": 78964,
+      "after_sum_ms": 44478,
+      "after_over_before_ratio": 0.563269
+    }
+  ],
+  "per_task_descriptive": [
+    {
+      "width": 390,
+      "step": "guided-rehearsal-offline-and-reset",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 6213,
+        "min": 2899,
+        "max": 61648
+      },
+      "after_ms": {
+        "median": 7288,
+        "min": 2412,
+        "max": 9754
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.902814,
+        "min": 0.133046,
+        "max": 1.173024
+      }
+    },
+    {
+      "width": 390,
+      "step": "manual-generated-file-admission",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 7134,
+        "min": 2306,
+        "max": 16114
+      },
+      "after_ms": {
+        "median": 7784,
+        "min": 2686,
+        "max": 9546
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.583654,
+        "min": 0.381833,
+        "max": 1.417162
+      }
+    },
+    {
+      "width": 390,
+      "step": "preflight-pin-progress-and-review",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 7250,
+        "min": 2823,
+        "max": 9784
+      },
+      "after_ms": {
+        "median": 4920,
+        "min": 2615,
+        "max": 9781
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.955154,
+        "min": 0.472966,
+        "max": 1.314827
+      }
+    },
+    {
+      "width": 390,
+      "step": "project-generated-handoff-files",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 7465,
+        "min": 2676,
+        "max": 15409
+      },
+      "after_ms": {
+        "median": 9669,
+        "min": 3393,
+        "max": 18146
+      },
+      "after_over_before_paired_ratio": {
+        "median": 1.177623,
+        "min": 0.751282,
+        "max": 1.717785
+      }
+    },
+    {
+      "width": 390,
+      "step": "project-to-desk-offline-handoff",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 14235,
+        "min": 2378,
+        "max": 20107
+      },
+      "after_ms": {
+        "median": 10535,
+        "min": 3947,
+        "max": 17705
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.910452,
+        "min": 0.378923,
+        "max": 1.659798
+      }
+    },
+    {
+      "width": 1440,
+      "step": "guided-rehearsal-offline-and-reset",
+      "matched_pairs": 4,
+      "before_ms": {
+        "median": 6273.0,
+        "min": 5159,
+        "max": 14050
+      },
+      "after_ms": {
+        "median": 9228.5,
+        "min": 4810,
+        "max": 32513
+      },
+      "after_over_before_paired_ratio": {
+        "median": 1.627914,
+        "min": 0.342349,
+        "max": 5.036871
+      }
+    },
+    {
+      "width": 1440,
+      "step": "manual-generated-file-admission",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 14505,
+        "min": 6294,
+        "max": 22561
+      },
+      "after_ms": {
+        "median": 4129,
+        "min": 2789,
+        "max": 25151
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.44312,
+        "min": 0.239021,
+        "max": 1.725034
+      }
+    },
+    {
+      "width": 1440,
+      "step": "preflight-pin-progress-and-review",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 11583,
+        "min": 5321,
+        "max": 15221
+      },
+      "after_ms": {
+        "median": 4229,
+        "min": 1833,
+        "max": 13032
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.794775,
+        "min": 0.158249,
+        "max": 1.329399
+      }
+    },
+    {
+      "width": 1440,
+      "step": "project-generated-handoff-files",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 13013,
+        "min": 5157,
+        "max": 26990
+      },
+      "after_ms": {
+        "median": 7109,
+        "min": 4036,
+        "max": 7431
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.5463,
+        "min": 0.187514,
+        "max": 0.914922
+      }
+    },
+    {
+      "width": 1440,
+      "step": "project-to-desk-offline-handoff",
+      "matched_pairs": 5,
+      "before_ms": {
+        "median": 9531,
+        "min": 3655,
+        "max": 15159
+      },
+      "after_ms": {
+        "median": 5376,
+        "min": 2255,
+        "max": 5963
+      },
+      "after_over_before_paired_ratio": {
+        "median": 0.460486,
+        "min": 0.314994,
+        "max": 1.631464
+      }
+    }
+  ],
+  "claim_boundaries": "Descriptive local timings only. No production or competitor-speedup claim; failed pairs remain explicit.",
+  "sum_duration_descriptive": {
+    "before_ms": {
+      "median": 90006.5,
+      "min": 78964,
+      "max": 101876
+    },
+    "after_ms": {
+      "median": 72424.0,
+      "min": 44478,
+      "max": 105898
+    },
+    "after_over_before_paired_ratio": {
+      "median": 0.81996,
+      "min": 0.563269,
+      "max": 1.039479
+    }
+  },
+  "reusable_analyzer_sha256": "1c86a23b27e959d6a1b7cc3e5bf50ad6b09289bbaaa7e4c4036f9426a2cc90f3",
+  "analyzer_exit_code": 1,
+  "retained_failure_followup": {
+    "scope": "Separate diagnostic after original benchmark, not substituted for failed primary pair. Five matched desktop-only guided attempts per revision, actual keyboard first step and remaining steps completion, status/progress observed.",
+    "diagnostic_script_sha256": "d9f0cde6692e997c6243be1f255d7679f25f2f7f4986e75a2fcbdd4f1ef5346c",
+    "receipt_sha256": "09f679ac796bb623654da6a47f9319eddaab300579bc95ec71bbd924e7c310ef",
+    "passed": 10,
+    "attempted": 10,
+    "receipt": {
+      "browser": "158.0.8127.0",
+      "scope": "targeted diagnostic after single intermittent benchmark failure; separate from preplanned five-pair benchmark",
+      "records": [
+        {
+          "pair": 1,
+          "revision": "d698",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 4548,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 5927,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 16896,
+              "progress": 1,
+              "status": [
+                "Running Evaluate binary forecasts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 17799,
+              "progress": 4,
+              "status": [
+                "Running Review paired native receipts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 18120,
+              "progress": 6,
+              "status": [
+                "Running Inspect an evidence desk using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 18330,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 18518
+        },
+        {
+          "pair": 1,
+          "revision": "bf",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 5678,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 7149,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 13851,
+              "progress": 5,
+              "status": [
+                "Running Compose a local validation project using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 14196,
+              "progress": 6,
+              "status": [
+                "Running Inspect an evidence desk using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 14449,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 17903
+        },
+        {
+          "pair": 2,
+          "revision": "bf",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 2785,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 2988,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 8436,
+              "progress": 4,
+              "status": [
+                "Running Review paired native receipts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 8670,
+              "progress": 5,
+              "status": [
+                "Running Compose a local validation project using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 8842,
+              "progress": 9,
+              "status": [
+                "Running Exercise failure boundaries using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 9006,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 9012
+        },
+        {
+          "pair": 2,
+          "revision": "d698",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 983,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 1435,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 1883,
+              "progress": 4,
+              "status": [
+                "Running Review paired native receipts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 2287,
+              "progress": 6,
+              "status": [
+                "Running Inspect an evidence desk using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 2471,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 2481
+        },
+        {
+          "pair": 3,
+          "revision": "d698",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 1604,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 2034,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3326,
+              "progress": 4,
+              "status": [
+                "Running Review paired native receipts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3906,
+              "progress": 6,
+              "status": [
+                "Running Inspect an evidence desk using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 4175,
+              "progress": 8,
+              "status": [
+                "Running Reconcile a reported-fill ledger using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 4369,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 4592
+        },
+        {
+          "pair": 3,
+          "revision": "bf",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 1223,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 1501,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3968,
+              "progress": 5,
+              "status": [
+                "Running Compose a local validation project using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 4586,
+              "progress": 8,
+              "status": [
+                "Running Reconcile a reported-fill ledger using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 4758,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 4763
+        },
+        {
+          "pair": 4,
+          "revision": "bf",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 1304,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 1717,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 2118,
+              "progress": 4,
+              "status": [
+                "Running Review paired native receipts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 2699,
+              "progress": 7,
+              "status": [
+                "Running Inspect the offline paper replay using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3061,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 4179
+        },
+        {
+          "pair": 4,
+          "revision": "d698",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 1105,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 2370,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3288,
+              "progress": 6,
+              "status": [
+                "Running Inspect an evidence desk using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3544,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 3549
+        },
+        {
+          "pair": 5,
+          "revision": "d698",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 907,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 1350,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3512,
+              "progress": 5,
+              "status": [
+                "Running Compose a local validation project using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3701,
+              "progress": 8,
+              "status": [
+                "Running Reconcile a reported-fill ledger using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 3867,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 3870
+        },
+        {
+          "pair": 5,
+          "revision": "bf",
+          "passed": true,
+          "offline_http_requests": 0,
+          "js_errors": [],
+          "storage_unchanged": true,
+          "trace": [
+            {
+              "phase": "before-first",
+              "elapsed_ms": 3469,
+              "progress": 0,
+              "status": [
+                ""
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-first",
+              "elapsed_ms": 5053,
+              "progress": 1,
+              "status": [
+                "Step executed locally. Remaining stages are incomplete."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": false
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": false
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 7043,
+              "progress": 1,
+              "status": [
+                "Running Evaluate binary forecasts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 7276,
+              "progress": 4,
+              "status": [
+                "Running Review paired native receipts using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 7948,
+              "progress": 5,
+              "status": [
+                "Running Compose a local validation project using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 8421,
+              "progress": 6,
+              "status": [
+                "Running Inspect an evidence desk using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 11436,
+              "progress": 7,
+              "status": [
+                "Running Inspect the offline paper replay using bundled synthetic evidence."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            },
+            {
+              "phase": "after-remaining",
+              "elapsed_ms": 12169,
+              "progress": 10,
+              "status": [
+                "Synthetic rehearsal complete. No customer or commercial evidence clearance."
+              ],
+              "alerts": [],
+              "buttons": [
+                {
+                  "text": "RUN NEXT STEP",
+                  "disabled": true
+                },
+                {
+                  "text": "RUN REMAINING STEPS",
+                  "disabled": true
+                },
+                {
+                  "text": "CLEAR / CANCEL REHEARSAL",
+                  "disabled": false
+                }
+              ],
+              "visibility": "visible"
+            }
+          ],
+          "elapsed_ms": 12664
+        }
+      ]
+    },
+    "interpretation": "The single original timeout was not reproduced; cause unknown. It remains a failed primary benchmark check."
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schema": "quantai-generated-counterparty-recovery-v1",
+  "classification": "generated_fixture",
+  "currency": "USD",
+  "opening_utc": "2025-01-01T00:00:00Z",
+  "opening_claim": {
+    "coverage": "complete_stipulated_book",
+    "published_utc": "2024-12-30T00:00:00Z",
+    "observed_utc": "2024-12-31T00:00:00Z",
+    "source_ref": "fictional-opening"
+  },
+  "free_cash": "300",
+  "pools": [
+    {
+      "pool_id": "POOL-A1",
+      "venue_id": "VENUE-A",
+      "legal_entity_id": "ENTITY-A",
+      "custody": "1000",
+      "receivable": "300",
+      "payable": "200",
+      "netting": {
+        "status": "stipulated_derivative_netting_allowed",
+        "published_utc": "2024-12-30T00:00:00Z",
+        "observed_utc": "2024-12-31T00:00:00Z",
+        "source_ref": "fictional-netting-assumption"
+      }
+    },
+    {
+      "pool_id": "POOL-A2",
+      "venue_id": "VENUE-A-SUB",
+      "legal_entity_id": "ENTITY-A",
+      "custody": "500",
+      "receivable": "50",
+      "payable": "70",
+      "netting": {
+        "status": "stipulated_no_netting",
+        "published_utc": "2024-12-30T00:00:00Z",
+        "observed_utc": "2024-12-31T00:00:00Z",
+        "source_ref": "fictional-netting-assumption"
+      }
+    },
+    {
+      "pool_id": "POOL-B1",
+      "venue_id": "VENUE-B",
+      "legal_entity_id": "ENTITY-B",
+      "custody": "900",
+      "receivable": "100",
+      "payable": "20",
+      "netting": {
+        "status": "stipulated_derivative_netting_allowed",
+        "published_utc": "2024-12-30T00:00:00Z",
+        "observed_utc": "2024-12-31T00:00:00Z",
+        "source_ref": "fictional-netting-assumption"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "ISOLATED-A",
+      "isolated_default_legal_entity_id": "ENTITY-A",
+      "default_utc": "2025-01-02T00:00:00Z",
+      "checkpoints": [
+        "2025-01-02T00:00:00Z",
+        "2025-01-03T00:00:00Z",
+        "2025-01-04T00:00:00Z",
+        "2025-01-05T00:00:00Z",
+        "2025-01-07T00:00:00Z",
+        "2025-01-09T00:00:00Z"
+      ],
+      "independent_cash_demands": [
+        {
+          "id": "DEMAND-1",
+          "due_utc": "2025-01-03T00:00:00Z",
+          "amount": "100"
+        },
+        {
+          "id": "DEMAND-2",
+          "due_utc": "2025-01-05T00:00:00Z",
+          "amount": "250"
+        }
+      ],
+      "pool_terms": [
+        {
+          "pool_id": "POOL-A1",
+          "custody_recovery": {
+            "fraction": "0.4",
+            "settlement_utc": "2025-01-04T00:00:00Z"
+          },
+          "closeout_recovery": {
+            "fraction": "0.5",
+            "settlement_utc": "2025-01-07T00:00:00Z"
+          },
+          "liability_due_utc": "2025-01-02T00:00:00Z"
+        },
+        {
+          "pool_id": "POOL-A2",
+          "custody_recovery": {
+            "fraction": "0.6",
+            "settlement_utc": "2025-01-09T00:00:00Z"
+          },
+          "closeout_recovery": {
+            "fraction": "0.5",
+            "settlement_utc": "2025-01-07T00:00:00Z"
+          },
+          "liability_due_utc": "2025-01-02T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "scenario_id": "ISOLATED-A-UNRESOLVED",
+      "isolated_default_legal_entity_id": "ENTITY-A",
+      "default_utc": "2025-01-02T00:00:00Z",
+      "checkpoints": [
+        "2025-01-02T00:00:00Z",
+        "2025-01-03T00:00:00Z",
+        "2025-01-04T00:00:00Z",
+        "2025-01-05T00:00:00Z",
+        "2025-01-07T00:00:00Z",
+        "2025-01-09T00:00:00Z"
+      ],
+      "independent_cash_demands": [
+        {
+          "id": "DEMAND-1",
+          "due_utc": "2025-01-03T00:00:00Z",
+          "amount": "100"
+        },
+        {
+          "id": "DEMAND-2",
+          "due_utc": "2025-01-05T00:00:00Z",
+          "amount": "250"
+        }
+      ],
+      "pool_terms": [
+        {
+          "pool_id": "POOL-A1",
+          "custody_recovery": {
+            "fraction": null,
+            "settlement_utc": null
+          },
+          "closeout_recovery": {
+            "fraction": "0.5",
+            "settlement_utc": "2025-01-07T00:00:00Z"
+          },
+          "liability_due_utc": "2025-01-02T00:00:00Z"
+        },
+        {
+          "pool_id": "POOL-A2",
+          "custody_recovery": {
+            "fraction": "0.6",
+            "settlement_utc": "2025-01-09T00:00:00Z"
+          },
+          "closeout_recovery": {
+            "fraction": "0.5",
+            "settlement_utc": null
+          },
+          "liability_due_utc": "2025-01-02T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "scenario_id": "ISOLATED-B",
+      "isolated_default_legal_entity_id": "ENTITY-B",
+      "default_utc": "2025-01-02T00:00:00Z",
+      "checkpoints": [
+        "2025-01-02T00:00:00Z",
+        "2025-01-03T00:00:00Z",
+        "2025-01-04T00:00:00Z",
+        "2025-01-05T00:00:00Z",
+        "2025-01-07T00:00:00Z",
+        "2025-01-09T00:00:00Z"
+      ],
+      "independent_cash_demands": [
+        {
+          "id": "DEMAND-1",
+          "due_utc": "2025-01-03T00:00:00Z",
+          "amount": "100"
+        },
+        {
+          "id": "DEMAND-2",
+          "due_utc": "2025-01-05T00:00:00Z",
+          "amount": "250"
+        }
+      ],
+      "pool_terms": [
+        {
+          "pool_id": "POOL-B1",
+          "custody_recovery": {
+            "fraction": "0.8",
+            "settlement_utc": "2025-01-09T00:00:00Z"
+          },
+          "closeout_recovery": {
+            "fraction": "0.25",
+            "settlement_utc": "2025-01-07T00:00:00Z"
+          },
+          "liability_due_utc": "2025-01-02T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

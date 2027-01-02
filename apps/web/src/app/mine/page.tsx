@@ -560,7 +560,7 @@ export default function MinePage() {
             ) : ab ? (
               <>
                 <p className="text-[13px] leading-relaxed text-mist">{ab.reading_text}</p>
-                <div className="mt-3 overflow-x-auto">
+                <div className="mt-3 overflow-x-auto" role="region" aria-label="Precomputed mining base-case readings" tabIndex={0}>
                   <table className="data">
                     <thead>
                       <tr>

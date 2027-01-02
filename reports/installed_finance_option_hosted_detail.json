@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "fixture": "financial_horizon_risk_synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "fc3e4f20574a2305fbcf260a082e09b5a70f92c149c270d310aca78004a99037",
+      "native_report_sha256": "f1f3eb57bb0bc44eeadb8681d502494c539adda686cfc80dd8a055a042e16576",
+      "operation": "horizon-risk",
+      "source_equal": true
+    },
+    {
+      "fixture": "financial_factor_stress_synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "0b09a420fdf761b3ec509ebdb9cf3dc4e48ae3ceb63b5e09bcd83b518838f609",
+      "native_report_sha256": "fadf30f1f003030e500a41de7c1012eac56b559dd8d99a708c071c264a728c06",
+      "operation": "factor-stress",
+      "source_equal": true
+    },
+    {
+      "fixture": "financial_liability_gap_synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "3dc88018e9f39c28d82b5713f5705e5479bf501bd834d9bc34ae46d0f1fdd4a2",
+      "native_report_sha256": "e74c911e3e43a0544481258f88f83220de28d413c2cfd70fbe1a52497d2c84bf",
+      "operation": "liability-gap",
+      "source_equal": true
+    },
+    {
+      "fixture": "option_chain_scenario.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+      "native_report_sha256": "4fad2f51dcba708f2e02b7abb5223640e77769fa06a5082aa9af4363c39314de",
+      "operation": "option-chain",
+      "source_equal": true
+    },
+    {
+      "fixture": "cross_market_fund_scenario.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "35bff889e899b564327623786e29cb856b26f0fddc86d8cf81e66654c3921271",
+      "native_report_sha256": "6fb1b6d84104bd0381f1f1fa3eac437cec17f82c614d0c8531b3f1fb419516a1",
+      "operation": "cross-market-fund",
+      "source_equal": true
+    },
+    {
+      "fixture": "crypto_perpetual_economics.synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "5df93fd4f4cb2706878be9d446e4fd95c5edf0c05df285f8c1b0023fab008dc0",
+      "native_report_sha256": "396ccd42ea42a62c8744298194cf2a3ebd03ce9b2dfa46cda311544f92251690",
+      "operation": "perpetual-economics",
+      "source_equal": true
+    }
+  ],
+  "console_doctor": true,
+  "fixed_public_option_chain_diagnostic": {
+    "backend": {
+      "numpy": {
+        "blas": {
+          "name": "scipy-openblas",
+          "version": "0.3.34.237.2"
+        },
+        "lapack": {
+          "name": "scipy-openblas",
+          "version": "0.3.34.237.2"
+        }
+      },
+      "scipy": {
+        "blas": {
+          "name": "scipy-openblas",
+          "version": "0.3.31.dev"
+        },
+        "lapack": {
+          "name": "scipy-openblas",
+          "version": "0.3.31.dev"
+        }
+      }
+    },
+    "fixture_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+    "native_report_sha256": "4fad2f51dcba708f2e02b7abb5223640e77769fa06a5082aa9af4363c39314de",
+    "synthetic_report": {
+      "constraint_residual": {
+        "bid_ask_and_bounds": 0.0,
+        "matrix": 0.0,
+        "same_moneyness_calendar": 0.0,
+        "strike_convexity": 0.0,
+        "strike_slope": 0.0
+      },
+      "constraints_count": 27,
+      "currency": "USD",
+      "fitted_points": [
+        {
+          "annual_implied_volatility": 0.269695619604739,
+          "expiry": "2027-07-01",
+          "forward_moneyness": 0.8,
+          "implied_total_variance": 0.03606894966945511,
+          "model_call_native": 21.0,
+          "modeled_strike": 80.0,
+          "native_ask": 21.5,
+          "native_bid": 20.5,
+          "normalized_ask": 0.215,
+          "normalized_bid": 0.205,
+          "normalized_feasible_call": 0.21,
+          "normalized_midpoint": 0.21,
+          "normalized_midpoint_adjustment": 0.0,
+          "quote_age_seconds": 10.0,
+          "stipulated_discounted_forward": 100.0
+        },
+        {
+          "annual_implied_volatility": 0.32104335295048103,
+          "expiry": "2027-07-01",
+          "forward_moneyness": 1.0,
+          "implied_total_variance": 0.05111084668421198,
+          "model_call_native": 9.0,
+          "modeled_strike": 100.0,
+          "native_ask": 11.0,
+          "native_bid": 9.0,
+          "normalized_ask": 0.11,
+          "normalized_bid": 0.09,
+          "normalized_feasible_call": 0.09,
+          "normalized_midpoint": 0.1,
+          "normalized_midpoint_adjustment": -0.010000000000000009,
+          "quote_age_seconds": 10.0,
+          "stipulated_discounted_forward": 100.0
+        },
+        {
+          "annual_implied_volatility": 0.2766438728868086,
+          "expiry": "2027-07-01",
+          "forward_moneyness": 1.2,
+          "implied_total_variance": 0.03795140182315644,
+          "model_call_native": 2.0,
+          "modeled_strike": 120.0,
+          "native_ask": 2.5,
+          "native_bid": 1.5,
+          "normalized_ask": 0.025,
+          "normalized_bid": 0.015,
+          "normalized_feasible_call": 0.02,
+          "normalized_midpoint": 0.02,
+          "normalized_midpoint_adjustment": 0.0,
+          "quote_age_seconds": 10.0,
+          "stipulated_discounted_forward": 100.0
+        },
+        {
+          "annual_implied_volatility": 0.27963794032376266,
+          "expiry": "2028-01-01",
+          "forward_moneyness": 0.8,
+          "implied_total_variance": 0.07819737766851624,
+          "model_call_native": 23.0,
+          "modeled_strike": 80.0,
+          "native_ask": 24.0,
+          "native_bid": 22.0,
+          "normalized_ask": 0.24,
+          "normalized_bid": 0.22,
+          "normalized_feasible_call": 0.22999999999999998,
+          "normalized_midpoint": 0.22999999999999998,
+          "normalized_midpoint_adjustment": 0.0,
+          "quote_age_seconds": 10.0,
+          "stipulated_discounted_forward": 100.0
+        },
+        {
+          "annual_implied_volatility": 0.22607708128913018,
+          "expiry": "2028-01-01",
+          "forward_moneyness": 1.0,
+          "implied_total_variance": 0.05111084668421197,
+          "model_call_native": 9.0,
+          "modeled_strike": 100.0,
+          "native_ask": 10.0,
+          "native_bid": 8.0,
+          "normalized_ask": 0.1,
+          "normalized_bid": 0.08,
+          "normalized_feasible_call": 0.09,
+          "normalized_midpoint": 0.09,
+          "normalized_midpoint_adjustment": 0.0,
+          "quote_age_seconds": 10.0,
+          "stipulated_discounted_forward": 100.0
+        },
+        {
+          "annual_implied_volatility": 0.2587721064112297,
+          "expiry": "2028-01-01",
+          "forward_moneyness": 1.2,
+          "implied_total_variance": 0.0669630030565048,
+          "model_call_native": 4.0,
+          "modeled_strike": 120.0,
+          "native_ask": 5.0,
+          "native_bid": 3.0,
+          "normalized_ask": 0.05,
+          "normalized_bid": 0.03,
+          "normalized_feasible_call": 0.04,
+          "normalized_midpoint": 0.04,
+          "normalized_midpoint_adjustment": 0.0,
+          "quote_age_seconds": 10.0,
+          "stipulated_discounted_forward": 100.0
+        }
+      ],
+      "grid_size": 6,
+      "nonuniqueness_notice": "L1 midpoint distance can have multiple optima; no unique fit or extrapolation claimed",
+      "schema": "quantai-option-chain-report-v1",
+      "scope": "stipulated finite-grid European call model; deterministic carry; no continuous fitted or executable surface",
+      "status": "conditional_finite_grid_feasible",
+      "sum_absolute_normalized_midpoint_adjustments": 0.010000000000000009,
+      "underlying": "MODEL-CHAIN",
+      "valuation_at": "2027-01-01T12:00:10Z",
+      "withheld_quotes": []
+    }
+  },
+  "installed_module_bytes_match": true,
+  "passed": true,
+  "revision": "fe8f4be6ca62fe5783fd0fdd1895dfe29c55dd1a",
+  "runtime": {
+    "dependency_versions": {
+      "cvxpy": "1.10.0",
+      "duckdb": "2.0.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "27.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "machine": "x86_64",
+    "platform": "linux",
+    "python": "3.12.16",
+    "version": "0.1.0"
+  },
+  "schema": "quantai-installed-finance-v1",
+  "scope": "Actual locally installed wheel with available dependency profile, six synthetic source-parity cases; not dependency completeness, user-install, financial validation, licensing, deployment or distribution approval.",
+  "source_parity": {
+    "exact_git_blob_parity": true,
+    "source_module_count": 589
+  },
+  "wheel": {
+    "entries": 594,
+    "license_metadata": "MIT",
+    "package_name": "quantai",
+    "python_modules": 589,
+    "record_verified": true,
+    "requires_dist": [
+      "cvxpy>=1.5",
+      "duckdb>=1.0",
+      "fastapi>=0.110",
+      "httpx>=0.27; extra == \"dev\"",
+      "hypothesis>=6.100; extra == \"dev\"",
+      "lightgbm>=4.3",
+      "mangum>=0.17",
+      "matplotlib>=3.8",
+      "networkx>=3.2",
+      "numpy>=1.26",
+      "packaging>=24",
+      "pandas>=2.2",
+      "polars>=1.0",
+      "pre-commit>=3.7; extra == \"dev\"",
+      "pyarrow>=15",
+      "pydantic>=2.6",
+      "pytest-cov; extra == \"dev\"",
+      "pytest>=8; extra == \"dev\"",
+      "pyyaml>=6.0",
+      "requests>=2.31",
+      "ruff>=0.5; extra == \"dev\"",
+      "scikit-learn>=1.4",
+      "scipy>=1.11",
+      "torch-geometric>=2.5",
+      "torch>=2.2",
+      "uvicorn>=0.29"
+    ],
+    "requires_python": ">=3.12",
+    "version": "0.1.0",
+    "wheel": "quantai-0.1.0-py3-none-any.whl",
+    "wheel_bytes": 1968395,
+    "wheel_sha256": "9b85d33051374c4892902acc12f7bb40cc220860391ebe7029fdb71095673f38"
+  }
+}

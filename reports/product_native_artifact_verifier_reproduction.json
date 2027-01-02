@@ -1,0 +1,1643 @@
+{
+  "schema": "quantai-native-artifact-verifier-reproduction-v1",
+  "source_parent": "40207e55f75dcf30468a7083df5e5c8720e3b9f5",
+  "scope": "Reusable independent verification of pinned historical actual native artifact ZIPs. Recomputes screenshot digests, dimensions and pixel gate metrics; recorded UI actions/OCR/cleanup not independently rerun. The compiled binaries are not in these ZIPs, so no independent binary metadata reparse, physical device, screen-reader or release assurance.",
+  "script": "apps/native/review_debug_artifacts.py",
+  "script_sha256": "819aff0e4f34d46d596e0b5a3d4405505b6a6173cb844db404d38af67f8fccf2",
+  "requirements": "Python with locked Pillow==13.0.0. Supply independently verified original GitHub artifact ZIP SHA-256 pins. Source commit is declared by the caller and should be tied to verified workflow run provenance separately.",
+  "unit_test_methods": 5,
+  "cases": [
+    {
+      "source_commit": "b9a8624e761796c0c844db3cab5dafdcbe42fcee",
+      "original_report": "product_b9_native_rerun_review.json",
+      "github_artifact_ids": {
+        "windows": 18044977199,
+        "android": 18042589975,
+        "ios": 18046216634
+      },
+      "receipt_sha256": "56cceb0597007a9bdc7c80a92565cf9dd5cb1c26374797800bf88deb030448e5",
+      "actual_navigation_frame_metrics_matched_prior": 24,
+      "actual_separate_ios_home_hash_matched_prior": true,
+      "receipt": {
+        "schema": "quantai-independent-native-debug-artifact-review-v1",
+        "source_commit_declared": "b9a8624e761796c0c844db3cab5dafdcbe42fcee",
+        "scope": "Pinned ZIP bytes, actual screenshot hashes and independent pixel-gate recalculation. UI actions/OCR and cleanups are receipt assertions, not independently rerun. No binary metadata reparse, signing, physical-device, screen reader, commercial or financial certification.",
+        "windows": {
+          "artifact_zip_sha256": "567efa866c595f601a287e5f3fb6b563d29edf58a362645d041002a480cb2c4f",
+          "build_receipt_sha256": "d7cf44d7d5611bd01f5c4f3942adc40986f12aad59a13009be9022a598ea6cee",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "windows",
+            "stage_sha256": "e9c5c6bc826fa71bd2f6c804e97aa4d3122f143100338ddf5b24a243d3bfac5f",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "bytes": 16973312,
+              "sha256": "a44d02841a757d9df50ff4408bf795db371f449dc1ae238df94f50ef8c417c7c",
+              "frontend_stage_verified_before_compile": true,
+              "embedded_assets_not_extracted": true
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "runtime_receipt_sha256": "cef010886836645d31cb3227d7fea88883beab2420b47f3b7453030b207c765e",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 125,
+                "sampled_light_pixels": 52
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 161,
+                "sampled_light_pixels": 82
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 162,
+                "sampled_light_pixels": 80
+              }
+            },
+            {
+              "screen": "return-home",
+              "sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 125,
+                "sampled_light_pixels": 52
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 87,
+                "sampled_light_pixels": 18
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 93,
+                "sampled_light_pixels": 26
+              }
+            },
+            {
+              "screen": "directory-guided",
+              "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 161,
+                "sampled_light_pixels": 82
+              }
+            }
+          ],
+          "cleanup_verified": true
+        },
+        "android": {
+          "artifact_zip_sha256": "3b1b24a07281e5ec548ed08ee0ef5f7aba2580b376181698044c26de88a933c6",
+          "build_receipt_sha256": "5c83da6fe50b44319e3ec0d3371332dc460010e371020405e727141f3df6af30",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "android",
+            "stage_sha256": "e9c5c6bc826fa71bd2f6c804e97aa4d3122f143100338ddf5b24a243d3bfac5f",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "bytes": 9605891,
+              "sha256": "22a3837e25cf3d705017db87911b95ff434997ad4859dbe21ad52e6b75449c6d",
+              "exact_frontend_files": 526,
+              "extra": [
+                "cordova.js",
+                "cordova_plugins.js"
+              ]
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "runtime_receipt_sha256": "2f4e3e5ac7dbba6b9a0f52ed480906c9df15f3e88f4b05e08a36ff609af208ea",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "121b298a7bec3bc2a9a22a995d9e26d79e5dcae4a8eda6a1533e74557c387a44",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "c723c042711450546023e23c04741b69adc5919ed6d9ee6b0d48d177d4ae2d12",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 98,
+                "dark_fraction": 0.915365,
+                "light_fraction": 0.02162,
+                "dominant_bin_fraction": 0.516059
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "0f5be3a8a98474bb9c676cde57e7cca47c377d864403658384b58cf6337e8399",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 79,
+                "dark_fraction": 0.912706,
+                "light_fraction": 0.017063,
+                "dominant_bin_fraction": 0.705078
+              }
+            },
+            {
+              "screen": "back-home",
+              "sha256": "121b298a7bec3bc2a9a22a995d9e26d79e5dcae4a8eda6a1533e74557c387a44",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "0ac8d126858c020cab507e8ca7f078ed6945b57d2501a15e786d56a1b2a9bf3b",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 90,
+                "dark_fraction": 0.925239,
+                "light_fraction": 0.016981,
+                "dominant_bin_fraction": 0.377333
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "7f2395639ef6bb97421752caf528ee6754e3d0260807cc8e76e47ed05893ffdf",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 66,
+                "dark_fraction": 0.94043,
+                "light_fraction": 0.015082,
+                "dominant_bin_fraction": 0.712267
+              }
+            },
+            {
+              "screen": "local-receipt-home",
+              "sha256": "4e8ec3239f6f66446d9e2dbe0adfc7d0c05a210d2e3ca969058a01283899c008",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "local-receipt-preflight",
+              "sha256": "4e33b5464fcf1ef30fc00dc367092b162ea550b7abd6d93c9b6d3fbae89ad121",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 92,
+                "dark_fraction": 0.921143,
+                "light_fraction": 0.018636,
+                "dominant_bin_fraction": 0.337728
+              }
+            },
+            {
+              "screen": "local-receipt-selected",
+              "sha256": "4287d45da63a5358f43165d875c48fb8babb189a28f9903f2ab0f809fafda936",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 91,
+                "dark_fraction": 0.920464,
+                "light_fraction": 0.018582,
+                "dominant_bin_fraction": 0.335639
+              }
+            },
+            {
+              "screen": "local-receipt-reviewed",
+              "sha256": "3a777e5b77b07a65e32ce66942851d463793af47466f170597a5c5deb3fdd475",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 64,
+                "dark_fraction": 0.960042,
+                "light_fraction": 0.011963,
+                "dominant_bin_fraction": 0.707682
+              }
+            },
+            {
+              "screen": "local-receipt-cleared",
+              "sha256": "05f9dc4939a95b2610b19ed9cf902709c3a80380271f9fcba5eeb2f49528de27",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 50,
+                "dark_fraction": 0.960856,
+                "light_fraction": 0.007623,
+                "dominant_bin_fraction": 0.377604
+              }
+            }
+          ],
+          "cleanup_verified": true,
+          "local_receipt_gate": {
+            "passed": true,
+            "stages": [
+              "exact_generated_fixture_staged",
+              "system_document_picker_opened",
+              "exact_file_selected_from_system_picker",
+              "separately_known_fixture_pin_entered",
+              "enabled_review_action_tapped",
+              "local_receipt_review_confirmed",
+              "local_result_cleared"
+            ],
+            "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+            "picker_package": "com.android.documentsui",
+            "pin_edit_class": "android.widget.EditText",
+            "pin_edit_bounds": [
+              84,
+              2215,
+              997,
+              2276
+            ],
+            "observed_pin_lengths": [
+              16,
+              32,
+              48,
+              64
+            ],
+            "pin_value_visible_in_accessibility": true
+          }
+        },
+        "ios": {
+          "artifact_zip_sha256": "2163232c7c93fd0c21380756692e83e0502aa98b209edb6e191ee37c863320ab",
+          "build_receipt_sha256": "70fcd11cc628abea5d2b473eb13bcb244fa8c7d92b1016bf515aaec5b0dbd2a0",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "ios",
+            "stage_sha256": "e9c5c6bc826fa71bd2f6c804e97aa4d3122f143100338ddf5b24a243d3bfac5f",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "executable": {
+                "bytes": 72976,
+                "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+              },
+              "exact_frontend_files": 526,
+              "extra": [
+                "cordova.js",
+                "cordova_plugins.js"
+              ]
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "home_receipt_sha256": "46231528e98313e7a365f34cd19e885f020beaf5f147d2f309b0cbc5634e77de",
+          "navigation_receipt_sha256": "313f5dc33f3e9667f60ece4f79d2bdf262a1a9aefb510ad1679e1a06b3e2f7c0",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "8d6576b337c0cef426014089f2b37fd56a5fcf68b63cbeff6c2c6564d7705057",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 76,
+                "dark_fraction": 0.936469,
+                "light_fraction": 0.019396,
+                "dominant_bin_fraction": 0.614421
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "f6d0e988a8127ad3fdddba7ceb0b65c1a48e5f15f38817b3e22b4efc0588c106",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 98,
+                "dark_fraction": 0.936768,
+                "light_fraction": 0.017578,
+                "dominant_bin_fraction": 0.415636
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "81f23d2aa50431c06065ce44ecf00d819190cd198c2c0f7fd4ad40f171ce8114",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 86,
+                "dark_fraction": 0.93335,
+                "light_fraction": 0.013346,
+                "dominant_bin_fraction": 0.592177
+              }
+            },
+            {
+              "screen": "return-home",
+              "sha256": "45b597d6b8fc46e024ec61d306e840d6fde000feedd79664b99e8a39ad7bca5a",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 76,
+                "dark_fraction": 0.936496,
+                "light_fraction": 0.019423,
+                "dominant_bin_fraction": 0.614421
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "a2fb9c33db0710dbffdd47a668b4c2ed90abe50fad9c3473de0151a969755068",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 93,
+                "dark_fraction": 0.95497,
+                "light_fraction": 0.013645,
+                "dominant_bin_fraction": 0.468072
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "bdbcfa34211609c1e94beaad6c292bde2842c5d823fc4887d2a7baf4a731f085",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 57,
+                "dark_fraction": 0.954644,
+                "light_fraction": 0.011366,
+                "dominant_bin_fraction": 0.574571
+              }
+            }
+          ],
+          "home_frame_sha256": "6c914df5dd8f0428714f0a39e50618a813a3f64278e0c3d71d6b0e167eca2b08",
+          "cleanup_verified": true,
+          "runtime": "27.2",
+          "device_type": "iPhone Duo",
+          "test_counts": {
+            "totalTestCount": 1,
+            "passedTests": 1,
+            "failedTests": 0,
+            "skippedTests": 0
+          }
+        },
+        "stage_sha256": "e9c5c6bc826fa71bd2f6c804e97aa4d3122f143100338ddf5b24a243d3bfac5f",
+        "verified_navigation_frames": 24,
+        "verified_separate_ios_home_frame": true
+      },
+      "previous_reviewer_receipt_sha256": "4408e0da369be304815bdfe246d1f121a7d1c44a754213ada01c3b316b1c27ed"
+    },
+    {
+      "source_commit": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
+      "original_report": "product_9947_native_validation.json",
+      "github_artifact_ids": {
+        "windows": 18051540297,
+        "android": 18051446165,
+        "ios": 18049958667
+      },
+      "receipt_sha256": "f3230f12053f6ac16db56c49c67ed3b3990534449ee30192592b6e522599a181",
+      "actual_navigation_frame_metrics_matched_prior": 24,
+      "actual_separate_ios_home_hash_matched_prior": true,
+      "receipt": {
+        "schema": "quantai-independent-native-debug-artifact-review-v1",
+        "source_commit_declared": "9947bbdbe1ba54b3a8a653812a302883982b0b04",
+        "scope": "Pinned ZIP bytes, actual screenshot hashes and independent pixel-gate recalculation. UI actions/OCR and cleanups are receipt assertions, not independently rerun. No binary metadata reparse, signing, physical-device, screen reader, commercial or financial certification.",
+        "windows": {
+          "artifact_zip_sha256": "cdd21010b3c19779c27cc452372abf674fc92bc9f439d9464a66d5e4016ddc79",
+          "build_receipt_sha256": "eca96cbef250ea3480952830e747a8bc74a9d62d2ef20ff057f351cf8e3a8bf0",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "windows",
+            "stage_sha256": "0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "bytes": 16973824,
+              "sha256": "ca642d4968b859e98d86fbdb929d7ec480f21412319e865a853da412faf3ecd0",
+              "frontend_stage_verified_before_compile": true,
+              "embedded_assets_not_extracted": true
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "runtime_receipt_sha256": "65b83225dfd71fd055661921dfbef3c11de2cb17f7c331c43519aaaea54d05f4",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 125,
+                "sampled_light_pixels": 52
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 161,
+                "sampled_light_pixels": 82
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 162,
+                "sampled_light_pixels": 80
+              }
+            },
+            {
+              "screen": "return-home",
+              "sha256": "7208915db0e431e6529e060d477bc5cbf637b1569d0722ce1e8195849fee8251",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 125,
+                "sampled_light_pixels": 52
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 87,
+                "sampled_light_pixels": 18
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 93,
+                "sampled_light_pixels": 26
+              }
+            },
+            {
+              "screen": "directory-guided",
+              "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 161,
+                "sampled_light_pixels": 82
+              }
+            }
+          ],
+          "cleanup_verified": true
+        },
+        "android": {
+          "artifact_zip_sha256": "32b34635e10d97c472be36ee9863f71366bddb6d166e15c3af49ccc635e39c78",
+          "build_receipt_sha256": "598d491f0087d72add2bc94b040b1c1febd6e541e49dab55962913883eefb557",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "android",
+            "stage_sha256": "0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "bytes": 9606283,
+              "sha256": "8eaf536eec1b0a8837be2e9d297cab4f76753d4163b84df06df5ad46ee2964fa",
+              "exact_frontend_files": 526,
+              "extra": [
+                "cordova.js",
+                "cordova_plugins.js"
+              ]
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "runtime_receipt_sha256": "a16e30c404a451553ed067e2ec7464ccb65836dd7c35dc205730eab7ea3d153d",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "097319bd304a8d80cfc1b2c1d2bc754db508e8e0657a8358571dcab2f417e58b",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "55f35a24e408461a92b7923dae27002dd28feea78f9cb44fd2053c839bf6ecc4",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 98,
+                "dark_fraction": 0.915365,
+                "light_fraction": 0.02162,
+                "dominant_bin_fraction": 0.516059
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "b76754dd0b33a8623625bcfc78f128d5bc152bfc6c719e4f1f0e65a8e3aa6e46",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 79,
+                "dark_fraction": 0.917291,
+                "light_fraction": 0.016737,
+                "dominant_bin_fraction": 0.70836
+              }
+            },
+            {
+              "screen": "back-home",
+              "sha256": "097319bd304a8d80cfc1b2c1d2bc754db508e8e0657a8358571dcab2f417e58b",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "79d1a1496a772d3c9a4ba06e3a631da1768c72e739ca64d56eade47b893bfa5a",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 90,
+                "dark_fraction": 0.925239,
+                "light_fraction": 0.016981,
+                "dominant_bin_fraction": 0.377333
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "87b28c5e77e30b03e819754e609621ac79077d9c60e6436a3b9bfa127e2fc6b2",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 67,
+                "dark_fraction": 0.948242,
+                "light_fraction": 0.014757,
+                "dominant_bin_fraction": 0.716634
+              }
+            },
+            {
+              "screen": "local-receipt-home",
+              "sha256": "2a6fd731ca25227baef79660fc01f1e7258419ddd31c92721222bcdd1aa42095",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "local-receipt-preflight",
+              "sha256": "47e4b0921e63a3060a27bec76c8a5b9f40e0d0f005c6572cccb23d95647dbfd6",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 92,
+                "dark_fraction": 0.921143,
+                "light_fraction": 0.018636,
+                "dominant_bin_fraction": 0.337728
+              }
+            },
+            {
+              "screen": "local-receipt-selected",
+              "sha256": "ab73e7ed49c67fd7651a846bd260b6793c15d4563972ebd3cba4222a2c267bf3",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 91,
+                "dark_fraction": 0.920464,
+                "light_fraction": 0.018582,
+                "dominant_bin_fraction": 0.335639
+              }
+            },
+            {
+              "screen": "local-receipt-reviewed",
+              "sha256": "d0f47edeb65f2294e306970e71c1ed95e6d10596716197670b998612325622c1",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 51,
+                "dark_fraction": 0.940457,
+                "light_fraction": 0.010959,
+                "dominant_bin_fraction": 0.599121
+              }
+            },
+            {
+              "screen": "local-receipt-cleared",
+              "sha256": "0479265bb873f9340a3d17ae5c0a658232d170b7cc5d8913cee0ed97351a856d",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 52,
+                "dark_fraction": 0.940131,
+                "light_fraction": 0.011013,
+                "dominant_bin_fraction": 0.598768
+              }
+            }
+          ],
+          "cleanup_verified": true,
+          "local_receipt_gate": {
+            "passed": true,
+            "stages": [
+              "exact_generated_fixture_staged",
+              "system_document_picker_opened",
+              "exact_file_selected_from_system_picker",
+              "separately_known_fixture_pin_entered",
+              "enabled_review_action_tapped",
+              "local_receipt_review_confirmed",
+              "local_result_cleared"
+            ],
+            "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+            "picker_package": "com.android.documentsui",
+            "pin_edit_class": "android.widget.EditText",
+            "pin_edit_bounds": [
+              84,
+              2215,
+              997,
+              2276
+            ],
+            "observed_pin_lengths": [
+              16,
+              32,
+              48,
+              64
+            ],
+            "pin_value_visible_in_accessibility": true
+          }
+        },
+        "ios": {
+          "artifact_zip_sha256": "d37f5a1b96b46e9a9a9304a4209d8d5915a39ca2e5cb3b6c332418b787128116",
+          "build_receipt_sha256": "ab975af18fdbd314faf02be48d9ae40de6c6216c523ea46edc39b959477e6f4b",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "ios",
+            "stage_sha256": "0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "executable": {
+                "bytes": 72976,
+                "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+              },
+              "exact_frontend_files": 526,
+              "extra": [
+                "cordova.js",
+                "cordova_plugins.js"
+              ]
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "home_receipt_sha256": "a498f9fe2ed28e9b06e2b82b86f75267a599a63126e89e386df2a7e79265eef5",
+          "navigation_receipt_sha256": "574e70f9d20997b6665d28509047ebf30721e0aa043b86140ac04011daf39a9d",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "d8439fdc08fdc813eca2ded89d68cd829f9f6ead62e171623bcfcd78b91521a5",
+              "dimensions": [
+                1206,
+                2622
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 84,
+                "dark_fraction": 0.931939,
+                "light_fraction": 0.019531,
+                "dominant_bin_fraction": 0.714247
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "abc50b866e8454d5d9c0264480e45e7907233d25c06493ffae1fac3b6c9b4a83",
+              "dimensions": [
+                1206,
+                2622
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.924832,
+                "light_fraction": 0.016981,
+                "dominant_bin_fraction": 0.422472
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "97b79693216b80466f56a7f48697a3c1239d32778b484166ed3e76de1c0f41cd",
+              "dimensions": [
+                1206,
+                2622
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 83,
+                "dark_fraction": 0.931885,
+                "light_fraction": 0.010552,
+                "dominant_bin_fraction": 0.668566
+              }
+            },
+            {
+              "screen": "return-home",
+              "sha256": "9fe8ad70e69719ebf9eaf1da314ccd4704fb88f74471297bc91c8ac7e22eb3f8",
+              "dimensions": [
+                1206,
+                2622
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 84,
+                "dark_fraction": 0.931939,
+                "light_fraction": 0.019531,
+                "dominant_bin_fraction": 0.714247
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "740d007871d5d942e3a54b2101ca623345ad811f0d4f618b3b242262daa484c2",
+              "dimensions": [
+                1206,
+                2622
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 86,
+                "dark_fraction": 0.941461,
+                "light_fraction": 0.012343,
+                "dominant_bin_fraction": 0.352159
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "552827ba273dfb0cd4450db146a888e5ed7548f6e63403f59ec5b01c6d5be935",
+              "dimensions": [
+                1206,
+                2622
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 68,
+                "dark_fraction": 0.951606,
+                "light_fraction": 0.012505,
+                "dominant_bin_fraction": 0.685411
+              }
+            }
+          ],
+          "home_frame_sha256": "61a9e82eb592b1fed9bad2f223277ef65dc837fae707d8921ba91998d03c91d5",
+          "cleanup_verified": true,
+          "runtime": "27.2",
+          "device_type": "iPhone 18 Pro",
+          "test_counts": {
+            "totalTestCount": 1,
+            "passedTests": 1,
+            "failedTests": 0,
+            "skippedTests": 0
+          }
+        },
+        "stage_sha256": "0987b585a3fe75898cc80063ffd048c1a31eb3c9ac7fb97482b6392ad8c8dc53",
+        "verified_navigation_frames": 24,
+        "verified_separate_ios_home_frame": true
+      },
+      "previous_reviewer_receipt_sha256": "fcc8b3b510aa8a2fa5e741b7f8fe42cc9df6dedcd8aa9f75d7b268dcdfd7702f"
+    },
+    {
+      "source_commit": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+      "original_report": "product_3fb90a1_native_validation.json",
+      "github_artifact_ids": {
+        "windows": 18051962695,
+        "android": 18053605881,
+        "ios": 18054305801
+      },
+      "receipt_sha256": "79bd74e16563eca6493d4ce6642a91c843d7606dc5acdad4a0c076ab87a166f0",
+      "actual_navigation_frame_metrics_matched_prior": 24,
+      "actual_separate_ios_home_hash_matched_prior": true,
+      "receipt": {
+        "schema": "quantai-independent-native-debug-artifact-review-v1",
+        "source_commit_declared": "3fb90a1c88a4f5d7f7f6e40c7f53a0e234b5ba79",
+        "scope": "Pinned ZIP bytes, actual screenshot hashes and independent pixel-gate recalculation. UI actions/OCR and cleanups are receipt assertions, not independently rerun. No binary metadata reparse, signing, physical-device, screen reader, commercial or financial certification.",
+        "windows": {
+          "artifact_zip_sha256": "69b48e3d57a32db1be13d21f1336cbf3ba0288908e88cefee9458f5defe89d86",
+          "build_receipt_sha256": "52f8e63ef4423b2e786b737efbdc1ca29d804a65489bcfd74fd729a318483dd6",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "windows",
+            "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "bytes": 16973824,
+              "sha256": "478eb279864cdabedd41f79ef985459278bb43429b7860335728ff515ee6773d",
+              "frontend_stage_verified_before_compile": true,
+              "embedded_assets_not_extracted": true
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "runtime_receipt_sha256": "3dfd2da4f7f1a26391faeaab9526aa199dfaa7e55a0cd0289c94ce943a65f714",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 125,
+                "sampled_light_pixels": 52
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 161,
+                "sampled_light_pixels": 82
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "7f0355a36869ed1e00192dc0ad0c3a472cc9319feb4caf11eb67c2388ac81dd0",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 162,
+                "sampled_light_pixels": 80
+              }
+            },
+            {
+              "screen": "return-home",
+              "sha256": "938ad5d3cb05f807a2396873879efaf1d38765b6b27f0e59de6bb875c5462364",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 125,
+                "sampled_light_pixels": 52
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "ff2172764ac7a0fe071183e102921c79bae4169d4197b86c631e952ed73ecdc7",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 87,
+                "sampled_light_pixels": 18
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "1d557cb8aecc5fcbe6cdad07a5d675a3b921df426d3b966bb7ef4bee89f98189",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 93,
+                "sampled_light_pixels": 26
+              }
+            },
+            {
+              "screen": "directory-guided",
+              "sha256": "acdb7e42c4519ed44b97f7d975d496aa5034e07b22c743e58f9e255543378e1b",
+              "dimensions": [
+                1024,
+                697
+              ],
+              "verified_metrics": {
+                "sampled_distinct_colors": 161,
+                "sampled_light_pixels": 82
+              }
+            }
+          ],
+          "cleanup_verified": true
+        },
+        "android": {
+          "artifact_zip_sha256": "8279d29555052370770df16ca1572eab762b5041fafcea55f89160b7a0675382",
+          "build_receipt_sha256": "add07146b654013b828948c799bdca96e648f1fcd1e6c0f2b6426d8979eeebfa",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "android",
+            "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "bytes": 9606371,
+              "sha256": "96c385cee29232c5bc7b3112c9a4634a2143310e7f3ad87fd093df3fce9650e4",
+              "exact_frontend_files": 526,
+              "extra": [
+                "cordova.js",
+                "cordova_plugins.js"
+              ]
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "runtime_receipt_sha256": "8e8f2937a4547237a1d544f010b6dbcf35c4503c7bd8a46a8a37bd47cbe07dbd",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "78328f5549b81f56131e8619e2db441c9c751ffb218d2638321386464ab0da31",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "3334d12bcb23cd3f1a89a290442bd5221cdadeb0c4632344e4aecfa393f6896d",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 98,
+                "dark_fraction": 0.915365,
+                "light_fraction": 0.02162,
+                "dominant_bin_fraction": 0.516059
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "d6067842320769db4ae3415d90cd2f619d054b5e0dfdb62dcc6963759178eb6f",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 76,
+                "dark_fraction": 0.916775,
+                "light_fraction": 0.017253,
+                "dominant_bin_fraction": 0.679091
+              }
+            },
+            {
+              "screen": "back-home",
+              "sha256": "848d55fe1c762ad481b7c78795d435eb0d6beab7d63a86d031519e5495f160d5",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "19a39bb385542ce99cab272e8c658bc76ac596b024d4ee9e7d8d283dce2401de",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 90,
+                "dark_fraction": 0.925239,
+                "light_fraction": 0.016981,
+                "dominant_bin_fraction": 0.377333
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "4df1192cb77a12d8f7c648a15f07e7659cbf1ba084dc572c22657615dee5a137",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 69,
+                "dark_fraction": 0.948405,
+                "light_fraction": 0.013238,
+                "dominant_bin_fraction": 0.727946
+              }
+            },
+            {
+              "screen": "local-receipt-home",
+              "sha256": "848d55fe1c762ad481b7c78795d435eb0d6beab7d63a86d031519e5495f160d5",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.897434,
+                "light_fraction": 0.029514,
+                "dominant_bin_fraction": 0.677246
+              }
+            },
+            {
+              "screen": "local-receipt-preflight",
+              "sha256": "d7f97e832ecd2c88ea6368946cbf4679c5612b94f5825450374c1a24265e88e6",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 92,
+                "dark_fraction": 0.921143,
+                "light_fraction": 0.018636,
+                "dominant_bin_fraction": 0.337728
+              }
+            },
+            {
+              "screen": "local-receipt-selected",
+              "sha256": "81096c7264134f0f4d0d328a71666dbee52ec6ac9d82c93640d69a5beb3e2d2f",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 91,
+                "dark_fraction": 0.920464,
+                "light_fraction": 0.018582,
+                "dominant_bin_fraction": 0.335639
+              }
+            },
+            {
+              "screen": "local-receipt-reviewed",
+              "sha256": "7165ffcb8cca8129f51541d35c33c0adcf9fec39814e4fe0cd81446ce04f8828",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 51,
+                "dark_fraction": 0.940457,
+                "light_fraction": 0.010959,
+                "dominant_bin_fraction": 0.599121
+              }
+            },
+            {
+              "screen": "local-receipt-cleared",
+              "sha256": "ce82d29753470f33ba0a36d115a9e1fd1b4f6f482f0d8898639352e2a9e14fdf",
+              "dimensions": [
+                1080,
+                2400
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 52,
+                "dark_fraction": 0.940131,
+                "light_fraction": 0.011013,
+                "dominant_bin_fraction": 0.598768
+              }
+            }
+          ],
+          "cleanup_verified": true,
+          "local_receipt_gate": {
+            "passed": true,
+            "stages": [
+              "exact_generated_fixture_staged",
+              "system_document_picker_opened",
+              "exact_file_selected_from_system_picker",
+              "separately_known_fixture_pin_entered",
+              "enabled_review_action_tapped",
+              "local_receipt_review_confirmed",
+              "local_result_cleared"
+            ],
+            "fixture_sha256": "96a75c72733a9b43e86a996f0274ee5408fb0db49bc55a10068a8fbe1ed1093a",
+            "picker_package": "com.android.documentsui",
+            "pin_edit_class": "android.widget.EditText",
+            "pin_edit_bounds": [
+              84,
+              2215,
+              997,
+              2276
+            ],
+            "observed_pin_lengths": [
+              16,
+              32,
+              48,
+              64
+            ],
+            "pin_value_visible_in_accessibility": true
+          }
+        },
+        "ios": {
+          "artifact_zip_sha256": "2134c7ce6c5e0f1f0356f73d7b3b82400382a7f20d0e7180cdeeea0a0f87d019",
+          "build_receipt_sha256": "90f166a8b58e24299ed5c58f65a01b6afc3b3c3588b0ecca938b413e0d783435",
+          "build_receipt": {
+            "schema": "quantai-native-debug-build-v1",
+            "platform": "ios",
+            "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+            "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+            "result": {
+              "executable": {
+                "bytes": 72976,
+                "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+              },
+              "exact_frontend_files": 526,
+              "extra": [
+                "cordova.js",
+                "cordova_plugins.js"
+              ]
+            }
+          },
+          "compiled_policy_receipt_present": false,
+          "compiled_policy_receipt_consistency": null,
+          "compiled_binary_not_available_for_metadata_reparse": true,
+          "home_receipt_sha256": "52e743aadf2616b438c82c5c39cec9f33ff4faaaad946604ac323253cc4e9f6a",
+          "navigation_receipt_sha256": "c27aaa84c6282712de67860175a2e337b5dd5dc62b1a5f6dd51ea3f1fc368a7c",
+          "navigation_frames": [
+            {
+              "screen": "home",
+              "sha256": "91aa961cb7505d807ebeb23fafcb1580d47524f34667ab581d6c739d9fa8b484",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 77,
+                "dark_fraction": 0.936605,
+                "light_fraction": 0.019341,
+                "dominant_bin_fraction": 0.614502
+              }
+            },
+            {
+              "screen": "guided",
+              "sha256": "10d78e983de47b2c88ca1a35bbc2bcfa9d28c05cb99444bfd89f64489497a885",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 99,
+                "dark_fraction": 0.936876,
+                "light_fraction": 0.017497,
+                "dominant_bin_fraction": 0.415717
+              }
+            },
+            {
+              "screen": "guided-result",
+              "sha256": "fb5e31b6508b74da7a88b125634796b90c9155b683fa1ef0d603e64d98532870",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 87,
+                "dark_fraction": 0.928304,
+                "light_fraction": 0.012804,
+                "dominant_bin_fraction": 0.597846
+              }
+            },
+            {
+              "screen": "return-home",
+              "sha256": "1c6bba8302e70f38f12d3072ed16871536988cc1d4d116dd39b12ce8ebea5396",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 77,
+                "dark_fraction": 0.936605,
+                "light_fraction": 0.019341,
+                "dominant_bin_fraction": 0.614502
+              }
+            },
+            {
+              "screen": "project",
+              "sha256": "d679ac1a6fddc6a2c8438c9da2d64ee6e6edb0702507f61fa7e6fa88d02679bc",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 95,
+                "dark_fraction": 0.955268,
+                "light_fraction": 0.013401,
+                "dominant_bin_fraction": 0.468072
+              }
+            },
+            {
+              "screen": "project-result",
+              "sha256": "5ef00232c954878847f23fcf09b7ea8bb8ad37e7f2692e66d0806a083ce2b644",
+              "dimensions": [
+                1398,
+                2034
+              ],
+              "verified_metrics": {
+                "visible_content_pixels": true,
+                "sample_grid": [
+                  144,
+                  256
+                ],
+                "sample_palette_bins": 55,
+                "dark_fraction": 0.956814,
+                "light_fraction": 0.010227,
+                "dominant_bin_fraction": 0.575358
+              }
+            }
+          ],
+          "home_frame_sha256": "4e065ed980ce196394f717220f53d9caf8231718b680b0da2bd06a619d8d6f56",
+          "cleanup_verified": true,
+          "runtime": "27.2",
+          "device_type": "iPhone Duo",
+          "test_counts": {
+            "totalTestCount": 1,
+            "passedTests": 1,
+            "failedTests": 0,
+            "skippedTests": 0
+          }
+        },
+        "stage_sha256": "840b682807118b6fd228f8dbd7abb10d5ccbb893f49211d9d4fe866fb4915a4b",
+        "verified_navigation_frames": 24,
+        "verified_separate_ios_home_frame": true
+      },
+      "previous_reviewer_receipt_sha256": "0e87883e364a45189f396df8a9b7ddba780c81d63760041434ce477da522332c"
+    }
+  ],
+  "total_actual_navigation_frames_with_prior_metric_match": 72,
+  "separate_ios_home_hashes_matched": 3,
+  "compiled_policy_consistency_extension": "If the new compiled package metadata field is present, verify exact policy claim consistency, including expected Android permission set and exported inventory, iOS simulator/privacy metadata and Windows header bit/boolean relationships. Binary decoder results are not independently recomputed because binaries are not present in receipt ZIPs. The historical three sets omit this field and have null consistency. This backwards-compatible revision reproduced all72 prior frame metrics and three home hashes again."
+}

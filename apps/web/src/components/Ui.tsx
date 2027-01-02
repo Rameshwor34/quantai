@@ -9,6 +9,7 @@ export function Panel({
   children,
   className = "",
   bodyClassName = "p-4 sm:p-5",
+  scrollRegionLabel,
 }: {
   title?: ReactNode;
   subtitle?: ReactNode;
@@ -16,6 +17,7 @@ export function Panel({
   children?: ReactNode;
   className?: string;
   bodyClassName?: string;
+  scrollRegionLabel?: string;
 }) {
   return (
     <section
@@ -32,7 +34,7 @@ export function Panel({
           {right ? <div className="flex flex-wrap items-center gap-2">{right}</div> : null}
         </header>
       ) : null}
-      <div className={bodyClassName}>{children}</div>
+      <div className={bodyClassName} role={scrollRegionLabel ? "region" : undefined} aria-label={scrollRegionLabel} tabIndex={scrollRegionLabel ? 0 : undefined}>{children}</div>
     </section>
   );
 }

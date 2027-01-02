@@ -1,0 +1,111 @@
+{
+  "schema": "quantai-documentary-source-routing-v1",
+  "checked_on": "2026-12-28",
+  "scope": "Conservative supplementary research routing; no permission, legal opinion, commercial clearance or production admission.",
+  "sources": [
+    {
+      "id": "treasury-fiscal-data",
+      "class": "government-documentary",
+      "source": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data",
+      "terms": "https://fiscaldata.treasury.gov/about-us/",
+      "reports": ["financial_treasury_frn_auction_review.md"],
+      "boundary": "Public Treasury data reuse terms and official auction documentation; private captured raw responses not exported. Separately review third-party inputs and actual deployment."
+    },
+    {
+      "id": "cftc-government-orders",
+      "class": "government-documentary",
+      "source": "https://www.cftc.gov/PressRoom/PressReleases/8457-21",
+      "terms": "https://www.cftc.gov/WebPolicy/index.htm",
+      "reports": ["financial_uso_documentary_basis_review.md"],
+      "boundary": "Government-authored order facts with acknowledgement; distinguish quoted private or licensed third-party material. No independent live data feed or trade authority."
+    },
+    {
+      "id": "fed-board-h10",
+      "class": "government-documentary",
+      "source": "https://www.federalreserve.gov/releases/h10/",
+      "terms": "https://www.federalreserve.gov/disclaimer.htm",
+      "reports": ["financial_toyota_adr_ratio_review.md"],
+      "boundary": "Board public-domain default subject to indicated and non-Board exceptions, attribution and privately owned rights; archived references are not executable quotes."
+    },
+    {
+      "id": "nyfed-sofr",
+      "class": "conditional-reference",
+      "source": "https://www.newyorkfed.org/markets/reference-rates",
+      "terms": "https://www.newyorkfed.org/privacy/termsofuse",
+      "reports": ["financial_sofr_methodology_vintage_review.md", "financial_sofr_compounding_review.md"],
+      "boundary": "Reference-rate terms, attribution, disclaimers and licensed upstream information apply. Captured workbooks and JSON stay private; no feed redistributability assumed."
+    },
+    {
+      "id": "realty-income-issuer",
+      "class": "issuer-documentary",
+      "source": "https://www.realtyincome.com/investors",
+      "terms": "https://www.realtyincome.com/terms-use",
+      "reports": ["financial_realty_income_distribution_media_review.md", "financial_realty_income_debt_snapshot_review.md"],
+      "boundary": "Limited issuer factual arithmetic, not a license to republish protected source material or sell a financial data product."
+    },
+    {
+      "id": "macys-issuer",
+      "class": "issuer-documentary",
+      "source": "https://www.macysinc.com/",
+      "terms": "https://www.macysinc.com/legal-notices/Legal-Notice/default.aspx",
+      "reports": ["financial_macys_earnings_vintage_review.md"],
+      "boundary": "Corporate website terms restrict commercial, derivative and automated extraction use. Limited documentary research does not establish commercial or redistribution permission; no tagged API data."
+    },
+    {
+      "id": "toyota-issuer",
+      "class": "issuer-documentary",
+      "source": "https://global.toyota/en/ir/",
+      "terms": "https://global.toyota/en/terms-of-use/",
+      "reports": ["financial_toyota_adr_ratio_review.md"],
+      "boundary": "Isolated declared dividend and share-basis facts, not permission to reproduce issuer material or a commercial feed."
+    },
+    {
+      "id": "bny-adr-notice",
+      "class": "identifier-notice",
+      "source": "https://www.adrbny.com/content/dam/adr/documents/corporate-actions-dr/files/ad961127.pdf",
+      "terms": "https://www.adrbny.com/dr_disclaimer.html",
+      "reports": ["financial_toyota_adr_ratio_review.md"],
+      "boundary": "Notice supports event identity and ratio only; CUSIP provider rights asserted and no identifier database redistribution or actual depositary conversion/settlement rights established."
+    },
+    {
+      "id": "jpx-calendar",
+      "class": "calendar-documentary",
+      "source": "https://www.jpx.co.jp/english/corporate/news/news-releases/1030/20241105-01.html",
+      "terms": "https://www.jpx.co.jp/english/term-of-use/index.html",
+      "reports": ["financial_toyota_adr_ratio_review.md"],
+      "boundary": "JPX expressly restricts commercial data collection or secondary use without permission/contract. Dated public session labels are not licensed quote feed or corporate-action history."
+    },
+    {
+      "id": "nyse-calendar",
+      "class": "calendar-documentary",
+      "source": "https://www.nyse.com/trade/hours-calendars",
+      "terms": "https://beta.nyse.com/connectivity/documents",
+      "reports": ["financial_uso_documentary_basis_review.md"],
+      "boundary": "Scheduled trading hours are distinct from actual observations. NYSE market data products and derived redistribution have separate contractual requirements; no market-feed entitlement."
+    },
+    {
+      "id": "uscf-sponsor-display",
+      "class": "private-sponsor-display",
+      "source": "https://www.uscfinvestments.com/uso",
+      "terms": "https://www.uscfinvestments.com/terms-of-use",
+      "reports": ["financial_uso_documentary_basis_review.md"],
+      "boundary": "Sponsor terms limit access/copying and onward distribution. Exact displayed input is now private and pinned, report limited to derived summaries; unavailable historical download not bypassed. No commercial or derived-data export authorization."
+    },
+    {
+      "id": "sec-public-document-citation",
+      "class": "issuer-documentary",
+      "source": "https://www.sec.gov/edgar/search/",
+      "terms": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+      "reports": ["financial_realty_income_debt_snapshot_review.md"],
+      "boundary": "Indexed specific public filing facts only; separate from a successful companyfacts acquisition, underlying issuer materials and actual historical availability or licensing."
+    },
+    {
+      "id": "sec-fundamentals-api",
+      "class": "access-blocked",
+      "source": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "terms": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+      "reports": ["financial_macys_earnings_vintage_review.md", "financial_sec_annual_asset_turnover_guide.md"],
+      "boundary": "Prior official API access was refused. No retry, bypass, external contact or false data claim. Issuer documentary review does not clear tagged API or licensed data."
+    }
+  ]
+}

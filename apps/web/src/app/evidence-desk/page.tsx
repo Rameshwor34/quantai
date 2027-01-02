@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type DragEvent } from "react";
+import Link from "next/link";
 import { Badge, Button, Panel } from "@/components/Ui";
 import {admitDeskReceipt,appendDeskReceipt,demoDeskReceipts,DESK_KINDS,DESK_MAX_BYTES,DESK_MAX_ITEMS,deskSummary,deskSummaryReceipt,
  type DeskEvidence,type DeskKind,type DeskSummary} from "@/lib/privateEvidenceDesk";
@@ -86,6 +87,8 @@ export default function EvidenceDeskPage(){
    <div className="flex flex-wrap gap-2"><Badge tone="teal">Local aggregate checks</Badge><Badge tone="muted">No raw uploads</Badge><Badge tone="amber">No clearances</Badge></div>
   </header>
   <div className="print:hidden"><Panel title="Import one declared receipt" subtitle="Choose the family and supply a SHA-256 you obtained separately. A matching supplied pin alone is not proof of independent provenance.">
+   <p className="mb-3 text-sm leading-relaxed text-muted">Import the exported browser aggregate receipt, not the raw source file or privacy-reduced project manifest. The expected SHA-256 is the checksum of that receipt file. A matching locally computed pin is not independent attestation.</p>
+   <Link href="/project-launcher/" prefetch={false} className="mb-4 inline-flex min-h-11 items-center rounded-md border border-white/15 px-3 py-2 text-sm font-semibold text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Produce aggregate receipts in Project Launcher</Link>
    <div className="grid gap-4 sm:grid-cols-2">
     <label className="block text-sm text-muted">Receipt family<select aria-label="Receipt family" value={kind} disabled={busy} onChange={e=>{setKind(e.target.value as DeskKind|"");setError("");setStatus("");resetInput();}}
      className="mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist"><option value="">Choose expected family…</option>{DESK_KINDS.map(k=><option key={k} value={k}>{NAMES[k]}</option>)}</select></label>

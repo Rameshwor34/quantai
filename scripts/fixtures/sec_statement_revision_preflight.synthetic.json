@@ -1,0 +1,178 @@
+{
+  "scope": "fictional_sec_statement_revision",
+  "issuer_cik": "0000000001",
+  "reviewed_at": "2026-01-01T12:00:00Z",
+  "documents": [
+    {
+      "id": "D1",
+      "form": "10-K",
+      "accession": "0000000001-24-000001",
+      "report_end": "2024-02-03",
+      "filed_or_release_day": "2024-03-22",
+      "accepted_label": "2024-03-22 16:13:42",
+      "recorded_at": "2026-01-01T12:00:00Z",
+      "surface": "rendered_xbrl",
+      "source_ref": "generated"
+    },
+    {
+      "id": "D2",
+      "form": "8-K",
+      "accession": "0000000001-24-000002",
+      "report_end": "2024-12-11",
+      "filed_or_release_day": "2024-12-11",
+      "accepted_label": "2024-12-11 06:58:21",
+      "recorded_at": "2026-01-01T12:00:00Z",
+      "surface": "correction_exhibit",
+      "source_ref": "generated"
+    },
+    {
+      "id": "D3",
+      "form": "10-K",
+      "accession": "0000000001-24-000003",
+      "report_end": "2025-03-21",
+      "filed_or_release_day": "2025-03-21",
+      "accepted_label": "2025-03-21 16:05:35",
+      "recorded_at": "2026-01-01T12:00:00Z",
+      "surface": "rendered_xbrl",
+      "source_ref": "generated"
+    },
+    {
+      "id": "D4",
+      "form": "issuer_release",
+      "accession": null,
+      "report_end": null,
+      "filed_or_release_day": "2025-03-06",
+      "accepted_label": null,
+      "recorded_at": "2026-01-01T12:00:00Z",
+      "surface": "issuer_release",
+      "source_ref": "generated"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "document": "D1",
+      "period_end": "2024-02-03",
+      "weeks": 53,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "value": "105",
+      "concept": "us-gaap:ProfitLoss"
+    },
+    {
+      "id": "F2",
+      "document": "D3",
+      "period_end": "2024-02-03",
+      "weeks": 53,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "value": "45",
+      "concept": "us-gaap:ProfitLoss"
+    },
+    {
+      "id": "F3",
+      "document": "D4",
+      "period_end": "2024-02-03",
+      "weeks": 14,
+      "metric": "diluted_eps",
+      "unit": "USD_per_share_displayed",
+      "value": "-0.47",
+      "concept": null
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C1",
+      "document": "D2",
+      "period_end": "2023-04-29",
+      "weeks": 13,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "as_reported": "155",
+      "adjustment": "-4",
+      "as_corrected": "151"
+    },
+    {
+      "id": "C2",
+      "document": "D2",
+      "period_end": "2023-07-29",
+      "weeks": 13,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "as_reported": "-22",
+      "adjustment": "3",
+      "as_corrected": "-19"
+    },
+    {
+      "id": "C3",
+      "document": "D2",
+      "period_end": "2023-10-28",
+      "weeks": 13,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "as_reported": "43",
+      "adjustment": "-2",
+      "as_corrected": "41"
+    },
+    {
+      "id": "C4",
+      "document": "D2",
+      "period_end": "2024-02-03",
+      "weeks": 13,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "as_reported": "-71",
+      "adjustment": "-57",
+      "as_corrected": "-128"
+    },
+    {
+      "id": "FY",
+      "document": "D2",
+      "period_end": "2024-02-03",
+      "weeks": 53,
+      "metric": "net_income",
+      "unit": "USD_million_displayed",
+      "as_reported": "105",
+      "adjustment": "-60",
+      "as_corrected": "45"
+    },
+    {
+      "id": "EPS",
+      "document": "D2",
+      "period_end": "2024-02-03",
+      "weeks": 13,
+      "metric": "diluted_eps",
+      "unit": "USD_per_share_displayed",
+      "as_reported": "-0.26",
+      "adjustment": "-0.20",
+      "as_corrected": "-0.46"
+    }
+  ],
+  "comparisons": [
+    {
+      "earlier": "F1",
+      "later": "FY:corrected"
+    },
+    {
+      "earlier": "FY:corrected",
+      "later": "F2"
+    },
+    {
+      "earlier": "F1",
+      "later": "F2"
+    },
+    {
+      "earlier": "EPS:corrected",
+      "later": "F3"
+    }
+  ],
+  "bridge": {
+    "annual": "FY",
+    "quarters": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  }
+}

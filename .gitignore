@@ -16,6 +16,17 @@ artifacts/
 *.pkl
 *.npz
 
+# Private market-capture databases and explicit local browser exports
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.market-tape.json
+*.market-rights.json
+*.market-backup.json
+.quantai-recovery-*
+.quantai-capture-*
+
 # Python
 .venv/
 __pycache__/
@@ -44,6 +55,9 @@ Thumbs.db
 
 # SAM build
 .aws-sam/
+
+# Private NRB reference source captures (never commit actual response bytes)
+*.nrb-reference.json
 
 # Local private paper journals
 *.sqlite3

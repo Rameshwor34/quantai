@@ -17,6 +17,7 @@ from quantai.research.commercial_sources import POLICY_SHA256, assess_lineage, l
 SHA = re.compile(r"[0-9a-f]{64}\Z")
 BASE_ROLES = ("weights", "returns", "benchmark_returns", "benchmark_coverage", "risk_free_returns")
 ROLE_FIELDS = {"lineage", "methodology_reference", "comparison_status", "comparison_receipt_sha256", "known_error_status", "records"}
+QUARANTINE_FIELDS = {"excluded_source_receipt_sha256", "excluded_input_row_sha256", "review_receipt_sha256"}
 ROW_FIELDS = {"event_at", "provider_published_at", "ingested_at", "revision_at", "row_sha256", "source_receipt_sha256"}
 RIGHTS_FIELDS = {"acquisition", "local_analysis", "derived_output", "redistribution", "review_receipt_sha256"}
 
@@ -61,6 +62,48 @@ def _row_digest(role, date, assets, row, currency_conversion=None, base_currency
     return content_sha256(value)
 
 
+def _quarantine_declarations(contract, roles, version):
+    """Caller-attested exclusions, shared across every operand; never source-truth proof."""
+    bad_receipts, bad_rows = set(), set()
+    per_role = {}
+    for role in roles:
+        info = contract["roles"][role]
+        _fields(info, ROLE_FIELDS | ({"quarantine"} if version == 2 else set()), f"{role} source")
+        status = info["known_error_status"]
+        if type(status) is not str or status not in {"none_declared", "quarantined_declared"}:
+            raise ValueError("unresolved source errors must be quarantined before replay")
+        if version == 1:
+            if status == "quarantined_declared":
+                raise ValueError("known errors must be quarantined with an explicit v2 exclusion receipt; "
+                                 "v1 declaration alone cannot verify exclusion")
+            continue
+        q = info["quarantine"]
+        if status == "none_declared":
+            if q is not None:
+                raise ValueError("a quarantine exclusion requires quarantined_declared status")
+            per_role[role] = {"excluded_source_receipts": 0, "excluded_input_rows": 0}
+            continue
+        _fields(q, QUARANTINE_FIELDS, "quarantine exclusion receipt")
+        _digest(q["review_receipt_sha256"], "quarantine review receipt")
+        groups = []
+        for k in ("excluded_source_receipt_sha256", "excluded_input_row_sha256"):
+            values = q[k]
+            if type(values) is not list or len(values) > 10000:
+                raise ValueError("bounded explicit quarantine digest list required")
+            for item in values:
+                _digest(item, "quarantine exclusion")
+            if len(set(values)) != len(values):
+                raise ValueError("duplicate quarantine exclusion digest")
+            groups.append(set(values))
+        receipts, rows = groups
+        if not receipts and not rows:
+            raise ValueError("declared quarantine requires at least one excluded receipt or row")
+        bad_receipts.update(receipts)
+        bad_rows.update(rows)
+        per_role[role] = {"excluded_source_receipts": len(receipts), "excluded_input_rows": len(rows)}
+    return bad_receipts, bad_rows, per_role
+
+
 def review_source_contract(payload: dict, policy_path: Path) -> dict:
     """Admit a declared source contract; for real research it is mandatory.
 
@@ -81,10 +124,13 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
                 "rights_verified": False, "data_lineage_verified": False, "source_correctness_verified": False,
                 "commercial_release_cleared": False}
     _fields(contract, {"schema", "evaluation_at", "roles", "rights"}, "source contract")
-    if contract["schema"] != "quantai-finance-source-contract-v1":
+    schema = contract["schema"]
+    if type(schema) is not str or schema not in {"quantai-finance-source-contract-v1", "quantai-finance-source-contract-v2"}:
         raise ValueError("unsupported source contract schema")
+    version = 2 if schema.endswith("-v2") else 1
     roles = list(BASE_ROLES) + [role for role in ("sigma", "adv", "eligible", "fx_open", "fx_close", "cash_annual_bps") if role in payload]
     _fields(contract["roles"], roles, "source roles")
+    bad_receipts, bad_rows, quarantine = _quarantine_declarations(contract, roles, version)
     if type(contract["rights"]) is not dict:
         raise ValueError("source rights must be explicit by registered source ID")
     policy = load_policy(policy_path)
@@ -98,7 +144,6 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
     source_classes = set()
     for role in roles:
         info = contract["roles"][role]
-        _fields(info, ROLE_FIELDS, f"{role} source")
         _fields(info["lineage"], {"nodes", "target"}, "declared lineage")
         if not isinstance(info["lineage"]["nodes"], dict) or not all(type(v) is list for v in info["lineage"]["nodes"].values()):
             raise ValueError("source lineage edges must be JSON lists")
@@ -120,8 +165,6 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
             _digest(info["comparison_receipt_sha256"], "independent comparison receipt")
         elif info["comparison_status"] != "not_reviewed" or info["comparison_receipt_sha256"] is not None:
             raise ValueError("independent comparison must be declared with receipt or explicitly not reviewed")
-        if info["known_error_status"] not in {"none_declared", "quarantined_declared"}:
-            raise ValueError("unresolved source errors must be quarantined before replay")
         records = info["records"]
         if type(records) is not list or len(records) != len(dates) or len(payload[role]) != len(dates):
             raise ValueError(f"{role} needs one dated source receipt per declared row")
@@ -156,6 +199,8 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
                 raise ValueError(f"{role} event must match the return period end in this single-session lane")
             _digest(record["source_receipt_sha256"], "source receipt")
             _digest(record["row_sha256"], "input row")
+            if record["source_receipt_sha256"] in bad_receipts or record["row_sha256"] in bad_rows:
+                raise ValueError(f"{role} includes a quarantined source receipt or input row; replay withheld")
             if record["row_sha256"] != _row_digest(role, payload["dates"][i], payload["assets"], payload[role][i],
                                                          payload.get("currency_conversion"), payload["currency"],
                                                          payload.get("cash_accrual_policy")):
@@ -164,6 +209,8 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
             counts["revisions_declared"] += revision is not None
         summaries[role] = {**counts, "comparison_status": info["comparison_status"],
                            "known_error_status": info["known_error_status"]}
+        if version == 2:
+            summaries[role]["quarantine_declarations"] = quarantine[role]
     _fields(contract["rights"], leaves, "per-source rights")
     for source, rights in contract["rights"].items():
         _fields(rights, RIGHTS_FIELDS, "local source rights")
@@ -172,8 +219,15 @@ def review_source_contract(payload: dict, policy_path: Path) -> dict:
         if rights["derived_output"] not in {"private_only", "unreviewed", "declared_authorized"} or rights["redistribution"] not in {"not_authorized", "unreviewed", "declared_authorized"}:
             raise ValueError("derived output and redistribution rights require distinct declarations")
         _digest(rights["review_receipt_sha256"], "rights review receipt")
-    return {"status": "declared_contract_consistent_not_independently_verified", "input_canonical_sha256": content_sha256(payload),
+    result = {"status": "declared_contract_consistent_not_independently_verified", "input_canonical_sha256": content_sha256(payload),
             "source_policy_sha256": POLICY_SHA256, "source_count": len(leaves), "source_classes": sorted(source_classes),
             "role_support": summaries, "rights_verified": False, "data_lineage_verified": False,
             "source_correctness_verified": False, "commercial_release_cleared": False,
             "scope": "Caller-declared methodology, rights, source receipts and UTC clocks; no underlying source bytes or third-party review inspected."}
+    if version == 2:
+        result["quarantine"] = {"status": "declared_exclusions_absent_from_admitted_rows",
+                                "excluded_source_receipts": len(bad_receipts),
+                                "excluded_input_rows": len(bad_rows),
+                                "all_known_errors_independently_identified": False,
+                                "source_truth_verified": False}
+    return result

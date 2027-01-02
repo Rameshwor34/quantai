@@ -1,0 +1,65 @@
+{
+  "schema": "quantai-market-rights-fictional-demo-v1",
+  "scope": "Fictional metadata and generated data, no provider permission verified",
+  "review": {
+    "ai_training_enabled": false,
+    "as_of_utc": "2026-01-02T13:00:00Z",
+    "commercial_access_enabled": false,
+    "declared_local_export": false,
+    "derived_export_enabled": false,
+    "durable_archive_declared": false,
+    "lawful_access_or_deletion_verified": false,
+    "provider_entitlement_verified": false,
+    "public_display_enabled": false,
+    "raw_redistribution_enabled": false,
+    "reasons": [],
+    "revocable_storage_enabled": false,
+    "rights_record_sha256": "99e1acee4be1446201a1ecdad95aec2630e897152a439ae86825eadb874066a2",
+    "route": "durable_candidate_needs_exact_capture_binding",
+    "schema": "quantai-market-source-rights-v1",
+    "source_binding_checked": false
+  },
+  "append": [
+    {
+      "batch_count": 1,
+      "batch_no": 1,
+      "event_count": 17,
+      "head_sha256": "9e4ea1e6186c0490557f54c6619b60d92dafa71b8c2fa080816193d9cac1954d",
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "raw_sha256": "37aa0af759fd8c1287f3961ec0a1ff414a2d93c1c38ef3fc1109ce9b421d1272",
+      "schema": "quantai-market-capture-chain-v1",
+      "status": "appended"
+    },
+    {
+      "batch_count": 2,
+      "batch_no": 2,
+      "event_count": 30,
+      "head_sha256": "987529d8acbade42a90565d2f1cecbe3ae5b3b02108a43793874706c9b3c2dab",
+      "previous_head": "9e4ea1e6186c0490557f54c6619b60d92dafa71b8c2fa080816193d9cac1954d",
+      "raw_sha256": "11677081e7374434dd7707ae947488710db2aba36460ff20928653bc510f1baa",
+      "schema": "quantai-market-capture-chain-v1",
+      "status": "appended"
+    }
+  ],
+  "replay": {
+    "admitted_batches": 2,
+    "batch_count": 2,
+    "clock": "capture_only",
+    "cutoff_utc": "2026-01-02T12:01:27Z",
+    "events": 30,
+    "export_sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4",
+    "head_sha256": "987529d8acbade42a90565d2f1cecbe3ae5b3b02108a43793874706c9b3c2dab",
+    "private_export_written": true,
+    "rights_scope": "user_declared_durable_v1:99e1acee4be1446201a1ecdad95aec2630e897152a439ae86825eadb874066a2",
+    "rows_withheld": 0,
+    "schema": "quantai-market-capture-replay-v1",
+    "scope": "local declared capture/receipt only; no live or authenticated evidence",
+    "state_counts": {
+      "sequence_gap": 1,
+      "stale": 1,
+      "within_declared_age": 2
+    },
+    "status": "local_replay_available"
+  },
+  "export_sha256": "ab96257c9d3236dc8b03f76855623c7b7ffc27ec762e2a3b487e5f4ebbb55ae4"
+}

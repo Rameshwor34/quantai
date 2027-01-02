@@ -44,7 +44,7 @@ export default function DepthSweepPanel({ticket,nowMs,source}:{ticket:TicketInpu
         <StatTile label="Modeled settled cash" value={money(result.settledCashAfterCents)} hint="Sale proceeds excluded."/>
         <StatTile label="Modeled available units" value={result.availableUnitsAfter?.toString()??"Unavailable"} hint="Purchased units remain unsettled."/>
       </div>
-      {result.fills.length>0&&<div className="overflow-x-auto"><table className="w-full text-left text-sm text-mist">
+      {result.fills.length>0&&<div className="overflow-x-auto rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-money" role="region" tabIndex={0} aria-label="Modeled whole-unit depth allocation"><table className="w-full text-left text-sm text-mist">
         <caption className="py-2 text-left text-xs text-muted">Modeled price-level allocation</caption>
         <thead><tr className="border-b border-white/20"><th scope="col" className="p-2">Price</th><th scope="col" className="p-2">Units</th><th scope="col" className="p-2">Principal</th></tr></thead>
         <tbody>{result.fills.map(f=><tr key={f.priceCents.toString()} className="border-b border-white/10"><td className="p-2">{money(f.priceCents)}</td><td className="p-2">{f.units.toString()}</td><td className="p-2">{money(f.principalCents)}</td></tr>)}</tbody>

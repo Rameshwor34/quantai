@@ -1,0 +1,68 @@
+{
+  "schema": "quantai-hosted-native-cross-check-review-v1",
+  "scope": "Automatic read-only same-run metadata pinning and independent screenshot gate verification after all native build jobs succeed. No release signing/entitlements, device, user data, network behavior or financial assurance.",
+  "source_parent": "3ecf61d7186189b8c449b384a707aa15fc25a695",
+  "hosted_new_aggregate_job": "Not yet run; actual existing run reproduced offline using GitHub connector listing and raw ZIP downloads.",
+  "actual_prior_run_reproduction": {
+    "run_id": 52304310587,
+    "source_head_sha": "40207e55f75dcf30468a7083df5e5c8720e3b9f5",
+    "actual_merge_checkout_sha": "60145ec17704be8d3e8aaac07af38297612c8493",
+    "checkout_source": "GitHub checkout logs for Windows161762875979, Android161762876000, iOS161762876044 all explicitly report the same merge commit 60145ec17704be8d3e8aaac07af38297612c8493.",
+    "repository_id": 1500212267,
+    "artifacts": [
+      {
+        "platform": "windows",
+        "id": 18055215530,
+        "name": "native-debug-receipt-windows",
+        "bytes": 704661,
+        "sha256": "efcc981133c448ad58a897f5186b4b5199a23b652abeaa7b7a64398809db3921"
+      },
+      {
+        "platform": "android",
+        "id": 18055151190,
+        "name": "native-debug-receipt-android",
+        "bytes": 4110448,
+        "sha256": "f165536a249a2a7505ade639a7bf2e9ef38194cd9c8426e1e5b3b0d6fbdd7a94"
+      },
+      {
+        "platform": "ios",
+        "id": 18056915523,
+        "name": "native-debug-receipt-ios",
+        "bytes": 2964225,
+        "sha256": "867845cdab9a0c543f79792b48361c21b55aa0ab51604a6e8bd145d04b158168"
+      }
+    ],
+    "stage_sha256": "e60f10afcb9e23cfa10ac863773486d548614f9a82c3f82d5efe1bac2e3e35c0",
+    "verified_navigation_frames": 24,
+    "verified_separate_ios_home_frame": true,
+    "all_platform_receipts_exactly_match_prior_independent_review": true,
+    "sha256": {
+      "40207-listing.json": "9d61d30cddb3af3fac9c69a1a7463add09914c83e9b3411448c2a5f108b1be1d",
+      "40207-selection.json": "2d890f4438d339c5eb2a72ea562996ff20c4b276b79366a2801b43000b3b1c53",
+      "40207-hosted-cross-check.json": "120d615391f23eba3fbd655112b2667cbe96780c99dc73bd9f046be036a65599"
+    }
+  },
+  "local_test_methods": 5,
+  "lint": "Ruff 0.17.8 pass",
+  "workflow_yaml_parsed": true,
+  "negative_controls": [
+    "wrong run/repository/head",
+    "incomplete pagination",
+    "duplicate IDs/names",
+    "missing/expired/invalid digest or oversized byte count",
+    "duplicate/nonfinite JSON",
+    "missing compiled receipt",
+    "stage mismatch",
+    "downloaded size mismatch"
+  ],
+  "references": [
+    "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2026-03-10",
+    "https://cli.github.com/manual/gh_api"
+  ],
+  "gate_limits": [
+    "GitHub API listing supplies expected ZIP digests; exact bytes and bounded archive verified before reading.",
+    "No binary upload or independent reparse.",
+    "Causally dependent job runs only if all actual native jobs succeed; no aggregate for a failed/cancelled native run.",
+    "Run/head provenance is authenticated listing metadata; individual UI/OCR/cleanup assertions are not rerun by this gate."
+  ]
+}

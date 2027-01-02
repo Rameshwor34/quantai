@@ -38,7 +38,7 @@ export default function FractionalDepthPanel({ticket,nowMs,fictional}:{ticket:Sp
      <StatTile label="Modeled available base" value={qty(result.baseAfter)}/>
    </div>
    {result.belowOrderMinimum&&<p className="text-xs text-money">Matched gross is below the declared whole-order minimum. Partial-fill minimum treatment is unknown; this is not a venue acceptance.</p>}
-   {result.fills.length>0&&<div className="overflow-x-auto"><table className="w-full text-left text-sm text-mist">
+   {result.fills.length>0&&<div className="overflow-x-auto rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-money" role="region" tabIndex={0} aria-label="Modeled fractional depth allocation"><table className="w-full text-left text-sm text-mist">
      <caption className="text-left text-xs text-muted mb-2">Allocation by declared opposing level</caption>
      <thead><tr><th className="p-2" scope="col">Price</th><th className="p-2" scope="col">Base</th><th className="p-2" scope="col">Gross floor</th><th className="p-2" scope="col">Gross ceiling</th></tr></thead>
      <tbody>{result.fills.map(f=><tr key={f.priceAtoms.toString()} className="border-t border-white/10"><td className="p-2">{formatAtoms(f.priceAtoms,pp)}</td><td className="p-2">{qty(f.baseAtoms)}</td><td className="p-2">{cash(f.grossFloor)}</td><td className="p-2">{cash(f.grossCeiling)}</td></tr>)}</tbody>

@@ -1,0 +1,53 @@
+{
+  "schema": "quantai.bls-cpi-proxy-prospective-freeze-v1",
+  "study_id": "bls-cpi-u-dec2026-archive-proxy-v1",
+  "source": "U.S. Bureau of Labor Statistics",
+  "rights_source": "https://www.bls.gov/opub/copyright-information.htm",
+  "series": "CPI-U, all items, U.S. city average, seasonally adjusted one-month change; reported to 0.1 percentage point",
+  "input_review_at_utc": "2026-12-27T17:53:46+00:00",
+  "target_month": "2026-12",
+  "target_scheduled_embargo_et": "2027-01-13T08:30:00-05:00",
+  "schedule_source": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+  "target_outcome_accessed": false,
+  "target_outcome_value": null,
+  "prior_release_inputs": [
+    {
+      "month": "2026-09",
+      "embargo_et": "2026-10-14T08:30:00-04:00",
+      "release_id": "USDL-26-1574",
+      "headline_mom_bp": 60,
+      "edition_at_input_review": "archived",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_10142026.pdf#page=1",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+    },
+    {
+      "month": "2026-10",
+      "embargo_et": "2026-11-10T08:30:00-05:00",
+      "release_id": "USDL-26-1685",
+      "headline_mom_bp": 40,
+      "edition_at_input_review": "archived",
+      "source_pdf": "https://www.bls.gov/news.release/archives/cpi_11102026.pdf#page=1",
+      "source_html": "https://www.bls.gov/news.release/archives/cpi_11102026.htm"
+    },
+    {
+      "month": "2026-11",
+      "embargo_et": "2026-12-10T08:30:00-05:00",
+      "release_id": "USDL-26-1764",
+      "headline_mom_bp": -10,
+      "edition_at_input_review": "current_mutable_document",
+      "source_pdf": "https://www.bls.gov/news.release/pdf/cpi.pdf",
+      "source_html": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+  ],
+  "frozen_rules": {
+    "persistence": "last preceding native one-month headline",
+    "trailing_three": "arithmetic mean of last three contiguous native one-month headlines",
+    "score": "actual minus proxy, absolute error and squared error for both proxies, no model selection",
+    "missing_or_incompatible_target": "withhold both scores; never backfill or substitute a revised or two-month value",
+    "target_observation": "separately record first encountered matching official December 2026 release PDF and HTML, embargo and actual review clock; preserve original observed record as a separate pinned artifact"
+  },
+  "frozen_predictions_bp": {
+    "persistence": "-10",
+    "trailing_three": "30"
+  }
+}

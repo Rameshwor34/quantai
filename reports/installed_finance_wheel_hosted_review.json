@@ -1,0 +1,170 @@
+{
+  "schema": "quantai-installed-finance-hosted-review-v1",
+  "run_id": 52255728287,
+  "job_id": 161597238644,
+  "artifact_id": 18034345981,
+  "artifact_zip_sha256": "416159cf52a1109ba226ecb4a1d843492a1bdce69bd0919611532441acc96ca2",
+  "receipt_sha256": "508b73e2283bfef504810a526b719ee5115f57a714820d498a6543e3adc22963",
+  "receipt": {
+    "cases": [
+      {
+        "fixture": "financial_horizon_risk_synthetic.json",
+        "incorrect_pin_rejected": true,
+        "input_sha256": "fc3e4f20574a2305fbcf260a082e09b5a70f92c149c270d310aca78004a99037",
+        "native_report_sha256": "527a5f03bf9465eb113c9611644d6c5358a12d4f63e5178a291b561d78401924",
+        "operation": "horizon-risk",
+        "source_equal": true
+      },
+      {
+        "fixture": "financial_factor_stress_synthetic.json",
+        "incorrect_pin_rejected": true,
+        "input_sha256": "0b09a420fdf761b3ec509ebdb9cf3dc4e48ae3ceb63b5e09bcd83b518838f609",
+        "native_report_sha256": "fadf30f1f003030e500a41de7c1012eac56b559dd8d99a708c071c264a728c06",
+        "operation": "factor-stress",
+        "source_equal": true
+      },
+      {
+        "fixture": "financial_liability_gap_synthetic.json",
+        "incorrect_pin_rejected": true,
+        "input_sha256": "3dc88018e9f39c28d82b5713f5705e5479bf501bd834d9bc34ae46d0f1fdd4a2",
+        "native_report_sha256": "e74c911e3e43a0544481258f88f83220de28d413c2cfd70fbe1a52497d2c84bf",
+        "operation": "liability-gap",
+        "source_equal": true
+      },
+      {
+        "fixture": "option_chain_scenario.json",
+        "incorrect_pin_rejected": true,
+        "input_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+        "native_report_sha256": "4fad2f51dcba708f2e02b7abb5223640e77769fa06a5082aa9af4363c39314de",
+        "operation": "option-chain",
+        "source_equal": true
+      },
+      {
+        "fixture": "cross_market_fund_scenario.json",
+        "incorrect_pin_rejected": true,
+        "input_sha256": "35bff889e899b564327623786e29cb856b26f0fddc86d8cf81e66654c3921271",
+        "native_report_sha256": "6fb1b6d84104bd0381f1f1fa3eac437cec17f82c614d0c8531b3f1fb419516a1",
+        "operation": "cross-market-fund",
+        "source_equal": true
+      },
+      {
+        "fixture": "crypto_perpetual_economics.synthetic.json",
+        "incorrect_pin_rejected": true,
+        "input_sha256": "5df93fd4f4cb2706878be9d446e4fd95c5edf0c05df285f8c1b0023fab008dc0",
+        "native_report_sha256": "396ccd42ea42a62c8744298194cf2a3ebd03ce9b2dfa46cda311544f92251690",
+        "operation": "perpetual-economics",
+        "source_equal": true
+      }
+    ],
+    "console_doctor": true,
+    "installed_module_bytes_match": true,
+    "passed": true,
+    "revision": "75a20db1a9f25031c71c901d5dd4f260bd59c64e",
+    "runtime": {
+      "dependency_versions": {
+        "cvxpy": "1.10.0",
+        "duckdb": "2.0.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "polars": "2.2.0",
+        "pyarrow": "27.0.0",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      },
+      "platform": "linux",
+      "python": "3.12.16",
+      "version": "0.1.0"
+    },
+    "schema": "quantai-installed-finance-v1",
+    "scope": "Actual locally installed wheel with available dependency profile, six synthetic source-parity cases; not dependency completeness, user-install, financial validation, licensing, deployment or distribution approval.",
+    "source_parity": {
+      "exact_git_blob_parity": true,
+      "source_module_count": 589
+    },
+    "wheel": {
+      "entries": 594,
+      "license_metadata": "MIT",
+      "package_name": "quantai",
+      "python_modules": 589,
+      "record_verified": true,
+      "requires_dist": [
+        "cvxpy>=1.5",
+        "duckdb>=1.0",
+        "fastapi>=0.110",
+        "httpx>=0.27; extra == \"dev\"",
+        "hypothesis>=6.100; extra == \"dev\"",
+        "lightgbm>=4.3",
+        "mangum>=0.17",
+        "matplotlib>=3.8",
+        "networkx>=3.2",
+        "numpy>=1.26",
+        "packaging>=24",
+        "pandas>=2.2",
+        "polars>=1.0",
+        "pre-commit>=3.7; extra == \"dev\"",
+        "pyarrow>=15",
+        "pydantic>=2.6",
+        "pytest-cov; extra == \"dev\"",
+        "pytest>=8; extra == \"dev\"",
+        "pyyaml>=6.0",
+        "requests>=2.31",
+        "ruff>=0.5; extra == \"dev\"",
+        "scikit-learn>=1.4",
+        "scipy>=1.11",
+        "torch-geometric>=2.5",
+        "torch>=2.2",
+        "uvicorn>=0.29"
+      ],
+      "requires_python": ">=3.12",
+      "version": "0.1.0",
+      "wheel": "quantai-0.1.0-py3-none-any.whl",
+      "wheel_bytes": 1968395,
+      "wheel_sha256": "fd0d8f080883a62143c559c9679e77350754715f179032bbfe6b5cac0520cc48"
+    }
+  },
+  "comparison_to_local": [
+    {
+      "operation": "horizon-risk",
+      "input_sha256": "fc3e4f20574a2305fbcf260a082e09b5a70f92c149c270d310aca78004a99037",
+      "local_result_sha256": "527a5f03bf9465eb113c9611644d6c5358a12d4f63e5178a291b561d78401924",
+      "hosted_result_sha256": "527a5f03bf9465eb113c9611644d6c5358a12d4f63e5178a291b561d78401924",
+      "exact_output_match": true
+    },
+    {
+      "operation": "factor-stress",
+      "input_sha256": "0b09a420fdf761b3ec509ebdb9cf3dc4e48ae3ceb63b5e09bcd83b518838f609",
+      "local_result_sha256": "fadf30f1f003030e500a41de7c1012eac56b559dd8d99a708c071c264a728c06",
+      "hosted_result_sha256": "fadf30f1f003030e500a41de7c1012eac56b559dd8d99a708c071c264a728c06",
+      "exact_output_match": true
+    },
+    {
+      "operation": "liability-gap",
+      "input_sha256": "3dc88018e9f39c28d82b5713f5705e5479bf501bd834d9bc34ae46d0f1fdd4a2",
+      "local_result_sha256": "e74c911e3e43a0544481258f88f83220de28d413c2cfd70fbe1a52497d2c84bf",
+      "hosted_result_sha256": "e74c911e3e43a0544481258f88f83220de28d413c2cfd70fbe1a52497d2c84bf",
+      "exact_output_match": true
+    },
+    {
+      "operation": "option-chain",
+      "input_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+      "local_result_sha256": "859a299c1d35ca58301f5c9d82c4562088ded031541d594f80780aa604d8a8dc",
+      "hosted_result_sha256": "4fad2f51dcba708f2e02b7abb5223640e77769fa06a5082aa9af4363c39314de",
+      "exact_output_match": false
+    },
+    {
+      "operation": "cross-market-fund",
+      "input_sha256": "35bff889e899b564327623786e29cb856b26f0fddc86d8cf81e66654c3921271",
+      "local_result_sha256": "6fb1b6d84104bd0381f1f1fa3eac437cec17f82c614d0c8531b3f1fb419516a1",
+      "hosted_result_sha256": "6fb1b6d84104bd0381f1f1fa3eac437cec17f82c614d0c8531b3f1fb419516a1",
+      "exact_output_match": true
+    },
+    {
+      "operation": "perpetual-economics",
+      "input_sha256": "5df93fd4f4cb2706878be9d446e4fd95c5edf0c05df285f8c1b0023fab008dc0",
+      "local_result_sha256": "396ccd42ea42a62c8744298194cf2a3ebd03ce9b2dfa46cda311544f92251690",
+      "hosted_result_sha256": "396ccd42ea42a62c8744298194cf2a3ebd03ce9b2dfa46cda311544f92251690",
+      "exact_output_match": true
+    }
+  ],
+  "interpretation": "Six actual installed console outputs matched their source executions within each runtime, and all invalid pins were rejected. Five of six native result digests matched across the two environments with identical recorded eight dependency versions; option-chain digest differed. Cross-host numeric materiality and cause are unverified; do not claim cross-runtime byte equivalence."
+}

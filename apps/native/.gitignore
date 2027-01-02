@@ -1,0 +1,7 @@
+# Generated local preview workspaces and byte-verified static package.
+/web/
+/.web-stage-receipt.json
+/.generated-icons/
+/android/
+/ios/
+/src-tauri/

@@ -1,0 +1,397 @@
+{
+  "schema": "quantai-product-workflow-browser-receipts-v1",
+  "scope": "Local synthetic browser workflow evidence; no customer, actual market validity, device or deployed service claim.",
+  "base_revision": "372173d7a6f2066291d7b9ff3f887146137edec5",
+  "records": [
+    {
+      "kind": "root-initial-harness",
+      "source_sha256": "9b1694b2567a2fea96652bc3d7b8af5ead1fd95d3d5d639a5b4a8a60f7f74c8a",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 7595,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 10446,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": false,
+            "error": "Locator.select_option: Error: strict mode violation: get_by_label(\"Receipt family\") resolved to 2 elements:\n    1) <select aria-label=\"Receipt family\" class=\"jsx-2a0ed4a18aa3489d mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist\">\u2026</select> aka get_by_label(\"Receipt family\", exact=True)\n    2) <select id=\"desk-filter-family\" class=\"mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist\">\u2026</select> aka get_by_label(\"Filter by receipt familyAll\")\n\nCall log:\n  - waiting for get_by_label(\"Receipt family\")\n",
+            "elapsed_ms": 736
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 9170,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 16622,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 32378,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": false,
+            "error": "Locator.select_option: Error: strict mode violation: get_by_label(\"Receipt family\") resolved to 2 elements:\n    1) <select aria-label=\"Receipt family\" class=\"jsx-2a0ed4a18aa3489d mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist\">\u2026</select> aka get_by_label(\"Receipt family\", exact=True)\n    2) <select id=\"desk-filter-family\" class=\"mt-1 block w-full rounded border border-white/10 bg-ink-900 p-2 text-mist\">\u2026</select> aka get_by_label(\"Filter by receipt familyAll\")\n\nCall log:\n  - waiting for get_by_label(\"Receipt family\")\n",
+            "elapsed_ms": 20383
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 15439,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "root-corrected",
+      "source_sha256": "ef444339a1ee74bd4983ef9a306dcb4ffacd09c67bfecf971898eed6a46d9062",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 14537,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 16357,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 22082,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 16145,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 7759,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7506,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 8435,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 20821,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "root-targeted-print",
+      "source_sha256": "3094d423a438d6141eae063098309353312f8104f6a9baba5fc6949ef78cbe6a",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 6486,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7109,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages-corrected",
+      "source_sha256": "48fbe7a4a3fca436be21f3d09d5001eeaa6a8d49edb83550863b07521828a554",
+      "receipt": {
+        "schema": 1,
+        "base": "/quantai/app/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 7098,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 7893,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 390,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 8971,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 390,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 5237,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "guided-rehearsal-offline-and-reset",
+            "passed": true,
+            "elapsed_ms": 6658,
+            "registered_steps": 10,
+            "negative_controls": 3,
+            "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 4719,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-to-desk-offline-handoff",
+            "passed": true,
+            "elapsed_ms": 9038,
+            "admitted_receipts": 3,
+            "desk_summary_sha256": "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8",
+            "negative_controls": 2,
+            "offline_http_requests": 0,
+            "storage_unchanged": true,
+            "reset": true
+          },
+          {
+            "width": 1440,
+            "step": "manual-generated-file-admission",
+            "passed": true,
+            "elapsed_ms": 4931,
+            "manual_generated_file": true,
+            "paired_rows": 6,
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "root-visual-probe",
+      "source_sha256": "918f44f29b3f1edc4b798e7c40fbedcaa94122b7d227282c2cddeeb9cfa28b7d",
+      "receipt": {
+        "schema": 1,
+        "base": "/",
+        "chromium": "158.0.8127.0",
+        "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+        "checks": [
+          {
+            "width": 390,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 6936,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          },
+          {
+            "width": 1440,
+            "step": "project-generated-handoff-files",
+            "passed": true,
+            "elapsed_ms": 9783,
+            "families": 3,
+            "manifest_sha256": "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db",
+            "receipt_file_checksum_matches": 3,
+            "manifest_and_print_exclude_file_checksums": true,
+            "copy_feedback": "Clipboard unavailable. Select and copy the displayed checksum manually.",
+            "offline_http_requests": 0,
+            "storage_unchanged": true
+          }
+        ]
+      }
+    }
+  ],
+  "verified_screenshot_sha256": {
+    "handoff-1440.png": "810ae068699f388ecb332160f222fa910c28e37e1ebcad899ba97bab7d58032f",
+    "handoff-390.png": "5382ad1fb3e6a2268cb7a2c2c94c2764b31a9cbddfb7928b69a3988aa1a6c9fb"
+  },
+  "cross_scope_receipt_hashes": {
+    "receipt_sha256": [
+      "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44"
+    ],
+    "manifest_sha256": [
+      "305ec7d908524ef25d30a3ae47083894a73d1686e24cd015749f5f3b7ef220db"
+    ],
+    "desk_summary_sha256": [
+      "30d28e0b26ee3b4770c02167cd8420dc907b0bb8df7f88f5b290d0ed0290e1b8"
+    ]
+  },
+  "full_workflow_journeys_passed": 16,
+  "targeted_print_checks_passed": 2,
+  "targeted_visual_checks_passed": 2
+}

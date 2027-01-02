@@ -1,0 +1,563 @@
+{
+  "schema": "quantai-guided-entry-ios-failure-review-v1",
+  "previous_published_head": "3ecf61d7186189b8c449b384a707aa15fc25a695",
+  "previous_hosted_run": 52313617841,
+  "observed_failure": "Actual iOS iPhone Duo simulator 27.2 XCUITest failed (65): missingVisibleElement(\"Run next step\") at PreviewNavigationTests.swift:57 after rendering guided screen. AX query found the named Button repeatedly and app-owned swipe-up gestures did not produce an enabled hittable visible target. Root cause at exact native scrolling layer not independently proven.",
+  "actual_other_jobs": "Web, lint-and-test, secret scan, Windows and Android succeeded; deploy skipped.",
+  "actual_partial_ios_receipt": {
+    "artifact_id": 18060350791,
+    "job_id": 161794709030,
+    "zip_sha256": "b43d0c6b1aebf3adeb7e52c5c2e9c69e4e0125255776de891a218ff222db70f7",
+    "build": {
+      "build_receipt_sha256": "a956ec4169a48a5de78763fd2860f08a5e9f602195e96aeec8030f9df13edf98",
+      "build_receipt": {
+        "schema": "quantai-native-debug-build-v1",
+        "platform": "ios",
+        "stage_sha256": "89fa5be263a37b91d754df72642f9bb3c88db06326dc6a644a0cebadb3fbf701",
+        "scope": "CI development/debug compile only; not release signed, distributed, installed, or device-tested.",
+        "result": {
+          "executable": {
+            "bytes": 72976,
+            "sha256": "3b9c138138ed0422474b20112159eff1a84ccb7d21044690c65d8acbd1269137"
+          },
+          "exact_frontend_files": 526,
+          "extra": [
+            "cordova.js",
+            "cordova_plugins.js"
+          ],
+          "compiled_package_policy": {
+            "info_plist_sha256": "6041d835c2076c2de761bb64c1afdf6c4f6a4305d0ec55d70693cf5e4aec1baa",
+            "bundle_identifier": "org.quantai.research.preview",
+            "display_name": "QuantAI Research",
+            "platform": "iPhoneSimulator",
+            "minimum_os_version": "16.0",
+            "usage_description_keys": [],
+            "transport_security_exceptions": false,
+            "background_modes": [],
+            "custom_url_types": [],
+            "file_sharing": false,
+            "opening_documents_in_place": false,
+            "scope": "Actual compiled simulator Info.plist only; not signed entitlements, privacy manifest clearance, real device prompts, networking or App Store approval."
+          }
+        }
+      },
+      "compiled_policy_receipt_present": true,
+      "compiled_policy_receipt_consistency": {
+        "consistent_with_declared_gate": true,
+        "binary_metadata_independently_reparsed": false
+      },
+      "compiled_binary_not_available_for_metadata_reparse": true
+    },
+    "navigation": {
+      "schema": "quantai-ios-navigation-xcuitest-v1",
+      "passed": false,
+      "scope": "Actual iOS simulator app-owned accessibility actions and six nonblank screenshots of synthetic workflows only; no physical device, private files, screen-reader or release claim.",
+      "stages": [
+        "test_target_generated",
+        "exact_test_app_compiled",
+        "owned_simulator_booted"
+      ],
+      "test": "QuantAIUITests/PreviewNavigationTests/testLocalNavigationAndResults",
+      "elapsed_seconds": {
+        "build_for_testing": 56.8,
+        "bootstatus": 79.043,
+        "test_without_building": 574.433
+      },
+      "project": {
+        "original_project_sha256": "63edd1e61cdd2f712650da2588c80e9200f6c187f58f24a9879a3944df586067",
+        "test_project_sha256": "e6728fb2aa546a794c0679cbfb944e7c6fe174204f51d98a20cd2cba5579e05d",
+        "test_source_sha256": "881a7d8aaeed8d6af89359429a0ae9d3c72e0ed3d45849b091d9286e540e9069",
+        "scheme_sha256": "394e5e2c016d6100c4ad6d6a964904ad3da7690e9b67856c0d6c6f6bf1ad3315"
+      },
+      "stage_sha256": "89fa5be263a37b91d754df72642f9bb3c88db06326dc6a644a0cebadb3fbf701",
+      "runtime": "27.2",
+      "device_type": "iPhone Duo",
+      "bundle_before_test": {
+        "executable": {
+          "bytes": 40208,
+          "sha256": "a5b51974997493cf69de4c502f5e8c83d04efb0badda52bc2e1a77fe1f8865e7"
+        },
+        "exact_frontend_files": 526,
+        "extra": [
+          "cordova.js",
+          "cordova_plugins.js"
+        ]
+      },
+      "screenshots": [
+        {
+          "screen": "home",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "3c0524a11ca2ad049818f3ed4dabc34096569f6e01a7da0c6faecf14973225e5",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 78,
+            "dark_fraction": 0.936523,
+            "light_fraction": 0.019341,
+            "dominant_bin_fraction": 0.614448
+          }
+        },
+        {
+          "screen": "guided",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "4e48fc4028823c516be363c2f53d06f5386fe6b2b48c79cdb482f21ae20c9c3f",
+          "quality": {
+            "visible_content_pixels": true,
+            "sample_grid": [
+              144,
+              256
+            ],
+            "sample_palette_bins": 100,
+            "dark_fraction": 0.936795,
+            "light_fraction": 0.017497,
+            "dominant_bin_fraction": 0.415663
+          }
+        }
+      ],
+      "error": "xcodebuild test-without-building failed (65)",
+      "simulator_cleanup": "complete",
+      "simulator_cleanup_attempts": [
+        {
+          "shutdown": 0,
+          "delete": 0
+        }
+      ]
+    },
+    "navigation_receipt_sha256": "e84f39f2a25a0eb4c020fd558320a77d8535cd180b24e8457f398d6a6f89bd44",
+    "home": {
+      "schema": "quantai-ios-runtime-smoke-v1",
+      "passed": true,
+      "scope": "Actual CI simulator launch and offline home/navigation OCR; conventional 7% top-band clearance or separately inspected Duo primary-display right-strip geometry; not button interactions, exact device-safe-area measurement, physical device or signed release.",
+      "stages": [
+        "ocr_compiled",
+        "simulator_booted",
+        "preview_installed",
+        "preview_launched",
+        "screenshot_captured"
+      ],
+      "runtime": "27.2",
+      "device_type": "iPhone Duo",
+      "primary_display": {
+        "id": "1",
+        "width": 1398,
+        "height": 2034
+      },
+      "display_selection": "unique simulated primary display from simctl ambiguity diagnostic",
+      "screenshot_dimensions": [
+        1398,
+        2034
+      ],
+      "screenshot_sha256": "ce45f1591de06fe7d842b6b4f8af61696c20db72c57559b363ce6d956447fee4",
+      "layout_mode": "observed_duo_primary_right_status_strip",
+      "home_markers": {
+        "research_heading": true,
+        "browse_tools": true,
+        "navigation_clear_of_status_band": true
+      },
+      "startup_seconds": 51.84,
+      "simulator_cleanup": "complete",
+      "simulator_cleanup_attempts": [
+        {
+          "shutdown": 0,
+          "delete": 0
+        }
+      ]
+    },
+    "home_receipt_sha256": "16c5b613e110f867a135d4ed23a0a91f2114add2b7b839aa6a70dc73476f7724",
+    "verified_partial_frames": 2,
+    "verified_separate_home": true
+  },
+  "prior_actual_browser_export": {
+    "artifact_id": 18059265160,
+    "zip_sha256": "0deb4fe15b877c8b243dda1c173ae5727f3ccc0ea59319193c60c6a4855801a7"
+  },
+  "baseline_layout": {
+    "schema": "quantai-guided-entry-layout-v1",
+    "base": "/",
+    "chromium": "158.0.8127.0",
+    "checks": [
+      {
+        "width": 320,
+        "height": 568,
+        "passed": false,
+        "geometry": {
+          "left": 33,
+          "top": 920.5,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 320,
+          "viewport_height": 568,
+          "x": 101.5078125,
+          "y": 938.5,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": false,
+          "hit_target": false
+        },
+        "error": "primary action below fold or obstructed"
+      },
+      {
+        "width": 382,
+        "height": 678,
+        "passed": false,
+        "geometry": {
+          "left": 33,
+          "top": 802,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 382,
+          "viewport_height": 678,
+          "x": 101.5078125,
+          "y": 820,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": false,
+          "hit_target": false
+        },
+        "error": "primary action below fold or obstructed"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 758,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 390,
+          "viewport_height": 844,
+          "x": 101.5078125,
+          "y": 776,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "passed": true,
+        "geometry": {
+          "left": 189,
+          "top": 519,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 1440,
+          "viewport_height": 960,
+          "x": 257.5078125,
+          "y": 537,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      }
+    ],
+    "scope": "Actual click and hit-test of Chromium static layout; does not reproduce iOS WebView accessibility behavior."
+  },
+  "candidate_root_layout": {
+    "schema": "quantai-guided-entry-layout-v1",
+    "base": "/",
+    "chromium": "158.0.8127.0",
+    "checks": [
+      {
+        "width": 320,
+        "height": 568,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 480.5,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 320,
+          "viewport_height": 568,
+          "x": 101.5078125,
+          "y": 498.5,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 382,
+        "height": 678,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 442,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 382,
+          "viewport_height": 678,
+          "x": 101.5078125,
+          "y": 460,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 442,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 390,
+          "viewport_height": 844,
+          "x": 101.5078125,
+          "y": 460,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "passed": true,
+        "geometry": {
+          "left": 189,
+          "top": 369,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 1440,
+          "viewport_height": 960,
+          "x": 257.5078125,
+          "y": 387,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      }
+    ],
+    "scope": "Actual click and hit-test of Chromium static layout; does not reproduce iOS WebView accessibility behavior."
+  },
+  "geometric_reproduction": "Exact prior static root export shows first primary button top 802 CSS px at viewport 382x678 (124 px below fold), and 920.5 at 320x568; both failed initial direct-hit gate. Actual iOS screenshot app content occupies roughly 1146 of 1398 pixels horizontally at screenshot scale 3; CSS-sized browser viewport is an approximation, not a native replay.",
+  "correction": "Place primary rehearsal actions and progress before the explanatory cards; shorten introduction while retaining the same synthetic evidence, no real data, third-party rights and negative controls in the existing panel. No finance/calculation, download, or data changes. Real click test requires primary to hit on first screen with no automatic scroll. Native gate now uses non-scrolling primary lookup and emits independent diagnostic screenshot on missing target (never a pass).",
+  "candidate_gates": {
+    "root_entry_clicks_passed": 4,
+    "ios_native": "pending actual hosted rerun",
+    "ios_harness_test_methods": 7,
+    "ruff": "pass",
+    "workflow_yaml": "parsed",
+    "scoped_entry_clicks_passed": 4,
+    "root_scoped_geometry_exact_match": true,
+    "full_guided_workflows_passed": 4,
+    "all_323_public_artifacts_exact_both_exports": true,
+    "public_snapshot_sha256": "ca394278b44105a1eedb839d0cbef6f64d702713a9831a4de28c9b13f5beb418",
+    "native_artifact_review_fixture_methods": 5,
+    "native_hosted_review_fixture_methods": 5,
+    "compiled_policy_fixture_methods": 11,
+    "production_static_builds_both_bases": "passed, including Next.js type checks"
+  },
+  "boundary": "Prior native failure retained; desktop Chromium viewport test validates layout and real click/first generated result, not actual WKWebView, physical device, platform screen reader, research or commercially signed release.",
+  "receipt_sha256": {
+    "baseline_layout": "80f5d2354c0a97370e28e3c0aa181c20588d44fc494d8fe671b6f192ce010362",
+    "candidate_root_layout": "5aaa959975c692293fb3fe0dc286e47a8574b5e9a4def83cc3c862f2f00c85b8",
+    "partial_ios_review": "6a708cf0a7acee064adbc37892becf6d5850633df3a7ffb5312586dd4d2dd230",
+    "root_guided_workflow": "591fff2804b19913c7d762655ca06fc2438b4e4ce39f6c97dee950559f480853",
+    "scoped_guided_workflow": "8da4e5ee43f11f995f1c013c35da948857f800a40df757011855d478f5f1ab10",
+    "candidate_scoped_layout": "1cb1eeb5f0282c2861545d3ff8de1e3b004a2d588765cbcdf5ee3531e5c95219"
+  },
+  "screenshot_sha256": {
+    "baseline-entry-screens/guided-entry-1440.png": "b28548a1e20ecbd3b2c6a36cb5bbf6842e0a8e4b486dc80162edcdac416d1f46",
+    "baseline-entry-screens/guided-entry-320.png": "21f49b0a8ae474e00d99236e9e0a8eab7860952ed0529213d5b99de68bb7d7f6",
+    "baseline-entry-screens/guided-entry-382.png": "cb4f5ccc591f23baffcf6350b038c1884d8d7003f02e665194af54b6392cd783",
+    "baseline-entry-screens/guided-entry-390.png": "284dba60c4119f8dff9a924173267629195d0c9d57654d903414efd3c70cd242",
+    "candidate-root-entry-screens/guided-entry-1440.png": "149979d89fa4724139a35d8c574e96f22fb35bbbf5b1a44c7b38f5586752f6f8",
+    "candidate-root-entry-screens/guided-entry-320.png": "7fc9d64388ea4c4fc77d5bafb45959462f3961a4f1c5c603ef0fb6a98011add9",
+    "candidate-root-entry-screens/guided-entry-382.png": "60905f04470b62f3afce9c67da27598522c0a3deac59c0f2302931bfad847c25",
+    "candidate-root-entry-screens/guided-entry-390.png": "c6b3882ee1e5f2eaf88036713998bf048bf5ed3f904fe1d10568f91722ec341b",
+    "candidate-scoped-entry-screens/guided-entry-1440.png": "149979d89fa4724139a35d8c574e96f22fb35bbbf5b1a44c7b38f5586752f6f8",
+    "candidate-scoped-entry-screens/guided-entry-320.png": "7fc9d64388ea4c4fc77d5bafb45959462f3961a4f1c5c603ef0fb6a98011add9",
+    "candidate-scoped-entry-screens/guided-entry-382.png": "60905f04470b62f3afce9c67da27598522c0a3deac59c0f2302931bfad847c25",
+    "candidate-scoped-entry-screens/guided-entry-390.png": "c6b3882ee1e5f2eaf88036713998bf048bf5ed3f904fe1d10568f91722ec341b"
+  },
+  "candidate_scoped_layout": {
+    "schema": "quantai-guided-entry-layout-v1",
+    "base": "/quantai/app/",
+    "chromium": "158.0.8127.0",
+    "checks": [
+      {
+        "width": 320,
+        "height": 568,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 480.5,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 320,
+          "viewport_height": 568,
+          "x": 101.5078125,
+          "y": 498.5,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 382,
+        "height": 678,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 442,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 382,
+          "viewport_height": 678,
+          "x": 101.5078125,
+          "y": 460,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "passed": true,
+        "geometry": {
+          "left": 33,
+          "top": 442,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 390,
+          "viewport_height": 844,
+          "x": 101.5078125,
+          "y": 460,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "passed": true,
+        "geometry": {
+          "left": 189,
+          "top": 369,
+          "width": 137.015625,
+          "height": 36,
+          "viewport_width": 1440,
+          "viewport_height": 960,
+          "x": 257.5078125,
+          "y": 387,
+          "scroll_y": 0,
+          "enabled": true,
+          "fully_visible": true,
+          "hit_target": true
+        }
+      }
+    ],
+    "scope": "Actual click and hit-test of Chromium static layout; does not reproduce iOS WebView accessibility behavior."
+  },
+  "matched_full_guided_workflow": {
+    "prior_hosted_artifact_id": 18058675999,
+    "prior_hosted_artifact_zip_sha256": "911d62a026a990731301b00975f407dca189d6a7ec72693c88f8baff4acee0a6",
+    "prior": [
+      {
+        "width": 390,
+        "step": "guided-rehearsal-offline-and-reset",
+        "passed": true,
+        "elapsed_ms": 1125,
+        "registered_steps": 10,
+        "negative_controls": 3,
+        "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+        "offline_http_requests": 0,
+        "storage_unchanged": true
+      },
+      {
+        "width": 1440,
+        "step": "guided-rehearsal-offline-and-reset",
+        "passed": true,
+        "elapsed_ms": 1086,
+        "registered_steps": 10,
+        "negative_controls": 3,
+        "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+        "offline_http_requests": 0,
+        "storage_unchanged": true
+      }
+    ],
+    "root": {
+      "schema": 1,
+      "base": "/",
+      "chromium": "158.0.8127.0",
+      "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+      "checks": [
+        {
+          "width": 390,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 14016,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 16859,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        }
+      ]
+    },
+    "scoped": {
+      "schema": 1,
+      "base": "/quantai/app/",
+      "chromium": "158.0.8127.0",
+      "scope": "synthetic local product workflow QA; no customer pilot, native device, or deployment evidence",
+      "checks": [
+        {
+          "width": 390,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 2036,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        },
+        {
+          "width": 1440,
+          "step": "guided-rehearsal-offline-and-reset",
+          "passed": true,
+          "elapsed_ms": 3429,
+          "registered_steps": 10,
+          "negative_controls": 3,
+          "receipt_sha256": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44",
+          "offline_http_requests": 0,
+          "storage_unchanged": true
+        }
+      ]
+    },
+    "exact_same_redacted_receipt": "ac5bc3d7f44a79f398bccb522da35d10c0d2559a35f37d6720d8b7e771e1aa44"
+  }
+}

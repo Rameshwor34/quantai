@@ -387,7 +387,7 @@ export default function EvidencePage() {
             <Panel title="Alpha survival ladder" subtitle="Net Sharpe as each safeguard is switched on, seed 42">
               {ladder ? <EChart label="Chart of net Sharpe for each model as each safeguard is switched on" option={ladder} height={320} /> : null}
             </Panel>
-            <Panel title="Sharpe removed by each safeguard" subtitle="Shapley values; a negative number means it raised the Sharpe" bodyClassName="overflow-x-auto p-2 sm:p-3">
+            <Panel title="Sharpe removed by each safeguard" subtitle="Shapley values; a negative number means it raised the Sharpe" bodyClassName="overflow-x-auto p-2 sm:p-3" scrollRegionLabel="Sharpe removed by each safeguard">
               <table className="data">
                 <thead>
                   <tr>
@@ -448,7 +448,7 @@ export default function EvidencePage() {
               </Panel>
             ) : null}
             <Panel className={factors.length ? "" : "lg:col-span-2"} title="Robustness" subtitle="Exploratory. Not pre-registered and never used for a verdict.">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="Exploratory robustness comparisons" tabIndex={0}>
                 <table className="data">
                   <thead>
                     <tr>
@@ -513,7 +513,7 @@ export default function EvidencePage() {
           title="Is the data genuine?"
           subtitle={`Every real dataset compared with an independent source on ${authenticity.checked_on}. Thresholds were fixed before the script first ran.`}
         >
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" role="region" aria-label="Independent source data checks" tabIndex={0}>
             <table className="data">
               <thead>
                 <tr>

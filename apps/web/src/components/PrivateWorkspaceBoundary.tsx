@@ -17,9 +17,9 @@ export default function PrivateWorkspaceBoundary({children}:{children:ReactNode}
  if(!local)return <>{children}</>;
  return <>
   <aside aria-label="Private local workspace controls" className="mx-auto mt-3 max-w-7xl px-4 sm:px-6 print:hidden">
-   <div className="flex flex-wrap items-start justify-between gap-3 rounded-md border border-white/10 bg-ink-900/60 p-3 text-xs text-muted">
-    <div className="min-w-0 flex-1"><p className="font-semibold text-mist">Local workspace only</p><p className="mt-1">Use authorized files. Leaving this tool or restoring it from browser history may discard its in-memory inputs. Export only what you intend to share. Reset does not erase original files, downloads, print jobs or browser/device history.</p><p role="status" aria-live="polite" className="mt-1 text-money">{notice}</p></div>
-    <button ref={button} type="button" onClick={reset} className="shrink-0 rounded-md border border-money/40 px-3 py-2 text-sm font-semibold text-money focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Reset local workspace</button>
+   <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-3 rounded-md border border-white/10 bg-ink-900/60 p-3 text-xs text-muted">
+    <div className="w-full min-w-0 sm:w-auto sm:flex-1"><p className="font-semibold text-mist">Local workspace only</p><p className="mt-1">Use authorized files. Leaving or restoring this tool may discard its in-memory inputs. Export only what you intend to share. Reset does not erase original files, downloads, print jobs or browser/device history.</p><p role="status" aria-live="polite" className="mt-1 text-money">{notice}</p></div>
+    <button ref={button} type="button" onClick={reset} className="min-h-11 max-w-full shrink-0 rounded-md border border-money/40 px-3 py-2 text-sm font-semibold text-money focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Reset local workspace</button>
    </div>
   </aside>
   <div key={pathname+":"+generation}>{children}</div>

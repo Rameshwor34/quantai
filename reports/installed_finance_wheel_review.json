@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "fixture": "financial_horizon_risk_synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "fc3e4f20574a2305fbcf260a082e09b5a70f92c149c270d310aca78004a99037",
+      "native_report_sha256": "527a5f03bf9465eb113c9611644d6c5358a12d4f63e5178a291b561d78401924",
+      "operation": "horizon-risk",
+      "source_equal": true
+    },
+    {
+      "fixture": "financial_factor_stress_synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "0b09a420fdf761b3ec509ebdb9cf3dc4e48ae3ceb63b5e09bcd83b518838f609",
+      "native_report_sha256": "fadf30f1f003030e500a41de7c1012eac56b559dd8d99a708c071c264a728c06",
+      "operation": "factor-stress",
+      "source_equal": true
+    },
+    {
+      "fixture": "financial_liability_gap_synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "3dc88018e9f39c28d82b5713f5705e5479bf501bd834d9bc34ae46d0f1fdd4a2",
+      "native_report_sha256": "e74c911e3e43a0544481258f88f83220de28d413c2cfd70fbe1a52497d2c84bf",
+      "operation": "liability-gap",
+      "source_equal": true
+    },
+    {
+      "fixture": "option_chain_scenario.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "88dce56a5974888a3a02a4cc6c7fd8dab74d38bdd88a88d8528f833e8312d35c",
+      "native_report_sha256": "859a299c1d35ca58301f5c9d82c4562088ded031541d594f80780aa604d8a8dc",
+      "operation": "option-chain",
+      "source_equal": true
+    },
+    {
+      "fixture": "cross_market_fund_scenario.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "35bff889e899b564327623786e29cb856b26f0fddc86d8cf81e66654c3921271",
+      "native_report_sha256": "6fb1b6d84104bd0381f1f1fa3eac437cec17f82c614d0c8531b3f1fb419516a1",
+      "operation": "cross-market-fund",
+      "source_equal": true
+    },
+    {
+      "fixture": "crypto_perpetual_economics.synthetic.json",
+      "incorrect_pin_rejected": true,
+      "input_sha256": "5df93fd4f4cb2706878be9d446e4fd95c5edf0c05df285f8c1b0023fab008dc0",
+      "native_report_sha256": "396ccd42ea42a62c8744298194cf2a3ebd03ce9b2dfa46cda311544f92251690",
+      "operation": "perpetual-economics",
+      "source_equal": true
+    }
+  ],
+  "console_doctor": true,
+  "installed_module_bytes_match": true,
+  "passed": true,
+  "revision": "fd3f0b95b8bfe67d9eea6d6039d20a238a174454",
+  "runtime": {
+    "dependency_versions": {
+      "cvxpy": "1.10.0",
+      "duckdb": "2.0.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "27.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "linux",
+    "python": "3.12.16",
+    "version": "0.1.0"
+  },
+  "schema": "quantai-installed-finance-v1",
+  "scope": "Actual locally installed wheel with available dependency profile, six synthetic source-parity cases; not dependency completeness, user-install, financial validation, licensing, deployment or distribution approval.",
+  "source_parity": {
+    "exact_git_blob_parity": true,
+    "source_module_count": 589
+  },
+  "wheel": {
+    "entries": 594,
+    "license_metadata": "MIT",
+    "package_name": "quantai",
+    "python_modules": 589,
+    "record_verified": true,
+    "requires_dist": [
+      "cvxpy>=1.5",
+      "duckdb>=1.0",
+      "fastapi>=0.110",
+      "httpx>=0.27; extra == \"dev\"",
+      "hypothesis>=6.100; extra == \"dev\"",
+      "lightgbm>=4.3",
+      "mangum>=0.17",
+      "matplotlib>=3.8",
+      "networkx>=3.2",
+      "numpy>=1.26",
+      "packaging>=24",
+      "pandas>=2.2",
+      "polars>=1.0",
+      "pre-commit>=3.7; extra == \"dev\"",
+      "pyarrow>=15",
+      "pydantic>=2.6",
+      "pytest-cov; extra == \"dev\"",
+      "pytest>=8; extra == \"dev\"",
+      "pyyaml>=6.0",
+      "requests>=2.31",
+      "ruff>=0.5; extra == \"dev\"",
+      "scikit-learn>=1.4",
+      "scipy>=1.11",
+      "torch-geometric>=2.5",
+      "torch>=2.2",
+      "uvicorn>=0.29"
+    ],
+    "requires_python": ">=3.12",
+    "version": "0.1.0",
+    "wheel": "quantai-0.1.0-py3-none-any.whl",
+    "wheel_bytes": 1968392,
+    "wheel_sha256": "1d52ac1257e3628a4449db515428d63721da1c59b5ba6d4636bfef0b7c4a98cc"
+  }
+}

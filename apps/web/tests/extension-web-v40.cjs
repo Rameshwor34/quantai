@@ -72,7 +72,7 @@ async function browserSmoke(){
  assert.equal((await links()).length,v.searchRoutes("","Evaluation").length);
  await press("Tab","Tab",9);assert(await evaluate('document.querySelector("#mobile-navigation").contains(document.activeElement)'));
  await press("Escape","Escape",27);assert(await evaluate('document.querySelector("#mobile-navigation").hidden&&document.activeElement.getAttribute("data-current-group")==="true"'));
- await evaluate('Array.from(document.querySelectorAll("header button")).find(x=>x.getAttribute("aria-label")==="Find a tool").focus()');await press(" ","Space",32," ");
+ await evaluate('Array.from(document.querySelectorAll("header button")).find(x=>x.getAttribute("data-directory-trigger")==="desktop").focus()');await press(" ","Space",32," ");
  await until(()=>evaluate('document.activeElement.id==="tool-search"'),"find tool focus");
  await call("Input.insertText",{text:"forecast calibration"});await until(()=>evaluate('document.querySelectorAll("#mobile-navigation a").length===1'),"task search");
  assert.equal((await links())[0],"/quantai/app/forecast/");
@@ -84,12 +84,12 @@ async function browserSmoke(){
  await desktop(1536);assert(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+2'));
  await press("Escape","Escape",27);
  await mobile();assert(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+2'));
- await evaluate('document.querySelector("button[aria-label=\\"Toggle navigation\\"]").focus()');await press(" ","Space",32," ");
+ await evaluate('document.querySelector("button[data-directory-trigger=\\"mobile\\"]").focus()');await press(" ","Space",32," ");
  await until(()=>evaluate('document.querySelector("#mobile-navigation").hidden===false'),"mobile browse all");
  assert.equal((await links()).length,v.ROUTES.length);
  assert(await evaluate('document.querySelector("#mobile-navigation").scrollHeight>document.querySelector("#mobile-navigation").clientHeight'));
  await press("Tab","Tab",9);assert(await evaluate('document.querySelector("#mobile-navigation").contains(document.activeElement)'));
- await press("Escape","Escape",27);assert(await evaluate('document.querySelector("#mobile-navigation").hidden&&document.activeElement.getAttribute("aria-label")==="Toggle navigation"'));
+ await press("Escape","Escape",27);assert(await evaluate('document.querySelector("#mobile-navigation").hidden&&document.activeElement.getAttribute("data-directory-trigger")==="mobile"'));
  assert.equal(await evaluate('JSON.stringify([Object.keys(localStorage),Object.keys(sessionStorage)])'),storageBefore);
  assert.equal(requests.length,0,JSON.stringify(requests));
  watchNetwork=false;await call("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});

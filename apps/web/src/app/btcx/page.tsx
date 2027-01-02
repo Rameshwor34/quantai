@@ -267,7 +267,7 @@ export default function BtcxPage() {
               right={<Badge tone="muted">{metrics.leaderboard.length} models</Badge>}
               bodyClassName="p-0 sm:p-0"
             >
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="Historical synthetic leaderboard" tabIndex={0}>
                 <table className="data">
                   <thead>
                     <tr>

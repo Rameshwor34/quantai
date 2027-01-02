@@ -322,7 +322,7 @@ export default function MethodPage() {
                 </div>
                 <p className="mt-2 text-[10px] text-faint">
                   {H3.rule || "H3 rejected if the 95% CI of the mean GNN − tree illicit F1 gap is above 0."} Train t 1–34, test t 35–49,
-                  drift marker t = 43. <Link href="/btcx/" className="text-money hover:underline">Open BTC-X Chain Graph →</Link>
+                  drift marker t = 43. <Link href="/btcx/" className="text-money underline underline-offset-2">Open BTC-X Chain Graph →</Link>
                 </p>
               </div>
 
@@ -347,7 +347,7 @@ export default function MethodPage() {
                 <p className="mt-2 text-[10px] text-faint">
                   {H4.verdict || "H4 rejected if the price-driven forecast gives no significant error reduction."} Target: monthly change in log
                   difficulty; candidate: expanding-window OLS on the previous-month price return; benchmark: driftless random walk.{" "}
-                  <Link href="/mine/" className="text-money hover:underline">Open MineAI Desk →</Link>
+                  <Link href="/mine/" className="text-money underline underline-offset-2">Open MineAI Desk →</Link>
                 </p>
               </div>
             </div>
@@ -364,7 +364,7 @@ export default function MethodPage() {
           {/* 3. ladder + maths */}
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel title="The contribution: Alpha Survival Ladder" subtitle="Full 2×2×2 factorial per model and market; Sharpe loss attributed with Shapley values.">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="Alpha Survival Ladder safeguards" tabIndex={0}>
                 <table className="data">
                   <thead>
                     <tr>
@@ -396,7 +396,7 @@ export default function MethodPage() {
                 Each model gets 8 cells. The wireframe path adds safeguards one at a time (naive → + purge → + point-in-time →
                 + costs). Shapley values split the total Sharpe loss fairly across the three factors:
               </p>
-              <div className="formula mt-2">{"φ_k = Σ_{S ⊆ N\\{k}} |S|! (|N|−|S|−1)! / |N|! · [ v(S) − v(S ∪ {k}) ]\nΣ_k φ_k = Sharpe(naive) − Sharpe(honest)\n(φ_k > 0: safeguard k removes Sharpe; φ_k < 0: it adds Sharpe)"}</div>
+              <div className="formula mt-2" role="region" aria-label="Shapley attribution formula" tabIndex={0}>{"φ_k = Σ_{S ⊆ N\\{k}} |S|! (|N|−|S|−1)! / |N|! · [ v(S) − v(S ∪ {k}) ]\nΣ_k φ_k = Sharpe(naive) − Sharpe(honest)\n(φ_k > 0: safeguard k removes Sharpe; φ_k < 0: it adds Sharpe)"}</div>
               <p className="mt-2 text-[12px] leading-relaxed text-muted">
                 Models: buy-and-hold, 1/N [9], 12–1 momentum, ridge, LightGBM [7], LSTM [6]. Report: net Sharpe, CAGR, max
                 drawdown, CVaR, turnover, block-bootstrap intervals. Purged walk-forward is the only splitter allowed to
@@ -405,7 +405,7 @@ export default function MethodPage() {
             </Panel>
 
             <Panel title="The mathematics to implement" subtitle="Exact forms used in src/quantai.">
-              <div className="formula">
+              <div className="formula" role="region" aria-label="Research mathematics formulas" tabIndex={0}>
                 {"Purge + embargo\n  drop train sample i if its label window [t0_i, t1_i] overlaps the\n  test window; also drop the next h (≈1% of T) after it.\n\nDeflated Sharpe\n  DSR = Φ[ (SR − SR*)·√(T−1) / √(1 − g3·SR + (g4−1)/4·SR²) ]\n  SR* = σ_SR [ (1−γ)Φ⁻¹(1−1/N) + γΦ⁻¹(1−1/(Ne)) ]\n  SR per period; g3 skew, g4 kurtosis, N trials, γ = 0.5772\n\nTrading cost\n  cost_t = Σ |Δw_i|·(fee + half-spread_i + κ·σ_i·√(|Δw_i|·Capital/ADV_i))\n\nCVaR programme (Rockafellar–Uryasev [11])\n  min_{w,z}  z + 1/((1−α)T) · Σ_t max(0, −wᵀr_t − z)\n\nHRP\n  d_ij = √((1−ρ_ij)/2) → cluster → reorder → split capital\n  by inverse cluster variance\n\nMiner margin / day\n  π = 86400·H·(S+f)·P·(1−fee_pool) / (D·2³²) − kWh·tariff\n  kWh = TH/s × J/TH × 0.024; H in hash/s, S subsidy, D difficulty"}
               </div>
               <p className="mt-2 text-[10px] leading-relaxed text-faint">
@@ -421,7 +421,7 @@ export default function MethodPage() {
             subtitle="Recorded by scripts/export_web_data.py running the leakage suite in tests/leakage."
             right={<Badge tone={leakage.length && leakage.every((c) => c.status === "pass") ? "teal" : "amber"}>{leakage.filter((c) => c.status === "pass").length} / {leakage.length || 6} pass</Badge>}
           >
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" role="region" aria-label="Look-ahead test results" tabIndex={0}>
               <table className="data">
                 <thead>
                   <tr>
@@ -490,7 +490,7 @@ export default function MethodPage() {
           {/* 6. holdout */}
           <Panel title="Historical frozen-holdout snapshot" subtitle="Original protocol: train on development data only, evaluate the last 18 months at honest costs, seed 42. Not a new independent holdout.">
             {holdout?.markets ? (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="Historical frozen-holdout results" tabIndex={0}>
                 <table className="data">
                   <thead>
                     <tr>
@@ -546,7 +546,7 @@ export default function MethodPage() {
             subtitle="Planned real sources (Kaggle unless marked) and the local synthetic demo datasets recorded in data/manifest.yaml."
           >
             <div className="grid gap-4 xl:grid-cols-2">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="Real dataset source register" tabIndex={0}>
                 <div className="mb-1.5 text-[10px] uppercase tracking-[0.14em] text-faint">Real sources (register)</div>
                 <table className="data">
                   <thead>
@@ -577,7 +577,7 @@ export default function MethodPage() {
                 </p>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="Local synthetic dataset manifest" tabIndex={0}>
                 <div className="mb-1.5 text-[10px] uppercase tracking-[0.14em] text-faint">Local manifest (demo build)</div>
                 <table className="data">
                   <thead>
@@ -619,7 +619,7 @@ export default function MethodPage() {
 
           {/* 8. threats */}
           <Panel title="Threats to validity" subtitle="Each threat and the control that answers it.">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" role="region" aria-label="Threats to validity and controls" tabIndex={0}>
               <table className="data">
                 <thead>
                   <tr>
@@ -644,7 +644,7 @@ export default function MethodPage() {
           {/* 9. reproduce + API */}
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel title="Reproducibility" subtitle="One command rebuilds every figure. The same seeds, the same numbers.">
-              <div className="formula">
+              <div className="formula" role="region" aria-label="Synthetic reproducibility commands" tabIndex={0}>
                 {"python scripts/build_demo_data.py     # synthetic panels + manifest\npython scripts/run_campaign.py        # 432 trials, 288 Lab runs\npython scripts/run_btcx.py            # BTC-X leaderboard + H3\npython scripts/run_mine.py            # readings A–D + H4\npython scripts/export_web_data.py     # public web JSON + leakage status\npytest tests/leakage -q               # six look-ahead checks\nnpm --prefix apps/web run build       # static site -> apps/web/out"}
               </div>
               <p className="mt-2 text-[10px] leading-relaxed text-faint">
@@ -653,7 +653,7 @@ export default function MethodPage() {
               </p>
             </Panel>
             <Panel title="API contract" subtitle="Static demo: precomputed runs. With NEXT_PUBLIC_API_BASE set, the FastAPI service answers live.">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label="API contract endpoints" tabIndex={0}>
                 <table className="data">
                   <thead>
                     <tr>

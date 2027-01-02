@@ -19,3 +19,35 @@ regexes = [
   '^0792b20570512bbd188228ea2acac61417532032126a2d0e24ab41f24c2a5bae$',
   '^5c5931347313bffe694a3a9c95959b7b48496b2989649afd75aee48941f55d62$',
 ]
+
+# B66: four exact public Treasury API *response content* SHA-256 values.
+# Re-fetched the documented unauthenticated government queries; every digest
+# matched its original bytes. Each allowlist binds one digest to one file;
+# no default rule, entropy threshold, broad hash or whole file is excluded.
+[[rules.allowlists]]
+description = "B58 Treasury coupon auction response digest, not an API credential"
+condition = "AND"
+paths = ['^(?:.*/)?scripts/audit_treasury_coupon_auctions\.py$']
+regexTarget = "secret"
+regexes = ['^1c04a995e80a234a134474910b66674251c37b06b2423c6419fad4b1415ae4d8$']
+
+[[rules.allowlists]]
+description = "B59 Treasury delayed-issue response digest, not an API credential"
+condition = "AND"
+paths = ['^(?:.*/)?scripts/audit_treasury_delayed_issue\.py$']
+regexTarget = "secret"
+regexes = ['^9043cbccfb982008db460a361a9e80821e12867a154c3c2c24a31e50b566aba2$']
+
+[[rules.allowlists]]
+description = "B60 Treasury TIPS auction response digest, not an API credential"
+condition = "AND"
+paths = ['^(?:.*/)?scripts/audit_treasury_tips_auctions\.py$']
+regexTarget = "secret"
+regexes = ['^b95773c039a320275d76c3ca622ba92ce7609656e93ecea617ed5f4b35e76162$']
+
+[[rules.allowlists]]
+description = "B61 Treasury auction curve-context response digest, not an API credential"
+condition = "AND"
+paths = ['^(?:.*/)?scripts/audit_treasury_auction_curve_context\.py$']
+regexTarget = "secret"
+regexes = ['^5b9278c014ffc1be9ab32e45d0ea4828ff229870e835de8e5da144cd8fb196e9$']

@@ -74,6 +74,24 @@ jobs:
           path: ${{ runner.temp }}/quantai-source-package-*.json
       - name: Pinned release preflight
         run: python scripts/verify_research_release.py --revision $(git rev-parse HEAD) --smoke
+      - name: Exercise actual installed finance-review wheel outside the checkout
+        run: |
+          set -euo pipefail
+          # Builder metadata is explicit; setuptools alone can build without installed wheel metadata.
+          python -m pip install "wheel==0.48.0"
+          python scripts/build_local_package.py build --revision "$(git rev-parse HEAD)" --out-dir "$RUNNER_TEMP/quantai-finance-wheel"
+          wheels=("$RUNNER_TEMP"/quantai-finance-wheel/*.whl)
+          test "${#wheels[@]}" -eq 1 && test -f "${wheels[0]}"
+          wheel="${wheels[0]}"
+          sha=$(sha256sum "$wheel" | cut -d ' ' -f 1)
+          python -m venv --system-site-packages "$RUNNER_TEMP/quantai-finance-venv"
+          vpython="$RUNNER_TEMP/quantai-finance-venv/bin/python"
+          "$vpython" -m pip install --no-deps --no-index --ignore-installed "$wheel"
+          python scripts/verify_installed_finance.py --revision "$(git rev-parse HEAD)" --wheel "$wheel" --expected-wheel-sha256 "$sha" --python "$vpython" --out "$RUNNER_TEMP/quantai-installed-finance.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quantai-installed-finance-verification
+          path: ${{ runner.temp }}/quantai-installed-finance.json
       - name: Unit tests
         run: pytest -q -p quantai.research.test_selection tests --ignore=tests/leakage --junitxml "$RUNNER_TEMP/quantai-unit.xml" --quantai-selection-profile unit --quantai-selection-revision $(git rev-parse HEAD) --quantai-selection-output "$RUNNER_TEMP/quantai-unit-selection.json"
       - name: Leakage suite (mandatory)
@@ -130,6 +148,8 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
+      - name: Check reviewed release route contract
+        run: python -c "from scripts.publish_site import check_page_contract; check_page_contract()"
       - name: Build and test static site
         working-directory: apps/web
         env:
@@ -137,6 +157,16 @@ jobs:
           NEXT_PUBLIC_API_BASE: ""
         run: |
           npm ci
+          # The data package imports the manifest reader (PyYAML) even for SQLite replay.
+          # Use the locked project version in an isolated, minimal web-parity environment.
+          python -m venv "$RUNNER_TEMP/quantai-web-parity-venv"
+          "$RUNNER_TEMP/quantai-web-parity-venv/bin/python" -m pip install --constraint ../../requirements-ci-cpu.constraints pyyaml
+          "$RUNNER_TEMP/quantai-web-parity-venv/bin/python" -m pip check
+          node tests/market-capture-parity.cjs --generate "$RUNNER_TEMP/quantai-capture-fictional-input.json"
+          "$RUNNER_TEMP/quantai-web-parity-venv/bin/python" ../../scripts/review_market_capture_parity.py --generated-tapes "$RUNNER_TEMP/quantai-capture-fictional-input.json" --out "$RUNNER_TEMP/quantai-capture-python-replay.json"
+          node tests/market-capture-parity.cjs --check "$RUNNER_TEMP/quantai-capture-python-replay.json" > "$RUNNER_TEMP/quantai-capture-parity.json"
+          cat "$RUNNER_TEMP/quantai-capture-parity.json"
+          node tests/offline-worker.cjs
           node tests/extension-web.cjs
           node tests/extension-web-v2.cjs
           node tests/extension-web-v3.cjs
@@ -215,14 +245,318 @@ jobs:
           node tests/extension-web-v75.cjs
           node tests/extension-web-v76.cjs
           node tests/extension-web-v77.cjs
+          node tests/market-tape.cjs
+          node tests/ecb-current.cjs
+          node tests/nrb-reference.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: quantai-market-capture-parity
+          path: ${{ runner.temp }}/quantai-capture-parity.json
+          if-no-files-found: warn
       - name: Verify built site and data receipt
         run: |
-          python -c "from scripts.publish_site import check_app; from pathlib import Path; check_app(Path('apps/web/out'))"
+          python -c "from scripts.publish_site import check_app, check_install_manifest, check_recovery_worker; from pathlib import Path; p=Path('apps/web/out'); check_app(p); check_install_manifest(p); check_recovery_worker(p)"
           python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
+      - name: Test browser navigation and recovery
+        timeout-minutes: 15
+        run: |
+          python -m pip install -r apps/web/tests/requirements-browser.txt
+          python -m unittest discover -s apps/web/tests -p test_browser_navigation_handler.py
+          python -m playwright install --with-deps chromium --only-shell
+          python apps/web/tests/browser_navigation.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-navigation.json"
+          python apps/web/tests/browser_workflows.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-workflows.json"
+          python apps/web/tests/browser_guided_entry.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-guided-entry-scoped.json"
+          python apps/web/tests/browser_market_terminal.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-market-terminal-scoped.json" --archive-fixture "$RUNNER_TEMP/quantai-capture-python-replay.json"
+          python apps/web/tests/browser_ecb_current.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-ecb-current-scoped.json"
+          python apps/web/tests/browser_treasury_curve.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-treasury-curve-scoped.json"
+          python apps/web/tests/browser_nrb_reference.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-nrb-reference-scoped.json"
+          python apps/web/tests/browser_trading_desk.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-trading-desk-scoped.json"
+          python apps/web/tests/browser_accessibility.py --base /quantai/app/ --receipt "$RUNNER_TEMP/quantai-browser-accessibility.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: quantai-browser-navigation
+          path: |
+            ${{ runner.temp }}/quantai-browser-navigation.json
+            ${{ runner.temp }}/quantai-browser-workflows.json
+            ${{ runner.temp }}/quantai-browser-accessibility.json
+            ${{ runner.temp }}/quantai-market-terminal-scoped.json
+            ${{ runner.temp }}/quantai-ecb-current-scoped.json
+            ${{ runner.temp }}/quantai-treasury-curve-scoped.json
+            ${{ runner.temp }}/quantai-nrb-reference-scoped.json
+            ${{ runner.temp }}/quantai-trading-desk-scoped.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: web-out
           path: apps/web/out
+      - name: Build root-path static app for cross-platform packaging
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_API_BASE: ""
+        run: npm run build
+      - name: Verify root-package assets and browser recovery
+        timeout-minutes: 15
+        run: |
+          python -c "from scripts.publish_site import check_install_manifest, check_recovery_worker; from pathlib import Path; p=Path('apps/web/out'); check_install_manifest(p, ''); check_recovery_worker(p)"
+          python scripts/verify_public_artifacts.py --root apps/web/out/data --verify-receipt reports/public_artifact_receipt.json --summary
+          python apps/web/tests/browser_navigation.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-navigation.json"
+          python apps/web/tests/browser_workflows.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-workflows.json"
+          python apps/web/tests/browser_guided_entry.py --base / --receipt "$RUNNER_TEMP/quantai-guided-entry-root.json"
+          python apps/web/tests/browser_market_terminal.py --base / --receipt "$RUNNER_TEMP/quantai-market-terminal-root.json" --archive-fixture "$RUNNER_TEMP/quantai-capture-python-replay.json"
+          python apps/web/tests/browser_ecb_current.py --base / --receipt "$RUNNER_TEMP/quantai-ecb-current-root.json"
+          python apps/web/tests/browser_treasury_curve.py --base / --receipt "$RUNNER_TEMP/quantai-treasury-curve-root.json"
+          python apps/web/tests/browser_nrb_reference.py --base / --receipt "$RUNNER_TEMP/quantai-nrb-reference-root.json"
+          python apps/web/tests/browser_trading_desk.py --base / --receipt "$RUNNER_TEMP/quantai-trading-desk-root.json"
+          python apps/web/tests/browser_accessibility.py --base / --receipt "$RUNNER_TEMP/quantai-browser-root-accessibility.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: quantai-browser-root-navigation
+          path: |
+            ${{ runner.temp }}/quantai-browser-root-navigation.json
+            ${{ runner.temp }}/quantai-browser-root-workflows.json
+            ${{ runner.temp }}/quantai-browser-root-accessibility.json
+            ${{ runner.temp }}/quantai-market-terminal-root.json
+            ${{ runner.temp }}/quantai-ecb-current-root.json
+            ${{ runner.temp }}/quantai-treasury-curve-root.json
+            ${{ runner.temp }}/quantai-nrb-reference-root.json
+            ${{ runner.temp }}/quantai-trading-desk-root.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: quantai-guided-entry-layout
+          path: |
+            ${{ runner.temp }}/quantai-guided-entry-scoped.json
+            ${{ runner.temp }}/quantai-guided-entry-root.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: web-root-out
+          path: apps/web/out
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/native/package-lock.json
+      - name: Verify source-only Android, iOS and desktop previews
+        timeout-minutes: 10
+        env:
+          CI: "true"
+          CAP_TELEMETRY_DISABLED: "1"
+        run: |
+          python -m pip install -r apps/native/requirements-qa.txt
+          python -m unittest discover -s apps/native -p test_preflight.py
+          python -m unittest discover -s apps/native -p test_package_policy.py
+          python -m unittest discover -s apps/native -p test_review_debug_artifacts.py
+          python -m unittest discover -s apps/web/tests -p test_browser_contrast_sample.py
+          python -m unittest discover -s apps/native/ios_ui_preview -p test_navigation.py
+          node --test apps/native/android_preview/tests/install-host.test.mjs
+          npm ci --ignore-scripts --prefix apps/native
+          npm run --prefix apps/native scaffold:android
+          npm run --prefix apps/native scaffold:ios
+          npm run --prefix apps/native scaffold:desktop
+          python apps/native/preflight.py --out "$RUNNER_TEMP/quantai-native-source-preview.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: quantai-native-source-preview
+          path: ${{ runner.temp }}/quantai-native-source-preview.json
+          if-no-files-found: warn
+
+  native-debug:
+    # Standard public-repository runners only; no stores, release signing, or binary upload.
+    if: github.event_name == 'pull_request'
+    needs: [web-build]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+            scaffold: android
+          - platform: ios
+            runner: xcode-27
+            scaffold: ios
+          - platform: windows
+            runner: windows-2025
+            scaffold: desktop
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.platform == 'ios' && 70 || matrix.platform == 'android' && 45 || 35 }}
+    concurrency:
+      group: quantai-native-preview-${{ github.event.pull_request.number }}-${{ matrix.platform }}
+      # Keep an active diagnostic build running; only newer pending candidates supersede pending ones.
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    env:
+      CI: "true"
+      CAP_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/native/package-lock.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: web-root-out
+          path: apps/web/out
+      - name: Reverify root assets and generate local source preview
+        shell: bash
+        run: |
+          python -m pip install -r apps/native/requirements-qa.txt
+          npm ci --ignore-scripts --prefix apps/native
+          npm run --prefix apps/native scaffold:${{ matrix.scaffold }}
+      - name: Compile Android debug APK and verify packaged public assets
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          javac -version
+          mkdir -p "$RUNNER_TEMP/quantai-native-policy-classes"
+          javac -d "$RUNNER_TEMP/quantai-native-policy-classes" apps/native/android_preview/LocalHistoryPolicy.java apps/native/android_preview/tests/LocalHistoryPolicyTest.java
+          java -cp "$RUNNER_TEMP/quantai-native-policy-classes" org.quantai.research.preview.LocalHistoryPolicyTest
+          test -d "$ANDROID_HOME/platforms/android-37.0" || test -d "$ANDROID_HOME/platforms/android-37"
+          cd apps/native/android
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+          if test -x "$ANDROID_HOME/build-tools/37.0.0/aapt"; then "$ANDROID_HOME/build-tools/37.0.0/aapt" dump permissions app/build/outputs/apk/debug/app-debug.apk; fi
+          cd ../../..
+          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          python apps/native/binary_receipt.py --platform android --path apps/native/android/app/build/outputs/apk/debug/app-debug.apk --apkanalyzer "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" --out "$RUNNER_TEMP/quantai-native-debug.json"
+      - name: Launch Android emulator and exercise actual local research screens
+        if: matrix.platform == 'android'
+        shell: bash
+        timeout-minutes: 28
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+          test -e /dev/kvm
+          if ! test -r /dev/kvm || ! test -w /dev/kvm; then
+            sudo chgrp "$(id -gn)" /dev/kvm
+            sudo chmod g+rw /dev/kvm
+          fi
+          # The installed headless emulator QEMU still dynamically links libpulse.so.0.
+          # Install only the official Ubuntu runtime client library (no sound service).
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          dpkg-query -W -f='${Package} ${Version}\n' libpulse0
+          test -e /usr/lib/x86_64-linux-gnu/libpulse.so.0
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "system-images;android-35;default;x86_64"
+          python apps/native/android_runtime_smoke.py --apk apps/native/android/app/build/outputs/apk/debug/app-debug.apk --out "$RUNNER_TEMP/quantai-native-runtime" --exercise-local-receipt
+      - name: Compile iOS simulator bundle without code signing
+        id: ios_compile
+        if: matrix.platform == 'ios'
+        shell: bash
+        run: |
+          xcodebuild -version
+          xcodebuild -project apps/native/ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Debug -derivedDataPath "$RUNNER_TEMP/quantai-ios" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          python apps/native/binary_receipt.py --platform ios --path "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-debug.json"
+      - name: Launch iOS simulator and recognize the local home screen
+        if: matrix.platform == 'ios'
+        shell: bash
+        timeout-minutes: 15
+        run: |
+          python apps/native/ios_runtime_smoke.py --app "$RUNNER_TEMP/quantai-ios/Build/Products/Debug-iphonesimulator/App.app" --out "$RUNNER_TEMP/quantai-native-runtime"
+      - name: Exercise real research navigation and generated results with XCUITest
+        if: ${{ always() && !cancelled() && matrix.platform == 'ios' && steps.ios_compile.outcome == 'success' }}
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          python apps/native/ios_ui_preview/run_navigation.py --project apps/native/ios/App/App.xcodeproj --derived "$RUNNER_TEMP/quantai-ios-ui" --out "$RUNNER_TEMP/quantai-native-runtime"
+      - name: Compile Windows local debug executable without a bundle or signing
+        id: windows_compile
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        working-directory: apps/native
+        run: |
+          rustup toolchain install 1.92.0 --profile minimal
+          $env:RUSTUP_TOOLCHAIN = '1.92.0'
+          rustc --version
+          cargo --version
+          if (-not (Test-Path src-tauri/Cargo.lock)) { throw "Missing pinned Cargo.lock" }
+          if ((Get-FileHash src-tauri/Cargo.lock).Hash -ne (Get-FileHash Cargo.lock).Hash) { throw "Generated Rust lock differs from pinned lock" }
+          Copy-Item src-tauri/Cargo.lock "$env:RUNNER_TEMP/quantai-native-Cargo.lock"
+          node node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle --no-sign --ci -- --locked
+          python binary_receipt.py --platform windows --path src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-debug.json"
+      - name: Exercise actual Windows preview using native UI Automation
+        id: windows_uia
+        if: matrix.platform == 'windows' && steps.windows_compile.outcome == 'success'
+        shell: powershell
+        timeout-minutes: 13
+        run: |
+          & ./apps/native/windows_uia_smoke.ps1 -Exe apps/native/src-tauri/target/debug/quantai-research-preview.exe -Out "$env:RUNNER_TEMP/quantai-native-runtime"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Launch actual Windows WebView2 and exercise research navigation
+        if: ${{ always() && !cancelled() && matrix.platform == 'windows' && steps.windows_compile.outcome == 'success' && steps.windows_uia.outcome != 'success' }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python -m pip install -r apps/web/tests/requirements-browser.txt
+          python apps/native/windows_runtime_smoke.py --exe apps/native/src-tauri/target/debug/quantai-research-preview.exe --out "$env:RUNNER_TEMP/quantai-native-runtime"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-debug-receipt-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/quantai-native-debug.json
+            ${{ runner.temp }}/quantai-native-Cargo.lock
+            ${{ runner.temp }}/quantai-native-runtime/*.json
+            ${{ runner.temp }}/quantai-native-runtime/*.png
+          retention-days: 7
+          if-no-files-found: warn
+
+  native-receipt-cross-check:
+    # Only same-run debug receipts; no executable artifacts, release signing or deployment.
+    if: github.event_name == 'pull_request'
+    needs: [native-debug]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned reviewer dependencies and test provenance gates
+        run: |
+          python -m pip install -r apps/native/requirements-qa.txt
+          python -m unittest discover -s apps/native -p test_review_hosted_native_artifacts.py
+      - name: Pin and download exact same-run receipt ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/quantai-native-artifacts"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > "$RUNNER_TEMP/quantai-native-artifacts/listing.json"
+          python apps/native/review_hosted_native_artifacts.py --listing "$RUNNER_TEMP/quantai-native-artifacts/listing.json" --run-id "$GITHUB_RUN_ID" --repository-id "$GITHUB_REPOSITORY_ID" --head-sha "$HEAD_SHA" --out "$RUNNER_TEMP/quantai-native-artifacts/selection.json"
+          jq -r '.artifacts[].id' "$RUNNER_TEMP/quantai-native-artifacts/selection.json" | while read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/quantai-native-artifacts/artifact-$id.zip"
+          done
+      - name: Recalculate native screenshot metrics and require compiled metadata receipts
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python apps/native/review_hosted_native_artifacts.py --listing "$RUNNER_TEMP/quantai-native-artifacts/listing.json" --run-id "$GITHUB_RUN_ID" --repository-id "$GITHUB_REPOSITORY_ID" --head-sha "$HEAD_SHA" --checkout-sha "$(git rev-parse HEAD)" --directory "$RUNNER_TEMP/quantai-native-artifacts" --out "$RUNNER_TEMP/quantai-native-cross-check.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quantai-native-cross-check
+          path: ${{ runner.temp }}/quantai-native-cross-check.json
+          retention-days: 7
+          if-no-files-found: error
 
   deploy:
     # OIDC only. Both the role and a separately approved deployment opt-in must be configured.

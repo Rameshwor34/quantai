@@ -9,29 +9,50 @@ import {DIRECTORY_MODES,directoryResults,directoryFocusIndex,localWorkspaceMode}
 export default function SiteHeader(){
  const pathname=usePathname(),current=normalizeRoute(pathname),active=currentRoute(current);
  const [open,setOpen]=useState(false),[group,setGroup]=useState<Group|null>(null),[query,setQuery]=useState(""),[mode,setMode]=useState<EvidenceMode|null>(null);
- const root=useRef<HTMLElement>(null),menuButton=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),directory=useRef<HTMLElement>(null),focusContent=useRef(false);
+ const root=useRef<HTMLElement>(null),menuButton=useRef<HTMLButtonElement|null>(null),search=useRef<HTMLInputElement>(null),directory=useRef<HTMLElement>(null),focusContent=useRef(false),directoryOpen=useRef(false);
  const results=directoryResults(query,group,mode);
- function restoreTrigger(){if(menuButton.current?.getClientRects().length){menuButton.current?.focus();return;}const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[aria-label="Toggle navigation"],button[aria-label="Find a tool"]')??[]).find(b=>b.getClientRects().length>0);alternate?.focus();}
- function close(restore=false){setOpen(false);setGroup(null);setQuery("");setMode(null);if(restore)restoreTrigger();}
+ // The absolute directory must stay inside the usable viewport even when the native
+ // status area, breadcrumbs, font size, orientation or window size changes.
+ useEffect(()=>{
+  const header=root.current;if(!header)return;
+  // Measure only content and border. CSS adds the live top inset independently,
+  // so an OS inset change never needs to wait for a ResizeObserver callback.
+  const measure=()=>{
+   const top=Number.parseFloat(getComputedStyle(header).paddingTop)||0;
+   document.documentElement.style.setProperty("--qa-header-content-height",`${header.getBoundingClientRect().height-top}px`);
+  };
+  measure();const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(measure):null;observer?.observe(header);if(header.firstElementChild)observer?.observe(header.firstElementChild);
+  window.addEventListener("resize",measure);
+  return()=>{observer?.disconnect();window.removeEventListener("resize",measure);document.documentElement.style.removeProperty("--qa-header-content-height");};
+ },[]);
+ function restoreTrigger(){if(menuButton.current?.getClientRects().length){menuButton.current?.focus({preventScroll:true});return;}const alternate=Array.from(root.current?.querySelectorAll<HTMLButtonElement>('button[data-directory-trigger]')??[]).find(b=>b.getClientRects().length>0);alternate?.focus({preventScroll:true});}
+ function close(restore=false){directoryOpen.current=false;setOpen(false);setGroup(null);setQuery("");setMode(null);if(restore)restoreTrigger();}
  function disclose(e:MouseEvent<HTMLButtonElement>,selected:Group|null){
   if(open&&group===selected){close(true);return;}
-  menuButton.current=e.currentTarget;setGroup(selected);setQuery("");setMode(null);setOpen(true);
-  requestAnimationFrame(()=>search.current?.focus());
+  menuButton.current=e.currentTarget;directoryOpen.current=true;setGroup(selected);setQuery("");setMode(null);setOpen(true);
+  // Touch users should be able to browse immediately without opening the soft keyboard.
+  // A keyboard activation or fine-pointer desktop keeps the accessible search-first flow.
+  const focusSearch=e.detail===0||window.matchMedia("(pointer: fine)").matches;
+  requestAnimationFrame(()=>{
+   if(!directoryOpen.current||!directory.current||directory.current.hidden)return;
+   directory.current.scrollTop=0;
+   if(focusSearch)search.current?.focus({preventScroll:true});
+  });
  }
  useEffect(()=>{
-  setOpen(false);setGroup(null);setQuery("");setMode(null);
+  directoryOpen.current=false;setOpen(false);setGroup(null);setQuery("");setMode(null);
   let saved="";try{saved=sessionStorage.getItem("quantai-focus-content")||"";if(saved)sessionStorage.removeItem("quantai-focus-content");}catch{/* optional navigation focus */}
   if(focusContent.current||saved===normalizeRoute(pathname)){
    focusContent.current=false;
-   const restore=()=>{const focused=document.activeElement;if(focused===document.body||focused===document.documentElement||root.current?.contains(focused))document.getElementById("content")?.focus();};
+   const restore=()=>{if(directoryOpen.current)return;const focused=document.activeElement;if(focused===document.body||focused===document.documentElement||root.current?.contains(focused))document.getElementById("content")?.focus({preventScroll:true});};
    const frame=requestAnimationFrame(restore),timer=window.setTimeout(restore,120);
    return()=>{cancelAnimationFrame(frame);window.clearTimeout(timer);};
   }
  },[pathname]);
  useEffect(()=>{
   if(!open)return;
-  const outside=(e:Event)=>{if(e.target instanceof Node&&!root.current?.contains(e.target)){setOpen(false);setGroup(null);setQuery("");setMode(null);}};
-  const resize=()=>{if(menuButton.current&&menuButton.current.getClientRects().length===0){const shouldRestore=root.current?.contains(document.activeElement);setOpen(false);setGroup(null);setQuery("");setMode(null);if(shouldRestore)requestAnimationFrame(restoreTrigger);}};
+  const outside=(e:Event)=>{if(e.target instanceof Node&&!root.current?.contains(e.target)){directoryOpen.current=false;setOpen(false);setGroup(null);setQuery("");setMode(null);}};
+  const resize=()=>{if(menuButton.current&&menuButton.current.getClientRects().length===0){const shouldRestore=root.current?.contains(document.activeElement);directoryOpen.current=false;setOpen(false);setGroup(null);setQuery("");setMode(null);if(shouldRestore)requestAnimationFrame(restoreTrigger);}};
   document.addEventListener("pointerdown",outside);document.addEventListener("focusin",outside);window.addEventListener("resize",resize);
   return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("focusin",outside);window.removeEventListener("resize",resize);};
  },[open]);
@@ -49,33 +70,33 @@ export default function SiteHeader(){
   const target=e.target,currentIndex=links.findIndex(a=>a===target);
   if(target!==search.current&&currentIndex<0)return;
   const next=directoryFocusIndex(e.key,currentIndex,links.length);
-  if(next!==null){e.preventDefault();links[next].focus();links[next].scrollIntoView({block:"nearest"});}
+  if(next!==null){e.preventDefault();links[next].focus({preventScroll:true});links[next].scrollIntoView({block:"nearest"});}
  }
- return <header ref={root} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close(true);}}} className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/95 backdrop-blur-md">
+ return <header ref={root} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close(true);}}} className="qa-site-header sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/95 backdrop-blur-md">
   <div className="mx-auto max-w-7xl px-4 sm:px-6">
    <div className="flex min-h-14 items-center gap-3 py-2">
     <Link href="/" prefetch={false} onClick={e=>follow(e,"/")} className="group flex shrink-0 items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">
      <span className="relative flex h-7 w-7 items-center justify-center rounded-md border border-money/40 bg-money/10"><span className="h-2 w-2 rounded-full bg-money shadow-[0_0_10px_rgba(245,182,66,0.9)]"/></span>
      <span className="flex flex-col leading-none"><span className="text-[15px] font-semibold tracking-tight text-mist">Quant<span className="text-money">AI</span></span><span className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-faint">research terminal</span></span>
     </Link>
-    <button type="button" aria-label="Toggle navigation" aria-controls="mobile-navigation" aria-expanded={open} onClick={e=>open?close(true):disclose(e,null)} className="ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden">
+    <button type="button" data-directory-trigger="mobile" aria-controls="mobile-navigation" aria-expanded={open} onClick={e=>open?close(true):disclose(e,null)} className="ml-auto rounded-md border border-white/10 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:hidden">
      <span>{open?"Close tools":"Browse tools"}</span>
     </button>
     <nav aria-label="Tool categories" className="ml-auto hidden items-center gap-1 lg:flex">
      {GROUPS.map(g=><button key={g} type="button" aria-controls="mobile-navigation" aria-expanded={open&&group===g} data-current-group={active?.group===g?"true":"false"} onClick={e=>disclose(e,g)} className={"rounded-md border px-2.5 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-money "+(active?.group===g?"border-money/35 bg-money/10 text-money":"border-transparent text-muted hover:border-white/10 hover:text-mist")}>{g}<span aria-hidden="true" className="ml-1 text-xs">▾</span></button>)}
     </nav>
-    <button type="button" aria-label="Find a tool" aria-controls="mobile-navigation" aria-expanded={open&&group===null} onClick={e=>disclose(e,null)} className="hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block">Find tools</button>
+    <button type="button" data-directory-trigger="desktop" aria-controls="mobile-navigation" aria-expanded={open&&group===null} onClick={e=>disclose(e,null)} className="hidden rounded-md border border-risk/30 bg-risk/5 px-3 py-2 text-sm text-risk focus-visible:outline focus-visible:outline-2 focus-visible:outline-money lg:block">Find tools</button>
    </div>
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/[0.05] py-1.5 text-[11px] text-muted">
     <div className="min-w-0"><span className="text-faint">{active?.group??"Research"} / </span><span aria-current="page" className="font-medium text-mist">{active?.label??"Current page"}</span></div>
     {active&&<span className={"inline-flex min-w-0 items-center gap-1.5 text-[11px] "+(active.mode==="historical_evidence"?"text-risk":"text-muted")}><span className={"h-1.5 w-1.5 shrink-0 rounded-full "+(active.mode==="historical_evidence"?"bg-risk":"bg-money")}/>{MODE_LABEL[active.mode]}</span>}
    </div>
   </div>
-  <nav ref={directory} id="mobile-navigation" aria-label="Tool directory" hidden={!open} onKeyDown={directoryKeys} className="max-h-[calc(100dvh-110px)] overflow-y-auto border-t border-white/10 bg-ink-950 shadow-panel">
+  <nav ref={directory} id="mobile-navigation" aria-label="Tool directory" hidden={!open} onKeyDown={directoryKeys} className="qa-tool-directory absolute inset-x-0 top-full overflow-y-auto overscroll-contain border-t border-white/10 bg-ink-950 shadow-panel">
    <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
     <div className="flex flex-wrap items-end gap-3">
      <label className="min-w-0 flex-1 text-xs font-semibold text-muted" htmlFor="tool-search">Find a tool by name, task or evidence mode<input id="tool-search" ref={search} type="search" value={query} autoComplete="off" spellCheck={false} maxLength={120} aria-describedby="directory-key-hint" onChange={e=>setQuery(e.target.value)} placeholder="e.g. forecast, ledger, buyer" className="mt-1 block w-full min-w-0 rounded-md border border-white/15 bg-ink-900 px-3 py-2 text-sm text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-money"/></label>
-     <button type="button" onClick={()=>{setQuery("");setGroup(null);setMode(null);search.current?.focus();}} className="rounded-md border border-white/10 px-3 py-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">All tools</button>
+     <button type="button" onClick={e=>{setQuery("");setGroup(null);setMode(null);if(directory.current)directory.current.scrollTop=0;if(e.detail===0||window.matchMedia("(pointer: fine)").matches)search.current?.focus({preventScroll:true});}} className="rounded-md border border-white/10 px-3 py-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">All tools</button>
      <button type="button" onClick={()=>close(true)} className="rounded-md border border-white/10 px-3 py-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-money">Close</button>
     </div>
     <div className="grid gap-2 sm:grid-cols-2">
