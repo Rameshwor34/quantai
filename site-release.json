@@ -1,0 +1,181 @@
+{
+  "broker_credentials_supported": false,
+  "live_execution_enabled": false,
+  "route_html": {
+    "app/asia-pacific/index.html": {
+      "bytes": 53438,
+      "sha256": "f073deaeefe442a8eb768be6cb5d3a92cc10aa365bdcadff078b75bc620ef101"
+    },
+    "app/broad-dollar-reference/index.html": {
+      "bytes": 52846,
+      "sha256": "0cea7b7c93ba337babe83ddcba3592dbc4453ff8c974a2771296b4308765e7cc"
+    },
+    "app/btc-regional-attribution/index.html": {
+      "bytes": 53260,
+      "sha256": "56365bc622c3223d4fdb60ec04192fa1286347f2bbad801fe5fbfdba4caaca36"
+    },
+    "app/btcx/index.html": {
+      "bytes": 77112,
+      "sha256": "520654c65e8d02a6db9fe6d0d6ad90ce93b0c5b1cf88984663f3288711ecf7a6"
+    },
+    "app/buyer-readiness/index.html": {
+      "bytes": 54113,
+      "sha256": "73b93aa2bfedc8d21844b9b0b809fdff9176a4b25f2e7b8e7639007774591d72"
+    },
+    "app/buyer-scorecard/index.html": {
+      "bytes": 53629,
+      "sha256": "a35a17289f675502a071ede6a91886894bd2aee90ff7bc725ad9ac2b2f4617f0"
+    },
+    "app/change-control/index.html": {
+      "bytes": 53787,
+      "sha256": "3de4aca7d3fa1466a15814c491baa5913c0cbd12782b993dab3b6c64cf493532"
+    },
+    "app/demo-tour/index.html": {
+      "bytes": 64406,
+      "sha256": "1cbc8d79c91d4931712e80782d020ed38541798f2edade7dd10d4b72c39587ed"
+    },
+    "app/evidence-desk/index.html": {
+      "bytes": 62922,
+      "sha256": "c8d3120a33393621c4fd889977a11cfb620224d11c2cc57a98648652d76947a6"
+    },
+    "app/evidence/index.html": {
+      "bytes": 48890,
+      "sha256": "044b60ea7613957914e5c4e904da098465ad92437ef334dbd534b4d8777591ed"
+    },
+    "app/forecast/index.html": {
+      "bytes": 54091,
+      "sha256": "bf5abb852399aa756ba9e9eaee7bdf370de6a23b90345f7abbef7130d44120a5"
+    },
+    "app/funding-reference/index.html": {
+      "bytes": 52890,
+      "sha256": "f33b2e587ba9c75425a2aef0c3ea32d9bfeb8e0be50f04f1b4c150c2f4c01c62"
+    },
+    "app/index.html": {
+      "bytes": 63538,
+      "sha256": "157cb51991e03766fea3ed61ecbbc0ed0040657304141ad2907de719e135b99e"
+    },
+    "app/industry-weighting/index.html": {
+      "bytes": 53220,
+      "sha256": "249d55aec7741e23ff74496dbe0ce85c1b856b795b8e2777f6a369eaeb2ea5fc"
+    },
+    "app/ledger/index.html": {
+      "bytes": 54674,
+      "sha256": "2bdac5290b17fc41f008e0f646212b94e191fe85825e05de79d6cf8fe3323a0d"
+    },
+    "app/macro-feature-review/index.html": {
+      "bytes": 53809,
+      "sha256": "2c604ca072f7be2e51bae21f5068d5aff7acab374972e1fcfdde7a4f71513154"
+    },
+    "app/market-intake/index.html": {
+      "bytes": 56592,
+      "sha256": "aa37742d3e6f59d06a774fe4572595f9042b3bedfc7ee5a5433be3e853917e42"
+    },
+    "app/method/index.html": {
+      "bytes": 240624,
+      "sha256": "a278270706365542572d1b8107d170b80d881efa23df936cd01262717a217c5b"
+    },
+    "app/mine/index.html": {
+      "bytes": 87091,
+      "sha256": "99c84722c3ec8458fb5d0066424d4a3972437cffa27ed72534b0e5b2513c61ae"
+    },
+    "app/model-evidence/index.html": {
+      "bytes": 55551,
+      "sha256": "9a2f27a0677b47db3e6113d205929c4b260bedeec8d02378175d8b102716b995"
+    },
+    "app/oi-interval-review/index.html": {
+      "bytes": 53859,
+      "sha256": "7b561c7fcfe6b43afa7a638a63b006f3a477d28760248cefc3ac3806f4d57eed"
+    },
+    "app/paper-risk/index.html": {
+      "bytes": 53764,
+      "sha256": "6486a41c9d6b0ee2bf5809dfdd9dc8745d1a0f09bd8ee399860dfb146eabe674"
+    },
+    "app/paper/index.html": {
+      "bytes": 50641,
+      "sha256": "7fc22b27017b06c49fe0c8a849c4c1397c785c73591522b281ae2eaf17e4fb1b"
+    },
+    "app/portfolio-stress/index.html": {
+      "bytes": 55135,
+      "sha256": "cacd6d2618c346e98c4b9725cfcd680805719d2aff4db1e75ebd4c2044bf7b7f"
+    },
+    "app/portfolio-tables/index.html": {
+      "bytes": 62379,
+      "sha256": "d1dec95771474dc5f0942b79cd341eaf586b075b76ddb827f23c843eb4a056ab"
+    },
+    "app/portfolio/index.html": {
+      "bytes": 53669,
+      "sha256": "2ac1b8fdef0439d60954280b272a927cc679bc79aceea96a67fe95595bab9bba"
+    },
+    "app/project-launcher/index.html": {
+      "bytes": 54256,
+      "sha256": "edfc02d03560b1761d28963d553afd82de64dfd00555a86d29367c757a004145"
+    },
+    "app/risk/index.html": {
+      "bytes": 52344,
+      "sha256": "6be12c67338d8a481237119cd00bc5299f41959570370789f4b9d05ac6f25f7c"
+    },
+    "app/session-ledger/index.html": {
+      "bytes": 56395,
+      "sha256": "115d47b6ea04b8ca78d4246bc9d6abdbcaed0173236dd0676e7b4dab577ba638"
+    },
+    "app/singapore-survey/index.html": {
+      "bytes": 52850,
+      "sha256": "69bf4f5cbc3c7ccdeb9e6b3297cecc114a49ed5a0bf7b71c57a2d49ce2951a29"
+    },
+    "app/snapshot-bridge/index.html": {
+      "bytes": 54816,
+      "sha256": "6293d869719e97221a6f1cb4295d50b0db9561fa1365fe3a31863675d39056e8"
+    },
+    "app/source-coverage/index.html": {
+      "bytes": 53527,
+      "sha256": "9b69cacee4f96ad25f8faf98b2d7f8f09a141651e3d152acb5213a33123f8b4d"
+    },
+    "app/source-preflight/index.html": {
+      "bytes": 54074,
+      "sha256": "c672db25815f1530024aec07f12be2c3ed3a65aa0896858a0c0f1110edd3023e"
+    },
+    "app/stress-review/index.html": {
+      "bytes": 57192,
+      "sha256": "6c8c5663f15ecb3813861725f535c30dad906a39083422b983072645fecac699"
+    },
+    "app/tic-holdings/index.html": {
+      "bytes": 52764,
+      "sha256": "ae173eba48bc070440b9557cbdc828b5abe7ff45d08a28489364f7ecf53919e7"
+    },
+    "app/tic-prior-context/index.html": {
+      "bytes": 52855,
+      "sha256": "764f20025dd0df2ea984d86f6086315e1acb5bec342f04fc282ab6b3b6d3baed"
+    },
+    "app/tic-stock-flow/index.html": {
+      "bytes": 52802,
+      "sha256": "5e08d02c8e1c4f9b4ff9dbaeb1a7915a949ba914c1db7dc1bb2aebb6dfc43eed"
+    },
+    "app/trading-desk/index.html": {
+      "bytes": 79013,
+      "sha256": "ed4b57970542eb2076801d5ed8ff6db90b4f9e6fd7ae451ce4b2ceec9e7306b7"
+    },
+    "app/treasury-coverage/index.html": {
+      "bytes": 53437,
+      "sha256": "eff425094b2e9b2c14e13277679c4fe18a25ea71d89012d4d3bff9dea84f39d2"
+    },
+    "app/trial-evaluation/index.html": {
+      "bytes": 54246,
+      "sha256": "03f240cd15a0692cfee99f431fd765ede5e4757101b7e6dc33b2af4def74ac15"
+    },
+    "app/uk-spot-coverage/index.html": {
+      "bytes": 53185,
+      "sha256": "8d88ff5839da95d878f1c9a970dab5cd117c8bcfe7e69abd8e6f2b8e9e31a9af"
+    },
+    "app/validate/index.html": {
+      "bytes": 53984,
+      "sha256": "6c8eba81f206f611ab6c7cb6d3c06806a03f8670136bf95f7d6c106d533eb04c"
+    },
+    "index.html": {
+      "bytes": 98536,
+      "sha256": "931bd4ef5490749c5a45c186b3a5692fea89452312a06cf426757b3cac9658fe"
+    }
+  },
+  "schema_version": 1,
+  "scope": "public educational static build only",
+  "source_revision": "1518b16115b58a11442303d0106e160c683fb061"
+}
