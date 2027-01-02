@@ -21,6 +21,8 @@
   "CRY08": 0.11896123279660473,
   "CRY09": 0.0
  },
+ "weight_policy": "solver with box constraints",
+ "diagnostics": [],
  "VaR": 0.05721826965777796,
  "CVaR": 0.08154042254198164,
  "var_95": 0.07507299721671841,
@@ -39,143 +41,169 @@
   "periods_per_year": 365.0
  },
  "turnover": {
-  "avg_one_way": 0.7395573801545822,
-  "rebalances": 18
+  "avg_one_way": 0.4302956780928639,
+  "rebalances": 18,
+  "method": "half-L1 change in displayed target weights; excludes market drift"
  },
  "frontier": [
   {
    "target_return": 0.414106,
+   "achieved_return": 0.414106,
    "volatility": 0.773691,
    "sharpe": 0.5352
   },
   {
    "target_return": 0.431167,
+   "achieved_return": 0.431169,
    "volatility": 0.773901,
    "sharpe": 0.5571
   },
   {
    "target_return": 0.448229,
+   "achieved_return": 0.448229,
    "volatility": 0.774591,
    "sharpe": 0.5787
   },
   {
    "target_return": 0.46529,
+   "achieved_return": 0.465292,
    "volatility": 0.775827,
    "sharpe": 0.5997
   },
   {
    "target_return": 0.482352,
+   "achieved_return": 0.482352,
    "volatility": 0.777548,
    "sharpe": 0.6204
   },
   {
    "target_return": 0.499414,
+   "achieved_return": 0.499414,
    "volatility": 0.779744,
    "sharpe": 0.6405
   },
   {
    "target_return": 0.516475,
+   "achieved_return": 0.516475,
    "volatility": 0.782412,
    "sharpe": 0.6601
   },
   {
    "target_return": 0.533537,
+   "achieved_return": 0.533537,
    "volatility": 0.785546,
    "sharpe": 0.6792
   },
   {
    "target_return": 0.550599,
+   "achieved_return": 0.550599,
    "volatility": 0.789142,
    "sharpe": 0.6977
   },
   {
    "target_return": 0.56766,
+   "achieved_return": 0.56766,
    "volatility": 0.793192,
    "sharpe": 0.7157
   },
   {
    "target_return": 0.584722,
+   "achieved_return": 0.584722,
    "volatility": 0.79769,
    "sharpe": 0.733
   },
   {
    "target_return": 0.601783,
+   "achieved_return": 0.601783,
    "volatility": 0.802628,
    "sharpe": 0.7498
   },
   {
    "target_return": 0.618845,
+   "achieved_return": 0.618845,
    "volatility": 0.807999,
    "sharpe": 0.7659
   },
   {
    "target_return": 0.635907,
+   "achieved_return": 0.635907,
    "volatility": 0.813792,
    "sharpe": 0.7814
   },
   {
    "target_return": 0.652968,
+   "achieved_return": 0.652968,
    "volatility": 0.820833,
    "sharpe": 0.7955
   },
   {
    "target_return": 0.67003,
+   "achieved_return": 0.67003,
    "volatility": 0.831277,
    "sharpe": 0.806
   },
   {
    "target_return": 0.687092,
+   "achieved_return": 0.687092,
    "volatility": 0.845113,
    "sharpe": 0.813
   },
   {
    "target_return": 0.704153,
+   "achieved_return": 0.704153,
    "volatility": 0.862177,
    "sharpe": 0.8167
   },
   {
    "target_return": 0.721215,
+   "achieved_return": 0.721215,
    "volatility": 0.882283,
    "sharpe": 0.8174
   },
   {
    "target_return": 0.738276,
+   "achieved_return": 0.738276,
    "volatility": 0.905227,
    "sharpe": 0.8156
   },
   {
    "target_return": 0.755338,
+   "achieved_return": 0.755338,
    "volatility": 0.9308,
    "sharpe": 0.8115
   },
   {
    "target_return": 0.7724,
+   "achieved_return": 0.7724,
    "volatility": 0.958791,
    "sharpe": 0.8056
   },
   {
    "target_return": 0.789461,
+   "achieved_return": 0.789461,
    "volatility": 0.98995,
    "sharpe": 0.7975
   },
   {
    "target_return": 0.806523,
+   "achieved_return": 0.806523,
    "volatility": 1.030836,
    "sharpe": 0.7824
   },
   {
    "target_return": 0.823584,
+   "achieved_return": 0.823584,
    "volatility": 1.105495,
    "sharpe": 0.745
   }
  ],
  "markers": {
   "hrp": {
-   "ann_return": -0.0805498279527278,
-   "ann_vol": 0.8846935946213885,
-   "sharpe": 0.34954974176372877,
-   "cvar": 0.08372883649412567,
-   "var": 0.055940249555571045
+   "ann_return": -0.03746041081190998,
+   "ann_vol": 0.8430124156871729,
+   "sharpe": 0.37829327194253426,
+   "cvar": 0.08023236274152389,
+   "var": 0.05224405773766454
   },
   "mean_variance": {
    "ann_return": 0.3903153240785229,
@@ -202,13 +230,13 @@
  "comparison": [
   {
    "method": "hrp",
-   "ann_return": -0.0805498279527278,
-   "ann_vol": 0.8846935946213885,
-   "sharpe": 0.34954974176372877,
-   "var": 0.055940249555571045,
-   "cvar": 0.08372883649412567,
-   "max_drawdown": 0.8781625657201108,
-   "effective_n": 8.582204531283828
+   "ann_return": -0.03746041081190998,
+   "ann_vol": 0.8430124156871729,
+   "sharpe": 0.37829327194253426,
+   "var": 0.05224405773766454,
+   "cvar": 0.08023236274152389,
+   "max_drawdown": 0.869069314777977,
+   "effective_n": 8.582204531283825
   },
   {
    "method": "mean_variance",
@@ -1867,21 +1895,21 @@
    "2024-12-31",
    "2025-01-31",
    "2025-02-28",
-   "2025-03-31",
    "2025-04-30",
    "2025-05-31",
-   "2025-06-30",
    "2025-07-31",
    "2025-08-31",
    "2025-09-30",
-   "2025-10-31",
    "2025-11-30",
    "2025-12-31",
-   "2026-01-31",
    "2026-02-28",
    "2026-03-31",
    "2026-04-30",
-   "2026-05-31"
+   "2026-06-30",
+   "2026-07-31",
+   "2026-09-30",
+   "2026-10-31",
+   "2026-12-31"
   ],
   "assets": [
    "CRY00",
@@ -1933,18 +1961,6 @@
     0.0
    ],
    [
-    0.26604,
-    0.0,
-    0.0,
-    0.0,
-    0.20527,
-    0.0,
-    0.0,
-    0.10043,
-    0.0,
-    0.42826
-   ],
-   [
     0.87624,
     0.0,
     0.0,
@@ -1965,18 +1981,6 @@
     0.0,
     0.0,
     0.0,
-    0.0,
-    0.0
-   ],
-   [
-    0.33097,
-    0.60258,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.01098,
-    0.05547,
     0.0,
     0.0
    ],
@@ -2017,18 +2021,6 @@
     0.0
    ],
    [
-    0.0,
-    0.17242,
-    0.0,
-    0.16626,
-    0.0,
-    0.0,
-    0.47819,
-    0.18313,
-    0.0,
-    0.0
-   ],
-   [
     0.02487,
     0.10984,
     0.0,
@@ -2049,18 +2041,6 @@
     0.0,
     0.501,
     0.40396,
-    0.0,
-    0.0
-   ],
-   [
-    0.0,
-    0.0,
-    0.0,
-    0.1655,
-    0.0,
-    0.0,
-    0.4613,
-    0.37321,
     0.0,
     0.0
    ],
@@ -2101,8 +2081,8 @@
     0.0
    ],
    [
-    0.59148,
-    0.40852,
+    0.28596,
+    0.71404,
     0.0,
     0.0,
     0.0,
@@ -2111,8 +2091,58 @@
     0.0,
     0.0,
     0.0
+   ],
+   [
+    0.67197,
+    0.32803,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
-  ]
+  ],
+  "lookback_observations": 252,
+  "errors": []
  },
  "correlations": {
   "assets": [
@@ -2127,6 +2157,7 @@
    "CRY08",
    "CRY09"
   ],
+  "undefined_assets": [],
   "values": [
    [
     1.0,
