@@ -122,6 +122,8 @@ class PaperProvider:
                                        timeout=(5, 10), allow_redirects=False, stream=True) as response:
                 if response.status_code == 404 and missing_ok:
                     return None, utc_now(), ""
+                if response.status_code == 204 and method == "DELETE":
+                    return None, utc_now(), hashlib.sha256(b"").hexdigest()
                 if response.status_code not in (200, 201):
                     raise ProviderError(f"Provider returned HTTP {response.status_code}; no fallback.")
                 buffer = bytearray()
@@ -164,6 +166,9 @@ class PaperProvider:
                    "side": "buy", "type": "limit", "time_in_force": "day",
                    "limit_price": f"{limit_cents // 100}.{limit_cents % 100:02}", "extended_hours": False}
         return self._request("POST", PAPER_HOST + "/v2/orders", payload=payload)
+    def cancel_paper_order(self, provider_id: str) -> tuple[Any, str, str]:
+        return self._request("DELETE", PAPER_HOST + "/v2/orders/" + token(provider_id))
+
     def fill_activities(self) -> tuple[Any, str, str]:
         return self._request("GET", PAPER_HOST + "/v2/account/activities/FILL",
                              params={"page_size": 100, "direction": "desc"})

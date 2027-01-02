@@ -126,7 +126,7 @@ def dispatch(provider: PaperProvider, journal: Journal, client_id: str, confirme
 def reconcile_order(provider: PaperProvider, journal: Journal, client_id: str) -> dict:
     state, _, _ = journal.read()
     entry = state.get(token(client_id))
-    if not entry or entry["state"] not in ("dispatch_unknown","provider_observed","terminal"):
+    if not entry or entry["state"] not in ("dispatch_unknown","cancel_unknown","provider_observed","terminal"):
         raise ValueError("No recorded outbound paper attempt.")
     if read_account(provider)["scope"] != entry["intent"]["account_scope"]:
         raise ValueError("Wrong paper account scope.")
@@ -136,6 +136,30 @@ def reconcile_order(provider: PaperProvider, journal: Journal, client_id: str) -
     observation = normalize_order(row, at, sha)
     journal.append(client_id, "provider_observed", observation)
     return {"state":"observed", "observation":observation}
+
+
+def cancel(provider: PaperProvider, journal: Journal, client_id: str, provider_id: str) -> dict:
+    """Record cancellation attempt before the paper delete; no terminal inference from 204."""
+    state,_,_=journal.read()
+    e=state.get(token(client_id))
+    if (e is None or e["state"]!="provider_observed" or e["cancel_attempted"]
+        or e["observation"]["provider_id"]!=token(provider_id)):
+        raise ValueError("No eligible previously observed paper order.")
+    if read_account(provider)["scope"]!=e["intent"]["account_scope"]:
+        raise ValueError("Wrong paper account scope.")
+    row,at,sha=provider.find_order(client_id)
+    if row is None:
+        raise ValueError("Order status unavailable; cancellation withheld.")
+    fresh=normalize_order(row,at,sha)
+    journal.append(client_id,"provider_observed",fresh)
+    if fresh["status"] not in {"new","partially_filled"} or fresh["provider_id"]!=provider_id:
+        raise ValueError("Order now terminal or not a supported cancellation state.")
+    journal.append(client_id,"cancel_started",{"provider_id":provider_id})
+    try:
+        provider.cancel_paper_order(provider_id)
+    except ProviderError:
+        return {"state":"cancel_unknown","message":"Cancellation response uncertain. Reconcile; do not repeat automatically."}
+    return {"state":"cancel_unknown","message":"Paper cancellation request acknowledged, not terminal proof. Reconcile by client ID."}
 
 
 def account_reconciliation(provider: PaperProvider, journal: Journal) -> dict:
@@ -159,7 +183,7 @@ def account_reconciliation(provider: PaperProvider, journal: Journal) -> dict:
         if cid not in state or state[cid]["intent"]["account_scope"] != view["scope"]:
             external += 1
     unmatched = sorted(cid for cid,e in state.items() if e["intent"]["account_scope"] == view["scope"]
-                       and e["state"] in ("dispatch_unknown","provider_observed") and cid not in ids)
+                       and e["state"] in ("dispatch_unknown","cancel_unknown","provider_observed") and cid not in ids)
     return {"account":view,"position_count":len(positions),"positions_observed_at":p_at,"positions_sha256":p_sha,
             "recent_orders_count":len(orders),"recent_orders_observed_at":o_at,"recent_orders_sha256":o_sha,
             "order_window_may_be_truncated":len(orders)==100,"duplicate_client_ids":duplicates,

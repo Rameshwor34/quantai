@@ -24,6 +24,7 @@ from quantai.connected_paper.journal import Journal, digest
 from quantai.connected_paper.provider import PaperConfig, PaperProvider, ProviderError
 from quantai.connected_paper.service import (
     account_reconciliation,
+    cancel,
     dispatch,
     read_account,
     reconcile_order,
@@ -141,7 +142,11 @@ class Handler(BaseHTTPRequestHandler):
                 body+=form("abandon",csrf,idfield,"Abandon undispatched paper intent")
                 if self.server.dispatch_enabled:
                     body+=form("dispatch",csrf,idfield+hidden("intent_digest",digest(i))+field("confirmation","Type SUBMIT PAPER after reviewing the exact ticket"),"Submit to PAPER sandbox")
-            if e["state"] in ("dispatch_unknown","provider_observed","terminal"):
+            if (self.server.dispatch_enabled and e["state"]=="provider_observed" and not e["cancel_attempted"]
+                and e["observation"]["status"] in {"new","partially_filled"}):
+                body+=form("cancel",csrf,idfield+hidden("provider_id",e["observation"]["provider_id"])
+                           +field("confirmation","Type CANCEL PAPER to request sandbox cancellation"),"Request PAPER cancellation")
+            if e["state"] in ("dispatch_unknown","cancel_unknown","provider_observed","terminal"):
                 body+=form("reconcile_order",csrf,idfield,"Reconcile this order by client ID")
             body+="</section>"
         body+="</section><p><small>Separate paper account snapshots are not an atomic settlement statement. Unknown dispatch is never retried automatically. Local journal is not independent proof of authenticity or truncation protection.</small></p>"
@@ -221,6 +226,10 @@ class Handler(BaseHTTPRequestHandler):
                     result={"journal_tip":j.append(fields["client_id"],"abandoned",{})}
                 elif action=="reconcile_order" and set(fields)=={"client_id"}:
                     result=reconcile_order(p,j,fields["client_id"])
+                elif action=="cancel" and self.server.dispatch_enabled and set(fields)=={"client_id","provider_id","confirmation"}:
+                    if fields["confirmation"]!="CANCEL PAPER":
+                        raise ValueError("Explicit paper cancellation confirmation missing.")
+                    result=cancel(p,j,fields["client_id"],fields["provider_id"])
                 elif action=="dispatch" and self.server.dispatch_enabled and set(fields)=={"client_id","intent_digest","confirmation"}:
                     state,_,_=j.read()
                     e=state.get(fields["client_id"])

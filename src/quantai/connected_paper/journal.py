@@ -71,7 +71,7 @@ def reduce_event(state: dict[str, dict], client_id: str, kind: str, payload: dic
                                                   f'{payload["limit_cents"] // 100}.{payload["limit_cents"] % 100:02}',
                                                   payload["account_scope"]):
             raise ValueError("Invalid or repeated paper intent.")
-        state[client_id] = {"intent": payload, "state": "staged", "observation": None}
+        state[client_id] = {"intent": payload, "state": "staged", "observation": None, "cancel_attempted": False}
     elif entry is None:
         raise ValueError("Event has no staged intent.")
     elif kind == "abandoned":
@@ -86,8 +86,15 @@ def reduce_event(state: dict[str, dict], client_id: str, kind: str, payload: dic
         if clock(payload["quote_event_at"])[0] > clock(payload["quote_received_at"])[0]:
             raise ValueError("Quote clock conflict.")
         entry["state"] = "dispatch_unknown"
+    elif kind == "cancel_started":
+        if (entry["state"] != "provider_observed" or entry["cancel_attempted"]
+            or entry["observation"]["status"] not in {"new","partially_filled"}
+            or payload != {"provider_id":entry["observation"]["provider_id"]}):
+            raise ValueError("Paper cancellation fence unavailable.")
+        entry["cancel_attempted"] = True
+        entry["state"] = "cancel_unknown"
     elif kind == "provider_observed":
-        if entry["state"] not in ("dispatch_unknown", "provider_observed", "terminal"):
+        if entry["state"] not in ("dispatch_unknown", "cancel_unknown", "provider_observed", "terminal"):
             raise ValueError("No attempted paper dispatch.")
         validate_observation(entry, payload)
         entry["observation"] = payload
