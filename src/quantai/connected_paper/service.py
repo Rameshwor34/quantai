@@ -5,7 +5,7 @@ import hashlib
 from datetime import UTC, datetime
 
 from quantai.connected_paper.journal import CAP_CENTS, Journal, intent
-from quantai.connected_paper.provider import PaperProvider, ProviderError, amount, symbol, token
+from quantai.connected_paper.provider import PaperProvider, ProviderError, amount, symbol, token, utc_now
 from quantai.quote_stream.model import clock
 
 
@@ -71,7 +71,7 @@ def read_account(provider: PaperProvider) -> dict:
 
 def stage(provider: PaperProvider, journal: Journal, client_id: str, ticker: str, shares: int, price: str) -> dict:
     view = read_account(provider)
-    if view["blocked"] or view["status"] != "ACTIVE":
+    if view["blocked"] or view["status"] not in {"ACTIVE","PAPER_ONLY"}:
         raise ValueError("Paper account is not active and unrestricted.")
     i = intent(client_id, ticker, shares, price, view["scope"])
     journal.append(client_id, "staged", i)
@@ -86,7 +86,7 @@ def dispatch(provider: PaperProvider, journal: Journal, client_id: str, confirme
         raise ValueError("Only exact separately confirmed staged paper intent can dispatch.")
     i = entry["intent"]
     view = read_account(provider)
-    if view["scope"] != i["account_scope"] or view["blocked"] or view["status"] != "ACTIVE":
+    if view["scope"] != i["account_scope"] or view["blocked"] or view["status"] not in {"ACTIVE","PAPER_ONLY"}:
         raise ValueError("Paper account identity or status changed.")
     asset, _, _ = provider.asset(i["ticker"])
     if (type(asset) is not dict or asset.get("symbol") != i["ticker"] or asset.get("class") != "us_equity"
@@ -108,7 +108,8 @@ def dispatch(provider: PaperProvider, journal: Journal, client_id: str, confirme
     if existing is not None:
         raise ValueError("Provider already reports this client identifier; do not resubmit.")
     q = provider.quote(i["ticker"], max_age_seconds=15)
-    if q["state"] != "fresh_reference":
+    quote_age=clock(utc_now())[0]-clock(q["event_at"])[0]
+    if q["state"] != "fresh_reference" or not 0<=quote_age<=15*10**9:
         raise ValueError("No fresh two-sided free IEX reference; paper dispatch withheld.")
     journal.append(client_id, "dispatch_started", { "quote_sha256":q["payload_sha256"],
                   "quote_event_at":q["event_at"], "quote_received_at":q["received_at"]})

@@ -126,6 +126,8 @@ def validate_observation(entry: dict, row: dict) -> None:
 
 class Journal:
     def __init__(self, path: Path):
+        if path.is_symlink():
+            raise ValueError("Symbolic journal path unsupported.")
         path = _checked_local_path(path, exists=path.exists())
         for suffix in ("-wal", "-shm", "-journal"):
             sidecar = Path(str(path) + suffix)

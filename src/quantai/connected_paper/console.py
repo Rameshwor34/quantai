@@ -6,12 +6,15 @@ raw provider payloads are embedded in the static QuantAI site.
 from __future__ import annotations
 
 import argparse
+import getpass
 import hmac
 import html
 import json
 import secrets
+import sqlite3
+import sys
 import time
-from http.cookies import SimpleCookie
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -65,6 +68,9 @@ class Console(HTTPServer):
         self.expires=0.0
         self.last_action=0.0
 
+    def handle_error(self,request,client_address):
+        print("Local console request failed; inspect state separately. No request details logged.",file=sys.stderr)
+
     def get_request(self):
         sock,addr=super().get_request()
         sock.settimeout(10)
@@ -105,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             cookie.load(self.headers.get("Cookie",""))
             return "qa_session" in cookie and hmac.compare_digest(cookie["qa_session"].value,self.server.session)
-        except (ValueError,TypeError):
+        except (ValueError,TypeError,CookieError):
             return False
 
     def _login(self):
@@ -150,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._dashboard()
             else:
                 self._login()
-        except (ValueError,OSError):
+        except (ValueError,OSError,sqlite3.Error):
             self._reply(503,"<p>Local journal unavailable or inconsistent. Preserve it for review.</p>")
 
     def _fields(self):
@@ -227,7 +233,7 @@ class Handler(BaseHTTPRequestHandler):
             finally:
                 j.close()
             self._dashboard(result)
-        except (ValueError,ProviderError,KeyError,TypeError,UnicodeError,OSError):
+        except (ValueError,ProviderError,KeyError,TypeError,UnicodeError,OSError,sqlite3.Error):
             # Avoid echoing secrets or untrusted provider text.
             self._reply(422,"<p>Request withheld: invalid inputs, denied provider access, stale data, journal conflict or unavailable service. No automatic retry. <a href='/'>Return</a></p>")
 
@@ -235,9 +241,19 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--journal",type=Path,default=Path("artifacts")/"connected-paper.sqlite3")
+    parser.add_argument("--interactive-credentials",action="store_true",help="Prompt locally without echoing credentials; never paste credentials in chat.")
     parser.add_argument("--enable-paper-dispatch",action="store_true",help="Enable individually confirmed simulated broker orders, never real trading.")
     args=parser.parse_args()
-    config=PaperConfig.from_env()
+    if args.interactive_credentials:
+        if not sys.stdin.isatty():
+            parser.error("Interactive credentials require a local terminal.")
+        print("Read the provider's current terms: https://alpaca.markets/disclosures")
+        print("Use a free paper-only account and personal, noncommercial entitlement. No paid upgrade or real account keys.")
+        if input("Type I_ACCEPT_PERSONAL_PAPER_ONLY to confirm: ")!="I_ACCEPT_PERSONAL_PAPER_ONLY":
+            parser.error("Private paper-only use not confirmed.")
+        config=PaperConfig(getpass.getpass("Paper key ID: "),getpass.getpass("Paper secret: "))
+    else:
+        config=PaperConfig.from_env()
     if args.journal.parent==Path("artifacts"):
         args.journal.parent.mkdir(exist_ok=True)
     j=Journal(args.journal)

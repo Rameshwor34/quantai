@@ -36,13 +36,17 @@ class PaperConfig:
     key: str = field(repr=False)
     secret: str = field(repr=False)
 
+    def __post_init__(self):
+        if any(type(x) is not str or not x or not x.isascii() or not x.isprintable() or len(x)>256 for x in (self.key,self.secret)):
+            raise ProviderError("Invalid local paper credential format.")
+
     @classmethod
     def from_env(cls) -> PaperConfig:
         if os.environ.get("QUANTAI_PAPER_PRIVATE_USE") != "I_ACCEPT_PERSONAL_PAPER_ONLY":
             raise ProviderError("Private paper-only entitlement must be explicitly declared.")
         key = os.environ.get("QUANTAI_ALPACA_PAPER_KEY", "")
         secret = os.environ.get("QUANTAI_ALPACA_PAPER_SECRET", "")
-        if not key or not secret or any(not x.isascii() or not x.isprintable() or len(x) > 256 for x in (key, secret)):
+        if not key or not secret:
             raise ProviderError("Set paper-only credentials locally; never use live keys.")
         return cls(key, secret)
 
@@ -99,6 +103,7 @@ class PaperProvider:
         self._config = config
         self._session = requests.Session()
         self._session.trust_env = False
+        self._last_request = 0.0
 
     def close(self) -> None:
         self._session.close()
@@ -107,7 +112,11 @@ class PaperProvider:
         # Callers use only fixed hosts and validated ticker/identifier paths.
         headers = {"APCA-API-KEY-ID": self._config.key, "APCA-API-SECRET-KEY": self._config.secret,
                    "Accept": "application/json", "Accept-Encoding": "identity"}
-        started = time.monotonic()
+        # Explicitly bound the single-user request pace; no retries or polling.
+        pause = 0.5 - (time.monotonic() - self._last_request)
+        if pause > 0:
+            time.sleep(pause)
+        self._last_request = started = time.monotonic()
         try:
             with self._session.request(method, url, headers=headers, params=params, json=payload,
                                        timeout=(5, 10), allow_redirects=False, stream=True) as response:
