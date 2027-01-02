@@ -105,9 +105,11 @@ def test_reviewed_release_routes_match_catalog_and_page_sources(monkeypatch):
 
     publish_site.check_page_contract()
     assert "market-terminal" in publish_site.PAGES
+    assert "trading-desk" in publish_site.PAGES
     baseline = publish_site.PAGES
     for invalid in (
         tuple(p for p in baseline if p != "market-terminal"),
+        tuple(p for p in baseline if p != "trading-desk"),
         (*baseline, "market-terminal"),
         (*baseline, "unreviewed-route"),
     ):

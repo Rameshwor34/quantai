@@ -58,3 +58,7 @@ Thumbs.db
 
 # Private NRB reference source captures (never commit actual response bytes)
 *.nrb-reference.json
+
+# Local private paper journals
+*.sqlite3
+*.sqlite3-*
