@@ -152,6 +152,18 @@ export default function TradingDesk(){
         <li>Paper execution: <Link className="text-risk underline" href="/paper/">Paper Lab</Link> shows a separate pinned synthetic order lifecycle, not fills of this ticket.</li>
         <li>Live execution: unavailable here. A future integration requires authorized market and broker data, verified identity, permissions, risk controls, reconciliation and jurisdiction-specific eligibility. The user must review and personally submit any real order.</li>
       </ol>
+      <h3 className="mt-5 font-semibold text-mist">Production admission gates</h3>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          ["Data entitlement","Private IEX reference adapter only; actual entitlement and connectivity unverified."],
+          ["Broker access","Paper sandbox only. Personal brokerage and jurisdiction approval required."],
+          ["Durable order state","Paper journal implemented; live recovery and cancel races unverified."],
+          ["Account reconciliation","Paper observations only; independent settlement and fee evidence required."],
+          ["Security and hosting","Educational static website; production authentication and threat review required."],
+          ["Human submission","No real-order transport in QuantAI. An eligible user must submit personally at their broker."],
+        ].map(([title,detail])=><article key={title} className="rounded border border-white/15 p-3"><Badge tone="amber">Not live-approved</Badge><h4 className="mt-2 text-sm font-semibold text-mist">{title}</h4><p className="mt-1 text-xs leading-relaxed text-muted">{detail}</p></article>)}
+      </div>
+      <a className="mt-3 inline-block text-sm text-risk underline underline-offset-4" href="https://github.com/Rameshwor34/quantai/blob/main/reports/deployment_and_live_execution_gates.md" target="_blank" rel="noopener noreferrer">Deployment and live-execution evidence gates</a>
       <p className="mt-4 text-xs text-muted">No recommendations, automatic signals, broker endpoints, account keys, network requests, order transmission or automatic ticket retention are provided. Explicit local receipt downloads are your responsibility.</p>
     </Panel>
     </div>

@@ -10,6 +10,9 @@ QuantAI measures how much of a machine-learning trading edge survives point-in-t
 validation, trading costs and multiple-testing correction, and whether the answer differs between
 equities and crypto. The product is the instrument that answers it. A negative result is a valid outcome.
 
+**Deployment and live trading:** [release and production admission gates](reports/deployment_and_live_execution_gates.md).
+The public site is educational; the broker console is private and paper-only.
+
 The **Real evidence** page shows the studies on real public data (aggregates only). The interactive pages run on
 **synthetic demo data** that follows the guide's schema and public counts. No raw data is uploaded and no Elliptic rows are published.
 
