@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 
@@ -98,6 +99,41 @@ def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
+def allowed_endpoint(method: str, url: str, params, payload) -> bool:
+    """Independently fence transport to the free market feed and paper endpoints."""
+    u=urlsplit(url)
+    if u.scheme!="https" or u.username or u.password or u.port is not None or u.query or u.fragment:
+        return False
+    if u.netloc=="data.alpaca.markets":
+        m=re.fullmatch(r"/v2/stocks/([A-Z][A-Z0-9.]{0,15})/quotes/latest",u.path)
+        return method=="GET" and m is not None and params=={"feed":"iex","currency":"USD"} and payload is None
+    if u.netloc!="paper-api.alpaca.markets":
+        return False
+    if method=="GET" and payload is None:
+        if u.path in {"/v2/account","/v2/clock","/v2/positions"} or re.fullmatch(r"/v2/assets/[A-Z][A-Z0-9.]{0,15}",u.path):
+            return params is None
+        if u.path=="/v2/orders":
+            return params=={"status":"all","limit":100,"direction":"desc","nested":"false"}
+        if u.path=="/v2/orders:by_client_order_id":
+            return type(params) is dict and set(params)=={"client_order_id"} and type(params["client_order_id"]) is str and TOKEN.fullmatch(params["client_order_id"]) is not None
+        if u.path=="/v2/account/activities/FILL":
+            return params=={"page_size":100,"direction":"desc"}
+    if method=="POST" and u.path=="/v2/orders" and params is None and type(payload) is dict:
+        if set(payload)!={"client_order_id","symbol","qty","side","type","time_in_force","limit_price","extended_hours"}:
+            return False
+        if (payload["side"],payload["type"],payload["time_in_force"],payload["extended_hours"])!=("buy","limit","day",False):
+            return False
+        try:
+            token(payload["client_order_id"])
+            symbol(payload["symbol"])
+            qty=amount(payload["qty"],positive=True)
+            limit=amount(payload["limit_price"],positive=True)*100
+            return qty==qty.to_integral_value() and 1<=qty<=100 and limit==limit.to_integral_value() and qty*limit<=100_000
+        except ValueError:
+            return False
+    return method=="DELETE" and re.fullmatch(r"/v2/orders/[A-Za-z0-9_-]{1,64}",u.path) is not None and params is None and payload is None
+
+
 class PaperProvider:
     def __init__(self, config: PaperConfig):
         self._config = config
@@ -109,7 +145,8 @@ class PaperProvider:
         self._session.close()
 
     def _request(self, method: str, url: str, *, params=None, payload=None, missing_ok=False) -> tuple[Any, str, str]:
-        # Callers use only fixed hosts and validated ticker/identifier paths.
+        if not allowed_endpoint(method,url,params,payload):
+            raise ProviderError("Endpoint outside free IEX/private paper allowlist.")
         headers = {"APCA-API-KEY-ID": self._config.key, "APCA-API-SECRET-KEY": self._config.secret,
                    "Accept": "application/json", "Accept-Encoding": "identity"}
         # Explicitly bound the single-user request pace; no retries or polling.
