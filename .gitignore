@@ -55,3 +55,6 @@ Thumbs.db
 
 # SAM build
 .aws-sam/
+
+# Private NRB reference source captures (never commit actual response bytes)
+*.nrb-reference.json

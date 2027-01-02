@@ -3,6 +3,7 @@ import Link from "next/link";
 import {useMemo,useRef,useState} from "react";
 import {Badge,Button,Panel,StatTile} from "@/components/Ui";
 import OfficialFXReference from "@/components/OfficialFXReference";
+import NRBReferenceFx from "@/components/NRBReferenceFx";
 import TreasuryCurveLocal from "@/components/TreasuryCurveLocal";
 import MarketObservedBars from "@/components/MarketObservedBars";
 import MarketRecoveryRehearsal from "@/components/MarketRecoveryRehearsal";
@@ -83,6 +84,7 @@ export default function MarketTerminal(){
   </Panel>
   <MarketRecoveryRehearsal/>
   <OfficialFXReference/>
+  <NRBReferenceFx/>
   <TreasuryCurveLocal/>
   <Panel title="6. Next streaming market integrations" subtitle="Not connected. Free access alone does not permit commercial redistribution. Before an adapter ships, verify data entitlement, publication rights, timestamps, sequence behavior and recovery."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Bitcoin market data","S&P 500 index","US listed shares","NEPSE secondary market"].map(x=><article key={x} className="rounded border border-white/10 p-3"><h3 className="text-sm font-semibold text-mist">{x}</h3><p className="mt-2 text-xs text-muted">Provider and publication rights unverified.</p><Badge tone="muted">Not connected</Badge></article>)}</div></Panel>
  </main>;
