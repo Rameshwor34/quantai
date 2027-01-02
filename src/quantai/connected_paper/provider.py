@@ -155,6 +155,9 @@ class PaperProvider:
                    "side": "buy", "type": "limit", "time_in_force": "day",
                    "limit_price": f"{limit_cents // 100}.{limit_cents % 100:02}", "extended_hours": False}
         return self._request("POST", PAPER_HOST + "/v2/orders", payload=payload)
+    def fill_activities(self) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/account/activities/FILL",
+                             params={"page_size": 100, "direction": "desc"})
     def find_order(self, client_id: str) -> tuple[Any, str, str]:
         return self._request("GET", PAPER_HOST + "/v2/orders:by_client_order_id",
                              params={"client_order_id": token(client_id)}, missing_ok=True)
