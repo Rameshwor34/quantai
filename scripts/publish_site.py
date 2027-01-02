@@ -9,7 +9,10 @@ Usage:  python scripts/publish_site.py          # build and check only, nothing 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "codex/project-site"
 SITE = "https://rameshwor34.github.io/quantai/"
 BASE = "quantai/app"
-PAGES = ("", "evidence", "risk", "btcx", "mine", "method", "validate", "paper", "forecast", "portfolio", "evidence-desk", "project-launcher", "portfolio-stress", "stress-review", "ledger", "demo-tour", "market-intake", "paper-risk", "buyer-readiness", "session-ledger", "source-coverage", "model-evidence", "portfolio-tables", "buyer-scorecard", "asia-pacific", "snapshot-bridge", "source-preflight", "treasury-coverage", "change-control", "macro-feature-review", "trial-evaluation", "oi-interval-review", "funding-reference", "uk-spot-coverage", "singapore-survey", "broad-dollar-reference", "tic-holdings", "tic-prior-context", "tic-stock-flow", "btc-regional-attribution", "industry-weighting")
+PAGES = ("", "evidence", "risk", "btcx", "mine", "method", "validate", "paper", "forecast", "portfolio", "evidence-desk", "project-launcher", "portfolio-stress", "stress-review", "ledger", "demo-tour", "market-intake", "paper-risk", "buyer-readiness", "session-ledger", "source-coverage", "model-evidence", "portfolio-tables", "buyer-scorecard", "asia-pacific", "snapshot-bridge", "source-preflight", "treasury-coverage", "change-control", "macro-feature-review", "trial-evaluation", "oi-interval-review", "funding-reference", "uk-spot-coverage", "singapore-survey", "broad-dollar-reference", "tic-holdings", "tic-prior-context", "tic-stock-flow", "btc-regional-attribution", "industry-weighting", "trading-desk")
 ALLOWED = {".html", ".js", ".css", ".json", ".txt", ".woff", ".woff2", ".svg", ".png", ".ico"}
 
 
@@ -51,6 +54,11 @@ def check_app(app: Path) -> None:
             raise ValueError(f"linked path not allowed: {f.relative_to(app)}")
         if f.is_file() and f.suffix.lower() not in ALLOWED:
             raise ValueError(f"file types not allowed on the website: {f.relative_to(app)}")
+    # Every static source page must be explicitly checked. No silent omission.
+    source = ROOT / "apps" / "web" / "src" / "app"
+    source_pages = {"" if p.parent == source else p.parent.relative_to(source).as_posix() for p in source.rglob("page.tsx")}
+    if source_pages != set(PAGES):
+        raise ValueError(f"static route inventory mismatch: {sorted(source_pages.symmetric_difference(PAGES))}")
     prefix = f"/{BASE}/_next/"
     for page in PAGES:
         text = (app / page / "index.html").read_text(encoding="utf-8")
@@ -58,7 +66,13 @@ def check_app(app: Path) -> None:
             raise ValueError(f"page '{page or 'home'}' was not built with the base path /{BASE}")
         parser = _StaticAssets()
         parser.feed(text)
-        assets = [urlsplit(url).path for url in parser.urls if urlsplit(url).path.startswith(prefix)]
+        assets = []
+        for raw in parser.urls:
+            parsed = urlsplit(raw)
+            if parsed.path.startswith(prefix):
+                if parsed.scheme or parsed.netloc or not raw.startswith(prefix):
+                    raise ValueError("foreign Next asset origin")
+                assets.append(parsed.path)
         if not assets:
             raise ValueError(f"page '{page or 'home'}' has no Next static asset reference")
         for url in assets:
@@ -85,6 +99,55 @@ def build_app(dest: Path) -> None:
     shutil.move(str(out), str(dest))  # moved, so a sub-path build is never left where AWS deploys from
 
 
+def require_main_ci(revision: str) -> None:
+    """Only publish an exact main revision with all existing CI gates green."""
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("invalid source revision")
+    gh = shutil.which("gh")
+    if not gh:
+        raise RuntimeError("GitHub CLI is required to check publication CI")
+    repo = "repos/Rameshwor34/quantai"
+    def request(endpoint: str) -> dict:
+        response = subprocess.run([gh, "api", endpoint], check=True,
+                                  capture_output=True, text=True, encoding="utf-8")
+        return json.loads(response.stdout)
+    runs = request(f"{repo}/actions/workflows/ci.yml/runs?head_sha={revision}&event=push&per_page=10")
+    matching = [r for r in runs["workflow_runs"] if r["head_sha"] == revision
+                and r["head_branch"] == "main" and r["event"] == "push"]
+    if not matching:
+        raise ValueError("No CI run exists for this main revision")
+    run = max(matching, key=lambda r: (r["run_number"], r["run_attempt"]))
+    if run["status"] != "completed" or run["conclusion"] != "success":
+        raise ValueError("Current main CI has not succeeded")
+    jobs = request(f"{repo}/actions/runs/{int(run['id'])}/jobs?per_page=100")
+    required = {"lint-and-test", "web-build", "secret-scan"}
+    for name in required:
+        match = [j for j in jobs["jobs"] if j["name"] == name]
+        if len(match) != 1 or match[0]["status"] != "completed" or match[0]["conclusion"] != "success":
+            raise ValueError(f"Required publication gate did not succeed: {name}")
+    print(f"[publish] verified main CI run {run['id']}")
+
+
+def release_receipt(tree: Path, revision: str) -> bytes:
+    """Identify all exported route HTML and the guide, not a trading certification."""
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("invalid source revision")
+    paths = ["index.html", *(f"app/{page + '/' if page else ''}index.html" for page in PAGES)]
+    records = {}
+    for relative in sorted(paths):
+        blob = (tree / relative).read_bytes()
+        records[relative] = {"bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
+    receipt = {
+        "schema_version": 1,
+        "source_revision": revision,
+        "scope": "public educational static build only",
+        "live_execution_enabled": False,
+        "broker_credentials_supported": False,
+        "route_html": records,
+    }
+    return (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
 def wait_live(files: dict[str, bytes], seconds: int = 240) -> bool:
     end = time.time() + seconds
     while time.time() < end:
@@ -109,6 +172,11 @@ def main() -> int:
     if not git("branch", "-r", "--contains", head):
         sys.exit("Push this commit first: the guide links to it on GitHub.")
 
+    if args.push:
+        if head != git("rev-parse", "origin/main"):
+            sys.exit("Public deployments require the exact current origin/main revision.")
+        require_main_ci(head)
+
     tmp = Path(tempfile.mkdtemp(prefix="quantai-site-"))
     tree = tmp / "site"
     git("worktree", "add", "--detach", str(tree), f"origin/{BRANCH}")
@@ -117,15 +185,19 @@ def main() -> int:
             raise ValueError(".nojekyll is missing: GitHub Pages would hide the app's _next folder")
         build_app(tree / "app")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py"), "--page", str(tree / "index.html"), "--ref", head], check=True)
+        (tree / "site-release.json").write_bytes(release_receipt(tree, head))
         git("add", "-A", cwd=tree)
         print(git("diff", "--cached", "--shortstat", cwd=tree) or "[publish] no changes")
         if not args.push:
             print("[publish] build and checks passed. Nothing was published; add --push to publish.")
             return 0
+        remote_head = git("ls-remote", "origin", "refs/heads/main").split()[0]
+        if remote_head != head:
+            sys.exit("Main changed during build; rebuild from the new CI-green revision.")
         if git("status", "--porcelain", cwd=tree):
             git("commit", "-m", f"Publish the guide and web app from {head[:7]}", *(["-m", args.note] if args.note else []), cwd=tree)
             git("push", "origin", f"HEAD:refs/heads/{BRANCH}", cwd=tree)
-        live = wait_live({p: (tree / p).read_bytes() for p in ("index.html", "app/index.html")})
+        live = wait_live({p: (tree / p).read_bytes() for p in ("index.html", "app/index.html", "app/trading-desk/index.html", "site-release.json")})
         print(f"[publish] {'live and matching' if live else 'pushed, but the live pages do not match yet'}: {SITE} and {SITE}app/")
         return 0 if live else 1
     finally:
