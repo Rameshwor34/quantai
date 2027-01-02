@@ -38,7 +38,7 @@ US equity only. No crypto transaction integration is enabled.
    Enter the paper key and secret only in your local terminal; the prompts do
    not echo them. Do not paste them into chats, GitHub, source files, or the browser.
    Use the printed one-time local access code at http://127.0.0.1:8765/.
-   The Trading Desk links there without making any background requests.
+   The Trading Desk shows the local address, without navigating or making any background requests.
 3. Fetch a single authorized quote, e.g. SPY, and examine event/receive clocks,
    source identifier, bid/ask, displayed sizes and freshness. A closed market
    may return a stale quote; do not relabel it as live. The IEX quote is a

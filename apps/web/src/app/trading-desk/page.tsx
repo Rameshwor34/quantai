@@ -73,7 +73,7 @@ export default function TradingDesk(){
       <p className="text-sm text-muted">Start the private loopback console on your own computer with paper-only credentials and confirmed personal-use rights. IEX is one US equity venue, not consolidated NBBO. No credentials or provider data enter this static page.</p>
       <code className="mt-3 block break-all rounded bg-ink-900 p-3 text-xs text-mist">python -m quantai.connected_paper.console --interactive-credentials</code>
       <div className="mt-3 flex flex-wrap gap-3 text-sm">
-        <a className="text-risk underline underline-offset-4" href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">Open private local paper console</a>
+        <span className="text-muted">Open this local address in your browser after starting: <code className="select-all text-mist">http://127.0.0.1:8765/</code></span>
         <a className="text-risk underline underline-offset-4" href="https://github.com/Rameshwor34/quantai/blob/main/reports/connected_paper_frontier.md" target="_blank" rel="noopener noreferrer">Setup and evidence boundaries</a>
       </div>
       <p className="mt-3 text-xs text-muted">The quote connection is off until you supply local credentials; the paper submit switch is off by default. Never use live brokerage keys or expose the local server. Free personal access is not commercial redistribution permission.</p>
