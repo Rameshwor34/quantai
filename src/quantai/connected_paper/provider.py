@@ -1,0 +1,192 @@
+"""Bounded Alpaca Basic IEX observations and paper-account transport.
+
+Credentials are loaded only when explicitly enabled by the local operator.
+No redirect, environment proxy, paid feed fallback, or live trading host.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from decimal import Decimal
+from typing import Any
+
+import requests
+
+from quantai.quote_stream.model import clock
+
+DATA_HOST = "https://data.alpaca.markets"
+PAPER_HOST = "https://paper-api.alpaca.markets"
+MAX_RESPONSE = 1024 * 1024
+SYMBOL = re.compile(r"[A-Z][A-Z0-9.]{0,15}\Z")
+TOKEN = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
+AMOUNT = re.compile(r"-?(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,9})?\Z")
+
+
+class ProviderError(RuntimeError):
+    """Sanitized transport/response error; never includes provider body or keys."""
+
+
+@dataclass(frozen=True)
+class PaperConfig:
+    key: str = field(repr=False)
+    secret: str = field(repr=False)
+
+    @classmethod
+    def from_env(cls) -> PaperConfig:
+        if os.environ.get("QUANTAI_PAPER_PRIVATE_USE") != "I_ACCEPT_PERSONAL_PAPER_ONLY":
+            raise ProviderError("Private paper-only entitlement must be explicitly declared.")
+        key = os.environ.get("QUANTAI_ALPACA_PAPER_KEY", "")
+        secret = os.environ.get("QUANTAI_ALPACA_PAPER_SECRET", "")
+        if not key or not secret or any(not x.isascii() or not x.isprintable() or len(x) > 256 for x in (key, secret)):
+            raise ProviderError("Set paper-only credentials locally; never use live keys.")
+        return cls(key, secret)
+
+
+def symbol(value: str) -> str:
+    if type(value) is not str or not SYMBOL.fullmatch(value):
+        raise ValueError("US equity ticker required (uppercase, bounded characters).")
+    return value
+
+
+def token(value: str) -> str:
+    if type(value) is not str or not TOKEN.fullmatch(value):
+        raise ValueError("Invalid bounded client-order identifier.")
+    return value
+
+
+def amount(value: Any, *, positive: bool = False) -> Decimal:
+    if type(value) not in (str, int, Decimal):
+        raise ValueError("Expected exact decimal value.")
+    text = str(value)
+    if not AMOUNT.fullmatch(text):
+        raise ValueError("Decimal out of scope.")
+    number = Decimal(text)
+    if positive and number <= 0:
+        raise ValueError("Positive decimal required.")
+    return number
+
+
+def _pairs(pairs: list[tuple[str, Any]]) -> dict:
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("Duplicate JSON field.")
+        out[key] = value
+    return out
+
+
+def _invalid_constant(_: str) -> None:
+    raise ValueError("Nonfinite JSON number.")
+
+
+def parse_json(raw: bytes) -> Any:
+    if not 0 < len(raw) <= MAX_RESPONSE:
+        raise ValueError("Invalid response length.")
+    return json.loads(raw, parse_float=Decimal, parse_constant=_invalid_constant, object_pairs_hook=_pairs)
+
+
+def utc_now() -> str:
+    return datetime.now(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+class PaperProvider:
+    def __init__(self, config: PaperConfig):
+        self._config = config
+        self._session = requests.Session()
+        self._session.trust_env = False
+
+    def close(self) -> None:
+        self._session.close()
+
+    def _request(self, method: str, url: str, *, params=None, payload=None, missing_ok=False) -> tuple[Any, str, str]:
+        # Callers use only fixed hosts and validated ticker/identifier paths.
+        headers = {"APCA-API-KEY-ID": self._config.key, "APCA-API-SECRET-KEY": self._config.secret,
+                   "Accept": "application/json", "Accept-Encoding": "identity"}
+        started = time.monotonic()
+        try:
+            with self._session.request(method, url, headers=headers, params=params, json=payload,
+                                       timeout=(5, 10), allow_redirects=False, stream=True) as response:
+                if response.status_code == 404 and missing_ok:
+                    return None, utc_now(), ""
+                if response.status_code not in (200, 201):
+                    raise ProviderError(f"Provider returned HTTP {response.status_code}; no fallback.")
+                buffer = bytearray()
+                for chunk in response.iter_content(16384):
+                    buffer.extend(chunk)
+                    if len(buffer) > MAX_RESPONSE or time.monotonic() - started > 20:
+                        raise ProviderError("Provider response exceeded bounds.")
+                raw = bytes(buffer)
+                return parse_json(raw), utc_now(), hashlib.sha256(raw).hexdigest()
+        except (requests.RequestException, ValueError, RecursionError, UnicodeError):
+            raise ProviderError("Provider transport or JSON validation failed; no retry.") from None
+
+    def quote(self, ticker: str, *, max_age_seconds: int = 30) -> dict:
+        ticker = symbol(ticker)
+        data, received, digest = self._request("GET", f"{DATA_HOST}/v2/stocks/{ticker}/quotes/latest",
+                                              params={"feed": "iex", "currency": "USD"})
+        return normalize_quote(data, ticker, received, digest, max_age_seconds=max_age_seconds)
+
+    def account(self) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/account")
+
+    def asset(self, ticker: str) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/assets/" + symbol(ticker))
+
+    def market_clock(self) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/clock")
+
+    def positions(self) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/positions")
+
+    def orders(self) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/orders",
+                             params={"status": "all", "limit": 100, "direction": "desc", "nested": "false"})
+
+    def find_order(self, client_id: str) -> tuple[Any, str, str]:
+        return self._request("GET", PAPER_HOST + "/v2/orders:by_client_order_id",
+                             params={"client_order_id": token(client_id)}, missing_ok=True)
+
+
+def normalize_quote(data: Any, ticker: str, received: str, digest: str, *, max_age_seconds: int = 30) -> dict:
+    ticker = symbol(ticker)
+    if type(max_age_seconds) is not int or not 1 <= max_age_seconds <= 60:
+        raise ValueError("Quote age threshold must be 1-60 seconds.")
+    if type(data) is not dict or data.get("symbol") != ticker or data.get("currency", "USD") != "USD":
+        raise ValueError("Provider symbol or denomination mismatch.")
+    q = data.get("quote")
+    if type(q) is not dict:
+        raise ValueError("Missing quote.")
+    bid, ask = amount(q.get("bp")), amount(q.get("ap"))
+    if min(bid, ask) < 0 or bid > ask:
+        raise ValueError("Negative or crossed displayed prices.")
+    bs, size = q.get("bs"), q.get("as")
+    if any(type(x) is not int or not 0 <= x <= 2**32 - 1 for x in (bs, size)):
+        raise ValueError("Invalid displayed share size.")
+    if any(type(q.get(k)) is not str or not re.fullmatch(r"[A-Z0-9]{1,4}", q[k]) for k in ("bx", "ax", "z")):
+        raise ValueError("Missing or invalid exchange and tape identifiers.")
+    flags = q.get("c")
+    if type(flags) is not list or len(flags) > 16 or any(type(x) is not str or len(x) > 8 or not x.isascii() for x in flags):
+        raise ValueError("Quote condition flags invalid.")
+    at_ns, at = clock(q.get("t"))
+    received_ns, received = clock(received)
+    age_ns = received_ns - at_ns
+    reasons = []
+    if age_ns < 0 or age_ns > max_age_seconds * 10**9:
+        reasons.append("Quote was future-dated or stale at receipt.")
+    if min(bid, ask) == 0 or min(bs, size) == 0:
+        reasons.append("No active two-sided displayed price and size.")
+    if age_ns >= 0 and age_ns <= max_age_seconds * 10**9 and not reasons:
+        state = "fresh_reference"
+    else:
+        state = "withheld"
+    return {"provider": "alpaca", "feed": "iex", "coverage": "single_venue_not_nbbo", "currency": "USD",
+            "symbol": ticker, "event_at": at, "received_at": received, "age_ns": age_ns,
+            "bid": str(bid), "ask": str(ask), "bid_size": bs, "ask_size": size,
+            "bid_exchange": q["bx"], "ask_exchange": q["ax"], "tape": q["z"], "conditions": flags,
+            "payload_sha256": digest, "state": state, "reasons": reasons,
+            "execution_eligible": False, "redistribution_cleared": False}
