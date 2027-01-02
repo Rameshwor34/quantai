@@ -147,6 +147,14 @@ class PaperProvider:
         return self._request("GET", PAPER_HOST + "/v2/orders",
                              params={"status": "all", "limit": 100, "direction": "desc", "nested": "false"})
 
+    def submit_paper_buy(self, client_id: str, ticker: str, shares: int, limit_cents: int) -> tuple[Any, str, str]:
+        # Fixed paper host; this deliberately does not support live, market, sell, leverage or crypto.
+        if type(shares) is not int or not 1 <= shares <= 100 or type(limit_cents) is not int or not 1 <= limit_cents or shares * limit_cents > 100_000:
+            raise ValueError("Outside whole-share paper buy prototype bounds.")
+        payload = {"client_order_id": token(client_id), "symbol": symbol(ticker), "qty": str(shares),
+                   "side": "buy", "type": "limit", "time_in_force": "day",
+                   "limit_price": f"{limit_cents // 100}.{limit_cents % 100:02}", "extended_hours": False}
+        return self._request("POST", PAPER_HOST + "/v2/orders", payload=payload)
     def find_order(self, client_id: str) -> tuple[Any, str, str]:
         return self._request("GET", PAPER_HOST + "/v2/orders:by_client_order_id",
                              params={"client_order_id": token(client_id)}, missing_ok=True)
